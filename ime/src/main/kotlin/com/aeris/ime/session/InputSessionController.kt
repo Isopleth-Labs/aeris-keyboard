@@ -22,12 +22,17 @@ import com.aeris.core.model.session.InputClass
 import com.aeris.core.model.session.InputVariation
 import com.aeris.core.model.session.LayerType
 import com.aeris.core.model.session.ShiftState
+import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.SuggestionState
 import com.aeris.engine.gesture.GestureAction
 import com.aeris.engine.gesture.GestureEngine
+import com.aeris.engine.input.CompositionSession
 import com.aeris.engine.input.InputConnectionAdapter
 import com.aeris.engine.layout.EmergencyLayout
 import com.aeris.engine.layout.presets.LayoutPresetRepository
 import com.aeris.engine.layout.runtime.LayoutRuntime
+import com.aeris.engine.prediction.DefaultPredictionEngine
+import com.aeris.engine.prediction.coordinator.PredictionCoordinator
 import com.aeris.engine.touch.TouchTargetEngine
 import com.aeris.ime.haptics.AerisHaptics
 import com.aeris.ime.haptics.HapticFeedbackType
@@ -49,6 +54,10 @@ class InputSessionController(
     val gestureEngine = GestureEngine()
     private val inputConnectionAdapter = InputConnectionAdapter()
     private val coroutineScope = CoroutineScope(Dispatchers.Main + Job())
+
+    private val compositionSession = CompositionSession()
+    private val predictionEngine = DefaultPredictionEngine()
+    private val predictionCoordinator = PredictionCoordinator(predictionEngine, coroutineScope)
 
     private var activePresetId = RuntimeKeyboardConfigStore.config.value.presetId
     private var activeThemeMode = RuntimeKeyboardConfigStore.config.value.themeMode
@@ -104,6 +113,13 @@ class InputSessionController(
                 }
             }
         }
+
+        // Observe live prediction suggestions
+        coroutineScope.launch {
+            predictionCoordinator.suggestionState.collect { suggestions ->
+                _renderState.update { it.copy(suggestionState = suggestions) }
+            }
+        }
     }
 
     private fun resolveOptionsForContext(editorContext: EditorContext): LayoutOptions {
@@ -150,6 +166,7 @@ class InputSessionController(
             hapticIntensity = RuntimeKeyboardConfigStore.config.value.hapticIntensity,
             keyPopupOnPress = RuntimeKeyboardConfigStore.config.value.keyPopupOnPress,
             activeGestureVisualState = GestureVisualState.Idle,
+            suggestionState = SuggestionState.Idle,
             layoutSessionId = currentLayoutSessionId
         )
     }
@@ -157,6 +174,12 @@ class InputSessionController(
     fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?) {
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         val context = parseEditorInfo(editorInfo)
+
+        val isSensitive = context.isSensitive ||
+                context.variation == InputVariation.PASSWORD ||
+                context.variation == InputVariation.VISIBLE_PASSWORD
+        compositionSession.startNewSession(isSensitive)
+        predictionCoordinator.reset()
 
         val initialLayer = if (context.inputClass == InputClass.NUMBER || context.inputClass == InputClass.PHONE) {
             LayerType.SYMBOLS_1
@@ -187,7 +210,8 @@ class InputSessionController(
                 editorContext = context,
                 keyPopupOnPress = effectivePopup,
                 layoutSessionId = currentLayoutSessionId,
-                activeGestureVisualState = GestureVisualState.Idle
+                activeGestureVisualState = GestureVisualState.Idle,
+                suggestionState = SuggestionState.Idle
             )
         }
     }
@@ -196,9 +220,15 @@ class InputSessionController(
         inputConnectionAdapter.setInputConnection(null)
         activePressedKey = null
         lastSpaceTimestamp = 0L
+        compositionSession.resetComposingState()
+        predictionCoordinator.reset()
         gestureEngine.onCancel()
         _renderState.update { current ->
-            current.copy(pressedKeyId = null, activeGestureVisualState = GestureVisualState.Idle)
+            current.copy(
+                pressedKeyId = null,
+                activeGestureVisualState = GestureVisualState.Idle,
+                suggestionState = SuggestionState.Idle
+            )
         }
     }
 
@@ -420,6 +450,8 @@ class InputSessionController(
             is GestureAction.CommitVariant -> {
                 _renderState.update { it.copy(activeGestureVisualState = GestureVisualState.Idle) }
                 inputConnectionAdapter.commitText(action.variant)
+                val req = compositionSession.onCharacterTyped(action.variant)
+                predictionCoordinator.submitRequest(req)
                 AerisHaptics.performHaptic(hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress)
                 if (_renderState.value.shiftState == ShiftState.SHIFTED) {
                     setShiftState(ShiftState.OFF)
@@ -427,6 +459,8 @@ class InputSessionController(
             }
             is GestureAction.FlickSymbol -> {
                 inputConnectionAdapter.commitText(action.symbol)
+                val req = compositionSession.onCharacterTyped(action.symbol)
+                predictionCoordinator.submitRequest(req)
                 AerisHaptics.performHaptic(hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress)
             }
             is GestureAction.CancelGesture -> {
@@ -434,6 +468,25 @@ class InputSessionController(
             }
             is GestureAction.None -> {}
         }
+    }
+
+    fun onSuggestionCandidateClicked(candidate: PredictionCandidate) {
+        val isSensitive = _renderState.value.editorContext.isSensitive
+        if (isSensitive) return
+
+        val plan = compositionSession.createCandidateAcceptancePlan(candidate, addTrailingSpace = true)
+        if (plan.charsToDeleteBeforeCursor > 0) {
+            inputConnectionAdapter.deleteCharactersBeforeCursor(plan.charsToDeleteBeforeCursor)
+        }
+        inputConnectionAdapter.commitText(plan.textToCommit)
+        predictionEngine.learnWord(candidate.commitText, isSensitive)
+        predictionCoordinator.submitRequest(plan.postAcceptanceRequest)
+        AerisHaptics.performHaptic(
+            hostView,
+            HapticFeedbackType.TAP,
+            RuntimeKeyboardConfigStore.config.value.hapticIntensity,
+            RuntimeKeyboardConfigStore.config.value.vibrateOnKeypress
+        )
     }
 
     private fun handleKeyAction(key: CompiledKey) {
@@ -448,6 +501,8 @@ class InputSessionController(
                 // 1. Auto-switch after apostrophe (e.g. typing "'" in symbol mode returns to letters)
                 if (text == "'" && _renderState.value.layerType.isSymbols && config.autoSwitchAfterApostrophes) {
                     inputConnectionAdapter.commitText(text)
+                    val req = compositionSession.onCharacterTyped(text)
+                    predictionCoordinator.submitRequest(req)
                     setLayer(LayerType.ALPHA_LOWER)
                     return
                 }
@@ -461,6 +516,8 @@ class InputSessionController(
 
                 if (isPunctuation && config.autoSpaceAfterPunctuation && isAllowedContext) {
                     inputConnectionAdapter.commitText("$text ")
+                    val req = compositionSession.onWordSeparator(text)
+                    predictionCoordinator.submitRequest(req)
                     if (text in listOf(".", "!", "?")) {
                         setShiftState(ShiftState.SHIFTED)
                     }
@@ -468,6 +525,8 @@ class InputSessionController(
                 }
 
                 inputConnectionAdapter.commitText(text)
+                val req = if (isPunctuation) compositionSession.onWordSeparator(text) else compositionSession.onCharacterTyped(text)
+                predictionCoordinator.submitRequest(req)
 
                 // Auto-revert Shift if in single SHIFTED mode
                 if (_renderState.value.shiftState == ShiftState.SHIFTED) {
@@ -487,11 +546,15 @@ class InputSessionController(
                     // Replace previous space with period + space
                     inputConnectionAdapter.handleBackspace()
                     inputConnectionAdapter.commitText(". ")
+                    val req = compositionSession.onWordSeparator(". ")
+                    predictionCoordinator.submitRequest(req)
                     setShiftState(ShiftState.SHIFTED)
                     lastSpaceTimestamp = 0L
                 } else {
                     lastSpaceTimestamp = now
                     inputConnectionAdapter.handleSpace()
+                    val req = compositionSession.onWordSeparator(" ")
+                    predictionCoordinator.submitRequest(req)
                 }
             }
             KeyType.SHIFT -> {
@@ -504,10 +567,14 @@ class InputSessionController(
             KeyType.BACKSPACE -> {
                 lastSpaceTimestamp = 0L
                 inputConnectionAdapter.handleBackspace()
+                val req = compositionSession.onBackspace()
+                predictionCoordinator.submitRequest(req)
             }
             KeyType.ENTER -> {
                 lastSpaceTimestamp = 0L
                 inputConnectionAdapter.handleEnter(editorContext)
+                val req = compositionSession.onWordSeparator("\n")
+                predictionCoordinator.submitRequest(req)
             }
             KeyType.SYMBOL_SWITCH -> {
                 lastSpaceTimestamp = 0L

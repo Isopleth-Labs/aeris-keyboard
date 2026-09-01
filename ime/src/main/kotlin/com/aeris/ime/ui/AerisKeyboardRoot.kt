@@ -52,11 +52,14 @@ fun AerisKeyboardRoot(
             .navigationBarsPadding()
             .padding(top = 4.dp, bottom = 4.dp)
     ) {
-        // 1. Suggestion Strip Shell / Toolbar (38dp in preview, collapsed toolbar in active IME)
+        // 1. Suggestion Strip Shell / Toolbar (Active candidates or calm tools rail)
         AerisSuggestionStrip(
             colors = colors,
             metrics = renderState.suggestionMetrics,
-            showPreview = showPreviewSuggestions,
+            suggestionState = renderState.suggestionState,
+            onCandidateClick = { candidate ->
+                sessionController.onSuggestionCandidateClicked(candidate)
+            },
             onOpenSettings = onOpenSettings,
             onOpenTheme = onOpenTheme
         )

@@ -123,6 +123,16 @@ class InputConnectionAdapter {
         } catch (_: Exception) {}
     }
 
+    fun deleteCharactersBeforeCursor(count: Int) {
+        if (count <= 0) return
+        val ic = inputConnection ?: return
+        try {
+            ic.beginBatchEdit()
+            ic.deleteSurroundingText(count, 0)
+            ic.endBatchEdit()
+        } catch (_: Exception) {}
+    }
+
     fun deleteWordsBeforeCursor(wordsToDelete: Int) {
         if (wordsToDelete <= 0) return
         val ic = inputConnection ?: return

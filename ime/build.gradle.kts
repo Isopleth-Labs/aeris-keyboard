@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":touch-engine"))
     implementation(project(":gesture-engine"))
     implementation(project(":input-engine"))
+    implementation(project(":prediction-engine"))
 
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)

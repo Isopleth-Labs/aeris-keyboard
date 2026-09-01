@@ -110,5 +110,6 @@ data class KeyboardRenderState(
     val hapticIntensity: HapticIntensity = HapticIntensity.BALANCED,
     val keyPopupOnPress: Boolean = false,
     val activeGestureVisualState: GestureVisualState = GestureVisualState.Idle,
+    val suggestionState: com.aeris.core.model.prediction.SuggestionState = com.aeris.core.model.prediction.SuggestionState.Idle,
     val layoutSessionId: Long = 0L
 )
