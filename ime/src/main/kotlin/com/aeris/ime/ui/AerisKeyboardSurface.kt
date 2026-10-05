@@ -87,7 +87,7 @@ fun AerisKeyboardSurface(
     activeTouchY: Float = sessionController?.renderState?.value?.activeTouchY ?: 0f,
     isDark: Boolean = sessionController?.renderState?.value?.theme?.isDark ?: false,
     touchDeliveryMode: TouchDeliveryMode = sessionController?.renderState?.value?.touchDeliveryMode ?: TouchDeliveryMode.COMPOSE_POINTER_INPUT,
-    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = sessionController?.renderState?.value?.coreVisualMode ?: com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK,
+    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = sessionController?.renderState?.value?.coreVisualMode ?: com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF,
     onKeyTouchDown: (CompiledKey) -> Unit = {},
     onKeyTouchUp: (CompiledKey) -> Unit = {},
     modifier: Modifier = Modifier
@@ -225,29 +225,31 @@ fun AerisKeyboardSurface(
                                 deliveryMode = "DIRECT_MOTION_EVENT"
                             )
 
-                            val activeKeyId = sessionController.renderState.value.pressedKeyId
-                            android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
-                                val inputToPresentedNs = frameTimeNanos - cbTimeNs
-                                val latestObs = sessionController.latestTouchObservation
-                                val hapticSkewNs = if (latestObs != null) {
-                                    kotlin.math.abs(frameTimeNanos - (cbTimeNs + latestObs.resolutionLatencyNs))
-                                } else 0L
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordFramePresentation(
-                                    inputToPresentedNs = inputToPresentedNs.coerceAtLeast(0L),
-                                    hapticPixelSkewNs = hapticSkewNs.coerceAtLeast(0L)
-                                )
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
-                                    eventToHapticNs = (sessionController.hapticRequestNs - evTimeNs).coerceAtLeast(0L),
-                                    eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
-                                    skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
-                                )
-                                val framePeriodNs = 8_333_333L
-                                val timeSinceVsync = (cbTimeNs - frameTimeNanos) % framePeriodNs
-                                val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
+                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                                val activeKeyId = sessionController.renderState.value.pressedKeyId
+                                android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
+                                    val inputToPresentedNs = frameTimeNanos - cbTimeNs
+                                    val latestObs = sessionController.latestTouchObservation
+                                    val hapticSkewNs = if (latestObs != null) {
+                                        kotlin.math.abs(frameTimeNanos - (cbTimeNs + latestObs.resolutionLatencyNs))
+                                    } else 0L
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFramePresentation(
+                                        inputToPresentedNs = inputToPresentedNs.coerceAtLeast(0L),
+                                        hapticPixelSkewNs = hapticSkewNs.coerceAtLeast(0L)
+                                    )
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
+                                        eventToHapticNs = (sessionController.hapticRequestNs - evTimeNs).coerceAtLeast(0L),
+                                        eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
+                                        skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
+                                    )
+                                    val framePeriodNs = 8_333_333L
+                                    val timeSinceVsync = (cbTimeNs - frameTimeNanos) % framePeriodNs
+                                    val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
 
-                                if (activeKeyId != null) {
-                                    sessionController.onFrameAcknowledged(activeKeyId)
+                                    if (activeKeyId != null) {
+                                        sessionController.onFrameAcknowledged(activeKeyId)
+                                    }
                                 }
                             }
                             true
@@ -284,15 +286,17 @@ fun AerisKeyboardSurface(
                                 callbackEntryNs = cbTimeNs,
                                 deliveryMode = "DIRECT_MOTION_EVENT"
                             )
-                            val activeKeyId = sessionController.renderState.value.pressedKeyId
-                            android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
-                                    eventToHapticNs = (sessionController.hapticRequestNs - evTimeNs).coerceAtLeast(0L),
-                                    eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
-                                    skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
-                                )
-                                if (activeKeyId != null) {
-                                    sessionController.onFrameAcknowledged(activeKeyId)
+                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                                val activeKeyId = sessionController.renderState.value.pressedKeyId
+                                android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
+                                        eventToHapticNs = (sessionController.hapticRequestNs - evTimeNs).coerceAtLeast(0L),
+                                        eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
+                                        skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
+                                    )
+                                    if (activeKeyId != null) {
+                                        sessionController.onFrameAcknowledged(activeKeyId)
+                                    }
                                 }
                             }
                             true
@@ -409,30 +413,32 @@ fun AerisKeyboardSurface(
                                 deliveryMode = "COMPOSE_POINTER_INPUT"
                             )
 
-                            val activeKeyId = sessionController.renderState.value.pressedKeyId
-                            // F2.13 Tactile & Visual Synchronization Measurement
-                            android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
-                                val inputToPresentedNs = frameTimeNanos - actionDownNs
-                                val latestObs = sessionController.latestTouchObservation
-                                val hapticSkewNs = if (latestObs != null) {
-                                    kotlin.math.abs(frameTimeNanos - (actionDownNs + latestObs.resolutionLatencyNs))
-                                } else 0L
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordFramePresentation(
-                                    inputToPresentedNs = inputToPresentedNs.coerceAtLeast(0L),
-                                    hapticPixelSkewNs = hapticSkewNs.coerceAtLeast(0L)
-                                )
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
-                                    eventToHapticNs = (sessionController.hapticRequestNs - eventDownNs).coerceAtLeast(0L),
-                                    eventToRenderNs = (frameTimeNanos - eventDownNs).coerceAtLeast(0L),
-                                    skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
-                                )
-                                val framePeriodNs = 8_333_333L
-                                val timeSinceVsync = (actionDownNs - frameTimeNanos) % framePeriodNs
-                                val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
-                                com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
+                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                                val activeKeyId = sessionController.renderState.value.pressedKeyId
+                                // F2.13 Tactile & Visual Synchronization Measurement
+                                android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
+                                    val inputToPresentedNs = frameTimeNanos - actionDownNs
+                                    val latestObs = sessionController.latestTouchObservation
+                                    val hapticSkewNs = if (latestObs != null) {
+                                        kotlin.math.abs(frameTimeNanos - (actionDownNs + latestObs.resolutionLatencyNs))
+                                    } else 0L
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFramePresentation(
+                                        inputToPresentedNs = inputToPresentedNs.coerceAtLeast(0L),
+                                        hapticPixelSkewNs = hapticSkewNs.coerceAtLeast(0L)
+                                    )
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
+                                        eventToHapticNs = (sessionController.hapticRequestNs - eventDownNs).coerceAtLeast(0L),
+                                        eventToRenderNs = (frameTimeNanos - eventDownNs).coerceAtLeast(0L),
+                                        skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
+                                    )
+                                    val framePeriodNs = 8_333_333L
+                                    val timeSinceVsync = (actionDownNs - frameTimeNanos) % framePeriodNs
+                                    val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
+                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
 
-                                if (activeKeyId != null) {
-                                    sessionController.onFrameAcknowledged(activeKeyId)
+                                    if (activeKeyId != null) {
+                                        sessionController.onFrameAcknowledged(activeKeyId)
+                                    }
                                 }
                             }
 
@@ -765,7 +771,7 @@ private fun drawKeyboard(
     pressBubbleRenderer: PressBubbleRenderer? = null,
     pressBubbleStyle: PressBubbleStyle = PressBubbleStyle.GLASS,
     pressIntensity: PressIntensity = PressIntensity.BALANCED,
-    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK
+    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
 ) {
     val layoutW = compiledLayout.bounds.width.coerceAtLeast(1f)
     val layoutH = compiledLayout.bounds.height.coerceAtLeast(1f)
@@ -795,8 +801,9 @@ private fun drawKeyboard(
     for ((keyIndex, key) in compiledLayout.allKeys.withIndex()) {
         if (key.type == KeyType.SPACER) continue
         val bounds = key.visualBounds
-        val isPressed = activePointerKey?.id == key.id
-        val isReleaseDecaying = !isPressed && key.id == lastReleasedKeyId && releaseAlpha > 0.01f
+        val isVisualActive = coreVisualMode != com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+        val isPressed = isVisualActive && (activePointerKey?.id == key.id)
+        val isReleaseDecaying = isVisualActive && !isPressed && key.id == lastReleasedKeyId && releaseAlpha > 0.01f
         val isAction = key.isAction || key.type == KeyType.ENTER
         val isShift = key.type == KeyType.SHIFT
         val isBackspace = key.type == KeyType.BACKSPACE

@@ -1069,7 +1069,9 @@ class InputSessionController(
         if (config.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
             _renderState.update { it.copy(pressedKeyId = key.id, activeTouchX = x, activeTouchY = y) }
         } else {
-            _renderState.update { it.copy(pressedKeyId = null, activeTouchX = 0f, activeTouchY = 0f) }
+            if (_renderState.value.pressedKeyId != null || _renderState.value.activeTouchX != 0f || _renderState.value.activeTouchY != 0f) {
+                _renderState.update { it.copy(pressedKeyId = null, activeTouchX = 0f, activeTouchY = 0f) }
+            }
         }
         val tVisual = System.nanoTime()
         pressedStateSetNs = tVisual
