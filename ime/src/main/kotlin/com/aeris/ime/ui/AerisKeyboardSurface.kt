@@ -54,6 +54,7 @@ fun AerisKeyboardSurface(
     actionLabel: String? = null,
     imeAction: com.aeris.core.model.session.ImeAction = com.aeris.core.model.session.ImeAction.NONE,
     activePointerKey: CompiledKey? = null,
+    highlightedKeyId: com.aeris.core.model.key.KeyId? = null,
     isInteractive: Boolean = true,
     vibrateOnKeypress: Boolean = true,
     hapticIntensity: HapticIntensity = HapticIntensity.BALANCED,
