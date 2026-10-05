@@ -64,6 +64,7 @@ import com.aeris.ime.theme.AerisThemeTokens
 import com.aeris.ime.observation.AlphaObservationRecorder
 import com.aeris.ime.observation.ContinuousTelemetryManager
 import com.aeris.ime.observation.TouchTimelineEvent
+import com.aeris.ime.observation.TwoThumbRolloverTracer
 import com.aeris.core.model.render.PressTonalProfile
 import com.aeris.core.model.transliteration.NeuralCandidateResult
 import com.aeris.core.model.transliteration.TransliterationInferenceRequest
@@ -1020,6 +1021,7 @@ class InputSessionController(
         primaryKeyResolvedNs = tLogicalKey
 
         track.downKey = key
+        TwoThumbRolloverTracer.recordDown(pointerId, hwDown, key.id, x, y)
 
         // F2.13 Rollover & Sticking Elimination:
         // Conclude any key previously held on this pointerId cleanly.
@@ -1307,6 +1309,7 @@ class InputSessionController(
             pointerId = pointerId
         )
         handleGestureAction(action)
+        TwoThumbRolloverTracer.recordMove(pointerId, System.nanoTime(), x, y, gestureEngine.getPointerState(pointerId))
     }
 
     fun onTimeTick(currentTimeMs: Long, pointerId: Int = 0) {
@@ -1441,6 +1444,15 @@ class InputSessionController(
 
         handleGestureAction(effectiveAction, backspaceRepeated = repeated, backspaceTransferredToSwipe = transferredToSwipe)
 
+        val committedKid = when (effectiveAction) {
+            is GestureAction.TapKey -> effectiveAction.keyId
+            is GestureAction.DoubleTapKey -> effectiveAction.keyId
+            is GestureAction.LongPressActivated -> effectiveAction.keyId
+            is GestureAction.CommitVariant -> effectiveAction.keyId
+            else -> null
+        }
+        TwoThumbRolloverTracer.recordUp(pointerId, hwUp, x, y, gestureEngine.getPointerState(pointerId), committedKid, driftDp)
+
         // Record completed touch timeline to ContinuousTelemetryManager
         val isTapOrDoubleTap = effectiveAction is GestureAction.TapKey || effectiveAction is GestureAction.DoubleTapKey
         if (isTapOrDoubleTap) {
@@ -1492,6 +1504,7 @@ class InputSessionController(
 
     fun onTouchCancel(pointerId: Int = -1) {
         if (pointerId >= 0) {
+            TwoThumbRolloverTracer.recordCancel(pointerId, System.nanoTime())
             val track = getPointerTrack(pointerId)
             track.reset()
             activeKeyPointers.remove(pointerId)
@@ -1509,6 +1522,9 @@ class InputSessionController(
                 _renderState.update { it.copy(pressedKeyId = remaining?.id) }
             }
         } else {
+            for (i in 0 until 10) {
+                TwoThumbRolloverTracer.recordCancel(i, System.nanoTime())
+            }
             for (i in 0 until MAX_POINTER_TRACKS) {
                 pointerTracks[i].reset()
             }

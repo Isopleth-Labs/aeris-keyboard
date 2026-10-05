@@ -31,6 +31,7 @@ class TwoThumbRolloverSessionTest {
     @Before
     fun setUp() {
         RuntimeKeyboardConfigStore.resetToDefaults()
+        com.aeris.ime.observation.TwoThumbRolloverTracer.reset()
         committedBuffer.clear()
         composingText = ""
 
@@ -285,5 +286,13 @@ class TwoThumbRolloverSessionTest {
         assertEquals("Total length must be exactly 400 characters (200 pairs with 0 lost taps)", 400, totalText.length)
         val expected = "to".repeat(200)
         assertEquals("Output must be exactly 200 repetitions of 'to'", expected, totalText)
+
+        // Forensic Zero-Defect Assertions
+        assertEquals("Lost taps count must be 0", 0L, com.aeris.ime.observation.TwoThumbRolloverTracer.lostTapsCount.get())
+        assertEquals("Duplicate commits count must be 0", 0L, com.aeris.ime.observation.TwoThumbRolloverTracer.duplicateCommitsCount.get())
+        assertEquals("Cross pointer collisions count must be 0", 0L, com.aeris.ime.observation.TwoThumbRolloverTracer.crossPointerCollisionsCount.get())
+        assertEquals("Stuck pointers count must be 0", 0L, com.aeris.ime.observation.TwoThumbRolloverTracer.stuckPointersCount.get())
+        assertEquals("False swipe count must be 0", 0L, com.aeris.ime.observation.TwoThumbRolloverTracer.falseSwipeCount.get())
+        assertEquals("Normal rollover pair count must be 200", 200L, com.aeris.ime.observation.TwoThumbRolloverTracer.normalRolloverCount.get())
     }
 }
