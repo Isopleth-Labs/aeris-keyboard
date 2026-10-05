@@ -18,8 +18,8 @@ class GestureEngineTest {
             longPressTimeoutMs = 300L,
             cursorThresholdDp = 10f,
             cursorStepDp = 9f,
-            deleteThresholdDp = 16f,
-            deleteWordStepDp = 24f,
+            deleteThresholdDp = 20f,
+            deleteWordStepDp = 34f,
             flickThresholdDp = 14f,
             flickTimeLimitMs = 220L,
             slopThresholdDp = 12f,
@@ -108,18 +108,18 @@ class GestureEngineTest {
             layoutSessionId = 1L
         )
 
-        // Drag left by 20dp (deltaX = -20dp <= -16dp threshold)
+        // Drag left by 20dp (deltaX = -20dp <= -20dp threshold)
         val move1 = gestureEngine.onTouchMove(xDp = 280f, yDp = 150f, timestampMs = 1050L, layoutSessionId = 1L)
         assertTrue(move1 is GestureAction.StartDeleteSwipe)
         assertEquals(GestureState.DELETE_SWIPE_ACTIVE, gestureEngine.currentState)
 
-        // Drag left further to 235dp (deltaX = -65dp -> leftDist = 65dp -> 1 + (65-16)/24 = 3 words)
-        val move2 = gestureEngine.onTouchMove(xDp = 235f, yDp = 150f, timestampMs = 1100L, layoutSessionId = 1L)
+        // Drag left further to 210dp (deltaX = -90dp -> leftDist = 90dp -> 1 + (90-20)/34 = 3 words)
+        val move2 = gestureEngine.onTouchMove(xDp = 210f, yDp = 150f, timestampMs = 1100L, layoutSessionId = 1L)
         assertTrue(move2 is GestureAction.UpdateDeleteSwipe)
         assertEquals(3, (move2 as GestureAction.UpdateDeleteSwipe).wordsToDelete)
 
         // Single atomic deletion executed on UP
-        val upAction = gestureEngine.onTouchUp(xDp = 235f, yDp = 150f, timestampMs = 1150L, layoutSessionId = 1L)
+        val upAction = gestureEngine.onTouchUp(xDp = 210f, yDp = 150f, timestampMs = 1150L, layoutSessionId = 1L)
         assertTrue(upAction is GestureAction.CommitDeleteSwipe)
         assertEquals(3, (upAction as GestureAction.CommitDeleteSwipe).wordsToDelete)
     }
@@ -189,5 +189,82 @@ class GestureEngineTest {
         val move = gestureEngine.onTouchMove(xDp = 125f, yDp = 100f, timestampMs = 1050L, layoutSessionId = 2L)
         assertTrue(move is GestureAction.CancelGesture)
         assertEquals(GestureState.IDLE, gestureEngine.currentState)
+    }
+
+    @Test
+    fun testTwoThumbRolloverOverlappingPointers() {
+        // Pointer 0: DOWN on 't' at t = 1000ms
+        gestureEngine.onTouchDown(
+            keyId = KeyId("key_t"),
+            keyType = KeyType.CHARACTER,
+            commitText = "t",
+            xDp = 160f,
+            yDp = 100f,
+            timestampMs = 1000L,
+            layoutSessionId = 1L,
+            pointerId = 0
+        )
+        assertEquals(GestureState.PRESSED, gestureEngine.getPointerState(0))
+
+        // Pointer 1: DOWN on 'h' at t = 1025ms (Thumb 1 is still on screen)
+        gestureEngine.onTouchDown(
+            keyId = KeyId("key_h"),
+            keyType = KeyType.CHARACTER,
+            commitText = "h",
+            xDp = 220f,
+            yDp = 100f,
+            timestampMs = 1025L,
+            layoutSessionId = 1L,
+            pointerId = 1
+        )
+        assertEquals(GestureState.PRESSED, gestureEngine.getPointerState(0))
+        assertEquals(GestureState.PRESSED, gestureEngine.getPointerState(1))
+
+        // Pointer 0: UP from 't' at t = 1050ms
+        val up0 = gestureEngine.onTouchUp(
+            xDp = 162f,
+            yDp = 101f,
+            timestampMs = 1050L,
+            layoutSessionId = 1L,
+            pointerId = 0
+        )
+        assertTrue("Pointer 0 must commit TapKey for 't'", up0 is GestureAction.TapKey)
+        val tap0 = up0 as GestureAction.TapKey
+        assertEquals("key_t", tap0.keyId.value)
+        assertEquals("t", tap0.commitText)
+        assertEquals(GestureState.IDLE, gestureEngine.getPointerState(0))
+        assertEquals(GestureState.PRESSED, gestureEngine.getPointerState(1))
+
+        // Pointer 1: UP from 'h' at t = 1075ms
+        val up1 = gestureEngine.onTouchUp(
+            xDp = 221f,
+            yDp = 100f,
+            timestampMs = 1075L,
+            layoutSessionId = 1L,
+            pointerId = 1
+        )
+        assertTrue("Pointer 1 must commit TapKey for 'h'", up1 is GestureAction.TapKey)
+        val tap1 = up1 as GestureAction.TapKey
+        assertEquals("key_h", tap1.keyId.value)
+        assertEquals("h", tap1.commitText)
+        assertEquals(GestureState.IDLE, gestureEngine.getPointerState(1))
+    }
+
+    @Test
+    fun testTwoThumbRolloverOutOfOrderRelease() {
+        // Pointer 0: DOWN on 't' at t = 1000ms
+        gestureEngine.onTouchDown(KeyId("key_t"), KeyType.CHARACTER, "t", xDp = 160f, yDp = 100f, timestampMs = 1000L, layoutSessionId = 1L, pointerId = 0)
+        // Pointer 1: DOWN on 'h' at t = 1020ms
+        gestureEngine.onTouchDown(KeyId("key_h"), KeyType.CHARACTER, "h", xDp = 220f, yDp = 100f, timestampMs = 1020L, layoutSessionId = 1L, pointerId = 1)
+
+        // Pointer 1 lifts FIRST at t = 1040ms
+        val up1 = gestureEngine.onTouchUp(xDp = 220f, yDp = 100f, timestampMs = 1040L, layoutSessionId = 1L, pointerId = 1)
+        assertTrue(up1 is GestureAction.TapKey)
+        assertEquals("key_h", (up1 as GestureAction.TapKey).keyId.value)
+
+        // Pointer 0 lifts SECOND at t = 1060ms
+        val up0 = gestureEngine.onTouchUp(xDp = 160f, yDp = 100f, timestampMs = 1060L, layoutSessionId = 1L, pointerId = 0)
+        assertTrue(up0 is GestureAction.TapKey)
+        assertEquals("key_t", (up0 as GestureAction.TapKey).keyId.value)
     }
 }
