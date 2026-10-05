@@ -312,7 +312,7 @@ private fun drawKeyboard(
 
     for (key in compiledLayout.allKeys) {
         val bounds = key.visualBounds
-        val isPressed = activePointerKey?.id == key.id
+        val isPressed = false // VISUAL_OFF forced for regression bisection
         val isAction = key.isAction || key.type == KeyType.ENTER
         val isShift = key.type == KeyType.SHIFT
         val isBackspace = key.type == KeyType.BACKSPACE
