@@ -1,0 +1,31 @@
+name: Feature Request
+description: Propose an improvement or new capability for Aeris Keyboard
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Aeris is focused on local-first privacy, tactile responsiveness, and multilingual quality. Feature proposals must respect zero-network boundaries.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What limitation or user friction does this solve?
+      placeholder: Describe the problem clearly from a user perspective.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: How should this work in the keyboard or settings?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Privacy & Performance Impact
+      description: Does this feature introduce disk I/O on the typing thread, allocate memory during render, or require network? (Network access will be rejected immediately).
+    validations:
+      required: true

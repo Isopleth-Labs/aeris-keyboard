@@ -1,0 +1,89 @@
+default_platform(:android)
+
+platform :android do
+  desc "Run core unit tests"
+  lane :tests do
+    gradle(
+      tasks: [
+        ":touch-engine:test",
+        ":gesture-engine:test",
+        ":layout-engine:test",
+        ":core-model:test",
+        ":ime:testBaseAppDebugUnitTest"
+      ]
+    )
+  end
+
+  desc "Build release Android App Bundle (AAB)"
+  lane :build_release do
+    gradle(
+      task: ":app:bundleBaseAppRelease",
+      build_type: "Release"
+    )
+  end
+
+  desc "Publish to Google Play Internal Test Track"
+  lane :play_internal do
+    upload_to_play_store(
+      track: "internal",
+      release_status: "completed",
+      aab: Dir["../app/build/outputs/bundle/**/*.aab"].first,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Publish to Google Play Closed Testing Track"
+  lane :play_closed do
+    upload_to_play_store(
+      track: "closed",
+      release_status: "completed",
+      aab: Dir["../app/build/outputs/bundle/**/*.aab"].first,
+      skip_upload_metadata: false,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Publish to Google Play Open Testing Track"
+  lane :play_open do
+    upload_to_play_store(
+      track: "open",
+      release_status: "completed",
+      aab: Dir["../app/build/outputs/bundle/**/*.aab"].first
+    )
+  end
+
+  desc "Publish to Google Play Production Track (Requires explicit human confirmation)"
+  lane :play_production do |options|
+    rollout = options[:rollout] || ENV["ROLLOUT_FRACTION"] || "0.1"
+
+    # Human guardrail check
+    unless UI.confirm("Deploying Aeris Keyboard to Google Play PRODUCTION with #{rollout} rollout. Proceed?")
+      UI.user_error!("Deployment cancelled by operator.")
+    end
+
+    upload_to_play_store(
+      track: "production",
+      rollout: rollout.to_s,
+      release_status: "inProgress",
+      aab: Dir["../app/build/outputs/bundle/**/*.aab"].first
+    )
+  end
+
+  desc "Synchronize store metadata and localized descriptions"
+  lane :metadata do
+    upload_to_play_store(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_images: false,
+      skip_upload_screenshots: false
+    )
+  end
+
+  desc "Capture deterministic screenshots using screengrab"
+  lane :screenshots do
+    screengrab
+  end
+end

@@ -1,0 +1,19 @@
+{
+  "packageName": "com.aeris.keyboard",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "minSdkVersion": 26,
+  "targetSdkVersion": 35,
+  "internetPermission": false,
+  "privacyPolicyUrl": "https://github.com/amitkumar-bit/aeris-keyboard/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/amitkumar-bit/aeris-keyboard/issues",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/amitkumar-bit/aeris-keyboard",
+  "contactEmail": "amitkumar.bit@gmail.com",
+  "supportedStores": [
+    "Google Play Store",
+    "GitHub Releases",
+    "Amazon Appstore (Ready for Manual Staging)",
+    "Samsung Galaxy Store (Ready for Manual Staging)"
+  ]
+}

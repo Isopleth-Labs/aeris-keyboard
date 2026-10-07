@@ -1,0 +1,17 @@
+# Global repository codeowners
+* @amitkumar-bit
+
+# Core engine and architecture authorities
+/touch-engine/ @amitkumar-bit
+/gesture-engine/ @amitkumar-bit
+/layout-engine/ @amitkumar-bit
+/prediction-engine/ @amitkumar-bit
+/input-engine/ @amitkumar-bit
+/ime/ @amitkumar-bit
+/core-model/ @amitkumar-bit
+
+# Security, release engineering, and governance
+/docs/security/ @amitkumar-bit
+/docs/release/ @amitkumar-bit
+/.github/ @amitkumar-bit
+/fastlane/ @amitkumar-bit

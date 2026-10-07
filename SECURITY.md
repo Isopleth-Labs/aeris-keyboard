@@ -1,38 +1,67 @@
-# Aeris Security & Privacy Policy
+# Security Policy
 
-## 1. Architectural Security Principles
-
-Aeris is engineered with a strict **air-gapped privacy architecture**:
-
-- **Zero Network Connectivity:** Aeris does not request or possess `android.permission.INTERNET` or `android.permission.ACCESS_NETWORK_STATE`. All builds enforce this via manifest merger removal rules (`tools:node="remove"`).
-- **100% Local Execution:** All predictive decoding, neural transliteration, autocorrection, layout rendering, and haptic feedback execute entirely on the local device processor.
-- **No Third-Party Telemetry Sinks:** No analytics SDKs, Firebase performance trackers, crashlytics reporting, or background sockets are bundled.
+Aeris Keyboard is an air-gapped, local-first Android keyboard. This document describes the security model, supported versions, and procedures for reporting security vulnerabilities.
 
 ---
 
-## 2. Sensitive Data & Keystroke Handling
+## Supported Versions
 
-- **No Keystroke Logging:** Aeris never stores, logs, or exports raw keystrokes, typed text strings, or clipboard content.
-- **Ephemeral Personal Vocabulary:** The user vocabulary store operates strictly as an in-memory LRU cache (`InMemoryPersonalVocabularyStore`). It has zero disk persistence and is cleared when the IME process terminates.
-- **Sensitive Editor Shielding:** During `TYPE_TEXT_VARIATION_PASSWORD`, `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`, `TYPE_CLASS_PHONE`, and numeric PIN entry:
-  - Predictive suggestions are completely suppressed (candidate rail collapsed to 0dp).
-  - Personal learning is disabled.
-  - Autocorrect and completion engines are completely disengaged.
+Security updates are provided for the active release branch and recent tagged versions:
 
----
-
-## 3. Secret Management & Signing Material
-
-- **No Tracked Secrets:** API keys, cloud tokens, passwords, and private certificates are strictly prohibited from Git tracking.
-- **Signing Keys:** Production release keystores and keys (`*.jks`, `*.keystore`, `*.p12`) are maintained outside the repository and injected solely during local release signing.
-- **Local Properties Exclusion:** Local developer machine configuration (`local.properties`) is excluded via `.gitignore` to prevent leaking local filesystem paths or machine identities.
+| Version | Supported | Notes |
+| :--- | :--- | :--- |
+| `0.1.x` | :white_check_mark: Yes | Current production release stream |
+| `< 0.1.0` | :x: No | Pre-release and development snapshots |
 
 ---
 
-## 4. Responsible Disclosure
+## Architectural Security Invariants
 
-If you discover a potential security or privacy vulnerability in the Aeris Keyboard project, please disclose it responsibly:
+Aeris enforces strict architectural boundaries to guarantee that user data cannot leak from the host device:
 
-- **Contact:** Open a private security advisory on GitHub or email the maintainer directly.
-- **Timeline:** We commit to acknowledging receipt within 48 hours and validating findings within 5 business days.
-- **Policy:** Please do not open public GitHub issues for unresolved vulnerabilities.
+1. **Zero Network Connectivity**:
+   - The application does not declare or request `android.permission.INTERNET` or `android.permission.ACCESS_NETWORK_STATE`.
+   - Build manifests enforce explicit removal (`tools:node="remove"`) of network permissions during Gradle manifest merger.
+   - Any commit or pull request that introduces network permissions fails automated CI gates immediately.
+
+2. **Local-First Execution**:
+   - Touch arbitration, neural transliteration, lexicon lookup, spatial decoding, and layout rendering execute strictly on the local device.
+   - No analytics SDKs, advertising trackers, crash-reporting daemons, or remote socket interfaces are bundled.
+
+3. **Sensitive Field Shielding**:
+   - When the active input connection specifies password, PIN, or numeric credit card fields (`TYPE_TEXT_VARIATION_PASSWORD`, `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`, `TYPE_CLASS_PHONE`, or `TYPE_CLASS_NUMBER` with password flags):
+     - The suggestion and candidate rail collapses to 0dp.
+     - Autocorrect, next-word prediction, and personal learning engines are completely disengaged.
+     - Keystroke coordinates bypass spatial language modeling.
+
+4. **Transient Vocabulary Storage**:
+   - Personal learning operates strictly in an ephemeral, in-memory LRU cache (`InMemoryPersonalVocabularyStore`).
+   - The cache is not serialized to disk and is purged when the IME process terminates.
+
+---
+
+## Reporting a Vulnerability
+
+We take the security and privacy of Aeris Keyboard seriously. If you identify a security vulnerability, please report it privately:
+
+- **Primary Reporting Method**: Open a [Private Security Advisory](https://github.com/amitkumar-bit/aeris-keyboard/security/advisories/new) on GitHub.
+- **Alternative Contact**: Email the maintainer at `amitkumar.bit@gmail.com` with the subject line `[SECURITY] Aeris Vulnerability Report`.
+
+### Vulnerability Report Details
+Please include:
+- A description of the vulnerability and its potential impact.
+- Steps to reproduce, sample proof of concept, or affected code references.
+- Device model, Android OS version, and Aeris build version tested.
+
+### Policy & Coordinated Disclosure
+- **Response Timeline**: We acknowledge receipt of vulnerability reports within 48 hours and provide an initial assessment within 5 business days.
+- **No Public Disclosure**: Do **not** open public GitHub issues or disclose details publicly before a security patch has been released and coordinated.
+- **Attribution**: Reporters will be credited in release notes and security advisories unless they prefer to remain anonymous.
+
+---
+
+## Dependency & Security Update Process
+
+- **Dependency Monitoring**: Automated Dependabot checks scan dependencies weekly across Gradle build plugins, Kotlin runtimes, and GitHub Actions workflows.
+- **Triage & Patching**: Identified high or critical CVEs in dependencies are patched in a dedicated hotfix branch and released promptly.
+- **Static Analysis**: Release builds pass strict automated linting and secret scanning before publication.

@@ -1,0 +1,126 @@
+name: Google Play Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Google Play Release Track'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - closed
+          - open
+          - production
+      rollout_percentage:
+        description: 'Rollout fraction (e.g. 0.1 for 10%, 1.0 for 100%)'
+        required: true
+        default: '1.0'
+        type: string
+      version_confirmation:
+        description: 'Type CONFIRM to authorize release deployment'
+        required: true
+        type: string
+
+jobs:
+  validate-authorization:
+    name: Validate Authorization & Inputs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm Intent
+        run: |
+          if [ "${{ github.event.inputs.version_confirmation }}" != "CONFIRM" ]; then
+            echo "ERROR: Release aborted. Must type CONFIRM in version_confirmation."
+            exit 1
+          fi
+          echo "Authorization confirmed for track: ${{ github.event.inputs.track }}"
+
+  deploy-play:
+    name: Build & Publish to Play Track
+    needs: validate-authorization
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: ${{ github.event.inputs.track == 'production' && 'play-production' || 'play-internal' }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Ruby & Bundler
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: fastlane
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Run Pre-Release Tests
+        run: |
+          ./gradlew :touch-engine:test \
+                    :gesture-engine:test \
+                    :layout-engine:test \
+                    :core-model:test \
+                    :ime:testBaseAppDebugUnitTest \
+                    --console=plain --no-daemon
+
+      - name: Build Release App Bundle (AAB)
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > /tmp/upload.keystore
+            ./gradlew :app:bundleBaseAppRelease \
+              -Pandroid.injected.signing.store.file=/tmp/upload.keystore \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
+              --console=plain --no-daemon
+            rm -f /tmp/upload.keystore
+          else
+            echo "Building unsigned AAB for review / dry-run..."
+            ./gradlew :app:bundleBaseAppRelease --console=plain --no-daemon
+          fi
+
+      - name: Compute Artifact Cryptographic Hash
+        run: |
+          mkdir -p distribution/output
+          AAB_FILE=$(find app/build/outputs/bundle -name "*.aab" | head -n 1)
+          if [ -f "$AAB_FILE" ]; then
+            sha256sum "$AAB_FILE" | tee distribution/output/AAB_SHA256.txt
+            cp "$AAB_FILE" distribution/output/
+          else
+            echo "ERROR: AAB file not found!"
+            exit 1
+          fi
+
+      - name: Deploy to Google Play via Fastlane
+        env:
+          PLAY_TRACK: ${{ github.event.inputs.track }}
+          ROLLOUT_FRACTION: ${{ github.event.inputs.rollout_percentage }}
+          SUPPLY_JSON_KEY_DATA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        working-directory: fastlane
+        run: |
+          if [ -n "$SUPPLY_JSON_KEY_DATA" ]; then
+            bundle exec fastlane play_${PLAY_TRACK}
+          else
+            echo "Notice: PLAY_SERVICE_ACCOUNT_JSON not configured in repository secrets."
+            echo "AAB build and hash verified; Play upload skipped until API credentials are configured."
+          fi
+
+      - name: Upload Release Archive Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-release-output-${{ github.event.inputs.track }}
+          path: distribution/output/
