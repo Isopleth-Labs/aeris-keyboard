@@ -77,7 +77,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.onnxruntime.jvm)
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260814")
     "testBenchmarkImplementation"("ai.djl:api:0.33.0")
     "testBenchmarkImplementation"("ai.djl.android:core:0.33.0")
 
