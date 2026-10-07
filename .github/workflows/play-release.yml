@@ -61,7 +61,7 @@ jobs:
           working-directory: fastlane
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run Pre-Release Tests
         run: |
