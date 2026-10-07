@@ -10,11 +10,13 @@
 
 ---
 
-## 1. Backup Artifacts & Checksums
+## 1. Backup Artifacts & Sidecar Architecture
 
-| Artifact | Relative Path | Size | SHA256 Checksum |
-| :--- | :--- | :--- | :--- |
-| **Complete Git History Bundle** | `backups/aeris-full-history.bundle` | ~56 MB | `11724B8867F4461E94BFB8802851F5F78D2141D27F6D01867232B5498AB3550B` |
+| Artifact | Relative Path | Verification |
+| :--- | :--- | :--- |
+| **Complete Git History Bundle** | `backups/aeris-full-history.bundle` | Verified (`git bundle verify`) |
+| **External SHA256 Sidecar** | `backups/aeris-full-history.bundle.sha256` | External sidecar (prevents circular hash reference) |
+| **External Migration Receipt** | `AERIS_FINAL_MIGRATION_RECEIPT.txt` | External authority receipt |
 
 ---
 

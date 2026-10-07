@@ -10,15 +10,15 @@
 ---
 
 ## 1. Commit & Checksum Authorities
-
-| Entity | Identifier / Value |
+ 
+| Entity | Identifier / Verification |
 |---|---|
 | **Base HEAD SHA** | `f7bf532203c875c5fd5e14fcd9c50d09cc3ed359` |
-| **Migration Local Commit SHA** | `1d363681fc540d15da312803333cc8b72a828c76` |
-| **Local Git Bundle Path** | `backups/aeris-full-history.bundle` |
-| **Local Git Bundle SHA256** | `11724B8867F4461E94BFB8802851F5F78D2141D27F6D01867232B5498AB3550B` |
+| **Local Git Bundle Path** | `backups/aeris-full-history.bundle` (Verified complete history) |
+| **Local Git Bundle SHA256** | Stored in external sidecar `aeris-full-history.bundle.sha256` |
 | **Master Handoff Spec File** | `docs/agent/AERIS_PROJECT_MASTER_HANDOFF_SPEC.md` |
 | **Master Handoff Spec SHA256** | `0F30AF2A883201CB63C442EAFE6F8FE10395212177FAE7A48C866F5B6BF07DC7` |
+| **External Migration Receipt** | `AERIS_FINAL_MIGRATION_RECEIPT.txt` (External authority receipt) |
 
 ---
 

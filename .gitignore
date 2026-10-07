@@ -91,10 +91,14 @@ scratch_*.html
 scratch_*.kmn
 scratch_*.md
 scratch_*.*
+gitleaks_report.json
+scripts/*.json
 
 # Local backup archives & bundles (Protected from Git tracking)
 backups/
 *.bundle
+*.bundle.sha256
+AERIS_FINAL_MIGRATION_RECEIPT.txt
 
 # Reference Lab raw device captures & bisect packages
 reference_lab/**/raw/
