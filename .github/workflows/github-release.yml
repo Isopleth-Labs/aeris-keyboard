@@ -1,0 +1,94 @@
+name: GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag name to release (e.g. v0.1.0)'
+        required: true
+        type: string
+
+jobs:
+  build-and-publish-release:
+    name: Build Artifacts & Publish GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Run Core Module Unit Tests
+        run: |
+          ./gradlew :touch-engine:test \
+                    :gesture-engine:test \
+                    :layout-engine:test \
+                    :core-model:test \
+                    :ime:testBaseAppDebugUnitTest \
+                    --console=plain --no-daemon
+
+      - name: Build Release APK & Bundle
+        run: |
+          ./gradlew :app:assembleBaseAppDebug :app:bundleBaseAppDebug --console=plain --no-daemon
+
+      - name: Package Release Assets
+        run: |
+          mkdir -p release-assets
+          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
+          VERSION="${TAG#v}"
+
+          # Collect APK
+          APK_SRC=$(find app/build/outputs/apk -name "*debug.apk" | head -n 1)
+          if [ -f "$APK_SRC" ]; then
+            cp "$APK_SRC" "release-assets/aeris-keyboard-${VERSION}.apk"
+          fi
+
+          # Collect AAB (for developers/archival)
+          AAB_SRC=$(find app/build/outputs/bundle -name "*.aab" | head -n 1)
+          if [ -f "$AAB_SRC" ]; then
+            cp "$AAB_SRC" "release-assets/aeris-keyboard-${VERSION}-bundle.aab"
+          fi
+
+          # Generate SHA256 checksums
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cd ..
+
+      - name: Extract Release Notes from CHANGELOG
+        id: notes
+        run: |
+          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
+          VERSION="${TAG#v}"
+          awk -v ver="[$VERSION]" '
+            $0 ~ "^## \\[" ver "\\]" { found=1; next }
+            $0 ~ "^## \\[" { if (found) exit }
+            found { print }
+          ' CHANGELOG.md > RELEASE_NOTES.md
+          if [ ! -s RELEASE_NOTES.md ]; then
+            echo "Aeris Keyboard Release $TAG" > RELEASE_NOTES.md
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
+          name: Aeris Keyboard ${{ github.event.inputs.tag_name || github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            release-assets/*
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

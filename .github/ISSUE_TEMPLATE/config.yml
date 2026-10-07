@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/amitkumar-bit/aeris-keyboard/security/policy
+    about: Report potential security vulnerabilities privately per SECURITY.md

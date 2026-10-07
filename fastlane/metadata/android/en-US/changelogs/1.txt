@@ -1,0 +1,5 @@
+Initial release of Aeris Keyboard:
+• On-device multilingual typing for English, Hindi, Marathi, Gujarati, and Punjabi.
+• 100% offline operation with zero internet permission requested.
+• Dynamic layout presets including BIS InScript, Phonetic ITRANS, KrutiDev, and Remington.
+• Tactile haptics and Material 3 personalization settings.

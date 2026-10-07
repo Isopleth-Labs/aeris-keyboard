@@ -1,0 +1,29 @@
+Aeris is a fast, quiet Android keyboard designed for everyday multilingual typing without sending your keystrokes over the internet.
+
+Most modern keyboards transmit what you write to cloud servers for prediction or analytics. Aeris takes the opposite approach: all layout generation, touch processing, and transliteration run entirely on your device.
+
+KEY FEATURES
+
+• Private by Design: Aeris does not request internet permission. What you write stays strictly on your phone.
+• Fast Multilingual Typing: Switch between English, Hindi, Marathi, Gujarati, and Punjabi with a single tap.
+• Natural Transliteration: Type Indic languages using familiar Roman letters, converted locally and instantly into native script.
+• Hinglish & Mixed Vocabulary: Designed to handle everyday conversational bilingual texting without fighting aggressive autocorrect.
+• Responsive Keypad: Tuned touch boundaries and fast gesture handling ensure keys register cleanly, even during rapid two-thumb typing.
+• Calm, Focused UI: A clean layout with soft tonal surfaces, subtle haptics, and zero ad banners or distracting popups.
+• No Account Required: No logins, no analytics SDKs, and no background tracking.
+
+PRIVACY YOU CAN VERIFY
+
+Aeris does not collect, store, or transmit your personal text. Our application manifest does not request android.permission.INTERNET. When typing passwords, credit cards, or numeric PINs, predictive suggestions and learning systems are automatically suppressed.
+
+SUPPORTED LANGUAGES
+
+• English (US)
+• Hindi (हिन्दी) — Transliteration, BIS InScript, Phonetic ITRANS, KrutiDev, Remington
+• Marathi (मराठी) — Transliteration
+• Gujarati (ગુજરાતી) — Transliteration
+• Punjabi (ਪੰਜਾਬੀ) — Transliteration
+
+TRANSPARENCY & STATUS
+
+Aeris is actively developed by independent engineers who care about privacy and keyboard mechanics. Continuous swipe-glide decoding is currently in validation. If you encounter an issue or have a suggestion, open an issue on our project repository.

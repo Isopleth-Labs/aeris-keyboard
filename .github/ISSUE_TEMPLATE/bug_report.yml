@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report an issue with typing, touch response, haptics, or keyboard rendering
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue in Aeris Keyboard. Please provide specific steps and hardware context.
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description
+      description: What happened? What did you expect to happen instead?
+      placeholder: Describe the problem clearly without AI boilerplate.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact typing sequence, key events, or layout interactions.
+      placeholder: |
+        1. Open text editor (e.g. Notes app)
+        2. Switch to Hindi layout
+        3. Type sequence: ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & OS
+      description: Physical device model and Android version.
+      placeholder: e.g. Nothing Phone (3), Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Typing / Prediction
+        - Touch / Latency
+        - Haptics / Audio
+        - UI / Layout Rendering
+        - Editor Precedence (Phone/Number/PIN)
+        - Build / Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logcat / Terminal Output
+      description: Paste any relevant non-sensitive stack traces or log lines.
+      render: shell
