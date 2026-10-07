@@ -1,8 +1,9 @@
 # Aeris Keyboard — Local Backup Manifest
 
-**Creation Timestamp:** 2026-10-07T17:15:00+05:30  
+**Creation Timestamp:** 2026-10-07T17:45:00+05:30  
 **Repository Name:** Aeris Keyboard (`com.aeris.keyboard`)  
 **Base Head SHA:** `f7bf532203c875c5fd5e14fcd9c50d09cc3ed359`  
+**Migration Head SHA:** `1d363681fc540d15da312803333cc8b72a828c76`  
 **Migration Branch:** `migration/account-handoff-2026-10`  
 **All Branches Preserved:** `bisect-a`, `bisect-b`, `bisect-c`, `master`, `migration/account-handoff-2026-10`  
 **All Tags Preserved:** `milestone-1-gesture-engine`  
@@ -13,7 +14,7 @@
 
 | Artifact | Relative Path | Size | SHA256 Checksum |
 | :--- | :--- | :--- | :--- |
-| **Complete Git History Bundle** | `backups/aeris-full-history.bundle` | ~5.8 MB | `42A59783F43D662F547935F2C8EF206737F5EB9E59EF006646E632B0C62A32C4` |
+| **Complete Git History Bundle** | `backups/aeris-full-history.bundle` | ~56 MB | `11724B8867F4461E94BFB8802851F5F78D2141D27F6D01867232B5498AB3550B` |
 
 ---
 
@@ -27,9 +28,9 @@ Verified Refs:
   - 0891144561b426e9c6b00c2a31b03ceeb6c1c80f refs/heads/bisect-b
   - f7bf532203c875c5fd5e14fcd9c50d09cc3ed359 refs/heads/bisect-c
   - f00bc6643f453158f3d9f8c022f8e4b035b060c3 refs/heads/master
-  - f7bf532203c875c5fd5e14fcd9c50d09cc3ed359 refs/heads/migration/account-handoff-2026-10
+  - 1d363681fc540d15da312803333cc8b72a828c76 refs/heads/migration/account-handoff-2026-10
   - 7f653ece02b5f47df1972c947a47892d99c1ff10 refs/tags/milestone-1-gesture-engine
-  - f7bf532203c875c5fd5e14fcd9c50d09cc3ed359 HEAD
+  - 1d363681fc540d15da312803333cc8b72a828c76 HEAD
 Integrity: COMPLETE REPOSITORY HISTORY PRESERVED
 ```
 
