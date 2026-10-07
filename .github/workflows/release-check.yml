@@ -32,6 +32,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@d9c87d481d55275bb5441eef3fe0e46805f9ef70 # v3.5.0
 
+      - name: Make Gradle Wrapper Executable
+        run: chmod +x gradlew
+
       - name: Verify Version and Changelog Consistency
         run: |
           VERSION_INPUT="${{ github.event.inputs.target_tag || github.ref_name }}"
