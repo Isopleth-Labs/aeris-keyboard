@@ -10,7 +10,9 @@ Fast multilingual typing. No cloud required.
 
 ![Aeris Keyboard — Calm. Precise. Private.](docs/assets/aeris-hero.webp)
 
-Aeris is a private Android keyboard for English, Hindi, Marathi, Gujarati, and Punjabi. Typing, suggestions, and language processing stay on your device without sending keystrokes to an external server.
+## About Aeris
+
+Aeris is a private Android keyboard built for multilingual typing without sending your keystrokes to a server. It supports English, Hindi, Marathi, Gujarati and Punjabi, with on-device language processing and a UI designed to stay quiet while you type.
 
 ---
 
