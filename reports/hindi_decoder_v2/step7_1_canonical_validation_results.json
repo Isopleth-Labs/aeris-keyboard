@@ -21,7 +21,7 @@
   },
   "header_audit": {
     "held_out_natural_roman_variants.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_natural_roman_variants.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_natural_roman_variants.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "edf9dc8072a6840c759fa7860ce58af5b3793b1f1a45db7bcd34a5c154ba0705",
       "declared_count": 5505,
@@ -40,7 +40,7 @@
       "status": "OK"
     },
     "held_out_productive_morphology.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_productive_morphology.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_productive_morphology.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "6e5b4550c0de87defd892b2d683f8a40d8d42b20c8a0a957e380903d3005bdc1",
       "declared_count": 2200,
@@ -59,7 +59,7 @@
       "status": "OK"
     },
     "held_out_realistic_typos.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_realistic_typos.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_realistic_typos.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "9ce757f1baeb8f365de5eba3eb102e61974ffa580b600edee2f53573addfdab9",
       "declared_count": 5501,
@@ -78,7 +78,7 @@
       "status": "OK"
     },
     "held_out_ambiguous_roman.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_ambiguous_roman.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_ambiguous_roman.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "1d15ef4e5be07ef864b380465e87719672d807da4bfbc544c9ebe27674ce6474",
       "declared_count": 2200,
@@ -99,7 +99,7 @@
       "status": "OK"
     },
     "held_out_short_function_word_contexts.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_short_function_word_contexts.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_short_function_word_contexts.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "48bc0b086a76c912b2100b9e3445fdfea75a8ce50e75cf07102001b23b3f75a5",
       "declared_count": 2200,
@@ -120,7 +120,7 @@
       "status": "OK"
     },
     "held_out_names_and_places.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_names_and_places.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_names_and_places.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "e8e1101fc606870093721008a540075b20ef1d0703f4ff920330d5d17de3196d",
       "declared_count": 5074,
@@ -139,7 +139,7 @@
       "status": "OK"
     },
     "code_switch_context_sentences.tsv": {
-      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\code_switch_context_sentences.tsv",
+      "manifest_path": ".\\language-packs\\hindi\\transliteration\\held_out_authority\\code_switch_context_sentences.tsv",
       "manifest_version": "v2.0_held_out_authority",
       "sha256": "8ee65727a4c830327d1d531dad8f1dad8ae0965355d8ad934b45da7460a046fe",
       "declared_count": 5120,
