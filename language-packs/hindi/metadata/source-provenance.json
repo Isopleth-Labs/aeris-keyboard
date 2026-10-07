@@ -1,0 +1,39 @@
+{
+  "language": "Hindi",
+  "languageTag": "hi-IN",
+  "scriptTag": "Deva",
+  "license": "CC0-1.0",
+  "sourceRevision": "rev-20260902-hi-corpus-v1",
+  "compilerVersion": "aeris-pack-compiler-v1.0.0",
+  "tokenizerVersion": "aeris-uax29-indic-v1.0.0",
+  "normalizationVersion": "indic-nfc-canonical-v1.0.0",
+  "sources": {
+    "lexiconTsv": {
+      "path": "lexicon/hi_words.tsv",
+      "wordCount": 1443,
+      "sha256": "8d1336f26f09985dc00f1e0dfeef746fe81fe4a7acade61eaf3e3d0b8251279c"
+    },
+    "bigramCorpus": {
+      "path": "bigram/hi_corpus.txt",
+      "sentenceCount": 173,
+      "sha256": "c11f052e5be254a60a04997a380ba14a48668480d660a78df3284b64e1fe42bc"
+    }
+  },
+  "generatedArtifacts": {
+    "packedLexicon": {
+      "path": "generated/hi.lex",
+      "format": "AERL_V2_RADIX_TRIE_UTF16_CODE_UNIT",
+      "sizeBytes": 36758,
+      "entryCount": 1443,
+      "sha256": "c2253134199666aacf16b7496d3b9add0e871c131f773529d756c9fddb093012"
+    },
+    "sparseBigram": {
+      "path": "generated/hi_bigram.bin",
+      "format": "AERB_V1_SPARSE_BIGRAM",
+      "sizeBytes": 17430,
+      "contextCount": 451,
+      "totalTransitions": 607,
+      "sha256": "1cac728e0d6e455d5c342074e8edd5e4199245f074d2052c34a25c390eed6bf7"
+    }
+  }
+}

@@ -85,6 +85,32 @@ AUTOMATIC_LEARNED_WORD_DISK_PERSISTENCE = ZERO
 - In-keyboard tools (Emoji picker, Clipboard sandbox, Cursor D-pad, Themes, Voice) and Quick Settings must execute **INSIDE THE IME SURFACE**.
 - Having settings or tools exist only in the companion application does not satisfy keyboard feature parity.
 
+### Invariant 12: Contact Response vs. Semantic Commit Isolation
+$$\text{contactResponse} \neq \text{semanticCommit}$$
+- Touch visual/haptic acknowledgement operates on an isolated `ACTION_DOWN` fast path ($\le 0.05\text{ms}$ draw CPU via base bitmap cache; $< 0.1\text{ms}$ handler CPU).
+- Semantic character commit resolves strictly on `ACTION_UP` (or gesture completion), decoupled from visual rendering.
+
+### Invariant 13: Top-K Evidence is Decoder-Only Spatial Evidence
+- `Top-K` touch spatial distributions (`topKSpatial`) serve exclusively as candidate evidence for the language model decoder.
+- `Top-K` spatial evidence is strictly prohibited from mutating or re-routing the physical key owned on `ACTION_DOWN`.
+- Centroid overrides ($\vec{x}_{\text{centroid}}$) are permanently eliminated.
+
+### Invariant 14: Press FX Non-Interference Contract
+- Visual press feedback (contact overlays, popups, bubbles) may not mutate input semantics, alter event order, or delay `InputConnection` calls.
+- Press geometry remains rock-solid: zero scaling, zero bouncing, zero white flashing (`#E1E0D9` strictly forbidden).
+
+### Invariant 15: Zero-Blocking Hot-Path Contract
+- Zero disk I/O, zero database queries, zero network calls, and zero heavy neural inference on the UI touch event handler thread.
+- Provisional touch evidence must be consumed asynchronously (`Dispatchers.Default`) without delaying `ContactFeedbackEngine`.
+
+### Invariant 16: Privacy Telemetry Contract
+- Telemetry logs strictly anonymous timestamps, timing deltas, and multi-pointer rollover counts.
+- Raw typed characters, word strings, user text, and clipboard dumps are **PERMANENTLY FORBIDDEN** from telemetry storage and Git tracking.
+
+### Invariant 17: Human Physical Authority for Feel Gates
+- Perceived typing flow, touch smoothness, and haptic crispness must be validated on physical target hardware by genuine human thumb typing.
+- Automated cadence or stress simulations represent structural integrity tests only; they cannot override human physical rejection.
+
 ---
 
 ## 4. Scope Limits & Explicit Stop Rules
@@ -96,3 +122,4 @@ AUTOMATIC_LEARNED_WORD_DISK_PERSISTENCE = ZERO
 | **Step 11 (Confidence Abstention)** | **FROZEN** | Not implemented or started until reopened. |
 | **Neural Model Retraining** | **LOCKED** | `hi-IN.onnx` sequence-to-sequence model and weights are permanently locked. No retraining. |
 | **iOS / Web Styling** | **STRICTLY PROHIBITED** | No Liquid Glass, blurred iOS toolbars, Cupertino controls, or CSS/web animations. |
+

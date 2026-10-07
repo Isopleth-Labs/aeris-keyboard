@@ -24,6 +24,7 @@ kotlin {
 
 dependencies {
     implementation(project(":core-model"))
+    implementation(project(":touch-engine"))
     implementation(libs.androidx.core.ktx)
     testImplementation(libs.junit)
 }

@@ -1,0 +1,74 @@
+{
+  "auditName": "EVALUATION_PARTITIONS",
+  "auditDate": "2026-09-04T15:44:16Z",
+  "purpose": "Define evaluation partitions to ensure high scores on curated-pack words are not mistaken for neural generalization. A model scoring well only on CURATED_SEEN but poorly on CURATED_UNSEEN indicates memorization, not learning.",
+  "partitionDefinitions": {
+    "ALL": "All rows in the evaluation set",
+    "CURATED_V1_SEEN": "Rows whose Roman input form exists in the 547-entry V1 curated lexicon",
+    "CURATED_V1_UNSEEN": "Rows whose Roman input form does NOT exist in V1",
+    "CURATED_50K_SEEN": "Rows whose Roman input form exists in the 50K curated pack",
+    "CURATED_50K_UNSEEN": "Rows whose Roman input form does NOT exist in the 50K pack"
+  },
+  "v1Source": {
+    "file": "aeris_hindi_core_lexicon_v1.tsv",
+    "sha256": "8b35532c0ded760c511cfbe764983a28f0911c18e9e465ad2ae43549774aff23",
+    "uniqueRomanForms": 533
+  },
+  "pack50kSource": {
+    "file": "aeris_hindi_curated_50k.tsv",
+    "sha256": "0403ac8c9d8ef1f9b283c3599f89c89e12864ceacfa0159430f97cd4a61fe98a",
+    "uniqueRomanForms": 50070
+  },
+  "partitions": {
+    "AERIS_FINAL_ROMAN_HINDI_EVAL": {
+      "evalSet": "AERIS_FINAL_ROMAN_HINDI_EVAL",
+      "ALL": 1021,
+      "CURATED_V1_SEEN": {
+        "count": 75,
+        "percentage": 7.35,
+        "description": "Roman input exists in canonical 547 V1 lexicon"
+      },
+      "CURATED_V1_UNSEEN": {
+        "count": 946,
+        "percentage": 92.65,
+        "description": "Roman input does NOT exist in V1 lexicon"
+      },
+      "CURATED_50K_SEEN": {
+        "count": 117,
+        "percentage": 11.46,
+        "description": "Roman input exists in 50K curated pack"
+      },
+      "CURATED_50K_UNSEEN": {
+        "count": 904,
+        "percentage": 88.54,
+        "description": "Roman input does NOT exist in 50K curated pack"
+      }
+    },
+    "AERIS_REALWORLD_ROMAN_HINDI_EVAL": {
+      "evalSet": "AERIS_REALWORLD_ROMAN_HINDI_EVAL",
+      "ALL": 309,
+      "CURATED_V1_SEEN": {
+        "count": 72,
+        "percentage": 23.3,
+        "description": "Roman input exists in canonical 547 V1 lexicon"
+      },
+      "CURATED_V1_UNSEEN": {
+        "count": 237,
+        "percentage": 76.7,
+        "description": "Roman input does NOT exist in V1 lexicon"
+      },
+      "CURATED_50K_SEEN": {
+        "count": 84,
+        "percentage": 27.18,
+        "description": "Roman input exists in 50K curated pack"
+      },
+      "CURATED_50K_UNSEEN": {
+        "count": 225,
+        "percentage": 72.82,
+        "description": "Roman input does NOT exist in 50K curated pack"
+      }
+    }
+  },
+  "governanceRule": "Future quality reports MUST report metrics for ALL five partitions. A passing score on CURATED_SEEN alone is insufficient for production activation. The CURATED_UNSEEN partition is the true measure of neural generalization.",
+  "auditVerdict": "PASS"
+}

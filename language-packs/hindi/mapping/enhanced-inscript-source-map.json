@@ -1,0 +1,473 @@
+{
+  "standardTitle": "BIS IS 16350:2016 Enhanced InScript Keyboard Layout for Indian Scripts",
+  "authority": "NATIONAL_STANDARD",
+  "script": "Devanagari",
+  "scriptTag": "Deva",
+  "standardId": "bis-is16350-2016",
+  "unicodeVersion": "17.0",
+  "keys": [
+    {
+      "standardKey": "GRAVE",
+      "baseOutput": "ॊ",
+      "baseCodePoints": [2378],
+      "shiftOutput": "ऒ",
+      "shiftCodePoints": [2322],
+      "altGrOutput": "ॐ",
+      "altGrCodePoints": [2384],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "1",
+      "baseOutput": "1",
+      "baseCodePoints": [49],
+      "shiftOutput": "ऍ",
+      "shiftCodePoints": [2317],
+      "altGrOutput": "१",
+      "altGrCodePoints": [2407],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "2",
+      "baseOutput": "2",
+      "baseCodePoints": [50],
+      "shiftOutput": "ॅ",
+      "shiftCodePoints": [2373],
+      "altGrOutput": "२",
+      "altGrCodePoints": [2408],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "3",
+      "baseOutput": "3",
+      "baseCodePoints": [51],
+      "shiftOutput": "्र",
+      "shiftCodePoints": [2381, 2352],
+      "altGrOutput": "३",
+      "altGrCodePoints": [2409],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "4",
+      "baseOutput": "4",
+      "baseCodePoints": [52],
+      "shiftOutput": "र्",
+      "shiftCodePoints": [2352, 2381],
+      "altGrOutput": "४",
+      "altGrCodePoints": [2410],
+      "shiftAltGrOutput": "₹",
+      "shiftAltGrCodePoints": [8377],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "5",
+      "baseOutput": "5",
+      "baseCodePoints": [53],
+      "shiftOutput": "ज्ञ",
+      "shiftCodePoints": [2332, 2381, 2334],
+      "altGrOutput": "५",
+      "altGrCodePoints": [2411],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "6",
+      "baseOutput": "6",
+      "baseCodePoints": [54],
+      "shiftOutput": "त्र",
+      "shiftCodePoints": [2340, 2381, 2352],
+      "altGrOutput": "६",
+      "altGrCodePoints": [2412],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "7",
+      "baseOutput": "7",
+      "baseCodePoints": [55],
+      "shiftOutput": "क्ष",
+      "shiftCodePoints": [2325, 2381, 2359],
+      "altGrOutput": "७",
+      "altGrCodePoints": [2413],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "8",
+      "baseOutput": "8",
+      "baseCodePoints": [56],
+      "shiftOutput": "श्र",
+      "shiftCodePoints": [2358, 2381, 2352],
+      "altGrOutput": "८",
+      "altGrCodePoints": [2414],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "9",
+      "baseOutput": "9",
+      "baseCodePoints": [57],
+      "shiftOutput": "(",
+      "shiftCodePoints": [40],
+      "altGrOutput": "९",
+      "altGrCodePoints": [2415],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "0",
+      "baseOutput": "0",
+      "baseCodePoints": [48],
+      "shiftOutput": ")",
+      "shiftCodePoints": [41],
+      "altGrOutput": "०",
+      "altGrCodePoints": [2406],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "MINUS",
+      "baseOutput": "-",
+      "baseCodePoints": [45],
+      "shiftOutput": "ः",
+      "shiftCodePoints": [2307],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "EQUAL",
+      "baseOutput": "ृ",
+      "baseCodePoints": [2371],
+      "shiftOutput": "ऋ",
+      "shiftCodePoints": [2315],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "Q",
+      "baseOutput": "ौ",
+      "baseCodePoints": [2380],
+      "shiftOutput": "औ",
+      "shiftCodePoints": [2324],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "W",
+      "baseOutput": "ै",
+      "baseCodePoints": [2376],
+      "shiftOutput": "ऐ",
+      "shiftCodePoints": [2320],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "E",
+      "baseOutput": "ा",
+      "baseCodePoints": [2366],
+      "shiftOutput": "आ",
+      "shiftCodePoints": [2310],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "R",
+      "baseOutput": "ी",
+      "baseCodePoints": [2368],
+      "shiftOutput": "ई",
+      "shiftCodePoints": [2312],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "T",
+      "baseOutput": "ू",
+      "baseCodePoints": [2370],
+      "shiftOutput": "ऊ",
+      "shiftCodePoints": [2314],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "Y",
+      "baseOutput": "ब",
+      "baseCodePoints": [2348],
+      "shiftOutput": "भ",
+      "shiftCodePoints": [2349],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "U",
+      "baseOutput": "ह",
+      "baseCodePoints": [2361],
+      "shiftOutput": "ङ",
+      "shiftCodePoints": [2329],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "I",
+      "baseOutput": "ग",
+      "baseCodePoints": [2327],
+      "shiftOutput": "घ",
+      "shiftCodePoints": [2328],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "O",
+      "baseOutput": "द",
+      "baseCodePoints": [2342],
+      "shiftOutput": "ध",
+      "shiftCodePoints": [2343],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "P",
+      "baseOutput": "ज",
+      "baseCodePoints": [2332],
+      "shiftOutput": "झ",
+      "shiftCodePoints": [2333],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "BRACKET_LEFT",
+      "baseOutput": "ड",
+      "baseCodePoints": [2337],
+      "shiftOutput": "ढ",
+      "shiftCodePoints": [2338],
+      "altGrOutput": "ड़",
+      "altGrCodePoints": [2396],
+      "shiftAltGrOutput": "ढ़",
+      "shiftAltGrCodePoints": [2397],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "BRACKET_RIGHT",
+      "baseOutput": "़",
+      "baseCodePoints": [2364],
+      "shiftOutput": "ञ",
+      "shiftCodePoints": [2334],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "BACKSLASH",
+      "baseOutput": "ॉ",
+      "baseCodePoints": [2377],
+      "shiftOutput": "ऑ",
+      "shiftCodePoints": [2321],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "A",
+      "baseOutput": "ो",
+      "baseCodePoints": [2379],
+      "shiftOutput": "ओ",
+      "shiftCodePoints": [2323],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "S",
+      "baseOutput": "े",
+      "baseCodePoints": [2375],
+      "shiftOutput": "ए",
+      "shiftCodePoints": [2319],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "D",
+      "baseOutput": "्",
+      "baseCodePoints": [2381],
+      "shiftOutput": "अ",
+      "shiftCodePoints": [2309],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "F",
+      "baseOutput": "ि",
+      "baseCodePoints": [2367],
+      "shiftOutput": "इ",
+      "shiftCodePoints": [2311],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "G",
+      "baseOutput": "ु",
+      "baseCodePoints": [2369],
+      "shiftOutput": "उ",
+      "shiftCodePoints": [2313],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "H",
+      "baseOutput": "प",
+      "baseCodePoints": [2346],
+      "shiftOutput": "फ",
+      "shiftCodePoints": [2347],
+      "altGrOutput": "फ़",
+      "altGrCodePoints": [2347, 2364],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "J",
+      "baseOutput": "र",
+      "baseCodePoints": [2352],
+      "shiftOutput": "ऱ",
+      "shiftCodePoints": [2353],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "K",
+      "baseOutput": "क",
+      "baseCodePoints": [2325],
+      "shiftOutput": "ख",
+      "shiftCodePoints": [2326],
+      "altGrOutput": "क़",
+      "altGrCodePoints": [2325, 2364],
+      "shiftAltGrOutput": "ख़",
+      "shiftAltGrCodePoints": [2326, 2364],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "L",
+      "baseOutput": "त",
+      "baseCodePoints": [2340],
+      "shiftOutput": "थ",
+      "shiftCodePoints": [2341],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "SEMICOLON",
+      "baseOutput": "च",
+      "baseCodePoints": [2330],
+      "shiftOutput": "छ",
+      "shiftCodePoints": [2331],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "QUOTE",
+      "baseOutput": "ट",
+      "baseCodePoints": [2335],
+      "shiftOutput": "ठ",
+      "shiftCodePoints": [2336],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "Z",
+      "baseOutput": "ॆ",
+      "baseCodePoints": [2374],
+      "shiftOutput": "ऎ",
+      "shiftCodePoints": [2318],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "X",
+      "baseOutput": "ं",
+      "baseCodePoints": [2306],
+      "shiftOutput": "ँ",
+      "shiftCodePoints": [2305],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "C",
+      "baseOutput": "म",
+      "baseCodePoints": [2350],
+      "shiftOutput": "ण",
+      "shiftCodePoints": [2339],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "V",
+      "baseOutput": "न",
+      "baseCodePoints": [2344],
+      "shiftOutput": "ऩ",
+      "shiftCodePoints": [2345],
+      "altGrOutput": "ऋ",
+      "altGrCodePoints": [2315],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "B",
+      "baseOutput": "व",
+      "baseCodePoints": [2357],
+      "shiftOutput": "ऴ",
+      "shiftCodePoints": [2356],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "N",
+      "baseOutput": "ल",
+      "baseCodePoints": [2354],
+      "shiftOutput": "ळ",
+      "shiftCodePoints": [2355],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "M",
+      "baseOutput": "स",
+      "baseCodePoints": [2360],
+      "shiftOutput": "श",
+      "shiftCodePoints": [2358],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "COMMA",
+      "baseOutput": ",",
+      "baseCodePoints": [44],
+      "shiftOutput": "ष",
+      "shiftCodePoints": [2359],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "PERIOD",
+      "baseOutput": ".",
+      "baseCodePoints": [46],
+      "shiftOutput": "।",
+      "shiftCodePoints": [2404],
+      "altGrOutput": "॥",
+      "altGrCodePoints": [2405],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    },
+    {
+      "standardKey": "SLASH",
+      "baseOutput": "य",
+      "baseCodePoints": [2351],
+      "shiftOutput": "य़",
+      "shiftCodePoints": [2399],
+      "altGrOutput": "ज़",
+      "altGrCodePoints": [2332, 2364],
+      "provenance": "STANDARD",
+      "sourceId": "bis-is16350-2016"
+    }
+  ]
+}

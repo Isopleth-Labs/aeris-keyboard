@@ -37,7 +37,10 @@ enum class TouchDeliveryMode(val displayName: String) {
 
 @Serializable
 enum class CoreVisualMode(val displayName: String) {
-    VISUAL_OFF("Visual Off"),
+    VISUAL_OFF("Candidate 0"),
+    CONTACT_ACK_V1("Contact Ack V1"),
+    CONTACT_ACK_V2("Candidate 2"),
+    CONTACT_ACK_V3("Candidate 3"),
     ONE_FRAME_ACK("1-Frame Ack")
 }
 

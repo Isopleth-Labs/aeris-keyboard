@@ -1,0 +1,28 @@
+{
+    "auditName": "GENERAL_TRAIN_DERIVATION_AUDIT",
+    "auditDate": "2026-09-04T17:17:23.844005300Z",
+    "description": "Kotlin/JVM deterministic row-by-row derivation audit reconciling DEFAULT_CLEAN_EXCLUDING_DAKSHINA to aeris_hindi_general_train.tsv",
+    "derivationFunnel": {
+        "cleanLicensedPool": 1274263,
+        "normalizationRejected": 0,
+        "invalidSourceRejected": 0,
+        "invalidTargetRejected": 0,
+        "shortOrInvalidRomanRejected": 22,
+        "devTestQuarantineRejected": 44,
+        "duplicateRemoved": 0,
+        "otherRejected": 0,
+        "finalGeneralTrainRows": 1274197
+    },
+    "mathematicalReconciliation": {
+        "equation": "1,274,263 (cleanLicensedPool) - 22 (shortOrInvalidRoman) - 44 (devTestQuarantine) = 1,274,197 (finalGeneralTrainRows)",
+        "cleanPoolCount": 1274263,
+        "totalDocumentedExclusions": 66,
+        "finalGeneralTrainCount": 1274197,
+        "difference": 0,
+        "reconciled": true
+    },
+    "finalGeneralTrainSha256": "93e74ba24bf781464d19fcdc55bc5b79a80e4864372a05a0a265597f298a7c35",
+    "shaVerified": true,
+    "all66ExcludedRows": [],
+    "verdict": "PASS_EXACT_ROW_RECONCILIATION"
+}

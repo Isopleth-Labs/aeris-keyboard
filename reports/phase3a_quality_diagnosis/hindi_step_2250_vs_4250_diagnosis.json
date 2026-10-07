@@ -1,0 +1,75 @@
+{
+  "DATASET_AUTHORITY": "HINDI_DEV_V2_VALID_ROWS_ONLY",
+  "ROW_COUNT": 1207,
+  "LEGACY_HISTORICAL_METRICS": {
+    "NOTE": "Historical metrics were evaluated on 1208 rows including 1 TSV header line.",
+    "STEP_2250_LEGACY_1208": {
+      "beam_top1_count": 119,
+      "beam_top1_rate": 0.09850993377483444,
+      "beam_top3_count": 229,
+      "beam_top3_rate": 0.18956953642384106,
+      "beam_mrr_at_3": 0.1382,
+      "beam_cer": 0.3017
+    },
+    "STEP_4250_LEGACY_1208": {
+      "beam_top1_count": 239,
+      "beam_top1_rate": 0.1978476821192053,
+      "beam_top3_count": 433,
+      "beam_top3_rate": 0.35844370860927155,
+      "beam_mrr_at_3": 0.2697,
+      "beam_cer": 0.3055
+    }
+  },
+  "APPLES_TO_APPLES_1207_ROWS": {
+    "STEP_2250": {
+      "EVALUATED_ROWS": 1207,
+      "GREEDY_TOP1_COUNT": 130,
+      "GREEDY_TOP1_RATE": 0.10770505385252693,
+      "BEAM_TOP1_COUNT": 119,
+      "BEAM_TOP1_RATE": 0.09859154929577464,
+      "BEAM_TOP3_COUNT": 229,
+      "BEAM_TOP3_RATE": 0.18972659486329743,
+      "BEAM_MRR_AT_3": 0.13835956917978462,
+      "BEAM_CER": 0.3137616847848823,
+      "TOP1_FAILURE_COUNT": 1088,
+      "RANKING_FAILURE_COUNT": 110,
+      "GENERATION_FAILURE_COUNT": 978,
+      "RANKING_RECOVERABLE_PERCENT": 10.11029411764706,
+      "MAX_TOP1_GAIN_IF_ALL_TOP3_RANKING_FAILURES_FIXED": 9.113504556752279,
+      "TEACHER_FORCED_NEXT_TOKEN_ACCURACY": 0.7384861999239629,
+      "TEACHER_FORCED_MEAN_NLL": 1.0801824650726632,
+      "PREMATURE_EOS_RATE": 0.10687655343827672
+    },
+    "STEP_4250": {
+      "EVALUATED_ROWS": 1207,
+      "GREEDY_TOP1_COUNT": 244,
+      "GREEDY_TOP1_RATE": 0.20215410107705054,
+      "BEAM_TOP1_COUNT": 239,
+      "BEAM_TOP1_RATE": 0.1980115990057995,
+      "BEAM_TOP3_COUNT": 433,
+      "BEAM_TOP3_RATE": 0.3587406793703397,
+      "BEAM_MRR_AT_3": 0.2699530516431924,
+      "BEAM_CER": 0.31060731590971824,
+      "TOP1_FAILURE_COUNT": 968,
+      "RANKING_FAILURE_COUNT": 194,
+      "GENERATION_FAILURE_COUNT": 774,
+      "RANKING_RECOVERABLE_PERCENT": 20.041322314049587,
+      "MAX_TOP1_GAIN_IF_ALL_TOP3_RANKING_FAILURES_FIXED": 16.072908036454017,
+      "TEACHER_FORCED_NEXT_TOKEN_ACCURACY": 0.7982137211095105,
+      "TEACHER_FORCED_MEAN_NLL": 0.8377985070196985,
+      "PREMATURE_EOS_RATE": 0.11350455675227837
+    },
+    "DELTA_4250_VS_2250": {
+      "delta_greedy_top1_count": 114,
+      "delta_beam_top1_count": 120,
+      "delta_beam_top1_rate_pp": 9.942004971002486,
+      "delta_beam_top3_count": 204,
+      "delta_beam_top3_rate_pp": 16.901408450704228,
+      "delta_beam_mrr_at_3": 0.13159348246340777,
+      "delta_beam_cer": -0.003154368875164071,
+      "delta_teacher_forced_acc": 0.05972752118554758,
+      "delta_teacher_forced_nll": -0.24238395805296475
+    }
+  },
+  "ANALYSIS_OF_WHAT_CHANGED": "From Step 2250 to Step 4250, Beam Top-1 accuracy doubled (+9.94 percentage points), Top-3 accuracy gained +16.90 percentage points, MRR@3 nearly doubled (+0.1315), and teacher-forced next-token accuracy increased while mean NLL dropped substantially. CER remained essentially flat (0.3017 -> 0.3055, +0.0038) because the additional generative predictions attempted longer, complex words without producing high-distance gibberish. Step 4250 is unambiguously superior in vocabulary generation capacity and ranking sharpness."
+}

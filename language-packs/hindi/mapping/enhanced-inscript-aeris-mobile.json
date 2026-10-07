@@ -1,0 +1,89 @@
+{
+  "layoutId": "hindi_enhanced_inscript",
+  "derivedFromStandard": "bis-is16350-2016",
+  "grid": {
+    "rows": 4,
+    "columnsPerRow": [11, 11, 11, 6]
+  },
+  "layers": {
+    "unshifted": [
+      { "row": 1, "col": 1, "output": "ौ", "sourceStandardKey": "Q", "provenance": "STANDARD" },
+      { "row": 1, "col": 2, "output": "ै", "sourceStandardKey": "W", "provenance": "STANDARD" },
+      { "row": 1, "col": 3, "output": "ा", "sourceStandardKey": "E", "provenance": "STANDARD" },
+      { "row": 1, "col": 4, "output": "ी", "sourceStandardKey": "R", "provenance": "STANDARD" },
+      { "row": 1, "col": 5, "output": "ू", "sourceStandardKey": "T", "provenance": "STANDARD" },
+      { "row": 1, "col": 6, "output": "ब", "sourceStandardKey": "Y", "provenance": "STANDARD" },
+      { "row": 1, "col": 7, "output": "ह", "sourceStandardKey": "U", "provenance": "STANDARD" },
+      { "row": 1, "col": 8, "output": "ग", "sourceStandardKey": "I", "provenance": "STANDARD" },
+      { "row": 1, "col": 9, "output": "द", "sourceStandardKey": "O", "provenance": "STANDARD" },
+      { "row": 1, "col": 10, "output": "ज", "sourceStandardKey": "P", "provenance": "STANDARD" },
+      { "row": 1, "col": 11, "output": "ड", "sourceStandardKey": "BRACKET_LEFT", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from desktop bracket key '[' to complete 11-column mobile top consonant grid" },
+
+      { "row": 2, "col": 1, "output": "ो", "sourceStandardKey": "A", "provenance": "STANDARD" },
+      { "row": 2, "col": 2, "output": "े", "sourceStandardKey": "S", "provenance": "STANDARD" },
+      { "row": 2, "col": 3, "output": "्", "sourceStandardKey": "D", "provenance": "STANDARD" },
+      { "row": 2, "col": 4, "output": "ि", "sourceStandardKey": "F", "provenance": "STANDARD" },
+      { "row": 2, "col": 5, "output": "ु", "sourceStandardKey": "G", "provenance": "STANDARD" },
+      { "row": 2, "col": 6, "output": "प", "sourceStandardKey": "H", "provenance": "STANDARD" },
+      { "row": 2, "col": 7, "output": "र", "sourceStandardKey": "J", "provenance": "STANDARD" },
+      { "row": 2, "col": 8, "output": "क", "sourceStandardKey": "K", "provenance": "STANDARD" },
+      { "row": 2, "col": 9, "output": "त", "sourceStandardKey": "L", "provenance": "STANDARD" },
+      { "row": 2, "col": 10, "output": "च", "sourceStandardKey": "SEMICOLON", "provenance": "STANDARD" },
+      { "row": 2, "col": 11, "output": "ट", "sourceStandardKey": "QUOTE", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from desktop quote key ''' to complete 11-column mobile home consonant row" },
+
+      { "row": 3, "col": 2, "output": "ं", "sourceStandardKey": "X", "provenance": "STANDARD" },
+      { "row": 3, "col": 3, "output": "म", "sourceStandardKey": "C", "provenance": "STANDARD" },
+      { "row": 3, "col": 4, "output": "न", "sourceStandardKey": "V", "provenance": "STANDARD" },
+      { "row": 3, "col": 5, "output": "व", "sourceStandardKey": "B", "provenance": "STANDARD" },
+      { "row": 3, "col": 6, "output": "ल", "sourceStandardKey": "N", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from N to center of unshifted row 3 for mobile thumb reach" },
+      { "row": 3, "col": 7, "output": "स", "sourceStandardKey": "M", "provenance": "STANDARD" },
+      { "row": 3, "col": 8, "output": "य", "sourceStandardKey": "SLASH", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from desktop slash key '/' to mobile alpha row 3" },
+      { "row": 3, "col": 9, "output": "श", "sourceStandardKey": "M", "provenance": "PLATFORM_ADAPTATION", "reason": "Promoted from shifted M to unshifted row 3 for single-tap sibilant reach" },
+      { "row": 3, "col": 10, "output": "़", "sourceStandardKey": "BRACKET_RIGHT", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from desktop ']' to mobile row 3 for direct nukta access" },
+
+      { "row": 4, "col": 5, "output": "।", "sourceStandardKey": "PERIOD", "provenance": "PLATFORM_ADAPTATION", "reason": "Devanagari danda promoted from shifted period to utility row beside spacebar" }
+    ],
+    "shifted": [
+      { "row": 1, "col": 1, "output": "औ", "sourceStandardKey": "Q", "provenance": "STANDARD" },
+      { "row": 1, "col": 2, "output": "ऐ", "sourceStandardKey": "W", "provenance": "STANDARD" },
+      { "row": 1, "col": 3, "output": "आ", "sourceStandardKey": "E", "provenance": "STANDARD" },
+      { "row": 1, "col": 4, "output": "ई", "sourceStandardKey": "R", "provenance": "STANDARD" },
+      { "row": 1, "col": 5, "output": "ऊ", "sourceStandardKey": "T", "provenance": "STANDARD" },
+      { "row": 1, "col": 6, "output": "भ", "sourceStandardKey": "Y", "provenance": "STANDARD" },
+      { "row": 1, "col": 7, "output": "ङ", "sourceStandardKey": "U", "provenance": "STANDARD" },
+      { "row": 1, "col": 8, "output": "घ", "sourceStandardKey": "I", "provenance": "STANDARD" },
+      { "row": 1, "col": 9, "output": "ध", "sourceStandardKey": "O", "provenance": "STANDARD" },
+      { "row": 1, "col": 10, "output": "झ", "sourceStandardKey": "P", "provenance": "STANDARD" },
+      { "row": 1, "col": 11, "output": "ढ", "sourceStandardKey": "BRACKET_LEFT", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from desktop bracket key '{' to shifted row 1 column 11" },
+
+      { "row": 2, "col": 1, "output": "ओ", "sourceStandardKey": "A", "provenance": "STANDARD" },
+      { "row": 2, "col": 2, "output": "ए", "sourceStandardKey": "S", "provenance": "STANDARD" },
+      { "row": 2, "col": 3, "output": "अ", "sourceStandardKey": "D", "provenance": "STANDARD" },
+      { "row": 2, "col": 4, "output": "इ", "sourceStandardKey": "F", "provenance": "STANDARD" },
+      { "row": 2, "col": 5, "output": "उ", "sourceStandardKey": "G", "provenance": "STANDARD" },
+      { "row": 2, "col": 6, "output": "फ", "sourceStandardKey": "H", "provenance": "STANDARD" },
+      { "row": 2, "col": 7, "output": "ऱ", "sourceStandardKey": "J", "provenance": "STANDARD" },
+      { "row": 2, "col": 8, "output": "ख", "sourceStandardKey": "K", "provenance": "STANDARD" },
+      { "row": 2, "col": 9, "output": "थ", "sourceStandardKey": "L", "provenance": "STANDARD" },
+      { "row": 2, "col": 10, "output": "छ", "sourceStandardKey": "SEMICOLON", "provenance": "STANDARD" },
+      { "row": 2, "col": 11, "output": "ठ", "sourceStandardKey": "QUOTE", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from desktop double quote '\"' to shifted row 2 column 11" },
+
+      { "row": 3, "col": 2, "output": "ँ", "sourceStandardKey": "X", "provenance": "STANDARD" },
+      { "row": 3, "col": 3, "output": "ण", "sourceStandardKey": "C", "provenance": "STANDARD" },
+      { "row": 3, "col": 4, "output": "ऩ", "sourceStandardKey": "V", "provenance": "STANDARD" },
+      { "row": 3, "col": 5, "output": "ऴ", "sourceStandardKey": "B", "provenance": "STANDARD" },
+      { "row": 3, "col": 6, "output": "ळ", "sourceStandardKey": "N", "provenance": "STANDARD" },
+      { "row": 3, "col": 7, "output": "ष", "sourceStandardKey": "COMMA", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from shifted comma to shifted row 3" },
+      { "row": 3, "col": 8, "output": "य़", "sourceStandardKey": "SLASH", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from shifted slash to shifted row 3" },
+      { "row": 3, "col": 9, "output": "ः", "sourceStandardKey": "MINUS", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from shifted hyphen to shifted row 3 for immediate visarga reach" },
+      { "row": 3, "col": 10, "output": "ऋ", "sourceStandardKey": "EQUAL", "provenance": "PLATFORM_ADAPTATION", "reason": "Relocated from shifted equal to shifted row 3" }
+    ],
+    "extensions": [
+      { "target": "◌ि", "output": "ि", "provenance": "AERIS_EXTENSION", "reason": "Visual dotted-circle keycap aid rendered on Canvas without committing U+25CC" },
+      { "target": "त्र", "output": "त्र", "codePoints": [2340, 2381, 2352], "provenance": "AERIS_EXTENSION", "reason": "Canonical conjunct shortcut (त + ् + र) derived from standard shifted 6" },
+      { "target": "क्ष", "output": "क्ष", "codePoints": [2325, 2381, 2359], "provenance": "AERIS_EXTENSION", "reason": "Canonical conjunct shortcut (क + ् + ष) derived from standard shifted 7" },
+      { "target": "ज्ञ", "output": "ज्ञ", "codePoints": [2332, 2381, 2334], "provenance": "AERIS_EXTENSION", "reason": "Canonical conjunct shortcut (ज + ् + ञ) derived from standard shifted 5" },
+      { "target": "श्र", "output": "श्र", "codePoints": [2358, 2381, 2352], "provenance": "AERIS_EXTENSION", "reason": "Canonical conjunct shortcut (श + ् + र) derived from standard shifted 8" }
+    ]
+  }
+}

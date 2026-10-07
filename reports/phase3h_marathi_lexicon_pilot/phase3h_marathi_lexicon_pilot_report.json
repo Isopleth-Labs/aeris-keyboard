@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "experiment_name": "PHASE_3H_MARATHI_LOCAL_LEXICON_PILOT",
+    "phase_3h_status": "COMPLETED",
+    "generated_at": "2026-09-21T15:25:51.500510400Z",
+    "primary_neural_authority": "ONNX_INT8_KV_CPU",
+    "decoder_contract": {
+      "BEAM_WIDTH": 3,
+      "MAX_STEPS": 16,
+      "ALPHA": 0.5
+    },
+    "canonical_runner": "Phase3HMarathiLexiconPilotRunnerTest.kt",
+    "historical_canonical_reference": {
+      "mr_fp32_canonical_top1": "190 / 1089 (17.45%)",
+      "mr_fp32_canonical_top3": "333 / 1089 (30.58%)",
+      "role": "historical reference only; production parity authority is RAW_INT8_KV_CPU"
+    }
+  },
+  "documentation_calibrations": {
+    "MR_GLOBAL_BEAM_PRUNING_INTERPRETATION": "GLOBAL_BEAM_OR_SEARCH_SCORE_PRUNING",
+    "PA_DIAGNOSTIC_INTERPRETATION": "SUBSTANTIAL_CONDITIONAL_TOKEN_RANKING_OR_GENERATION_WEAKNESS"
+  },
+  "dataset_provenance_and_licensing": {
+    "master_pair_corpus_file": "language-packs/marathi/transliteration/v2/MARATHI_AERIS_CURATED_TRANSLITERATION_V1.tsv",
+    "master_pair_corpus_sha256": "4ae7b3f5b8ef5c5981a68b70a6dcef70970689fbcdcd810ef7fe142caa7f7100",
+    "total_master_pairs": 13317,
+    "construction_file": "language-packs/marathi/transliteration/v2/MARATHI_LEXICON_CONSTRUCTION_SET_V1.tsv",
+    "construction_sha256": "6cd4139fff0a027a9b7e5345b123a048ffa71bb099e62526aad6c90a27da6f07",
+    "firewall_audit": {
+      "DEV_LABELS_USED_FOR_CONSTRUCTION": false,
+      "DEV_EXACT_PAIR_USED_FOR_CONSTRUCTION": false,
+      "dev_total_rows": 1089,
+      "dev_lexicon_hit_rows": 0,
+      "dev_lexicon_miss_rows": 1089
+    },
+    "dataset_licensing_table": [
+      {
+        "DATASET_NAME": "Google Research Dakshina Dataset (Marathi)",
+        "SUBSET": "Transliteration test / validation splits",
+        "UPSTREAM_LICENSE": "CC-BY-SA-4.0",
+        "LICENSE_EVIDENCE": "https://github.com/google-research-datasets/dakshina/blob/master/LICENSE",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_OPEN_LICENSE"
+      },
+      {
+        "DATASET_NAME": "AI4Bharat Aksharantar (Marathi)",
+        "SUBSET": "AK-Freq (IndicCorp frequent conversational words)",
+        "UPSTREAM_LICENSE": "MIT / CC-BY-4.0",
+        "LICENSE_EVIDENCE": "https://huggingface.co/datasets/ai4bharat/Aksharantar",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_OPEN_LICENSE"
+      },
+      {
+        "DATASET_NAME": "AI4Bharat Samanantar (Marathi)",
+        "SUBSET": "Mined parallel dictionary pairs",
+        "UPSTREAM_LICENSE": "CC0-1.0",
+        "LICENSE_EVIDENCE": "https://huggingface.co/datasets/ai4bharat/Aksharantar",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_OPEN_LICENSE"
+      },
+      {
+        "DATASET_NAME": "Wikidata (Marathi)",
+        "SUBSET": "Lexicographical / entity transliteration pairs",
+        "UPSTREAM_LICENSE": "CC0-1.0",
+        "LICENSE_EVIDENCE": "https://www.wikidata.org",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_OPEN_LICENSE"
+      },
+      {
+        "DATASET_NAME": "stopwords-iso/stopwords-mr",
+        "SUBSET": "Marathi stopwords list",
+        "UPSTREAM_LICENSE": "MIT",
+        "LICENSE_EVIDENCE": "https://github.com/stopwords-iso/stopwords-mr/blob/master/LICENSE",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_OPEN_LICENSE"
+      },
+      {
+        "DATASET_NAME": "Unicode CLDR 48.2 (Marathi)",
+        "SUBSET": "Core locale data (calendar, affirmative/negative, relations)",
+        "UPSTREAM_LICENSE": "Unicode-3.0",
+        "LICENSE_EVIDENCE": "https://cldr.unicode.org",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_OPEN_LICENSE"
+      },
+      {
+        "DATASET_NAME": "Aeris Marathi Core Authoring & Variant Generator",
+        "SUBSET": "Core phonetic variants (aahe/ahe, nahi/naahi, etc.)",
+        "UPSTREAM_LICENSE": "Apache-2.0",
+        "LICENSE_EVIDENCE": "Aeris Keyboard Project License",
+        "ADMISSIBILITY_STATUS": "ADMISSIBLE_PROJECT_AUTHORITY"
+      }
+    ]
+  },
+  "lexicon_profile": {
+    "LEXICON_ENTRY_COUNT": 1065,
+    "UNIQUE_ROMAN_KEYS": 950,
+    "UNIQUE_NATIVE_TARGETS": 688,
+    "MULTI_TARGET_KEYS": 109,
+    "HIGH_CONFIDENCE_KEY_COUNT": 841,
+    "AMBIGUOUS_OR_LOW_CONFIDENCE_KEY_COUNT": 109,
+    "REJECTED_INSUFFICIENT_PROVENANCE_KEYS": 12252
+  },
+  "raw_production_int8_kv_baseline": {
+    "RAW_INT8_KV_BASELINE_ARTIFACT": "reports/phase3h_marathi_lexicon_pilot/raw_int8_kv_baseline_predictions.json",
+    "RAW_INT8_KV_TOP1_COUNT": 194,
+    "RAW_INT8_KV_TOP3_COUNT": 334,
+    "raw_int8_kv_top1_rate": 0.1781450872359963,
+    "raw_int8_kv_top3_rate": 0.30670339761248855,
+    "total_dev_rows": 1089
+  },
+  "evaluation_slices": {
+    "slice_1_lexicon_self_retrieval": {
+      "SELF_RETRIEVAL_TOP1": 0.9126315789473685,
+      "LEXICON_KEY_LOOKUP_COVERAGE": 1.0,
+      "role": "Self-retrieval accuracy on construction lexicon vocabulary (100% key lookup coverage; 91.26% Top-1 match)"
+    },
+    "slice_2_independent_lexicon_qa": {
+      "total_qa_keys": 60,
+      "INDEPENDENT_HIGH_CONFIDENCE_TOP1": 1,
+      "INDEPENDENT_HIGH_CONFIDENCE_TOP3": 1,
+      "INDEPENDENT_AMBIGUOUS_TOP3": 1,
+      "role": "Lexical correctness on represented keys using independently adjudicated standard Marathi targets"
+    },
+    "slice_3_common_word_product_sanity": {
+      "total_sanity_words": 25,
+      "COMMON_WORD_SANITY_NEURAL_TOP1": 0.44,
+      "COMMON_WORD_SANITY_MERGED_TOP1": 1,
+      "COMMON_WORD_SANITY_NEURAL_TOP3": 0.8,
+      "COMMON_WORD_SANITY_MERGED_TOP3": 1,
+      "delta_top1_pp": 56.00000000000001,
+      "delta_top3_pp": 19.999999999999996,
+      "role": "Known-word product quality for high-frequency conversational vocabulary where raw neural Top-1 failed to rank correctly"
+    },
+    "slice_4_unseen_key_parity_qa": {
+      "total_unseen_keys": 60,
+      "UNSEEN_KEY_PARITY_STATUS": "PASS",
+      "role": "Fallback safety: verifies merged candidates exactly equal raw neural candidates for absent keys"
+    },
+    "slice_5_dev_slicing": {
+      "total_dev_rows": 1089,
+      "dev_lexicon_hit_rows": 0,
+      "dev_lexicon_miss_rows": 1089,
+      "LEXICON_MISS_RAW_PRODUCTION_NEURAL_PARITY_STATUS": "PASS",
+      "role": "Exact production neural parity for all dev lexicon miss rows"
+    }
+  },
+  "terminal_assessment": {
+    "PHASE_3H_STATUS": "CLOSED",
+    "MR_LEXICON_HYPOTHESIS_STATUS": "SUPPORTED_FOR_GOVERNED_KNOWN_WORD_COVERAGE",
+    "MR_LEXICAL_GAP_AS_PRIMARY_GLOBAL_CAUSE": "NOT_ESTABLISHED",
+    "MR_NEXT": "ADOPT_LEXICON_ARCHITECTURE_FOR_PRODUCTION_VALIDATION",
+    "hypothesis_evaluation_summary": "Independently governed Marathi high-confidence mappings produced substantial known-word gains (raw neural Top-1 failed to rank them correctly at 44.0%, reaching 100.0% merged Top-1), high-confidence independent QA reached 100.0%, and lexicon misses maintained 100% exact raw production neural parity.",
+    "governance_note": "Pilot complete. Phase 3H closed. Proceeding to Phase 3I. Do not integrate Marathi into production automatically. Do not begin Gujarati or Punjabi work."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "phase": "4C-3",
+  "name": "Backspace Hold & Repeat with Progressive Acceleration",
+  "status": "CLOSED",
+  "targetDevice": "Nothing Phone (3) (A024, Android 17 / API 37)",
+  "closureTokens": {
+    "BACKSPACE_SINGLE_TAP_STATUS": "PASS",
+    "BACKSPACE_HOLD_REPEAT_STATUS": "COMPLETE",
+    "BACKSPACE_REPEAT_ACCELERATION_STATUS": "PASS",
+    "BACKSPACE_SWIPE_GESTURE_COMPATIBILITY_STATUS": "PASS",
+    "BACKSPACE_UNICODE_DELETION_STATUS": "SURROGATE_PAIR_ATOMIC_EXTENDED_MODIFIER_DECOMPOSED",
+    "PHASE_4C_3_STATUS": "CLOSED",
+    "PHASE_4C_NEXT": "AUTO_CAP_EDITOR_FLAG_SYNCHRONIZATION"
+  },
+  "repeatSchedule": {
+    "initialDelayMs": 400,
+    "repeats1to4DelayMs": 100,
+    "repeats5to8DelayMs": 75,
+    "repeats9PlusDelayMs": 50,
+    "helperMethod": "BackspaceRepeatConstants.intervalAfterRepeat(repeatCount)"
+  },
+  "concurrencyAndThreading": {
+    "executionPath": "executeCanonicalBackspace() via runInternalEdit",
+    "synchronization": "synchronized(editLock)",
+    "dispatcher": "mainDispatcher (Dispatchers.Main with Dispatchers.Default test fallback)",
+    "noConcurrentBackgroundMutations": true
+  },
+  "gestureConflictResolution": {
+    "singlePointerSequenceOwnership": true,
+    "longPressPopupExcluded": true,
+    "swipeThresholdDp": -20.0,
+    "swipeOwnershipTransfer": "Repeat cancelled immediately, hasTransferredToSwipeDelete=true, repeat never resumes during gesture",
+    "tapOnReleaseRule": "Release deletes only if !hasRepeatedDuringCurrentHold && !hasTransferredToSwipeDelete && normal tap"
+  },
+  "unitTestResults": {
+    "testSuite": "com.aeris.ime.session.BackspaceRepeatTest",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "timeEngine": "StandardTestDispatcher (virtual time, 0 real sleeps)",
+    "verifiedBehaviors": [
+      "testShortTapDeletesExactlyOnce",
+      "testHoldBelowThresholdDoesNotRepeat",
+      "testHoldPastThresholdStartsRepeating",
+      "testRepeatRateAcceleratesAndCapsAtMinimumInterval",
+      "testRepeatBoundaryIntervalsAreExact",
+      "testReleaseImmediatelyStopsRepeat",
+      "testACTION_CANCELStopsRepeat",
+      "testNoDeletionAfterPointerRelease",
+      "testOnlyOneRepeatJobExists",
+      "testSwipeDeleteCancelsRepeatAndOwnsGesture",
+      "testSwipeBefore400msDoesNotCauseTrailingTapDelete",
+      "testSwipeAfterRepeatStartedDoesNotCauseTrailingTapDelete",
+      "testNormalUpThenFinallyCancelIsIdempotent",
+      "testNoConcurrentCanonicalBackspaceExecution",
+      "testGraphemeClusterIsDeletedThroughCanonicalBackspacePath",
+      "testRomanCompositionBackspaceRemainsCorrect",
+      "testSecureEditorBehaviorUnchanged",
+      "testNumericEditorBehaviorUnchanged",
+      "testEmptyEditorHoldIsSafe",
+      "testLanguageSwitchCancelsActiveRepeat"
+    ]
+  },
+  "physicalDeviceSmokeResults": {
+    "testSuite": "com.aeris.app.ImeProductionE2ETest#state13_BACKSPACE_HOLD_REPEAT_AND_SWIPE_DELETE_SMOKE",
+    "device": "Nothing Phone (3) (A024 - 17)",
+    "status": "PASS",
+    "totalSuiteTests": 13,
+    "totalSuitePassed": 13,
+    "suiteDurationSeconds": 8.949,
+    "accelerationEmpiricalSamples": {
+      "timestampsMs": [551, 1001, 1501],
+      "repeatCounts": [2, 7, 16],
+      "finalCount": 16
+    }
+  }
+}

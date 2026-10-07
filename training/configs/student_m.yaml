@@ -1,0 +1,51 @@
+# Student M Candidate Architecture Configuration
+# Aeris Indian Language Transliteration Engine — Hindi MT-1Q3
+# Architecture Status: EXPERIMENTAL_CANDIDATE (Pending empirical comparison)
+
+model_name: "aeris_hindi_student_m"
+version: "v0.1.0-experimental"
+architecture_type: "transformer_seq2seq"
+
+# Transformer Dimensions
+d_model: 256
+n_heads: 4
+d_ff: 1024
+encoder_layers: 4
+decoder_layers: 4
+dropout: 0.1
+max_sequence_length: 64
+
+# Vocabulary / Tokenizer
+tokenizer_type: "character"
+source_alphabet: "latin_lowercase"
+target_alphabet: "devanagari_hindi"
+source_vocab_size: 64
+target_vocab_size: 128
+
+# Exact Model Parameter & Size Accounting (Generated directly from sum(p.numel() for p in model.parameters()))
+exact_parameter_count: 7487616
+estimated_fp32_weights_bytes: 29950464  # 7,487,616 * 4 bytes (~28.56 MB)
+estimated_fp16_weights_bytes: 14975232  # 7,487,616 * 2 bytes (~14.28 MB)
+estimated_int8_weights_bytes: 7487616   # 7,487,616 * 1 bytes (~7.14 MB)
+weights_only_disclaimer: "Weights-only estimates. Strictly excludes ONNX graph metadata, dynamic quantization scale tables, tokenizers, runtime overhead, and execution buffers."
+target_device_profile: "Mainstream Mid-to-High Android Device (RAM >= 4GB)"
+latency_budget_ms: 35.0
+
+# Training Hyperparameters (GPU execution)
+training:
+  batch_size: 256
+  learning_rate: 3.0e-4
+  min_learning_rate: 1.0e-5
+  warmup_steps: 3000
+  max_epochs: 35
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  optimizer: "AdamW"
+  lr_scheduler: "cosine_with_warmup"
+  random_seed: 42
+  mixed_precision: "fp16"
+  checkpoint_interval_steps: 1000
+  early_stopping:
+    patience_epochs: 5
+    metric: "val_mrr"
+    mode: "max"

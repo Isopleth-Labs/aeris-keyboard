@@ -15,6 +15,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
     }
@@ -31,3 +32,7 @@ include(":touch-engine")
 include(":gesture-engine")
 include(":input-engine")
 include(":prediction-engine")
+include(":language-pack-tools")
+include(":training-tools")
+include(":transliteration-model-core")
+include(":transliteration-runtime-android")

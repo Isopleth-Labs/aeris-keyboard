@@ -1,0 +1,96 @@
+{
+  "parity": {
+    "n": 71,
+    "oracle_parity_pct": 100.0,
+    "top3_parity_pct": 21.12676056338028,
+    "top1_parity_pct": 46.478873239436616
+  },
+  "generalization": {
+    "seen_family": {
+      "label": "SEEN_FAMILY",
+      "n": 82,
+      "oracle_pct": 92.6829268292683,
+      "top3_pct": 85.36585365853658,
+      "top1_pct": 71.95121951219512,
+      "oracle_count": 76,
+      "top3_count": 70,
+      "top1_count": 59
+    },
+    "unseen_family": {
+      "label": "UNSEEN_FAMILY",
+      "n": 37,
+      "oracle_pct": 45.94594594594595,
+      "top3_pct": 45.94594594594595,
+      "top1_pct": 45.94594594594595,
+      "oracle_count": 17,
+      "top3_count": 17,
+      "top1_count": 17
+    }
+  },
+  "negative_control": {
+    "n": 78,
+    "false_colloquial_expansion_rate": 0.0,
+    "false_chat_abbreviation_expansion_rate": 0.0,
+    "false_native_conversion_rate": 95.55555555555556,
+    "raw_input_preservation_rate": 100.0
+  },
+  "ablation": [
+    {
+      "condition": "A: Neither (Baseline)",
+      "oracle_pct": 65.83629893238434,
+      "top3_pct": 53.02491103202846,
+      "top1_pct": 43.41637010676156,
+      "avg_cands": 7.185053380782918,
+      "lat_p50_us": 121.7,
+      "lat_p95_us": 197.4
+    },
+    {
+      "condition": "B: ColloquialVariant Only",
+      "oracle_pct": 76.51245551601423,
+      "top3_pct": 64.76868327402136,
+      "top1_pct": 54.092526690391466,
+      "avg_cands": 8.05693950177936,
+      "lat_p50_us": 155.2,
+      "lat_p95_us": 243.7
+    },
+    {
+      "condition": "C: ChatAbbreviation Only",
+      "oracle_pct": 66.90391459074732,
+      "top3_pct": 54.092526690391466,
+      "top1_pct": 43.77224199288256,
+      "avg_cands": 7.234875444839858,
+      "lat_p50_us": 115.9,
+      "lat_p95_us": 184.1
+    },
+    {
+      "condition": "D: Both (Enhanced)",
+      "oracle_pct": 77.22419928825623,
+      "top3_pct": 65.48042704626334,
+      "top1_pct": 54.804270462633454,
+      "avg_cands": 8.09608540925267,
+      "lat_p50_us": 168.5,
+      "lat_p95_us": 241.1
+    }
+  ],
+  "chat_source_attribution": {
+    "n": 49,
+    "correct_existing": 35,
+    "correct_cvg_only": 34,
+    "correct_cag_only": 3,
+    "correct_both": 2
+  },
+  "smart_borrowing": {
+    "trials": 18,
+    "candidate_coverage_success": 100.0,
+    "script_selection_success": 55.55555555555556
+  },
+  "youth_slang_decomposition": {
+    "n": 20,
+    "correct_top1": 3,
+    "correct_top2_3": 2,
+    "correct_below_top3": 10,
+    "no_correct_candidate": 5,
+    "wrong_script_top1": 0,
+    "wrong_lexical_top1": 2
+  }
+}

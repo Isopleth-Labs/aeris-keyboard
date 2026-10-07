@@ -1,0 +1,35 @@
+{
+    "verifiedAt": "2026-09-04T17:18:00.433397900Z",
+    "studentVocabSize": 128,
+    "teacherVocabSize": 806,
+    "studentVocabSha256": "78910c5e4e7378e099b9f03cbeab14eb68881d730fe72dd672c45901ae14fcf4",
+    "teacherVocabSha256": "24ea76445f3e8e27b4d81a34d9c9819d439ac561186b66db3fc270fbd77aa23b",
+    "studentTokensUnmapped": 0,
+    "unicodeCollisionCount": 0,
+    "partitions": [
+        {
+            "partitionName": "aeris_hindi_general_train.tsv",
+            "totalTargetCharacters": 9948972,
+            "unkCount": 0,
+            "unkRate": 0.0
+        },
+        {
+            "partitionName": "aeris_hindi_colloquial_train.tsv",
+            "totalTargetCharacters": 195693,
+            "unkCount": 0,
+            "unkRate": 0.0
+        },
+        {
+            "partitionName": "AERIS_HARDCASE_TRAIN_ROMAN_HINDI.tsv",
+            "totalTargetCharacters": 1751,
+            "unkCount": 0,
+            "unkRate": 0.0
+        }
+    ],
+    "fullTrainingTargetCharacterCount": 10146416,
+    "fullTrainingTargetUnkCount": 0,
+    "fullTrainingTargetUnkRate": 0.0,
+    "teacherFullTrainingUnkCount": 10146416,
+    "teacherFullTrainingUnkRate": 1.0,
+    "compatibilityStatus": "PASS"
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AerisLanguageSourceManifest",
+  "description": "Build-time provenance, authority, and licensing record for Aeris Language Packs.",
+  "type": "object",
+  "required": [
+    "languageTag",
+    "scriptTag",
+    "status",
+    "unicodeVersion",
+    "cldrVersion",
+    "compilerVersion",
+    "retrievedDate"
+  ],
+  "properties": {
+    "languageTag": {
+      "type": "string",
+      "description": "Canonical BCP-47 language tag (e.g. 'hi-IN', 'hi-Latn-IN')."
+    },
+    "scriptTag": {
+      "type": "string",
+      "description": "ISO 15924 4-letter script code (e.g. 'Deva', 'Latn', 'Gujr')."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "SOURCES_IDENTIFIED",
+        "LICENSE_VERIFIED",
+        "MAPPING_VERIFIED",
+        "DATA_COMPILED",
+        "PHYSICALLY_VERIFIED",
+        "RELEASE_READY"
+      ]
+    },
+    "inscriptStatus": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "HINDI_INSCRIPT_SOURCE_VERIFIED",
+        "HINDI_INSCRIPT_MAPPING_VERIFIED",
+        "HINDI_INSCRIPT_PHYSICALLY_VERIFIED",
+        "HINDI_INSCRIPT_FROZEN"
+      ]
+    },
+    "keyboardSources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceReference" }
+    },
+    "unicodeVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "cldrVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "lexiconSources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceReference" }
+    },
+    "transliterationSources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceReference" }
+    },
+    "compilerVersion": {
+      "type": "string"
+    },
+    "sourceRevision": {
+      "type": "string"
+    },
+    "generatedArtifactSha256": {
+      "type": "string"
+    },
+    "retrievedDate": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "required": ["authority", "title", "uri", "retrievedDate"],
+      "properties": {
+        "authority": {
+          "type": "string",
+          "enum": [
+            "NATIONAL_STANDARD",
+            "GOVERNMENT_TECHNOLOGY_BODY",
+            "INTERNATIONAL_STANDARDS_BODY",
+            "ACADEMIC_RESEARCH_BODY",
+            "INDUSTRY_REFERENCE"
+          ]
+        },
+        "title": { "type": "string" },
+        "uri": { "type": "string" },
+        "version": { "type": "string" },
+        "revision": { "type": "string" },
+        "licenseSpdx": { "type": "string" },
+        "sourceSha256": { "type": "string" },
+        "retrievedDate": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "languageTag": "hi-Latn-IN",
+  "scriptTag": "Latn",
+  "status": "PLANNED",
+  "keyboardSources": [],
+  "unicodeVersion": "17.0",
+  "cldrVersion": "48.2",
+  "lexiconSources": [],
+  "transliterationSources": [
+    {
+      "authority": "ACADEMIC_RESEARCH_BODY",
+      "title": "AI4Bharat IndicXlit (Hindi Romanized)",
+      "uri": "https://github.com/AI4Bharat/IndicXlit",
+      "version": "1.0",
+      "licenseSpdx": "MIT",
+      "retrievedDate": "2026-09-02"
+    }
+  ],
+  "compilerVersion": "aeris-pack-compiler-v1.0.0",
+  "sourceRevision": "rev-planned-hinglish",
+  "generatedArtifactSha256": null,
+  "retrievedDate": "2026-09-02"
+}

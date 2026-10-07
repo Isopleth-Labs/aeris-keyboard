@@ -1,0 +1,840 @@
+{
+  "audit_name": "COMMON_WORD_SANITY_SET",
+  "role": "DIAGNOSTIC_ONLY",
+  "total_words": 13,
+  "words": [
+    {
+      "expected_target": "मैं",
+      "roman": "main",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": false,
+          "top1_score": -0.8402987584765058,
+          "top1_string": "मैन",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "मैन",
+            "मियन",
+            "मेन",
+            "एमएन",
+            "ेमियन",
+            "एमआइएन",
+            "मिन",
+            "एमआइएएएएएएएएमएमए"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": false,
+          "top1_score": -0.8402987584765058,
+          "top1_string": "मैन",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "मैन",
+            "मियन",
+            "एमएन"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": false,
+          "top1_score": -0.8402987584765058,
+          "top1_string": "मैन",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "मैन",
+            "मियन",
+            "मेन",
+            "एमएन",
+            "ेमियन",
+            "माइन",
+            "एमआइएन",
+            "मिन",
+            "एमआइएएएएएएमएमएमी",
+            "एमआइएएएएएएएएमएमए"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": false,
+          "top1_score": -0.8402987584765058,
+          "top1_string": "मैन",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "मैन",
+            "मियन",
+            "मेन",
+            "एमएन",
+            "एमआइएन"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "मेरा",
+      "roman": "mera",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -0.518142270847487,
+          "top1_string": "मेरा",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "मेरा",
+            "नेरा",
+            "अमेरा",
+            "ेमरा",
+            "मरा",
+            "एमेरा",
+            "एमरीएमएमएमएमएमीम",
+            "एमरीएमएमएमएमएममम"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -0.518142270847487,
+          "top1_string": "मेरा",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "मेरा",
+            "नेरा",
+            "एमरीएमएमएमएमएममम"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -0.518142270847487,
+          "top1_string": "मेरा",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "मेरा",
+            "नेरा",
+            "अमेरा",
+            "ेमरा",
+            "ेमेरा",
+            "मरा",
+            "बेरा",
+            "एमेरा",
+            "एमरीएमएमएमएमएमीम",
+            "एमरीएमएमएमएमएममम"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -0.518142270847487,
+          "top1_string": "मेरा",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "मेरा",
+            "नेरा",
+            "अमेरा",
+            "एमरीएमएमएमएमएमीम",
+            "एमरीएमएमएमएमएममम"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "तुम",
+      "roman": "tum",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.9207911427651796,
+          "top1_string": "तुम",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "तुम",
+            "अटीएम",
+            "यूटीएम",
+            "इटीएम",
+            "उम",
+            "अतुम",
+            "एटीएम",
+            "न"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -1.9207911427651796,
+          "top1_string": "तुम",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "तुम",
+            "अटीएम",
+            "अतुम"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.9207911427651796,
+          "top1_string": "तुम",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "तुम",
+            "अटीएम",
+            "यूटीएम",
+            "इटीएम",
+            "उम",
+            "अतुम",
+            "एटीएम",
+            "न",
+            "यूम",
+            "एटीयूम"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.9207911427651796,
+          "top1_string": "तुम",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "तुम",
+            "अटीएम",
+            "अतुम",
+            "एटीएम",
+            "न"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "कैसे",
+      "roman": "kaise",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.099359211233372,
+          "top1_string": "कैसे",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "कैसे",
+            "अकिसे",
+            "खैस",
+            "अकीसे",
+            "काइस",
+            "एकेस",
+            "किसे",
+            "कैस"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -1.099359211233372,
+          "top1_string": "कैसे",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "कैसे",
+            "अकिसे",
+            "खैस"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.099359211233372,
+          "top1_string": "कैसे",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "कैसे",
+            "अकिसे",
+            "खैस",
+            "अकीसे",
+            "काइस",
+            "एकेस",
+            "किसे",
+            "कैस",
+            "खैसे",
+            "केस"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.099359211233372,
+          "top1_string": "कैसे",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "कैसे",
+            "अकिसे",
+            "खैस",
+            "काइस",
+            "कैस"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "क्या",
+      "roman": "kya",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.064861479277617,
+          "top1_string": "क्या",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "क्या",
+            "अक्या",
+            "ख्या",
+            "एकीए",
+            "कया",
+            "अक्य",
+            "म्या",
+            "एकीएए"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -1.064861479277617,
+          "top1_string": "क्या",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "क्या",
+            "अक्या",
+            "ख्या"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.064861479277617,
+          "top1_string": "क्या",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "क्या",
+            "अक्या",
+            "ख्या",
+            "एकीए",
+            "कया",
+            "अक्य",
+            "म्या",
+            "आक्या",
+            "स्या",
+            "एकीएए"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.064861479277617,
+          "top1_string": "क्या",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "क्या",
+            "अक्या",
+            "ख्या",
+            "एकीए",
+            "अक्य"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "घर",
+      "roman": "ghar",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.6109967170516653,
+          "top1_string": "ज़ार",
+          "expected_target_rank": 7,
+          "all_beam_hypotheses": [
+            "ज़ार",
+            "जार",
+            "गर",
+            "गार",
+            "जर",
+            "ज़र",
+            "घर",
+            "अघर"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": false,
+          "top1_score": -1.6109967170516653,
+          "top1_string": "ज़ार",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "ज़ार",
+            "जार",
+            "गर"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.6109967170516653,
+          "top1_string": "ज़ार",
+          "expected_target_rank": 7,
+          "all_beam_hypotheses": [
+            "ज़ार",
+            "जार",
+            "गर",
+            "गार",
+            "जर",
+            "ज़र",
+            "घर",
+            "अघर",
+            "भर",
+            "ञर"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.6109967170516653,
+          "top1_string": "ज़ार",
+          "expected_target_rank": 5,
+          "all_beam_hypotheses": [
+            "ज़ार",
+            "जार",
+            "गर",
+            "जर",
+            "घर"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "आज",
+      "roman": "aaj",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.2780613256171793,
+          "top1_string": "आज",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "आज",
+            "अज",
+            "आजी",
+            "आज़",
+            "एजीए",
+            "आजीए",
+            "ाज",
+            "एजी"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -1.2780613256171793,
+          "top1_string": "आज",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "आज",
+            "अज",
+            "आजी"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.2780613256171793,
+          "top1_string": "आज",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "आज",
+            "अज",
+            "आजी",
+            "आज़",
+            "एजीए",
+            "आजीए",
+            "ाज",
+            "एजी",
+            "आजे",
+            "एएजी"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.2780613256171793,
+          "top1_string": "आज",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "आज",
+            "अज",
+            "आजी",
+            "आज़",
+            "एजीए"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "भारत",
+      "roman": "bharat",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": false,
+          "top1_score": -1.357540176925815,
+          "top1_string": "भात",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "भात",
+            "भर",
+            "धात",
+            "बरत",
+            "ृभ",
+            "बार्ट",
+            "दात",
+            "भाट"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": false,
+          "top1_score": -1.357540176925815,
+          "top1_string": "भात",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "भात",
+            "भर",
+            "बरत"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": false,
+          "top1_score": -1.357540176925815,
+          "top1_string": "भात",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "भात",
+            "भर",
+            "धात",
+            "बरत",
+            "ृभ",
+            "बार्ट",
+            "दात",
+            "भाट",
+            "भरात",
+            "बारत"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": false,
+          "top1_score": -1.357540176925815,
+          "top1_string": "भात",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "भात",
+            "भर",
+            "धात",
+            "बरत",
+            "ृभ"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "नमस्ते",
+      "roman": "namaste",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": false,
+          "top1_score": -1.1240821149344788,
+          "top1_string": "नास्ते",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "नास्ते",
+            "नास्टे",
+            "नामास्टे",
+            "नमास्ते",
+            "नामास्ते",
+            "मस्ते",
+            "नमैस्ट",
+            "एमैस्ट"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": false,
+          "top1_score": -1.1240821149344788,
+          "top1_string": "नास्ते",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "नास्ते",
+            "नास्टे",
+            "एमैस्ट"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": false,
+          "top1_score": -1.1240821149344788,
+          "top1_string": "नास्ते",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "नास्ते",
+            "नास्टे",
+            "नामास्टे",
+            "नमास्ते",
+            "नामास्ते",
+            "मस्ते",
+            "मास्ते",
+            "नमैस्ट",
+            "नैस्टे",
+            "एमैस्ट"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": false,
+          "top1_score": -1.1240821149344788,
+          "top1_string": "नास्ते",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "नास्ते",
+            "नास्टे",
+            "नामास्टे",
+            "नामास्ते",
+            "मस्ते"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "प्यार",
+      "roman": "pyar",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -0.9324833174320348,
+          "top1_string": "पयार",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "पयार",
+            "प्यार",
+            "पयर",
+            "अपार",
+            "अपर",
+            "स्यार",
+            "नार",
+            "एपीएर"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -0.9324833174320348,
+          "top1_string": "पयार",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "पयार",
+            "प्यार",
+            "पयर"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -0.9324833174320348,
+          "top1_string": "पयार",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "पयार",
+            "प्यार",
+            "पयर",
+            "अपार",
+            "अपर",
+            "स्यार",
+            "प्यर",
+            "नार",
+            "पार",
+            "एपीएर"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -0.9324833174320348,
+          "top1_string": "पयार",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "पयार",
+            "प्यार",
+            "पयर",
+            "अपार",
+            "अपर"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "बहुत",
+      "roman": "bahut",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.3551578152048671,
+          "top1_string": "बहुत",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "बहुत",
+            "भौत",
+            "बहूत",
+            "बहुट",
+            "अहुत",
+            "बाउट",
+            "भात",
+            "भौ"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": true,
+          "top1_score": -1.3551578152048671,
+          "top1_string": "बहुत",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "बहुत",
+            "भौत",
+            "बहूत"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.3551578152048671,
+          "top1_string": "बहुत",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "बहुत",
+            "भौत",
+            "बहूत",
+            "बहुट",
+            "अहुत",
+            "बाउट",
+            "भात",
+            "अभौत",
+            "बाउत",
+            "भौ"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.3551578152048671,
+          "top1_string": "बहुत",
+          "expected_target_rank": 1,
+          "all_beam_hypotheses": [
+            "बहुत",
+            "भौत",
+            "बहूत",
+            "बहुट",
+            "बाउट"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "अच्छा",
+      "roman": "accha",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.0196541994277766,
+          "top1_string": "अचा",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "अचा",
+            "अच्छा",
+            "एचीए",
+            "अच्चा",
+            "एकीए",
+            "अच्छ",
+            "एसीचीए",
+            "एचीएए"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": false,
+          "top1_score": -1.0196541994277766,
+          "top1_string": "अचा",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "अचा",
+            "एचीए",
+            "एचीएए"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.0196541994277766,
+          "top1_string": "अचा",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "अचा",
+            "अच्छा",
+            "एचीए",
+            "अच्चा",
+            "एकीए",
+            "एकिया",
+            "अका",
+            "अच्छ",
+            "एसीचीए",
+            "एचीएए"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.0196541994277766,
+          "top1_string": "अचा",
+          "expected_target_rank": 2,
+          "all_beam_hypotheses": [
+            "अचा",
+            "अच्छा",
+            "एचीए",
+            "एकीए",
+            "एचीएए"
+          ]
+        }
+      }
+    },
+    {
+      "expected_target": "धन्यवाद",
+      "roman": "dhanyawad",
+      "beam_results": {
+        "BEAM_8": {
+          "expected_target_present": true,
+          "top1_score": -1.1234152464417704,
+          "top1_string": "धान्यावाद",
+          "expected_target_rank": 8,
+          "all_beam_hypotheses": [
+            "धान्यावाद",
+            "धन्यावाद",
+            "धन",
+            "दान्यावाद",
+            "धान्यवाद",
+            "दन्यावाद",
+            "न्यावाद",
+            "धन्यवाद"
+          ]
+        },
+        "BEAM_3": {
+          "expected_target_present": false,
+          "top1_score": -1.1234152464417704,
+          "top1_string": "धान्यावाद",
+          "expected_target_rank": "ABSENT",
+          "all_beam_hypotheses": [
+            "धान्यावाद",
+            "धन्यावाद",
+            "धन"
+          ]
+        },
+        "BEAM_10": {
+          "expected_target_present": true,
+          "top1_score": -1.1234152464417704,
+          "top1_string": "धान्यावाद",
+          "expected_target_rank": 8,
+          "all_beam_hypotheses": [
+            "धान्यावाद",
+            "धन्यावाद",
+            "धन",
+            "दान्यावाद",
+            "धान्यवाद",
+            "दन्यावाद",
+            "न्यावाद",
+            "धन्यवाद",
+            "द्यानावाद",
+            "धान्यावाड़"
+          ]
+        },
+        "BEAM_5": {
+          "expected_target_present": true,
+          "top1_score": -1.1234152464417704,
+          "top1_string": "धान्यावाद",
+          "expected_target_rank": 5,
+          "all_beam_hypotheses": [
+            "धान्यावाद",
+            "धन्यावाद",
+            "धन",
+            "धान्यवाद",
+            "धन्यवाद"
+          ]
+        }
+      }
+    }
+  ],
+  "language": "hi-IN"
+}

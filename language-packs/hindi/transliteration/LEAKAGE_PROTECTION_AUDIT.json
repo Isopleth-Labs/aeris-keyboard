@@ -1,0 +1,44 @@
+{
+  "auditDate": "2026-09-04",
+  "auditedDataset": "hin_train.json (1,299,155 pairs)",
+  "auditedDatasetSha256": "888a7b5c8a9f7815d227c0ccf9eb52e45b892298f1b7f1fc81f9d654467561d6",
+  "leakageProtectionPolicy": "STRICT_PURGE_ZERO_TOLERANCE",
+  "benchmarksAudited": [
+    {
+      "benchmarkId": "AERIS_HINDI_REFERENCE_BENCHMARK_10112",
+      "sourceFile": "hin_test.json",
+      "sha256": "12eb3497f09391a31cd5b3457ec12089ae2a6e1b60c92d450b74fa810b03d269",
+      "totalRows": 10112,
+      "exactPairOverlapCount": 0,
+      "normalizedRomanOverlapCount": 0,
+      "status": "PASS_CLEAN_ZERO_OVERLAP"
+    },
+    {
+      "benchmarkId": "AERIS_FINAL_ROMAN_HINDI_EVAL",
+      "sourceFile": "AERIS_FINAL_ROMAN_HINDI_EVAL.tsv",
+      "sha256": "8589a61c18b37bace9ac20d4174004c5e61cbe065001ca76c9e7cc184f920237",
+      "totalRows": 1021,
+      "exactPairOverlapCount": 255,
+      "actionTaken": "PERMANENTLY_QUARANTINED_AND_PURGED_FROM_AERIS_TRAINING",
+      "postPurgeOverlapCount": 0,
+      "status": "PASS_PURGED_CLEAN"
+    },
+    {
+      "benchmarkId": "AERIS_REALWORLD_ROMAN_HINDI_EVAL",
+      "sourceFile": "AERIS_REALWORLD_ROMAN_HINDI_EVAL.tsv",
+      "sha256": "ff7a3f94341d637d60d4f45cfcb6d6f852dfc544fbf8f0471a97fe5150443fa1",
+      "totalRows": 309,
+      "exactPairOverlapCount": 55,
+      "actionTaken": "PERMANENTLY_QUARANTINED_AND_PURGED_FROM_AERIS_TRAINING",
+      "postPurgeOverlapCount": 0,
+      "status": "PASS_PURGED_CLEAN"
+    }
+  ],
+  "summary": {
+    "totalRawTrainingPairs": 1299155,
+    "totalQuarantinedPairs": 310,
+    "cleanProductionTrainingPairs": 1298845,
+    "finalContaminationRate": "0.0000%",
+    "zeroLeakageInvariantVerified": true
+  }
+}

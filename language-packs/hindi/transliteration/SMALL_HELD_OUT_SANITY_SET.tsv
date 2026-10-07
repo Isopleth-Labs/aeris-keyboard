@@ -1,0 +1,78 @@
+# Aeris Held-Out Independent Evaluation Set (AERIS_HELD_OUT_ROMAN_HINDI_EVAL)
+# Untouched test set for real-world Hindi Roman typing evaluation
+# Schema: latin_token	expected_unicode	category	preceding_context
+kal	कल	SENTENCE_1	
+main	मैं	SENTENCE_1	कल
+ghar	घर	SENTENCE_1	मैं
+jaunga	जाऊंगा	SENTENCE_1	घर
+mera	मेरा	SENTENCE_2	
+naam	नाम	SENTENCE_2	मेरा
+amit	अमित	SENTENCE_2	नाम
+hai	है	SENTENCE_2	अमित
+tum	तुम	SENTENCE_3	
+kya	क्या	SENTENCE_3	तुम
+kar	कर	SENTENCE_3	क्या
+rahe	रहे	SENTENCE_3	कर
+ho	हो	SENTENCE_3	रहे
+mujhe	मुझे	SENTENCE_4	
+nahi	नहीं	SENTENCE_4	मुझे
+pata	पता	SENTENCE_4	नहीं
+aap	आप	SENTENCE_5	
+kaise	कैसे	SENTENCE_5	आप
+ho	हो	SENTENCE_5	कैसे
+main	मैं	SENTENCE_6	
+office	ऑफिस	SENTENCE_6	मैं
+ja	जा	SENTENCE_6	ऑफिस
+raha	रहा	SENTENCE_6	जा
+hu	हूँ	SENTENCE_6	रहा
+kal	कल	SENTENCE_7	
+meeting	मीटिंग	SENTENCE_7	कल
+hai	है	SENTENCE_7	मीटिंग
+internet	इंटरनेट	SENTENCE_8	
+kaam	काम	SENTENCE_8	इंटरनेट
+nahi	नहीं	SENTENCE_8	काम
+kar	कर	SENTENCE_8	नहीं
+raha	रहा	SENTENCE_8	कर
+hai	है	SENTENCE_8	रहा
+nhi	नहीं	SPELLING_VARIANT	mujhe
+nai	नहीं	SPELLING_VARIANT	mujhe
+muje	मुझे	SPELLING_VARIANT	
+tumhe	तुम्हें	PRONOUN	kya
+hume	हमें	PRONOUN	sab
+unhe	उन्हें	PRONOUN	
+kyu	क्यों	SPELLING_VARIANT	tum
+kyun	क्यों	SPELLING_VARIANT	tum
+kyo	क्यों	SPELLING_VARIANT	tum
+acha	अच्छा	SPELLING_VARIANT	ye
+accha	अच्छा	SPELLING_VARIANT	ye
+achha	अच्छा	SPELLING_VARIANT	ye
+bohot	बहुत	SPELLING_VARIANT	ye
+bhot	बहुत	SPELLING_VARIANT	ye
+pyar	प्यार	SPELLING_VARIANT	mera
+pyaar	प्यार	SPELLING_VARIANT	mera
+chahiye	चाहिए	CONVERSATIONAL	kya
+chahie	चाहिए	SPELLING_VARIANT	kya
+mobile	मोबाइल	LOANWORD	naya
+computer	कंप्यूटर	LOANWORD	purana
+phone	फोन	LOANWORD	smart
+doctor	डॉक्टर	LOANWORD	bada
+hospital	अस्पताल	LOANWORD	city
+message	मैसेज	LOANWORD	ek
+station	स्टेशन	LOANWORD	railway
+train	ट्रेन	LOANWORD	express
+ticket	टिकट	LOANWORD	confirm
+manager	मैनेजर	LOANWORD	bank
+engineer	इंजीनियर	LOANWORD	software
+school	स्कूल	LOANWORD	mera
+college	कॉलेज	LOANWORD	sarkari
+bank	बैंक	LOANWORD	state
+rahul	राहुल	INDIAN_NAME	
+priya	प्रिया	INDIAN_NAME	
+suresh	सुरेश	INDIAN_NAME	
+pooja	पूजा	INDIAN_NAME	
+vikram	विक्रम	INDIAN_NAME	
+anita	अनिता	INDIAN_NAME	
+deepak	दीपक	INDIAN_NAME	
+neha	नेहा	INDIAN_NAME	
+rohit	रोहित	INDIAN_NAME	
+kavita	कविता	INDIAN_NAME	

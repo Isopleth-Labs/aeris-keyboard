@@ -14,7 +14,7 @@ object LanguageBindingResolver {
                 val def = key.definition
                 val commitText = when {
                     def.commitText != null -> def.commitText
-                    def.type == KeyType.CHARACTER -> def.label
+                    def.type == KeyType.CHARACTER -> com.aeris.core.model.key.IndicGlyphMetadata.classify(def.label).canonicalCommitText
                     def.type == KeyType.SPACE -> " "
                     def.type == KeyType.ENTER -> "\n"
                     else -> null

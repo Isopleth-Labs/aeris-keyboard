@@ -1,0 +1,3786 @@
+{
+  "formatVersion": "1.0",
+  "presetId": "hindi_phonetic_itrans",
+  "displayName": "Hindi Phonetic (ITRANS)",
+  "internalId": "HINDI_PHONETIC_ITRANS",
+  "description": "Audited Hindi Devanagari Phonetic (ITRANS) transliteration layout mapping Latin phonetic keystrokes to canonical Devanagari Unicode output",
+  "sourceStandard": {
+    "organization": "SIL Global / keymanapp",
+    "keyboardId": "itrans_devanagari_hindi",
+    "name": "Hindi Devanagari Phonetic (ITRANS)",
+    "version": "1.4.0",
+    "repository": "https://github.com/keymanapp/keyboards",
+    "commitSha": "e4ade784966125bc3b37441fd57f0982bfea963a",
+    "kmnFilePath": "release/itrans/itrans_devanagari_hindi/source/itrans_devanagari_hindi.kmn",
+    "kmnSha256": "91f2b534bad751f9b8ce875a279414919a3af897112d0a0582a381f2a2bf210e",
+    "touchLayoutPath": "release/itrans/itrans_devanagari_hindi/source/itrans_devanagari_hindi.keyman-touch-layout",
+    "touchLayoutSha256": "4021e8d59236bba8e98ce77fda9f7cf6fe375e8c5ac9666047b3109543ffbd17",
+    "license": "MIT",
+    "licenseSha256": "ddee9ad127852354e49c959a090dc2c5d58bb99898b3f824ef655adf7e05e617",
+    "retrievedDate": "2026-09-03"
+  },
+  "secondaryAuthorities": [
+    {
+      "authority": "Microsoft Indic Phonetic",
+      "classification": "OFFICIAL_PLATFORM_BEHAVIOR_REFERENCE",
+      "note": "Windows 10/11 platform phonetic transliteration IME based on ISO 15919 / natural candidate models, distinct from deterministic ASCII ITRANS grammar."
+    },
+    {
+      "authority": "Unicode CLDR 48.2 / ISO 15919",
+      "classification": "TRANSLITERATION_STANDARD_REFERENCE",
+      "note": "Formal international transliteration standard with diacritical Latin orthography (ā, ī, ṭ, etc.), distinct from ASCII ITRANS keystroke syntax."
+    }
+  ],
+  "canonicalNuktaPolicy": {
+    "qa": "U+0915 U+093C",
+    "khha": "U+0916 U+093C",
+    "ghha": "U+0917 U+093C",
+    "za": "U+091C U+093C",
+    "dda_nukta": "U+0921 U+093C",
+    "ddha_nukta": "U+0922 U+093C",
+    "fa": "U+092B U+093C",
+    "ya_nukta": "U+092F U+093C",
+    "na_nukta": "U+0928 U+093C",
+    "ra_nukta": "U+0930 U+093C",
+    "lla_nukta": "U+0933 U+093C"
+  },
+  "totalRules": 218,
+  "mappings": [
+    {
+      "ruleIndex": 1,
+      "latinSequence": "k",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L185",
+      "referenceOutput": "क्",
+      "referenceCodePoints": [
+        "U+0915",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "क्",
+      "aerisCanonicalCodePoints": [
+        "U+0915",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 2,
+      "latinSequence": "kh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L237",
+      "referenceOutput": "ख्",
+      "referenceCodePoints": [
+        "U+0916",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ख्",
+      "aerisCanonicalCodePoints": [
+        "U+0916",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 3,
+      "latinSequence": "K",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L186",
+      "referenceOutput": "ख्",
+      "referenceCodePoints": [
+        "U+0916",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ख्",
+      "aerisCanonicalCodePoints": [
+        "U+0916",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 4,
+      "latinSequence": "g",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L180",
+      "referenceOutput": "ग्",
+      "referenceCodePoints": [
+        "U+0917",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ग्",
+      "aerisCanonicalCodePoints": [
+        "U+0917",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 5,
+      "latinSequence": "gh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L238",
+      "referenceOutput": "घ्",
+      "referenceCodePoints": [
+        "U+0918",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "घ्",
+      "aerisCanonicalCodePoints": [
+        "U+0918",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 6,
+      "latinSequence": "G",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L181",
+      "referenceOutput": "घ्",
+      "referenceCodePoints": [
+        "U+0918",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "घ्",
+      "aerisCanonicalCodePoints": [
+        "U+0918",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 7,
+      "latinSequence": "F",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L207",
+      "referenceOutput": "ङ्",
+      "referenceCodePoints": [
+        "U+0919",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ङ्",
+      "aerisCanonicalCodePoints": [
+        "U+0919",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 8,
+      "latinSequence": "~N",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L234",
+      "referenceOutput": "ङ्",
+      "referenceCodePoints": [
+        "U+0919",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ङ्",
+      "aerisCanonicalCodePoints": [
+        "U+0919",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 9,
+      "latinSequence": "Ng",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L259",
+      "referenceOutput": "ङ्",
+      "referenceCodePoints": [
+        "U+0919",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ङ्",
+      "aerisCanonicalCodePoints": [
+        "U+0919",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 10,
+      "latinSequence": "c",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L176",
+      "referenceOutput": "च्",
+      "referenceCodePoints": [
+        "U+091A",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "च्",
+      "aerisCanonicalCodePoints": [
+        "U+091A",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 11,
+      "latinSequence": "ch",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L239",
+      "referenceOutput": "च्",
+      "referenceCodePoints": [
+        "U+091A",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "च्",
+      "aerisCanonicalCodePoints": [
+        "U+091A",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 12,
+      "latinSequence": "C",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L177",
+      "referenceOutput": "छ्",
+      "referenceCodePoints": [
+        "U+091B",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "छ्",
+      "aerisCanonicalCodePoints": [
+        "U+091B",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 13,
+      "latinSequence": "Ch",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L240",
+      "referenceOutput": "छ्",
+      "referenceCodePoints": [
+        "U+091B",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "छ्",
+      "aerisCanonicalCodePoints": [
+        "U+091B",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 14,
+      "latinSequence": "j",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L183",
+      "referenceOutput": "ज्",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ज्",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 15,
+      "latinSequence": "jh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L241",
+      "referenceOutput": "झ्",
+      "referenceCodePoints": [
+        "U+091D",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "झ्",
+      "aerisCanonicalCodePoints": [
+        "U+091D",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 16,
+      "latinSequence": "J",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L184",
+      "referenceOutput": "झ्",
+      "referenceCodePoints": [
+        "U+091D",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "झ्",
+      "aerisCanonicalCodePoints": [
+        "U+091D",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 17,
+      "latinSequence": "Y",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L209",
+      "referenceOutput": "ञ्",
+      "referenceCodePoints": [
+        "U+091E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ञ्",
+      "aerisCanonicalCodePoints": [
+        "U+091E",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 18,
+      "latinSequence": "~n",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L233",
+      "referenceOutput": "ञ्",
+      "referenceCodePoints": [
+        "U+091E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ञ्",
+      "aerisCanonicalCodePoints": [
+        "U+091E",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 19,
+      "latinSequence": "T",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L199",
+      "referenceOutput": "ट्",
+      "referenceCodePoints": [
+        "U+091F",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ट्",
+      "aerisCanonicalCodePoints": [
+        "U+091F",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 20,
+      "latinSequence": "Th",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L242",
+      "referenceOutput": "ठ्",
+      "referenceCodePoints": [
+        "U+0920",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ठ्",
+      "aerisCanonicalCodePoints": [
+        "U+0920",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 21,
+      "latinSequence": "D",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L179",
+      "referenceOutput": "ड्",
+      "referenceCodePoints": [
+        "U+0921",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ड्",
+      "aerisCanonicalCodePoints": [
+        "U+0921",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 22,
+      "latinSequence": "Dh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L243",
+      "referenceOutput": "ढ्",
+      "referenceCodePoints": [
+        "U+0922",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ढ्",
+      "aerisCanonicalCodePoints": [
+        "U+0922",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 23,
+      "latinSequence": "N",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L191",
+      "referenceOutput": "ण्",
+      "referenceCodePoints": [
+        "U+0923",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ण्",
+      "aerisCanonicalCodePoints": [
+        "U+0923",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 24,
+      "latinSequence": "t",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L198",
+      "referenceOutput": "त्",
+      "referenceCodePoints": [
+        "U+0924",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "त्",
+      "aerisCanonicalCodePoints": [
+        "U+0924",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 25,
+      "latinSequence": "th",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L244",
+      "referenceOutput": "थ्",
+      "referenceCodePoints": [
+        "U+0925",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "थ्",
+      "aerisCanonicalCodePoints": [
+        "U+0925",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 26,
+      "latinSequence": "d",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L178",
+      "referenceOutput": "द्",
+      "referenceCodePoints": [
+        "U+0926",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "द्",
+      "aerisCanonicalCodePoints": [
+        "U+0926",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 27,
+      "latinSequence": "dh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L245",
+      "referenceOutput": "ध्",
+      "referenceCodePoints": [
+        "U+0927",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ध्",
+      "aerisCanonicalCodePoints": [
+        "U+0927",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 28,
+      "latinSequence": "n",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L190",
+      "referenceOutput": "न्",
+      "referenceCodePoints": [
+        "U+0928",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "न्",
+      "aerisCanonicalCodePoints": [
+        "U+0928",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 29,
+      "latinSequence": "p",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L192",
+      "referenceOutput": "प्",
+      "referenceCodePoints": [
+        "U+092A",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "प्",
+      "aerisCanonicalCodePoints": [
+        "U+092A",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 30,
+      "latinSequence": "ph",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L246",
+      "referenceOutput": "फ्",
+      "referenceCodePoints": [
+        "U+092B",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "फ्",
+      "aerisCanonicalCodePoints": [
+        "U+092B",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 31,
+      "latinSequence": "P",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L193",
+      "referenceOutput": "फ्",
+      "referenceCodePoints": [
+        "U+092B",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "फ्",
+      "aerisCanonicalCodePoints": [
+        "U+092B",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 32,
+      "latinSequence": "f",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L204",
+      "referenceOutput": "फ्",
+      "referenceCodePoints": [
+        "U+092B",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "फ्",
+      "aerisCanonicalCodePoints": [
+        "U+092B",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 33,
+      "latinSequence": "b",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L174",
+      "referenceOutput": "ब्",
+      "referenceCodePoints": [
+        "U+092C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ब्",
+      "aerisCanonicalCodePoints": [
+        "U+092C",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 34,
+      "latinSequence": "bh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L247",
+      "referenceOutput": "भ्",
+      "referenceCodePoints": [
+        "U+092D",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "भ्",
+      "aerisCanonicalCodePoints": [
+        "U+092D",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 35,
+      "latinSequence": "B",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L175",
+      "referenceOutput": "भ्",
+      "referenceCodePoints": [
+        "U+092D",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "भ्",
+      "aerisCanonicalCodePoints": [
+        "U+092D",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 36,
+      "latinSequence": "m",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L189",
+      "referenceOutput": "म्",
+      "referenceCodePoints": [
+        "U+092E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "म्",
+      "aerisCanonicalCodePoints": [
+        "U+092E",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 37,
+      "latinSequence": "y",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L203",
+      "referenceOutput": "य्",
+      "referenceCodePoints": [
+        "U+092F",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "य्",
+      "aerisCanonicalCodePoints": [
+        "U+092F",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 38,
+      "latinSequence": "r",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L194",
+      "referenceOutput": "र्",
+      "referenceCodePoints": [
+        "U+0930",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "र्",
+      "aerisCanonicalCodePoints": [
+        "U+0930",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 39,
+      "latinSequence": "R",
+      "context": "root / virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L195",
+      "referenceOutput": "र्‍",
+      "referenceCodePoints": [
+        "U+0930",
+        "U+094D",
+        "U+200D"
+      ],
+      "aerisCanonicalOutput": "र्‍",
+      "aerisCanonicalCodePoints": [
+        "U+0930",
+        "U+094D",
+        "U+200D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 40,
+      "latinSequence": "l",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L187",
+      "referenceOutput": "ल्",
+      "referenceCodePoints": [
+        "U+0932",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ल्",
+      "aerisCanonicalCodePoints": [
+        "U+0932",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 41,
+      "latinSequence": "L",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L188",
+      "referenceOutput": "ळ्",
+      "referenceCodePoints": [
+        "U+0933",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ळ्",
+      "aerisCanonicalCodePoints": [
+        "U+0933",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 42,
+      "latinSequence": "v",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L200",
+      "referenceOutput": "व्",
+      "referenceCodePoints": [
+        "U+0935",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "व्",
+      "aerisCanonicalCodePoints": [
+        "U+0935",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 43,
+      "latinSequence": "w",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L201",
+      "referenceOutput": "व्",
+      "referenceCodePoints": [
+        "U+0935",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "व्",
+      "aerisCanonicalCodePoints": [
+        "U+0935",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 44,
+      "latinSequence": "sh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L249",
+      "referenceOutput": "श्",
+      "referenceCodePoints": [
+        "U+0936",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "श्",
+      "aerisCanonicalCodePoints": [
+        "U+0936",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 45,
+      "latinSequence": "S",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L197",
+      "referenceOutput": "ष्",
+      "referenceCodePoints": [
+        "U+0937",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ष्",
+      "aerisCanonicalCodePoints": [
+        "U+0937",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 46,
+      "latinSequence": "Sh",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L248",
+      "referenceOutput": "ष्",
+      "referenceCodePoints": [
+        "U+0937",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ष्",
+      "aerisCanonicalCodePoints": [
+        "U+0937",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 47,
+      "latinSequence": "s",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L196",
+      "referenceOutput": "स्",
+      "referenceCodePoints": [
+        "U+0938",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "स्",
+      "aerisCanonicalCodePoints": [
+        "U+0938",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 48,
+      "latinSequence": "h",
+      "context": "root / virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L182",
+      "referenceOutput": "ह्",
+      "referenceCodePoints": [
+        "U+0939",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ह्",
+      "aerisCanonicalCodePoints": [
+        "U+0939",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 49,
+      "latinSequence": "ka",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "क",
+      "referenceCodePoints": [
+        "U+0915"
+      ],
+      "aerisCanonicalOutput": "क",
+      "aerisCanonicalCodePoints": [
+        "U+0915"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 50,
+      "latinSequence": "kha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ख",
+      "referenceCodePoints": [
+        "U+0916"
+      ],
+      "aerisCanonicalOutput": "ख",
+      "aerisCanonicalCodePoints": [
+        "U+0916"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 51,
+      "latinSequence": "ga",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ग",
+      "referenceCodePoints": [
+        "U+0917"
+      ],
+      "aerisCanonicalOutput": "ग",
+      "aerisCanonicalCodePoints": [
+        "U+0917"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 52,
+      "latinSequence": "gha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "घ",
+      "referenceCodePoints": [
+        "U+0918"
+      ],
+      "aerisCanonicalOutput": "घ",
+      "aerisCanonicalCodePoints": [
+        "U+0918"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 53,
+      "latinSequence": "Fa",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ङ",
+      "referenceCodePoints": [
+        "U+0919"
+      ],
+      "aerisCanonicalOutput": "ङ",
+      "aerisCanonicalCodePoints": [
+        "U+0919"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 54,
+      "latinSequence": "cha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "च",
+      "referenceCodePoints": [
+        "U+091A"
+      ],
+      "aerisCanonicalOutput": "च",
+      "aerisCanonicalCodePoints": [
+        "U+091A"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 55,
+      "latinSequence": "Cha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "छ",
+      "referenceCodePoints": [
+        "U+091B"
+      ],
+      "aerisCanonicalOutput": "छ",
+      "aerisCanonicalCodePoints": [
+        "U+091B"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 56,
+      "latinSequence": "ja",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ज",
+      "referenceCodePoints": [
+        "U+091C"
+      ],
+      "aerisCanonicalOutput": "ज",
+      "aerisCanonicalCodePoints": [
+        "U+091C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 57,
+      "latinSequence": "jha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "झ",
+      "referenceCodePoints": [
+        "U+091D"
+      ],
+      "aerisCanonicalOutput": "झ",
+      "aerisCanonicalCodePoints": [
+        "U+091D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 58,
+      "latinSequence": "Ya",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ञ",
+      "referenceCodePoints": [
+        "U+091E"
+      ],
+      "aerisCanonicalOutput": "ञ",
+      "aerisCanonicalCodePoints": [
+        "U+091E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 59,
+      "latinSequence": "Ta",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ट",
+      "referenceCodePoints": [
+        "U+091F"
+      ],
+      "aerisCanonicalOutput": "ट",
+      "aerisCanonicalCodePoints": [
+        "U+091F"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 60,
+      "latinSequence": "Tha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ठ",
+      "referenceCodePoints": [
+        "U+0920"
+      ],
+      "aerisCanonicalOutput": "ठ",
+      "aerisCanonicalCodePoints": [
+        "U+0920"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 61,
+      "latinSequence": "Da",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ड",
+      "referenceCodePoints": [
+        "U+0921"
+      ],
+      "aerisCanonicalOutput": "ड",
+      "aerisCanonicalCodePoints": [
+        "U+0921"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 62,
+      "latinSequence": "Dha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ढ",
+      "referenceCodePoints": [
+        "U+0922"
+      ],
+      "aerisCanonicalOutput": "ढ",
+      "aerisCanonicalCodePoints": [
+        "U+0922"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 63,
+      "latinSequence": "Na",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ण",
+      "referenceCodePoints": [
+        "U+0923"
+      ],
+      "aerisCanonicalOutput": "ण",
+      "aerisCanonicalCodePoints": [
+        "U+0923"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 64,
+      "latinSequence": "ta",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "त",
+      "referenceCodePoints": [
+        "U+0924"
+      ],
+      "aerisCanonicalOutput": "त",
+      "aerisCanonicalCodePoints": [
+        "U+0924"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 65,
+      "latinSequence": "tha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "थ",
+      "referenceCodePoints": [
+        "U+0925"
+      ],
+      "aerisCanonicalOutput": "थ",
+      "aerisCanonicalCodePoints": [
+        "U+0925"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 66,
+      "latinSequence": "da",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "द",
+      "referenceCodePoints": [
+        "U+0926"
+      ],
+      "aerisCanonicalOutput": "द",
+      "aerisCanonicalCodePoints": [
+        "U+0926"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 67,
+      "latinSequence": "dha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ध",
+      "referenceCodePoints": [
+        "U+0927"
+      ],
+      "aerisCanonicalOutput": "ध",
+      "aerisCanonicalCodePoints": [
+        "U+0927"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 68,
+      "latinSequence": "na",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "न",
+      "referenceCodePoints": [
+        "U+0928"
+      ],
+      "aerisCanonicalOutput": "न",
+      "aerisCanonicalCodePoints": [
+        "U+0928"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 69,
+      "latinSequence": "pa",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "प",
+      "referenceCodePoints": [
+        "U+092A"
+      ],
+      "aerisCanonicalOutput": "प",
+      "aerisCanonicalCodePoints": [
+        "U+092A"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 70,
+      "latinSequence": "pha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "फ",
+      "referenceCodePoints": [
+        "U+092B"
+      ],
+      "aerisCanonicalOutput": "फ",
+      "aerisCanonicalCodePoints": [
+        "U+092B"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 71,
+      "latinSequence": "fa",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "फ",
+      "referenceCodePoints": [
+        "U+092B"
+      ],
+      "aerisCanonicalOutput": "फ",
+      "aerisCanonicalCodePoints": [
+        "U+092B"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 72,
+      "latinSequence": "ba",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ब",
+      "referenceCodePoints": [
+        "U+092C"
+      ],
+      "aerisCanonicalOutput": "ब",
+      "aerisCanonicalCodePoints": [
+        "U+092C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 73,
+      "latinSequence": "bha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "भ",
+      "referenceCodePoints": [
+        "U+092D"
+      ],
+      "aerisCanonicalOutput": "भ",
+      "aerisCanonicalCodePoints": [
+        "U+092D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 74,
+      "latinSequence": "ma",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "म",
+      "referenceCodePoints": [
+        "U+092E"
+      ],
+      "aerisCanonicalOutput": "म",
+      "aerisCanonicalCodePoints": [
+        "U+092E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 75,
+      "latinSequence": "ya",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "य",
+      "referenceCodePoints": [
+        "U+092F"
+      ],
+      "aerisCanonicalOutput": "य",
+      "aerisCanonicalCodePoints": [
+        "U+092F"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 76,
+      "latinSequence": "ra",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "र",
+      "referenceCodePoints": [
+        "U+0930"
+      ],
+      "aerisCanonicalOutput": "र",
+      "aerisCanonicalCodePoints": [
+        "U+0930"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 77,
+      "latinSequence": "la",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ल",
+      "referenceCodePoints": [
+        "U+0932"
+      ],
+      "aerisCanonicalOutput": "ल",
+      "aerisCanonicalCodePoints": [
+        "U+0932"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 78,
+      "latinSequence": "La",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ळ",
+      "referenceCodePoints": [
+        "U+0933"
+      ],
+      "aerisCanonicalOutput": "ळ",
+      "aerisCanonicalCodePoints": [
+        "U+0933"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 79,
+      "latinSequence": "va",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "व",
+      "referenceCodePoints": [
+        "U+0935"
+      ],
+      "aerisCanonicalOutput": "व",
+      "aerisCanonicalCodePoints": [
+        "U+0935"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 80,
+      "latinSequence": "wa",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "व",
+      "referenceCodePoints": [
+        "U+0935"
+      ],
+      "aerisCanonicalOutput": "व",
+      "aerisCanonicalCodePoints": [
+        "U+0935"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 81,
+      "latinSequence": "sha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "श",
+      "referenceCodePoints": [
+        "U+0936"
+      ],
+      "aerisCanonicalOutput": "श",
+      "aerisCanonicalCodePoints": [
+        "U+0936"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 82,
+      "latinSequence": "Sa",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ष",
+      "referenceCodePoints": [
+        "U+0937"
+      ],
+      "aerisCanonicalOutput": "ष",
+      "aerisCanonicalCodePoints": [
+        "U+0937"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 83,
+      "latinSequence": "sa",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "स",
+      "referenceCodePoints": [
+        "U+0938"
+      ],
+      "aerisCanonicalOutput": "स",
+      "aerisCanonicalCodePoints": [
+        "U+0938"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 84,
+      "latinSequence": "ha",
+      "context": "full consonant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L281",
+      "referenceOutput": "ह",
+      "referenceCodePoints": [
+        "U+0939"
+      ],
+      "aerisCanonicalOutput": "ह",
+      "aerisCanonicalCodePoints": [
+        "U+0939"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 85,
+      "latinSequence": "a",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L132",
+      "referenceOutput": "अ",
+      "referenceCodePoints": [
+        "U+0905"
+      ],
+      "aerisCanonicalOutput": "अ",
+      "aerisCanonicalCodePoints": [
+        "U+0905"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 86,
+      "latinSequence": "aa",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L133",
+      "referenceOutput": "आ",
+      "referenceCodePoints": [
+        "U+0906"
+      ],
+      "aerisCanonicalOutput": "आ",
+      "aerisCanonicalCodePoints": [
+        "U+0906"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 87,
+      "latinSequence": "A",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L134",
+      "referenceOutput": "आ",
+      "referenceCodePoints": [
+        "U+0906"
+      ],
+      "aerisCanonicalOutput": "आ",
+      "aerisCanonicalCodePoints": [
+        "U+0906"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 88,
+      "latinSequence": "i",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L135",
+      "referenceOutput": "इ",
+      "referenceCodePoints": [
+        "U+0907"
+      ],
+      "aerisCanonicalOutput": "इ",
+      "aerisCanonicalCodePoints": [
+        "U+0907"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 89,
+      "latinSequence": "ii",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L136",
+      "referenceOutput": "ई",
+      "referenceCodePoints": [
+        "U+0908"
+      ],
+      "aerisCanonicalOutput": "ई",
+      "aerisCanonicalCodePoints": [
+        "U+0908"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 90,
+      "latinSequence": "I",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L138",
+      "referenceOutput": "ई",
+      "referenceCodePoints": [
+        "U+0908"
+      ],
+      "aerisCanonicalOutput": "ई",
+      "aerisCanonicalCodePoints": [
+        "U+0908"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 91,
+      "latinSequence": "ee",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L137",
+      "referenceOutput": "ई",
+      "referenceCodePoints": [
+        "U+0908"
+      ],
+      "aerisCanonicalOutput": "ई",
+      "aerisCanonicalCodePoints": [
+        "U+0908"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 92,
+      "latinSequence": "u",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L139",
+      "referenceOutput": "उ",
+      "referenceCodePoints": [
+        "U+0909"
+      ],
+      "aerisCanonicalOutput": "उ",
+      "aerisCanonicalCodePoints": [
+        "U+0909"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 93,
+      "latinSequence": "uu",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L140",
+      "referenceOutput": "ऊ",
+      "referenceCodePoints": [
+        "U+090A"
+      ],
+      "aerisCanonicalOutput": "ऊ",
+      "aerisCanonicalCodePoints": [
+        "U+090A"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 94,
+      "latinSequence": "U",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L142",
+      "referenceOutput": "ऊ",
+      "referenceCodePoints": [
+        "U+090A"
+      ],
+      "aerisCanonicalOutput": "ऊ",
+      "aerisCanonicalCodePoints": [
+        "U+090A"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 95,
+      "latinSequence": "oo",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L141",
+      "referenceOutput": "ऊ",
+      "referenceCodePoints": [
+        "U+090A"
+      ],
+      "aerisCanonicalOutput": "ऊ",
+      "aerisCanonicalCodePoints": [
+        "U+090A"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 96,
+      "latinSequence": "RR",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L155",
+      "referenceOutput": "ऋ",
+      "referenceCodePoints": [
+        "U+090B"
+      ],
+      "aerisCanonicalOutput": "ऋ",
+      "aerisCanonicalCodePoints": [
+        "U+090B"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 97,
+      "latinSequence": "RR^",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L156",
+      "referenceOutput": "ॠ",
+      "referenceCodePoints": [
+        "U+0960"
+      ],
+      "aerisCanonicalOutput": "ॠ",
+      "aerisCanonicalCodePoints": [
+        "U+0960"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 98,
+      "latinSequence": "LL",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L157",
+      "referenceOutput": "ऌ",
+      "referenceCodePoints": [
+        "U+090C"
+      ],
+      "aerisCanonicalOutput": "ऌ",
+      "aerisCanonicalCodePoints": [
+        "U+090C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 99,
+      "latinSequence": "LL^",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L158",
+      "referenceOutput": "ॡ",
+      "referenceCodePoints": [
+        "U+0961"
+      ],
+      "aerisCanonicalOutput": "ॡ",
+      "aerisCanonicalCodePoints": [
+        "U+0961"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 100,
+      "latinSequence": "e",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L144",
+      "referenceOutput": "ए",
+      "referenceCodePoints": [
+        "U+090F"
+      ],
+      "aerisCanonicalOutput": "ए",
+      "aerisCanonicalCodePoints": [
+        "U+090F"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 101,
+      "latinSequence": "ai",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L147",
+      "referenceOutput": "ऐ",
+      "referenceCodePoints": [
+        "U+0910"
+      ],
+      "aerisCanonicalOutput": "ऐ",
+      "aerisCanonicalCodePoints": [
+        "U+0910"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 102,
+      "latinSequence": "ei",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L148",
+      "referenceOutput": "ऐ",
+      "referenceCodePoints": [
+        "U+0910"
+      ],
+      "aerisCanonicalOutput": "ऐ",
+      "aerisCanonicalCodePoints": [
+        "U+0910"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 103,
+      "latinSequence": "o",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L150",
+      "referenceOutput": "ओ",
+      "referenceCodePoints": [
+        "U+0913"
+      ],
+      "aerisCanonicalOutput": "ओ",
+      "aerisCanonicalCodePoints": [
+        "U+0913"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 104,
+      "latinSequence": "au",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L153",
+      "referenceOutput": "औ",
+      "referenceCodePoints": [
+        "U+0914"
+      ],
+      "aerisCanonicalOutput": "औ",
+      "aerisCanonicalCodePoints": [
+        "U+0914"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 105,
+      "latinSequence": "ou",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L154",
+      "referenceOutput": "औ",
+      "referenceCodePoints": [
+        "U+0914"
+      ],
+      "aerisCanonicalOutput": "औ",
+      "aerisCanonicalCodePoints": [
+        "U+0914"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 106,
+      "latinSequence": "E",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L145",
+      "referenceOutput": "ऍ",
+      "referenceCodePoints": [
+        "U+090D"
+      ],
+      "aerisCanonicalOutput": "ऍ",
+      "aerisCanonicalCodePoints": [
+        "U+090D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 107,
+      "latinSequence": "ae",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L146",
+      "referenceOutput": "ऍ",
+      "referenceCodePoints": [
+        "U+090D"
+      ],
+      "aerisCanonicalOutput": "ऍ",
+      "aerisCanonicalCodePoints": [
+        "U+090D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 108,
+      "latinSequence": "O",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L151",
+      "referenceOutput": "ऑ",
+      "referenceCodePoints": [
+        "U+0911"
+      ],
+      "aerisCanonicalOutput": "ऑ",
+      "aerisCanonicalCodePoints": [
+        "U+0911"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 109,
+      "latinSequence": "aw",
+      "context": "standalone vowel",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L152",
+      "referenceOutput": "ऑ",
+      "referenceCodePoints": [
+        "U+0911"
+      ],
+      "aerisCanonicalOutput": "ऑ",
+      "aerisCanonicalCodePoints": [
+        "U+0911"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 110,
+      "latinSequence": "[",
+      "context": "standalone vowel",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L143",
+      "referenceOutput": "ऎ",
+      "referenceCodePoints": [
+        "U+090E"
+      ],
+      "aerisCanonicalOutput": "ऎ",
+      "aerisCanonicalCodePoints": [
+        "U+090E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 111,
+      "latinSequence": "]",
+      "context": "standalone vowel",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L149",
+      "referenceOutput": "ऒ",
+      "referenceCodePoints": [
+        "U+0912"
+      ],
+      "aerisCanonicalOutput": "ऒ",
+      "aerisCanonicalCodePoints": [
+        "U+0912"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 112,
+      "latinSequence": "W",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L159",
+      "referenceOutput": "ऄ",
+      "referenceCodePoints": [
+        "U+0904"
+      ],
+      "aerisCanonicalOutput": "ऄ",
+      "aerisCanonicalCodePoints": [
+        "U+0904"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 113,
+      "latinSequence": "{",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L160",
+      "referenceOutput": "ꣾ",
+      "referenceCodePoints": [
+        "U+A8FE"
+      ],
+      "aerisCanonicalOutput": "ꣾ",
+      "aerisCanonicalCodePoints": [
+        "U+A8FE"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 114,
+      "latinSequence": "}",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L161",
+      "referenceOutput": "ॵ",
+      "referenceCodePoints": [
+        "U+0975"
+      ],
+      "aerisCanonicalOutput": "ॵ",
+      "aerisCanonicalCodePoints": [
+        "U+0975"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 115,
+      "latinSequence": "q",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L165",
+      "referenceOutput": "ॳ",
+      "referenceCodePoints": [
+        "U+0973"
+      ],
+      "aerisCanonicalOutput": "ॳ",
+      "aerisCanonicalCodePoints": [
+        "U+0973"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 116,
+      "latinSequence": "Q",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L163",
+      "referenceOutput": "ॴ",
+      "referenceCodePoints": [
+        "U+0974"
+      ],
+      "aerisCanonicalOutput": "ॴ",
+      "aerisCanonicalCodePoints": [
+        "U+0974"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 117,
+      "latinSequence": "z",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L164",
+      "referenceOutput": "ॶ",
+      "referenceCodePoints": [
+        "U+0976"
+      ],
+      "aerisCanonicalOutput": "ॶ",
+      "aerisCanonicalCodePoints": [
+        "U+0976"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 118,
+      "latinSequence": "Z",
+      "context": "standalone vowel",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L162",
+      "referenceOutput": "ॷ",
+      "referenceCodePoints": [
+        "U+0977"
+      ],
+      "aerisCanonicalOutput": "ॷ",
+      "aerisCanonicalCodePoints": [
+        "U+0977"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 119,
+      "latinSequence": "\\",
+      "context": "standalone vowel",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L166",
+      "referenceOutput": "ॲ",
+      "referenceCodePoints": [
+        "U+0972"
+      ],
+      "aerisCanonicalOutput": "ॲ",
+      "aerisCanonicalCodePoints": [
+        "U+0972"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 120,
+      "latinSequence": "aa",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L282",
+      "referenceOutput": "ा",
+      "referenceCodePoints": [
+        "U+093E"
+      ],
+      "aerisCanonicalOutput": "ा",
+      "aerisCanonicalCodePoints": [
+        "U+093E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 121,
+      "latinSequence": "A",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ा",
+      "referenceCodePoints": [
+        "U+093E"
+      ],
+      "aerisCanonicalOutput": "ा",
+      "aerisCanonicalCodePoints": [
+        "U+093E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 122,
+      "latinSequence": "i",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ि",
+      "referenceCodePoints": [
+        "U+093F"
+      ],
+      "aerisCanonicalOutput": "ि",
+      "aerisCanonicalCodePoints": [
+        "U+093F"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 123,
+      "latinSequence": "ii",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L284",
+      "referenceOutput": "ी",
+      "referenceCodePoints": [
+        "U+0940"
+      ],
+      "aerisCanonicalOutput": "ी",
+      "aerisCanonicalCodePoints": [
+        "U+0940"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 124,
+      "latinSequence": "I",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ी",
+      "referenceCodePoints": [
+        "U+0940"
+      ],
+      "aerisCanonicalOutput": "ी",
+      "aerisCanonicalCodePoints": [
+        "U+0940"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 125,
+      "latinSequence": "ee",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L286",
+      "referenceOutput": "ी",
+      "referenceCodePoints": [
+        "U+0940"
+      ],
+      "aerisCanonicalOutput": "ी",
+      "aerisCanonicalCodePoints": [
+        "U+0940"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 126,
+      "latinSequence": "u",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ु",
+      "referenceCodePoints": [
+        "U+0941"
+      ],
+      "aerisCanonicalOutput": "ु",
+      "aerisCanonicalCodePoints": [
+        "U+0941"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 127,
+      "latinSequence": "uu",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L285",
+      "referenceOutput": "ू",
+      "referenceCodePoints": [
+        "U+0942"
+      ],
+      "aerisCanonicalOutput": "ू",
+      "aerisCanonicalCodePoints": [
+        "U+0942"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 128,
+      "latinSequence": "U",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ू",
+      "referenceCodePoints": [
+        "U+0942"
+      ],
+      "aerisCanonicalOutput": "ू",
+      "aerisCanonicalCodePoints": [
+        "U+0942"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 129,
+      "latinSequence": "oo",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L288",
+      "referenceOutput": "ू",
+      "referenceCodePoints": [
+        "U+0942"
+      ],
+      "aerisCanonicalOutput": "ू",
+      "aerisCanonicalCodePoints": [
+        "U+0942"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 130,
+      "latinSequence": "R",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ृ",
+      "referenceCodePoints": [
+        "U+0943"
+      ],
+      "aerisCanonicalOutput": "ृ",
+      "aerisCanonicalCodePoints": [
+        "U+0943"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 131,
+      "latinSequence": "R^",
+      "context": "matra after C",
+      "category": "SANSKRIT_ONLY",
+      "sourceRuleId": "KMN_L121",
+      "referenceOutput": "ॄ",
+      "referenceCodePoints": [
+        "U+0944"
+      ],
+      "aerisCanonicalOutput": "ॄ",
+      "aerisCanonicalCodePoints": [
+        "U+0944"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 132,
+      "latinSequence": "e",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "े",
+      "referenceCodePoints": [
+        "U+0947"
+      ],
+      "aerisCanonicalOutput": "े",
+      "aerisCanonicalCodePoints": [
+        "U+0947"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 133,
+      "latinSequence": "ai",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L282",
+      "referenceOutput": "ै",
+      "referenceCodePoints": [
+        "U+0948"
+      ],
+      "aerisCanonicalOutput": "ै",
+      "aerisCanonicalCodePoints": [
+        "U+0948"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 134,
+      "latinSequence": "ei",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L287",
+      "referenceOutput": "ै",
+      "referenceCodePoints": [
+        "U+0948"
+      ],
+      "aerisCanonicalOutput": "ै",
+      "aerisCanonicalCodePoints": [
+        "U+0948"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 135,
+      "latinSequence": "o",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ो",
+      "referenceCodePoints": [
+        "U+094B"
+      ],
+      "aerisCanonicalOutput": "ो",
+      "aerisCanonicalCodePoints": [
+        "U+094B"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 136,
+      "latinSequence": "au",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L282",
+      "referenceOutput": "ौ",
+      "referenceCodePoints": [
+        "U+094C"
+      ],
+      "aerisCanonicalOutput": "ौ",
+      "aerisCanonicalCodePoints": [
+        "U+094C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 137,
+      "latinSequence": "ou",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L289",
+      "referenceOutput": "ौ",
+      "referenceCodePoints": [
+        "U+094C"
+      ],
+      "aerisCanonicalOutput": "ौ",
+      "aerisCanonicalCodePoints": [
+        "U+094C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 138,
+      "latinSequence": "E",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ॅ",
+      "referenceCodePoints": [
+        "U+0945"
+      ],
+      "aerisCanonicalOutput": "ॅ",
+      "aerisCanonicalCodePoints": [
+        "U+0945"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 139,
+      "latinSequence": "ae",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L282",
+      "referenceOutput": "ॅ",
+      "referenceCodePoints": [
+        "U+0945"
+      ],
+      "aerisCanonicalOutput": "ॅ",
+      "aerisCanonicalCodePoints": [
+        "U+0945"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 140,
+      "latinSequence": "O",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L283",
+      "referenceOutput": "ॉ",
+      "referenceCodePoints": [
+        "U+0949"
+      ],
+      "aerisCanonicalOutput": "ॉ",
+      "aerisCanonicalCodePoints": [
+        "U+0949"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 141,
+      "latinSequence": "aw",
+      "context": "matra after C",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L282",
+      "referenceOutput": "ॉ",
+      "referenceCodePoints": [
+        "U+0949"
+      ],
+      "aerisCanonicalOutput": "ॉ",
+      "aerisCanonicalCodePoints": [
+        "U+0949"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 142,
+      "latinSequence": "x",
+      "context": "dedicated conjunct virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L202",
+      "referenceOutput": "क्ष्",
+      "referenceCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "क्ष्",
+      "aerisCanonicalCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 143,
+      "latinSequence": "xa",
+      "context": "dedicated conjunct full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L202_L281",
+      "referenceOutput": "क्ष",
+      "referenceCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937"
+      ],
+      "aerisCanonicalOutput": "क्ष",
+      "aerisCanonicalCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 144,
+      "latinSequence": "kSa",
+      "context": "phonetic conjunct",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L185_L197_L281",
+      "referenceOutput": "क्ष",
+      "referenceCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937"
+      ],
+      "aerisCanonicalOutput": "क्ष",
+      "aerisCanonicalCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 145,
+      "latinSequence": "tra",
+      "context": "phonetic conjunct",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L198_L194_L281",
+      "referenceOutput": "त्र",
+      "referenceCodePoints": [
+        "U+0924",
+        "U+094D",
+        "U+0930"
+      ],
+      "aerisCanonicalOutput": "त्र",
+      "aerisCanonicalCodePoints": [
+        "U+0924",
+        "U+094D",
+        "U+0930"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 146,
+      "latinSequence": "X",
+      "context": "dedicated conjunct virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L208",
+      "referenceOutput": "ज्ञ्",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ज्ञ्",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 147,
+      "latinSequence": "Xa",
+      "context": "dedicated conjunct full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L208_L281",
+      "referenceOutput": "ज्ञ",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "aerisCanonicalOutput": "ज्ञ",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 148,
+      "latinSequence": "GY",
+      "context": "dedicated conjunct virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L257",
+      "referenceOutput": "ज्ञ्",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ज्ञ्",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 149,
+      "latinSequence": "GYa",
+      "context": "dedicated conjunct full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L257_L281",
+      "referenceOutput": "ज्ञ",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "aerisCanonicalOutput": "ज्ञ",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 150,
+      "latinSequence": "j~n",
+      "context": "phonetic conjunct virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L183_L233",
+      "referenceOutput": "ज्ञ्",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ज्ञ्",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 151,
+      "latinSequence": "j~na",
+      "context": "phonetic conjunct full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L183_L233_L281",
+      "referenceOutput": "ज्ञ",
+      "referenceCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "aerisCanonicalOutput": "ज्ञ",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 152,
+      "latinSequence": "shr",
+      "context": "phonetic conjunct virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L258",
+      "referenceOutput": "श्र्",
+      "referenceCodePoints": [
+        "U+0936",
+        "U+094D",
+        "U+0930",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "श्र्",
+      "aerisCanonicalCodePoints": [
+        "U+0936",
+        "U+094D",
+        "U+0930",
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 153,
+      "latinSequence": "shra",
+      "context": "phonetic conjunct full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L258_L281",
+      "referenceOutput": "श्र",
+      "referenceCodePoints": [
+        "U+0936",
+        "U+094D",
+        "U+0930"
+      ],
+      "aerisCanonicalOutput": "श्र",
+      "aerisCanonicalCodePoints": [
+        "U+0936",
+        "U+094D",
+        "U+0930"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 154,
+      "latinSequence": "M",
+      "context": "modifier / anusvara",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L170",
+      "referenceOutput": "ं",
+      "referenceCodePoints": [
+        "U+0902"
+      ],
+      "aerisCanonicalOutput": "ं",
+      "aerisCanonicalCodePoints": [
+        "U+0902"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 155,
+      "latinSequence": "MM",
+      "context": "modifier / chandrabindu",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L171",
+      "referenceOutput": "ँ",
+      "referenceCodePoints": [
+        "U+0901"
+      ],
+      "aerisCanonicalOutput": "ँ",
+      "aerisCanonicalCodePoints": [
+        "U+0901"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 156,
+      "latinSequence": "H",
+      "context": "modifier / visarga",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L169",
+      "referenceOutput": "ः",
+      "referenceCodePoints": [
+        "U+0903"
+      ],
+      "aerisCanonicalOutput": "ः",
+      "aerisCanonicalCodePoints": [
+        "U+0903"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 157,
+      "latinSequence": "^",
+      "context": "explicit virama / halant",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L57",
+      "referenceOutput": "्",
+      "referenceCodePoints": [
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "्",
+      "aerisCanonicalCodePoints": [
+        "U+094D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 158,
+      "latinSequence": "_",
+      "context": "zero-width non-joiner",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L55",
+      "referenceOutput": "‌",
+      "referenceCodePoints": [
+        "U+200C"
+      ],
+      "aerisCanonicalOutput": "‌",
+      "aerisCanonicalCodePoints": [
+        "U+200C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 159,
+      "latinSequence": "+",
+      "context": "zero-width joiner",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L56",
+      "referenceOutput": "‍",
+      "referenceCodePoints": [
+        "U+200D"
+      ],
+      "aerisCanonicalOutput": "‍",
+      "aerisCanonicalCodePoints": [
+        "U+200D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 160,
+      "latinSequence": "V",
+      "context": "avagraha",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L52",
+      "referenceOutput": "ऽ",
+      "referenceCodePoints": [
+        "U+093D"
+      ],
+      "aerisCanonicalOutput": "ऽ",
+      "aerisCanonicalCodePoints": [
+        "U+093D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 161,
+      "latinSequence": "#",
+      "context": "sacred symbol / OM",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L47",
+      "referenceOutput": "ॐ",
+      "referenceCodePoints": [
+        "U+0950"
+      ],
+      "aerisCanonicalOutput": "ॐ",
+      "aerisCanonicalCodePoints": [
+        "U+0950"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 162,
+      "latinSequence": "OM",
+      "context": "sacred symbol / OM",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L260",
+      "referenceOutput": "ॐ",
+      "referenceCodePoints": [
+        "U+0950"
+      ],
+      "aerisCanonicalOutput": "ॐ",
+      "aerisCanonicalCodePoints": [
+        "U+0950"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 163,
+      "latinSequence": "$",
+      "context": "currency / rupee",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L48",
+      "referenceOutput": "₹",
+      "referenceCodePoints": [
+        "U+20B9"
+      ],
+      "aerisCanonicalOutput": "₹",
+      "aerisCanonicalCodePoints": [
+        "U+20B9"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 164,
+      "latinSequence": "..",
+      "context": "sentence danda",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L79",
+      "referenceOutput": "।",
+      "referenceCodePoints": [
+        "U+0964"
+      ],
+      "aerisCanonicalOutput": "।",
+      "aerisCanonicalCodePoints": [
+        "U+0964"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 165,
+      "latinSequence": "...",
+      "context": "sentence double danda",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L80",
+      "referenceOutput": "॥",
+      "referenceCodePoints": [
+        "U+0965"
+      ],
+      "aerisCanonicalOutput": "॥",
+      "aerisCanonicalCodePoints": [
+        "U+0965"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 166,
+      "latinSequence": "....",
+      "context": "horizontal ellipsis",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L81",
+      "referenceOutput": "…",
+      "referenceCodePoints": [
+        "U+2026"
+      ],
+      "aerisCanonicalOutput": "…",
+      "aerisCanonicalCodePoints": [
+        "U+2026"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 167,
+      "latinSequence": "--",
+      "context": "en dash",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L83",
+      "referenceOutput": "–",
+      "referenceCodePoints": [
+        "U+2013"
+      ],
+      "aerisCanonicalOutput": "–",
+      "aerisCanonicalCodePoints": [
+        "U+2013"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 168,
+      "latinSequence": "---",
+      "context": "em dash",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L84",
+      "referenceOutput": "—",
+      "referenceCodePoints": [
+        "U+2014"
+      ],
+      "aerisCanonicalOutput": "—",
+      "aerisCanonicalCodePoints": [
+        "U+2014"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 169,
+      "latinSequence": ",,",
+      "context": "abbreviation sign",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L77",
+      "referenceOutput": "॰",
+      "referenceCodePoints": [
+        "U+0970"
+      ],
+      "aerisCanonicalOutput": "॰",
+      "aerisCanonicalCodePoints": [
+        "U+0970"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 170,
+      "latinSequence": ".k",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L216",
+      "referenceOutput": "क़्",
+      "referenceCodePoints": [
+        "U+0958",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "क़्",
+      "aerisCanonicalCodePoints": [
+        "U+0915",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 171,
+      "latinSequence": ".ka",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L216_L295",
+      "referenceOutput": "क़",
+      "referenceCodePoints": [
+        "U+0958"
+      ],
+      "aerisCanonicalOutput": "क़",
+      "aerisCanonicalCodePoints": [
+        "U+0915",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 172,
+      "latinSequence": ".kh",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L217",
+      "referenceOutput": "ख़्",
+      "referenceCodePoints": [
+        "U+0959",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ख़्",
+      "aerisCanonicalCodePoints": [
+        "U+0916",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 173,
+      "latinSequence": ".kha",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L217_L295",
+      "referenceOutput": "ख़",
+      "referenceCodePoints": [
+        "U+0959"
+      ],
+      "aerisCanonicalOutput": "ख़",
+      "aerisCanonicalCodePoints": [
+        "U+0916",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 174,
+      "latinSequence": ".g",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L218",
+      "referenceOutput": "ग़्",
+      "referenceCodePoints": [
+        "U+095A",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ग़्",
+      "aerisCanonicalCodePoints": [
+        "U+0917",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 175,
+      "latinSequence": ".ga",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L218_L295",
+      "referenceOutput": "ग़",
+      "referenceCodePoints": [
+        "U+095A"
+      ],
+      "aerisCanonicalOutput": "ग़",
+      "aerisCanonicalCodePoints": [
+        "U+0917",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 176,
+      "latinSequence": ".j",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L219",
+      "referenceOutput": "ज़्",
+      "referenceCodePoints": [
+        "U+095B",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ज़्",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 177,
+      "latinSequence": ".ja",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L219_L295",
+      "referenceOutput": "ज़",
+      "referenceCodePoints": [
+        "U+095B"
+      ],
+      "aerisCanonicalOutput": "ज़",
+      "aerisCanonicalCodePoints": [
+        "U+091C",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 178,
+      "latinSequence": ".jh",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L220",
+      "referenceOutput": "झ़्",
+      "referenceCodePoints": [
+        "U+091D",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "झ़्",
+      "aerisCanonicalCodePoints": [
+        "U+091D",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 179,
+      "latinSequence": ".jha",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L220_L295",
+      "referenceOutput": "झ़",
+      "referenceCodePoints": [
+        "U+091D",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "झ़",
+      "aerisCanonicalCodePoints": [
+        "U+091D",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 180,
+      "latinSequence": ".D",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L221",
+      "referenceOutput": "ड़्",
+      "referenceCodePoints": [
+        "U+095C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ड़्",
+      "aerisCanonicalCodePoints": [
+        "U+0921",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 181,
+      "latinSequence": ".Da",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L221_L295",
+      "referenceOutput": "ड़",
+      "referenceCodePoints": [
+        "U+095C"
+      ],
+      "aerisCanonicalOutput": "ड़",
+      "aerisCanonicalCodePoints": [
+        "U+0921",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 182,
+      "latinSequence": ".Dh",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L222",
+      "referenceOutput": "ढ़्",
+      "referenceCodePoints": [
+        "U+095D",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ढ़्",
+      "aerisCanonicalCodePoints": [
+        "U+0922",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 183,
+      "latinSequence": ".Dha",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L222_L295",
+      "referenceOutput": "ढ़",
+      "referenceCodePoints": [
+        "U+095D"
+      ],
+      "aerisCanonicalOutput": "ढ़",
+      "aerisCanonicalCodePoints": [
+        "U+0922",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 184,
+      "latinSequence": ".f",
+      "context": "nukta virama",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L223",
+      "referenceOutput": "फ़्",
+      "referenceCodePoints": [
+        "U+095E",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "फ़्",
+      "aerisCanonicalCodePoints": [
+        "U+092B",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 185,
+      "latinSequence": ".fa",
+      "context": "nukta full",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L223_L295",
+      "referenceOutput": "फ़",
+      "referenceCodePoints": [
+        "U+095E"
+      ],
+      "aerisCanonicalOutput": "फ़",
+      "aerisCanonicalCodePoints": [
+        "U+092B",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 186,
+      "latinSequence": ".y",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L224",
+      "referenceOutput": "य़्",
+      "referenceCodePoints": [
+        "U+095F",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "य़्",
+      "aerisCanonicalCodePoints": [
+        "U+092F",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 187,
+      "latinSequence": ".ya",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L224_L295",
+      "referenceOutput": "य़",
+      "referenceCodePoints": [
+        "U+095F"
+      ],
+      "aerisCanonicalOutput": "य़",
+      "aerisCanonicalCodePoints": [
+        "U+092F",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 188,
+      "latinSequence": ".n",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L213",
+      "referenceOutput": "ऩ्",
+      "referenceCodePoints": [
+        "U+0929",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ऩ्",
+      "aerisCanonicalCodePoints": [
+        "U+0928",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 189,
+      "latinSequence": ".na",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L213_L295",
+      "referenceOutput": "ऩ",
+      "referenceCodePoints": [
+        "U+0929"
+      ],
+      "aerisCanonicalOutput": "ऩ",
+      "aerisCanonicalCodePoints": [
+        "U+0928",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 190,
+      "latinSequence": ".r",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L214",
+      "referenceOutput": "ऱ्",
+      "referenceCodePoints": [
+        "U+0931",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ऱ्",
+      "aerisCanonicalCodePoints": [
+        "U+0930",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 191,
+      "latinSequence": ".ra",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L214_L295",
+      "referenceOutput": "ऱ",
+      "referenceCodePoints": [
+        "U+0931"
+      ],
+      "aerisCanonicalOutput": "ऱ",
+      "aerisCanonicalCodePoints": [
+        "U+0930",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 192,
+      "latinSequence": ".L",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L215",
+      "referenceOutput": "ऴ्",
+      "referenceCodePoints": [
+        "U+0934",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ऴ्",
+      "aerisCanonicalCodePoints": [
+        "U+0933",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 193,
+      "latinSequence": ".La",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L215_L295",
+      "referenceOutput": "ऴ",
+      "referenceCodePoints": [
+        "U+0934"
+      ],
+      "aerisCanonicalOutput": "ऴ",
+      "aerisCanonicalCodePoints": [
+        "U+0933",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 194,
+      "latinSequence": ".c",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L225",
+      "referenceOutput": "च़्",
+      "referenceCodePoints": [
+        "U+091A",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "च़्",
+      "aerisCanonicalCodePoints": [
+        "U+091A",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 195,
+      "latinSequence": ".ca",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L225_L295",
+      "referenceOutput": "च़",
+      "referenceCodePoints": [
+        "U+091A",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "च़",
+      "aerisCanonicalCodePoints": [
+        "U+091A",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 196,
+      "latinSequence": ".C",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229",
+      "referenceOutput": "छ़्",
+      "referenceCodePoints": [
+        "U+091B",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "छ़्",
+      "aerisCanonicalCodePoints": [
+        "U+091B",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 197,
+      "latinSequence": ".Ca",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229_L295",
+      "referenceOutput": "छ़",
+      "referenceCodePoints": [
+        "U+091B",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "छ़",
+      "aerisCanonicalCodePoints": [
+        "U+091B",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 198,
+      "latinSequence": ".T",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229",
+      "referenceOutput": "ट़्",
+      "referenceCodePoints": [
+        "U+091F",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "ट़्",
+      "aerisCanonicalCodePoints": [
+        "U+091F",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 199,
+      "latinSequence": ".Ta",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229_L295",
+      "referenceOutput": "ट़",
+      "referenceCodePoints": [
+        "U+091F",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "ट़",
+      "aerisCanonicalCodePoints": [
+        "U+091F",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 200,
+      "latinSequence": ".t",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229",
+      "referenceOutput": "त़्",
+      "referenceCodePoints": [
+        "U+0924",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "त़्",
+      "aerisCanonicalCodePoints": [
+        "U+0924",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 201,
+      "latinSequence": ".ta",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229_L295",
+      "referenceOutput": "त़",
+      "referenceCodePoints": [
+        "U+0924",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "त़",
+      "aerisCanonicalCodePoints": [
+        "U+0924",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 202,
+      "latinSequence": ".th",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L230",
+      "referenceOutput": "थ़्",
+      "referenceCodePoints": [
+        "U+0925",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "थ़्",
+      "aerisCanonicalCodePoints": [
+        "U+0925",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 203,
+      "latinSequence": ".tha",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L230_L295",
+      "referenceOutput": "थ़",
+      "referenceCodePoints": [
+        "U+0925",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "थ़",
+      "aerisCanonicalCodePoints": [
+        "U+0925",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 204,
+      "latinSequence": ".d",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229",
+      "referenceOutput": "द़्",
+      "referenceCodePoints": [
+        "U+0926",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "द़्",
+      "aerisCanonicalCodePoints": [
+        "U+0926",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 205,
+      "latinSequence": ".da",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229_L295",
+      "referenceOutput": "द़",
+      "referenceCodePoints": [
+        "U+0926",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "द़",
+      "aerisCanonicalCodePoints": [
+        "U+0926",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 206,
+      "latinSequence": ".w",
+      "context": "nukta virama",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229",
+      "referenceOutput": "व़्",
+      "referenceCodePoints": [
+        "U+0935",
+        "U+093C",
+        "U+094D"
+      ],
+      "aerisCanonicalOutput": "व़्",
+      "aerisCanonicalCodePoints": [
+        "U+0935",
+        "U+093C",
+        "U+094D"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 207,
+      "latinSequence": ".wa",
+      "context": "nukta full",
+      "category": "ADVANCED_DEVANAGARI",
+      "sourceRuleId": "KMN_L229_L295",
+      "referenceOutput": "व़",
+      "referenceCodePoints": [
+        "U+0935",
+        "U+093C"
+      ],
+      "aerisCanonicalOutput": "व़",
+      "aerisCanonicalCodePoints": [
+        "U+0935",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    },
+    {
+      "ruleIndex": 208,
+      "latinSequence": "0",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "०",
+      "referenceCodePoints": [
+        "U+0966"
+      ],
+      "aerisCanonicalOutput": "०",
+      "aerisCanonicalCodePoints": [
+        "U+0966"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 209,
+      "latinSequence": "1",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "१",
+      "referenceCodePoints": [
+        "U+0967"
+      ],
+      "aerisCanonicalOutput": "१",
+      "aerisCanonicalCodePoints": [
+        "U+0967"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 210,
+      "latinSequence": "2",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "२",
+      "referenceCodePoints": [
+        "U+0968"
+      ],
+      "aerisCanonicalOutput": "२",
+      "aerisCanonicalCodePoints": [
+        "U+0968"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 211,
+      "latinSequence": "3",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "३",
+      "referenceCodePoints": [
+        "U+0969"
+      ],
+      "aerisCanonicalOutput": "३",
+      "aerisCanonicalCodePoints": [
+        "U+0969"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 212,
+      "latinSequence": "4",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "४",
+      "referenceCodePoints": [
+        "U+096A"
+      ],
+      "aerisCanonicalOutput": "४",
+      "aerisCanonicalCodePoints": [
+        "U+096A"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 213,
+      "latinSequence": "5",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "५",
+      "referenceCodePoints": [
+        "U+096B"
+      ],
+      "aerisCanonicalOutput": "५",
+      "aerisCanonicalCodePoints": [
+        "U+096B"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 214,
+      "latinSequence": "6",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "६",
+      "referenceCodePoints": [
+        "U+096C"
+      ],
+      "aerisCanonicalOutput": "६",
+      "aerisCanonicalCodePoints": [
+        "U+096C"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 215,
+      "latinSequence": "7",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "७",
+      "referenceCodePoints": [
+        "U+096D"
+      ],
+      "aerisCanonicalOutput": "७",
+      "aerisCanonicalCodePoints": [
+        "U+096D"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 216,
+      "latinSequence": "8",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "८",
+      "referenceCodePoints": [
+        "U+096E"
+      ],
+      "aerisCanonicalOutput": "८",
+      "aerisCanonicalCodePoints": [
+        "U+096E"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 217,
+      "latinSequence": "9",
+      "context": "numeric digit",
+      "category": "HINDI_CORE",
+      "sourceRuleId": "KMN_L89",
+      "referenceOutput": "९",
+      "referenceCodePoints": [
+        "U+096F"
+      ],
+      "aerisCanonicalOutput": "९",
+      "aerisCanonicalCodePoints": [
+        "U+096F"
+      ],
+      "provenance": "REFERENCE_IMPLEMENTATION"
+    },
+    {
+      "ruleIndex": 218,
+      "latinSequence": "\b",
+      "context": "backspace undo composition",
+      "category": "AERIS_EXTENSION",
+      "sourceRuleId": "AERIS_RESOLVER_STATE_MACHINE",
+      "referenceOutput": "\b",
+      "referenceCodePoints": [
+        "U+0008"
+      ],
+      "aerisCanonicalOutput": "\b",
+      "aerisCanonicalCodePoints": [
+        "U+0008"
+      ],
+      "provenance": "AERIS_EXTENSION"
+    }
+  ]
+}

@@ -151,10 +151,18 @@ object ContinuousTelemetryManager {
     val sessionEventUpToTextNs = ConcurrentLinkedQueue<Long>()
     val sessionSoftwareUpToTextNs = ConcurrentLinkedQueue<Long>()
 
+    // F2.15R4 Authoritative Down/Up to IC and Editor Mutation Queues
+    val sessionEventDownToInputConnectionNs = ConcurrentLinkedQueue<Long>()
+    val sessionEventDownToEditorMutationNs = ConcurrentLinkedQueue<Long>()
+    val sessionEventUpToInputConnectionNs = ConcurrentLinkedQueue<Long>()
+    val sessionEventUpToEditorMutationNs = ConcurrentLinkedQueue<Long>()
+
     // F2.13 Visual / Haptic Phase Metrics
     val sessionEventToHapticRequestNs = ConcurrentLinkedQueue<Long>()
     val sessionEventToFirstRenderCallbackNs = ConcurrentLinkedQueue<Long>()
     val sessionHapticToRenderCallbackSkewNs = ConcurrentLinkedQueue<Long>()
+    val sessionContactToDrawRequestNs = ConcurrentLinkedQueue<Long>()
+    val sessionContactToCandidateMutationNs = ConcurrentLinkedQueue<Long>()
     val countHapticEarly = AtomicLong(0L)
     val countAligned = AtomicLong(0L)
     val countVisualEarly = AtomicLong(0L)
@@ -405,7 +413,9 @@ object ContinuousTelemetryManager {
         if (!isDiagnosticsEnabled()) return
         sessionTotalTapsCount.incrementAndGet()
 
-        val touchDurationNs = (event.actionUpNs - event.actionDownNs).coerceAtLeast(0L)
+        val hwDownTime = if (event.motionEventDownTimeNs > 0L) event.motionEventDownTimeNs else event.actionDownNs
+        val hwUpTime = if (event.motionEventUpTimeNs > 0L) event.motionEventUpTimeNs else event.actionUpNs
+        val touchDurationNs = (hwUpTime - hwDownTime).coerceAtLeast(0L)
         val downToHapticNs = (event.hapticRequestNs - event.actionDownNs).coerceAtLeast(0L)
         val downToTextNs = (event.inputConnectionMutationNs - event.actionDownNs).coerceAtLeast(0L)
         val upToTextNs = (event.inputConnectionMutationNs - event.actionUpNs).coerceAtLeast(0L)
@@ -475,6 +485,21 @@ object ContinuousTelemetryManager {
         recordLatency(sessionSoftwareUpToTextNs, softwareUpToTextNs.coerceAtLeast(0L))
     }
 
+    fun recordAuthoritativeMutationDelivery(
+        eventDownToIcNs: Long,
+        eventDownToMutationNs: Long,
+        eventUpToIcNs: Long,
+        eventUpToMutationNs: Long
+    ) {
+        if (!isDiagnosticsEnabled()) return
+        recordLatency(sessionEventDownToInputConnectionNs, eventDownToIcNs.coerceAtLeast(0L))
+        recordLatency(sessionEventDownToEditorMutationNs, eventDownToMutationNs.coerceAtLeast(0L))
+        recordLatency(sessionEventUpToInputConnectionNs, eventUpToIcNs.coerceAtLeast(0L))
+        recordLatency(sessionEventUpToEditorMutationNs, eventUpToMutationNs.coerceAtLeast(0L))
+        recordLatency(sessionEventDownToTextNs, eventDownToMutationNs.coerceAtLeast(0L))
+        recordLatency(sessionEventUpToTextNs, eventUpToMutationNs.coerceAtLeast(0L))
+    }
+
     fun recordFrameWait(waitNs: Long) {
         if (!isDiagnosticsEnabled()) return
         recordLatency(sessionInputFrameWaitNs, waitNs.coerceAtLeast(0L))
@@ -496,6 +521,16 @@ object ContinuousTelemetryManager {
             diffNs < -4_000_000L -> countVisualEarly.incrementAndGet()
             else -> countAligned.incrementAndGet()
         }
+    }
+
+    fun recordContactToDrawRequest(ns: Long) {
+        if (!isDiagnosticsEnabled()) return
+        recordLatency(sessionContactToDrawRequestNs, ns.coerceAtLeast(0L))
+    }
+
+    fun recordContactToCandidateMutation(ns: Long) {
+        if (!isDiagnosticsEnabled()) return
+        recordLatency(sessionContactToCandidateMutationNs, ns.coerceAtLeast(0L))
     }
 
     fun calculateStdDevMs(queue: ConcurrentLinkedQueue<Long>): Double {
@@ -690,6 +725,12 @@ object ContinuousTelemetryManager {
         sessionEventDownToTextNs.clear()
         sessionEventUpToTextNs.clear()
         sessionSoftwareUpToTextNs.clear()
+        sessionEventDownToInputConnectionNs.clear()
+        sessionEventDownToEditorMutationNs.clear()
+        sessionEventUpToInputConnectionNs.clear()
+        sessionEventUpToEditorMutationNs.clear()
+        sessionContactToDrawRequestNs.clear()
+        sessionContactToCandidateMutationNs.clear()
         primaryHitCorrect.set(0L)
         primaryNeighborWrong.set(0L)
         intendedKeyInTop2.set(0L)
@@ -831,6 +872,35 @@ object ContinuousTelemetryManager {
                 put("software_up_to_text_p50_ms", calculatePercentileMs(sessionSoftwareUpToTextNs, 0.50, isNano = true))
                 put("software_up_to_text_p95_ms", calculatePercentileMs(sessionSoftwareUpToTextNs, 0.95, isNano = true))
                 put("software_up_to_text_p99_ms", calculatePercentileMs(sessionSoftwareUpToTextNs, 0.99, isNano = true))
+
+                // F2.15R4 Authoritative Human Touch Dwell & Mutation Delivery Metrics
+                put("contact_duration_p50_ms", calculatePercentileMs(sessionTouchDurationNs, 0.50, isNano = true))
+                put("contact_duration_p90_ms", calculatePercentileMs(sessionTouchDurationNs, 0.90, isNano = true))
+                put("contact_duration_p95_ms", calculatePercentileMs(sessionTouchDurationNs, 0.95, isNano = true))
+                put("contact_to_haptic_request_p50_ms", calculatePercentileMs(sessionEventToHapticNs, 0.50, isNano = true))
+                put("contact_to_haptic_request_p95_ms", calculatePercentileMs(sessionEventToHapticNs, 0.95, isNano = true))
+                put("contact_to_haptic_request_p99_ms", calculatePercentileMs(sessionEventToHapticNs, 0.99, isNano = true))
+                put("event_down_to_inputconnection_p50_ms", calculatePercentileMs(sessionEventDownToInputConnectionNs, 0.50, isNano = true))
+                put("event_down_to_inputconnection_p95_ms", calculatePercentileMs(sessionEventDownToInputConnectionNs, 0.95, isNano = true))
+                put("event_down_to_inputconnection_p99_ms", calculatePercentileMs(sessionEventDownToInputConnectionNs, 0.99, isNano = true))
+                put("event_down_to_editor_mutation_p50_ms", calculatePercentileMs(sessionEventDownToEditorMutationNs, 0.50, isNano = true))
+                put("event_down_to_editor_mutation_p95_ms", calculatePercentileMs(sessionEventDownToEditorMutationNs, 0.95, isNano = true))
+                put("event_down_to_editor_mutation_p99_ms", calculatePercentileMs(sessionEventDownToEditorMutationNs, 0.99, isNano = true))
+                put("event_up_to_inputconnection_p50_ms", calculatePercentileMs(sessionEventUpToInputConnectionNs, 0.50, isNano = true))
+                put("event_up_to_inputconnection_p95_ms", calculatePercentileMs(sessionEventUpToInputConnectionNs, 0.95, isNano = true))
+                put("event_up_to_inputconnection_p99_ms", calculatePercentileMs(sessionEventUpToInputConnectionNs, 0.99, isNano = true))
+                put("event_up_to_editor_mutation_p50_ms", calculatePercentileMs(sessionEventUpToEditorMutationNs, 0.50, isNano = true))
+                put("event_up_to_editor_mutation_p95_ms", calculatePercentileMs(sessionEventUpToEditorMutationNs, 0.95, isNano = true))
+                put("event_up_to_editor_mutation_p99_ms", calculatePercentileMs(sessionEventUpToEditorMutationNs, 0.99, isNano = true))
+                put("contact_ack_draw_cpu_p50_ns", calculatePercentileMs(com.aeris.ime.ui.ContactVisualHotState.contactDrawCpuSamplesNs, 0.50, isNano = false))
+                put("contact_ack_draw_cpu_p95_ns", calculatePercentileMs(com.aeris.ime.ui.ContactVisualHotState.contactDrawCpuSamplesNs, 0.95, isNano = false))
+                put("contact_ack_draw_cpu_p99_ns", calculatePercentileMs(com.aeris.ime.ui.ContactVisualHotState.contactDrawCpuSamplesNs, 0.99, isNano = false))
+                put("full_surface_invalidation_count", com.aeris.ime.ui.ContactVisualHotState.fullSurfaceInvalidationCount.get())
+                put("dirty_rect_invalidation_count", com.aeris.ime.ui.ContactVisualHotState.dirtyRectInvalidationCount.get())
+                put("contact_to_draw_request_p50_ms", calculatePercentileMs(sessionContactToDrawRequestNs, 0.50, isNano = true))
+                put("contact_to_draw_request_p95_ms", calculatePercentileMs(sessionContactToDrawRequestNs, 0.95, isNano = true))
+                put("contact_to_candidate_mutation_p50_ms", calculatePercentileMs(sessionContactToCandidateMutationNs, 0.50, isNano = true))
+                put("contact_to_candidate_mutation_p95_ms", calculatePercentileMs(sessionContactToCandidateMutationNs, 0.95, isNano = true))
 
                 // F2.13 Visual / Haptic Phase Metrics
                 put("event_to_haptic_request_p50_ms", calculatePercentileMs(sessionEventToHapticRequestNs, 0.50, isNano = true))

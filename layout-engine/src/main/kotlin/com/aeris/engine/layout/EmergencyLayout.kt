@@ -9,6 +9,7 @@ import com.aeris.core.model.layout.CompiledLayout
 import com.aeris.core.model.layout.CompiledRow
 import com.aeris.core.model.layout.LayoutOptions
 import com.aeris.core.model.session.LayerType
+import com.aeris.engine.layout.presets.LayoutPresetRepository
 
 /**
  * EmergencyLayout is the compiled, zero-I/O in-memory keyboard layout singleton.
@@ -84,6 +85,13 @@ object EmergencyLayout {
         layerType: LayerType,
         options: LayoutOptions = LayoutOptions()
     ): CompiledLayout {
+        if (options.layoutMode == com.aeris.core.model.session.EditorLayoutMode.PHONE) {
+            return LayoutPresetRepository.createPhoneLayout(options, options.imeAction)
+        }
+        if (options.layoutMode == com.aeris.core.model.session.EditorLayoutMode.NUMBER) {
+            return LayoutPresetRepository.createNumberLayout(options, options.numericConfig, options.imeAction)
+        }
+
         if (options == LayoutOptions()) {
             return when (layerType) {
                 LayerType.ALPHA_LOWER -> alphaLowerLayout
@@ -293,13 +301,8 @@ object EmergencyLayout {
         val r4Keys = mutableListOf<CompiledKey>()
         var r4X = 0f
 
-        val symWidth = baseUnit * 1.00f
-        val langWidth = baseUnit * 0.82f
-        val commaWidth = baseUnit * 0.68f
-        val periodWidth = baseUnit * 0.68f
-        val enterWidth = baseUnit * 1.60f
-
-        // Resolve context-specific comma replacement (e.g. '@' for email, '/' for URI)
+        val hasEmoji = options.showEmojiKey && !options.isEmailContext && !options.isUriContext
+        val hasGlobe = options.showLanguageSwitchKey && !options.isEmailContext && !options.isUriContext
         val commaChar = when {
             options.isEmailContext -> "@"
             options.isUriContext -> "/"
@@ -307,14 +310,29 @@ object EmergencyLayout {
         }
         val showCommaSlot = options.showCommaKey || options.isEmailContext || options.isUriContext
 
+        val symWidth = when {
+            hasEmoji && hasGlobe -> baseUnit * 1.25f
+            hasEmoji || hasGlobe -> baseUnit * 1.30f
+            else -> baseUnit * 1.40f
+        }
+        val extraWidth = when {
+            hasEmoji && hasGlobe -> baseUnit * 0.85f
+            hasEmoji || hasGlobe -> baseUnit * 0.95f
+            else -> baseUnit * 1.00f
+        }
+        val langWidth = extraWidth
+        val emojiWidth = extraWidth
+        val commaWidth = extraWidth
+        val periodWidth = extraWidth
+        val enterWidth = baseUnit * 1.45f
+
         // Calculate space width by subtracting fixed widths of active keys
         var otherFixedKeysWidth = symWidth + enterWidth
-        if (options.showLanguageSwitchKey && !options.isEmailContext && !options.isUriContext) {
-            otherFixedKeysWidth += langWidth
-        }
+        if (hasGlobe) otherFixedKeysWidth += langWidth
         if (showCommaSlot) otherFixedKeysWidth += commaWidth
+        if (hasEmoji) otherFixedKeysWidth += emojiWidth
         if (options.showPeriodKey) otherFixedKeysWidth += periodWidth
-        val spaceWidth = (VIRTUAL_WIDTH - otherFixedKeysWidth).coerceAtLeast(baseUnit * 2.0f)
+        val spaceWidth = (VIRTUAL_WIDTH - otherFixedKeysWidth).coerceAtLeast(baseUnit * 3.5f)
 
         // 1. Symbol Switch
         val symSwitchRect = AerisRect(r4X, currentRowY, r4X + symWidth, VIRTUAL_HEIGHT)
@@ -333,16 +351,19 @@ object EmergencyLayout {
         r4X += symWidth
 
         // 2. Language Switch (Conditional, suppressed in Email/URI to prioritize @ and /)
-        if (options.showLanguageSwitchKey && !options.isEmailContext && !options.isUriContext) {
+        if (hasGlobe) {
             val langRect = AerisRect(r4X, currentRowY, r4X + langWidth, VIRTUAL_HEIGHT)
+            val variants = options.enabledLanguageTags.ifEmpty { listOf("en-US", "hi-IN") }
             r4Keys.add(
                 CompiledKey(
                     id = KeyId("${id}_lang_switch"),
                     type = KeyType.LANGUAGE_SWITCH,
                     primaryLabel = "🌐",
+                    secondaryLabel = options.activeLanguageTag,
                     commitText = null,
                     visualBounds = langRect,
                     touchBounds = langRect,
+                    longPressVariants = variants,
                     isModifier = true
                 )
             )
@@ -365,14 +386,39 @@ object EmergencyLayout {
             r4X += commaWidth
         }
 
-        // 4. Space (Dynamic width reflow)
+        // 4. Emoji Key (Conditional)
+        if (hasEmoji) {
+            val emojiRect = AerisRect(r4X, currentRowY, r4X + emojiWidth, VIRTUAL_HEIGHT)
+            r4Keys.add(
+                CompiledKey(
+                    id = KeyId("${id}_emoji"),
+                    type = KeyType.ACTION_EMOJI,
+                    primaryLabel = "😊",
+                    commitText = null,
+                    visualBounds = emojiRect,
+                    touchBounds = emojiRect,
+                    isModifier = true
+                )
+            )
+            r4X += emojiWidth
+        }
+
+        val resolvedSpaceLabel = when (options.activeLanguageTag) {
+            "hi-IN" -> "हिन्दी"
+            "mr-IN" -> "मराठी"
+            "gu-IN" -> "ગુજરાતી"
+            "pa-IN" -> "ਪੰਜਾਬੀ"
+            else -> "English (US)"
+        }
+
+        // 5. Space (Dynamic width reflow)
         val spaceRect = AerisRect(r4X, currentRowY, r4X + spaceWidth, VIRTUAL_HEIGHT)
         r4Keys.add(
             CompiledKey(
                 id = KeyId("${id}_space"),
                 type = KeyType.SPACE,
                 code = KeyCodes.CODE_SPACE,
-                primaryLabel = "English (US)",
+                primaryLabel = resolvedSpaceLabel,
                 commitText = " ",
                 visualBounds = spaceRect,
                 touchBounds = spaceRect
@@ -380,7 +426,7 @@ object EmergencyLayout {
         )
         r4X += spaceWidth
 
-        // 5. Period (Conditional)
+        // 6. Period (Conditional)
         if (options.showPeriodKey) {
             val periodRect = AerisRect(r4X, currentRowY, r4X + periodWidth, VIRTUAL_HEIGHT)
             r4Keys.add(
@@ -396,7 +442,7 @@ object EmergencyLayout {
             r4X += periodWidth
         }
 
-        // 6. Enter (Terminates at VIRTUAL_WIDTH)
+        // 7. Enter (Terminates at VIRTUAL_WIDTH)
         val enterRect = AerisRect(r4X, currentRowY, VIRTUAL_WIDTH, VIRTUAL_HEIGHT)
         r4Keys.add(
             CompiledKey(

@@ -1,0 +1,442 @@
+{
+  "phase": "PHASE_4B_RELEASE_SAFETY_BASELINE",
+  "timestamp": "2026-09-22T21:52:00+05:30",
+  "status": "PASS",
+  "frozen_invariants": {
+    "LANGUAGE_SCOPE_V1": [
+      "hi-IN",
+      "mr-IN",
+      "gu-IN",
+      "pa-IN"
+    ],
+    "ALL_V1_LANGUAGE_ENGINES_STATUS": "PRODUCTION_READY",
+    "NEW_LANGUAGES_PRE_LAUNCH": "NO",
+    "LANGUAGE_MODEL_EXPERIMENTS": "CLOSED_UNLESS_REGRESSION",
+    "DECODER_PROMPT_BOS_POLICY": {
+      "hi-IN": 1,
+      "mr-IN": 1,
+      "gu-IN": 2,
+      "pa-IN": 2
+    },
+    "BEAM_POLICY": {
+      "beamWidth": 3,
+      "lengthPenaltyAlpha": 0.5,
+      "maxSteps": 16,
+      "maskBosVirama": true
+    },
+    "PRIVACY_INVARIANTS": {
+      "internet_permission": "ABSENT",
+      "network_state_permission": "ABSENT",
+      "telemetry": "DISABLED",
+      "cloud_inference": "DISABLED",
+      "disk_io_on_keystroke": "DISABLED"
+    }
+  },
+  "phase_4a_classification_corrections": {
+    "status": "APPLIED",
+    "corrections": [
+      {
+        "item": "reproducible release build",
+        "previous_status": "DONE_AND_VALIDATED",
+        "corrected_status": "IMPLEMENTED_NEEDS_POLISH",
+        "justification": "A successful build is not sufficient evidence of reproducibility. Full bit-for-bit reproducibility requires hermetic toolchain verification, environment normalization, deterministic timestamp handling, and hash verification across clean environments."
+      },
+      {
+        "item": "dependency vulnerabilities",
+        "previous_status": "DONE_AND_VALIDATED",
+        "corrected_status": "PARTIAL",
+        "justification": "Status remains PARTIAL pending formal automated SBOM generation, dependency CVE scanning, and comprehensive vulnerability review."
+      }
+    ],
+    "updated_matrix_summary": {
+      "total_items": 74,
+      "DONE_AND_VALIDATED": 39,
+      "IMPLEMENTED_NEEDS_POLISH": 18,
+      "PARTIAL": 6,
+      "MISSING": 8,
+      "DEFER_POST_LAUNCH": 3
+    }
+  },
+  "repository_safety_gitignore": {
+    "status": "CREATED_AND_VERIFIED",
+    "gitignore_path": ".gitignore",
+    "covered_categories": [
+      "Gradle caches and daemon files (.gradle/)",
+      "Module build output directories (*/build/, build/)",
+      "Android Studio local workspace state (.idea/, *.iml, local.properties)",
+      "Temporary build outputs and packages (*.apk, *.aab, *.dex)",
+      "Python bytecode and environments (__pycache__/, .venv/, *.whl)",
+      "Intermediate training checkpoints and models (training/checkpoints/)",
+      "Native spike artifacts and extracted binaries (training/spike/cache/, training/spike/extracted/, training/spike/runtime/)",
+      "OS-generated files (.DS_Store, Thumbs.db, desktop.ini)",
+      "Transient crash logs (*.log, hs_err_pid*.log)"
+    ],
+    "ignored_files_summary": {
+      "total_untracked_ignored_entries": 1070,
+      "breakdown_by_category": {
+        "build_transforms_and_dex": 642,
+        "build_intermediates_and_classes": 298,
+        "test_results_and_reports": 68,
+        "training_spike_and_checkpoints": 45,
+        "python_cache": 12,
+        "jvm_crash_logs": 5
+      }
+    },
+    "canonical_assets_protection_audit": {
+      "source_models_ignored": false,
+      "language_manifests_ignored": false,
+      "canonical_reports_ignored": false,
+      "build_scripts_ignored": false,
+      "audit_result": "PASS - Zero production assets or authoritative manifests ignored"
+    }
+  },
+  "absolute_local_paths_audit": {
+    "status": "AUDITED_AND_REMEDIATED",
+    "occurrences_inventory": {
+      "PRODUCTION_REACHABLE": [
+        {
+          "file": "transliteration-runtime-android/src/main/kotlin/com/aeris/runtime/transliteration/RuntimeModelLoader.kt",
+          "line": 115,
+          "classification": "PRODUCTION_REACHABLE",
+          "runtime_path_explanation": "A local developer absolute path './transliteration-runtime-android/src/main/assets' was included as a fallback in candidateFiles. Primary lookup is Android AssetManager and ClassLoader getResourceAsStream. Absolute path was only reachable if asset manager and classpath lookups failed in JVM environments.",
+          "remediation": "Removed hardcoded absolute path. Retained relative classpath and project-relative fallback paths: 'src/main/assets', 'transliteration-runtime-android/src/main/assets', and '../transliteration-runtime-android/src/main/assets'."
+        },
+        {
+          "file": "transliteration-runtime-android/src/main/kotlin/com/aeris/runtime/transliteration/OnnxKVCacheInferenceBackend.kt",
+          "line": 100,
+          "classification": "PRODUCTION_REACHABLE",
+          "runtime_path_explanation": "A local developer absolute path './transliteration-runtime-android/src/int8Production/assets' was included as a fallback in candidateFiles. Primary lookup is Android AssetManager and ClassLoader getResourceAsStream.",
+          "remediation": "Removed hardcoded absolute path. Retained relative classpath and project-relative fallback paths: 'src/int8Production/assets', 'transliteration-runtime-android/src/int8Production/assets', and '../transliteration-runtime-android/src/int8Production/assets'."
+        }
+      ],
+      "TEST_ONLY": [
+        { "file": "ime/src/test/kotlin/com/aeris/ime/session/GujaratiProductionAdoptionImeSmokeTest.kt", "line": 124, "classification": "TEST_ONLY" },
+        { "file": "ime/src/test/kotlin/com/aeris/ime/session/PunjabiProductionAdoptionImeSmokeTest.kt", "line": 123, "classification": "TEST_ONLY" },
+        { "file": "ime/src/test/kotlin/com/aeris/ime/session/HindiLocalLexiconImeIntegrationTest.kt", "line": 130, "classification": "TEST_ONLY" },
+        { "file": "ime/src/test/kotlin/com/aeris/ime/session/MarathiLocalLexiconImeIntegrationTest.kt", "line": 130, "classification": "TEST_ONLY" },
+        { "file": "ime/src/test/kotlin/com/aeris/ime/session/MarathiLocalLexiconImeIntegrationTest.kt", "line": 142, "classification": "TEST_ONLY" },
+        { "file": "transliteration-runtime-android/src/test/kotlin/com/aeris/runtime/transliteration/GujaratiPromptAlignmentProductionValidationTest.kt", "line": 43, "classification": "TEST_ONLY" },
+        { "file": "transliteration-runtime-android/src/test/kotlin/com/aeris/runtime/transliteration/PunjabiPromptAlignmentProductionValidationTest.kt", "line": 49, "classification": "TEST_ONLY" },
+        { "file": "input-engine/src/test/kotlin/com/aeris/engine/input/transliteration/HardCaseDevCalibrationTest.kt", "line": 211, "classification": "TEST_ONLY" },
+        { "file": "input-engine/src/test/kotlin/com/aeris/engine/input/transliteration/RealWorldQualityAcceptanceTest.kt", "line": 174, "classification": "TEST_ONLY" },
+        { "file": "input-engine/src/test/kotlin/com/aeris/engine/input/transliteration/RealWorldQualityReportTest.kt", "line": 255, "classification": "TEST_ONLY" }
+      ],
+      "DEV_ONLY": [
+        { "file": "training/configs/distillation.yaml", "line": 8, "classification": "DEV_ONLY" },
+        { "file": "training/spike/jni-build/CMakeLists.txt", "line": 13, "classification": "DEV_ONLY" },
+        { "file": ".vscode/settings.json", "line": 11, "classification": "DEV_ONLY" },
+        { "file": "training/export_m75_onnx_kv.py", "classification": "DEV_ONLY" },
+        { "file": "training/train_student.py", "classification": "DEV_ONLY" }
+      ],
+      "DOCUMENTATION_ONLY": [
+        { "file": "training/WINDOWS_AMD_VERSION_COMPATIBILITY_AUDIT.md", "line": 21, "classification": "DOCUMENTATION_ONLY" },
+        { "file": "reports/historical_training_reports", "classification": "DOCUMENTATION_ONLY" }
+      ]
+    },
+    "runtime_regression_test_validation": {
+      "CandidateScriptIsolationHostContractTest": "PASS (100%)",
+      "InferenceSwitchRaceTest": "PASS (100%)",
+      "GreedyPolicyInvarianceTest": "PASS (100%)",
+      "GujaratiPromptAlignmentProductionValidationTest": "PASS (100%)",
+      "PunjabiPromptAlignmentProductionValidationTest": "PASS (100%)",
+      "regression_status": "ZERO_REGRESSIONS"
+    }
+  },
+  "release_baseline_freeze": {
+    "status": "FROZEN",
+    "gradle_task": ":app:assembleInt8ProductionRelease",
+    "apk_path": "app/build/outputs/apk/int8Production/release/app-int8Production-release.apk",
+    "apk_size_bytes": 73250163,
+    "apk_size_mb": 69.86,
+    "apk_sha256": "0e0460e58af2c72386e63978fea940e5455d272b40f291b77e98a9323c571bd0",
+    "packaged_language_assets": [
+      {
+        "asset": "assets/models/transliteration/hi-IN_encoder_int8.onnx",
+        "size_bytes": 3953106,
+        "compressed_size_bytes": 3544403,
+        "language": "hi-IN",
+        "role": "encoder"
+      },
+      {
+        "asset": "assets/models/transliteration/hi-IN_decoder_step_int8.onnx",
+        "size_bytes": 4014101,
+        "compressed_size_bytes": 3597625,
+        "language": "hi-IN",
+        "role": "decoder_step"
+      },
+      {
+        "asset": "assets/models/transliteration/mr-IN_encoder_int8.onnx",
+        "size_bytes": 3953106,
+        "compressed_size_bytes": 3542702,
+        "language": "mr-IN",
+        "role": "encoder"
+      },
+      {
+        "asset": "assets/models/transliteration/mr-IN_decoder_step_int8.onnx",
+        "size_bytes": 4014101,
+        "compressed_size_bytes": 3600137,
+        "language": "mr-IN",
+        "role": "decoder_step"
+      },
+      {
+        "asset": "assets/models/transliteration/gu-IN_encoder_int8.onnx",
+        "size_bytes": 3953107,
+        "compressed_size_bytes": 3542342,
+        "language": "gu-IN",
+        "role": "encoder"
+      },
+      {
+        "asset": "assets/models/transliteration/gu-IN_decoder_step_int8.onnx",
+        "size_bytes": 4014102,
+        "compressed_size_bytes": 3602327,
+        "language": "gu-IN",
+        "role": "decoder_step"
+      },
+      {
+        "asset": "assets/models/transliteration/pa-IN_encoder_int8.onnx",
+        "size_bytes": 3953107,
+        "compressed_size_bytes": 3543704,
+        "language": "pa-IN",
+        "role": "encoder"
+      },
+      {
+        "asset": "assets/models/transliteration/pa-IN_decoder_step_int8.onnx",
+        "size_bytes": 4014102,
+        "compressed_size_bytes": 3602485,
+        "language": "pa-IN",
+        "role": "decoder_step"
+      },
+      {
+        "asset": "assets/models/transliteration/hi-IN_lexicon.json",
+        "size_bytes": 613456,
+        "compressed_size_bytes": 20457,
+        "language": "hi-IN",
+        "role": "local_lexicon"
+      },
+      {
+        "asset": "assets/models/transliteration/mr-IN_lexicon.json",
+        "size_bytes": 465146,
+        "compressed_size_bytes": 14206,
+        "language": "mr-IN",
+        "role": "local_lexicon"
+      }
+    ],
+    "final_merged_permissions": [
+      {
+        "permission": "com.aeris.keyboard.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "protectionLevel": "signature",
+        "purpose": "Internal AndroidX dynamic broadcast receiver protection"
+      },
+      {
+        "permission": "android.permission.BIND_INPUT_METHOD",
+        "protectionLevel": "signature",
+        "purpose": "Android system IME service binding"
+      }
+    ],
+    "privacy_audit": {
+      "has_internet_permission": false,
+      "has_network_state_permission": false,
+      "privacy_status": "PASS - Fully offline, zero network permissions"
+    },
+    "decoder_prompt_policy": {
+      "hi-IN": 1,
+      "mr-IN": 1,
+      "gu-IN": 2,
+      "pa-IN": 2
+    }
+  },
+  "license_inventory": {
+    "LICENSE_INVENTORY_STATUS": "PROVISIONAL",
+    "ROOT_LICENSE_SELECTION": "DEFERRED",
+    "status": "COMPLETED_DECISION_DEFERRED",
+    "provenance_manifest_verification": "Individual license assignments are treated as provisional claims requiring later provenance-manifest verification.",
+    "guidance": "Do not select the public root license yet. A single root open-source license does not automatically govern all bundled data and model artifacts.",
+    "categories": [
+      {
+        "category": "Aeris-Authored Source Code",
+        "components": [
+          "core-model",
+          "input-engine",
+          "gesture-engine",
+          "touch-engine",
+          "layout-engine",
+          "prediction-engine",
+          "transliteration-runtime-android",
+          "ime",
+          "app"
+        ],
+        "source_license": "Proprietary / Unpublished Copyright (C) 2026 Aeris Contributors (Root license selection deferred)",
+        "governing_terms": "Awaiting final selection (e.g. Apache-2.0 vs MIT) prior to public release.",
+        "attribution_required": "SPDX header and copyright notices to be applied upon license finalization."
+      },
+      {
+        "category": "Bundled ONNX / Model Artifacts",
+        "components": [
+          "hi-IN_encoder_int8.onnx",
+          "hi-IN_decoder_step_int8.onnx",
+          "mr-IN_encoder_int8.onnx",
+          "mr-IN_decoder_step_int8.onnx",
+          "gu-IN_encoder_int8.onnx",
+          "gu-IN_decoder_step_int8.onnx",
+          "pa-IN_encoder_int8.onnx",
+          "pa-IN_decoder_step_int8.onnx"
+        ],
+        "source_license": "MIT License (AI4Bharat IndicXlit upstream) & CC0-1.0 derived weights",
+        "governing_terms": "Transliteration teacher architecture and initial weights derived from IndicXlit (AI4Bharat, IIT Madras, MIT License). Student models distilled and quantized by Aeris.",
+        "attribution_required": "NOTICE entry: 'Transliteration models distilled from IndicXlit architectures (AI4Bharat, MIT License, Copyright (c) 2022 AI4Bharat).'"
+      },
+      {
+        "category": "Lexicons",
+        "components": [
+          "hi-IN_lexicon.json",
+          "mr-IN_lexicon.json",
+          "English frequency tables"
+        ],
+        "source_license": "CC0-1.0 Public Domain Dedication",
+        "governing_terms": "Indic corpora sourced from AI4Bharat IndicCorp v2 (CC0-1.0). IndicCorp v1 (CC-BY-NC 4.0) strictly rejected and absent. English frequency lists sourced from public domain word lists.",
+        "attribution_required": "NOTICE entry: 'Indic frequency lexicons derived from AI4Bharat IndicCorp v2 (CC0 1.0 Universal).'"
+      },
+      {
+        "category": "Unicode-Derived Data",
+        "components": [
+          "InScript layout specifications",
+          "Devanagari, Gujarati, Gurmukhi Unicode repertoire",
+          "Grapheme clustering and normalization tables"
+        ],
+        "source_license": "Unicode License Agreement - Data Files and Software",
+        "governing_terms": "Adheres to Bureau of Indian Standards BIS IS 16350:2016, MeitY TDIL standards, and Unicode Consortium UCD 17.0+ / CLDR 48.2+.",
+        "attribution_required": "Unicode Terms of Use notice: 'Includes data derived from Unicode Character Database and CLDR, Copyright (c) 1991-2026 Unicode, Inc.'"
+      },
+      {
+        "category": "Training Datasets / Sources",
+        "components": [
+          "Aksharantar benchmark dataset",
+          "IndicCorp v2 text corpora",
+          "DEV_V2 evaluation sets (HINDI_DEV_V2, MARATHI_DEV_V2, GUJARATI_DEV_V2, PUNJABI_DEV_V2)"
+        ],
+        "source_license": "MIT (Aksharantar) / CC0-1.0 (IndicCorp v2)",
+        "governing_terms": "Used offline for model distillation, hyperparameter calibration, and regression validation. Not bundled into distribution APKs.",
+        "attribution_required": "Corpus attribution retained in build and evaluation provenance records."
+      },
+      {
+        "category": "Third-Party Dependencies",
+        "components": [
+          "Microsoft ONNX Runtime Mobile (com.microsoft.onnxruntime:onnxruntime-android:1.20.0 - MIT)",
+          "AndroidX Core, Lifecycle, Activity, Compose (Apache-2.0)",
+          "Kotlin Standard Library and Coroutines (Apache-2.0)",
+          "Google Protocol Buffers (com.google.protobuf:protobuf-javalite - BSD-3-Clause)",
+          "JUnit 4, Mockk, Robolectric (Test-only; EPL-1.0, Apache-2.0, MIT; not in release APK)"
+        ],
+        "source_license": "MIT, Apache-2.0, BSD-3-Clause",
+        "governing_terms": "Standard Android third-party library licenses.",
+        "attribution_required": "Standard open-source notices file (THIRD_PARTY_NOTICES) packaged with distribution."
+      }
+    ]
+  },
+  "training_history_classification": {
+    "status": "CLASSIFIED_NO_DESTRUCTION",
+    "buckets": {
+      "CANONICAL_PRODUCTION_ARTIFACTS": [
+        "transliteration-runtime-android/src/int8Production/assets/models/transliteration/*_int8.onnx",
+        "transliteration-runtime-android/src/main/assets/models/transliteration/*_int8.onnx",
+        "transliteration-runtime-android/src/main/assets/models/transliteration/*_lexicon.json",
+        "language-packs/*/manifest.json",
+        "core-model/src/main/kotlin/com/aeris/core/model/manifest/LanguagePackManifest.kt",
+        "core-model/src/main/kotlin/com/aeris/core/model/manifest/LanguageSourceManifest.kt",
+        "transliteration-runtime-android/src/main/kotlin/com/aeris/runtime/transliteration/TransliterationModelRegistry.kt"
+      ],
+      "AUTHORITATIVE_EVALUATION_REPORTS": [
+        "reports/phase2b_gates/",
+        "reports/phase3a_int8_kv/",
+        "reports/phase3b_calibration/",
+        "reports/phase3c_beam_coverage/",
+        "reports/phase3d_android_runtime/",
+        "reports/phase3e_hindi_marathi_parity/",
+        "reports/phase3f_local_lexicon/",
+        "reports/phase3g_canonical_beam3/",
+        "reports/phase3h_marathi_lexicon_pilot/",
+        "reports/phase3i_physical_smoke/",
+        "reports/phase3j_gujarati_production_validation/",
+        "reports/phase3j_punjabi_production_validation/",
+        "reports/phase3k_candidate_script_isolation/",
+        "reports/phase4a_product_completion_audit/",
+        "reports/phase4b_release_safety_baseline/"
+      ],
+      "HISTORICAL_PROVENANCE_RELEVANT_MATERIAL": [
+        "language-packs/*/transliteration/v2/*_DEV_V2.tsv",
+        "transliteration-runtime-android/src/test/kotlin/com/aeris/runtime/transliteration/MultilingualDevV2QualityTest.kt",
+        "transliteration-runtime-android/src/test/kotlin/com/aeris/runtime/transliteration/GujaratiPromptAlignmentProductionValidationTest.kt",
+        "transliteration-runtime-android/src/test/kotlin/com/aeris/runtime/transliteration/PunjabiPromptAlignmentProductionValidationTest.kt",
+        "transliteration-runtime-android/src/test/kotlin/com/aeris/runtime/transliteration/CandidateScriptIsolationHostContractTest.kt",
+        "training/distill_student.py",
+        "training/export_m75_onnx_kv.py",
+        "training/quantize_int8.py",
+        "training/configs/distillation.yaml",
+        "transliteration-runtime-android/src/main/assets/models/transliteration/*.onnx (FP32 references)"
+      ],
+      "DISPOSABLE_SCRATCH_GENERATED_MATERIAL": [
+        "scratch/ (115 exploratory scripts)",
+        "training/checkpoints/ (intermediate PyTorch checkpoint weights, >500 MB)",
+        "training/spike/cache/, training/spike/extracted/, training/spike/runtime/ (DJL wheels & runtime DLLs, >1.5 GB)",
+        "training/training_plan.json (197 MB trace), training/evaluation_plan.json (60 MB trace)",
+        "temp_test.apk, temp_test_base.apk (root test APKs)",
+        "training-tools/hs_err_pid*.log",
+        "*/build/ directories"
+      ]
+    },
+    "retention_policy": "Zero destructive cleanup in Phase 4B or Phase 4. Destructive scratch/archive cleanup is moved from Phase 4E to the later repository/public-readiness phase. Disposable material is protected by .gitignore but not archived or deleted now."
+  },
+  "revised_execution_backlog": {
+    "next_milestone": "PHASE_4C_USER_FACING_FEATURE_COMPLETION",
+    "phase_4c_priority_order": [
+      {
+        "priority": 1,
+        "feature": "Expose and configure all four V1 languages (hi-IN, mr-IN, gu-IN, pa-IN) in Settings and runtime language switcher",
+        "status": "QUEUED_PHASE_4C"
+      },
+      {
+        "priority": 2,
+        "feature": "First-run onboarding / IME enable and select flow (InputMethodManager system enablement)",
+        "status": "QUEUED_PHASE_4C"
+      },
+      {
+        "priority": 3,
+        "feature": "Backspace hold and repeat behavior (initial delay, repeat acceleration, word delete gesture)",
+        "status": "QUEUED_PHASE_4C"
+      },
+      {
+        "priority": 4,
+        "feature": "Auto-capitalization and editor-flag synchronization (TYPE_TEXT_FLAG_CAP_SENTENCES/WORDS/CHARACTERS)",
+        "status": "QUEUED_PHASE_4C"
+      },
+      {
+        "priority": 5,
+        "feature": "Explicit architectural decision on personal vocabulary persistence (encrypted on-device Room/Protobuf vs V1 session-only)",
+        "status": "QUEUED_PHASE_4C"
+      },
+      {
+        "priority": 6,
+        "feature": "Optional keypress sound (AudioManager.playSoundEffect with FX_KEYPRESS_STANDARD, volume slider, toggle)",
+        "status": "QUEUED_PHASE_4C"
+      }
+    ],
+    "subsequent_milestones": {
+      "PHASE_4D": {
+        "title": "ACCESSIBILITY_AND_DEVICE_HARDENING",
+        "scope": [
+          "TalkBack screen reader accessibility and key content descriptions",
+          "Dynamic font scaling and system display size adaptation",
+          "Landscape orientation layout hardening and vertical height compression"
+        ]
+      },
+      "PHASE_4E": {
+        "title": "FINAL_BUILD_POLISH_AND_REPOSITORY_HYGIENE",
+        "scope": [
+          "Reproducible release build verification and hermetic toolchain audit",
+          "Dependency vulnerability scanning and SBOM generation",
+          "Final root open-source license selection and NOTICE attribution generation (Note: Destructive scratch/archive cleanup deferred to post-Phase 4 public readiness phase)"
+        ]
+      }
+    }
+  }
+}

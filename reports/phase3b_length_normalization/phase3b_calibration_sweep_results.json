@@ -1,0 +1,288 @@
+{
+  "experiment_name": "PHASE_3B_CALIBRATION_ALPHA_SELECTION",
+  "dev_alpha_sweep_role": "EXPLORATORY_SENSITIVITY_ANALYSIS",
+  "languages": {
+    "gu-IN": {
+      "calibration_summaries": [
+        {
+          "cer": 0.3367279349735238,
+          "guardrail_violated": false,
+          "short_word_cer": 0.43533862433862425,
+          "top3_rate": 0.126,
+          "truncation_rate": 0.508,
+          "repeated_token_rate": 0.024,
+          "length_ratio": 0.9144838212634823,
+          "objective_score": 67.99720650264761,
+          "alpha": 0,
+          "long_word_cer": 0.19959725405313633,
+          "top1_rate": 0.082
+        },
+        {
+          "cer": 0.31731943791502665,
+          "guardrail_violated": false,
+          "short_word_cer": 0.37852380952380943,
+          "top3_rate": 0.126,
+          "truncation_rate": 0.432,
+          "repeated_token_rate": 0.022,
+          "length_ratio": 0.9530046224961479,
+          "objective_score": 69.93805620849734,
+          "alpha": 0.2,
+          "long_word_cer": 0.19182863378451612,
+          "top1_rate": 0.082
+        },
+        {
+          "cer": 0.30488834123392994,
+          "guardrail_violated": false,
+          "short_word_cer": 0.3623968253968252,
+          "top3_rate": 0.126,
+          "truncation_rate": 0.354,
+          "repeated_token_rate": 0.026,
+          "length_ratio": 0.9856189008731382,
+          "objective_score": 71.18116587660701,
+          "alpha": 0.5,
+          "long_word_cer": 0.1884159353718177,
+          "top1_rate": 0.082
+        },
+        {
+          "cer": 0.3004231897187784,
+          "guardrail_violated": false,
+          "short_word_cer": 0.3594126984126983,
+          "top3_rate": 0.126,
+          "truncation_rate": 0.292,
+          "repeated_token_rate": 0.028,
+          "length_ratio": 1.007190549563431,
+          "objective_score": 71.63768102812217,
+          "alpha": 0.8,
+          "long_word_cer": 0.18635965831554063,
+          "top1_rate": 0.084
+        },
+        {
+          "cer": 0.3084415158371046,
+          "guardrail_violated": false,
+          "short_word_cer": 0.38233333333333325,
+          "top3_rate": 0.126,
+          "truncation_rate": 0.274,
+          "repeated_token_rate": 0.028,
+          "length_ratio": 1.017205957883924,
+          "objective_score": 70.81584841628955,
+          "alpha": 1,
+          "long_word_cer": 0.19166268861857091,
+          "top1_rate": 0.08
+        }
+      ],
+      "winning_alpha": 0.8
+    },
+    "pa-IN": {
+      "calibration_summaries": [
+        {
+          "cer": 0.3501432650682659,
+          "guardrail_violated": false,
+          "short_word_cer": 0.37411111111111095,
+          "top3_rate": 0.086,
+          "truncation_rate": 0.42,
+          "repeated_token_rate": 0.006,
+          "length_ratio": 0.9234972677595629,
+          "objective_score": 66.01567349317341,
+          "alpha": 0,
+          "long_word_cer": 0.35046511821511817,
+          "top1_rate": 0.034
+        },
+        {
+          "cer": 0.33950358252858337,
+          "guardrail_violated": false,
+          "short_word_cer": 0.37411111111111095,
+          "top3_rate": 0.086,
+          "truncation_rate": 0.362,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.9469945355191257,
+          "objective_score": 67.07964174714166,
+          "alpha": 0.2,
+          "long_word_cer": 0.34260797535797527,
+          "top1_rate": 0.034
+        },
+        {
+          "cer": 0.33707616550116626,
+          "guardrail_violated": false,
+          "short_word_cer": 0.3907777777777776,
+          "top3_rate": 0.086,
+          "truncation_rate": 0.314,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.9740437158469946,
+          "objective_score": 63.98905011655004,
+          "alpha": 0.5,
+          "long_word_cer": 0.33942615717615715,
+          "top1_rate": 0.034
+        },
+        {
+          "cer": 0.3432159257409266,
+          "guardrail_violated": true,
+          "short_word_cer": 0.4167777777777776,
+          "top3_rate": 0.088,
+          "truncation_rate": 0.264,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.9980874316939891,
+          "objective_score": -941.794925907426,
+          "alpha": 0.8,
+          "long_word_cer": 0.3331441058941059,
+          "top1_rate": 0.036
+        },
+        {
+          "cer": 0.3602593600843609,
+          "guardrail_violated": true,
+          "short_word_cer": 0.5047777777777777,
+          "top3_rate": 0.084,
+          "truncation_rate": 0.24,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 1.0172131147540984,
+          "objective_score": -961.1592693417695,
+          "alpha": 1,
+          "long_word_cer": 0.32450774225774226,
+          "top1_rate": 0.032
+        }
+      ],
+      "winning_alpha": 0.2
+    },
+    "hi-IN": {
+      "calibration_summaries": [
+        {
+          "cer": 0.3499306610056615,
+          "guardrail_violated": false,
+          "short_word_cer": 0.3292539682539682,
+          "top3_rate": 0.348,
+          "truncation_rate": 0.468,
+          "repeated_token_rate": 0.002,
+          "length_ratio": 0.8269126424308193,
+          "objective_score": 69.67693389943385,
+          "alpha": 0,
+          "long_word_cer": 0.38128496503496506,
+          "top1_rate": 0.238
+        },
+        {
+          "cer": 0.30185353535353565,
+          "guardrail_violated": false,
+          "short_word_cer": 0.3102063492063492,
+          "top3_rate": 0.35,
+          "truncation_rate": 0.402,
+          "repeated_token_rate": 0.002,
+          "length_ratio": 0.9126424308193163,
+          "objective_score": 74.51464646464643,
+          "alpha": 0.2,
+          "long_word_cer": 0.21248268398268405,
+          "top1_rate": 0.24
+        },
+        {
+          "cer": 0.28046601731601756,
+          "guardrail_violated": false,
+          "short_word_cer": 0.31576190476190474,
+          "top3_rate": 0.352,
+          "truncation_rate": 0.334,
+          "repeated_token_rate": 0.004,
+          "length_ratio": 0.9593054801953337,
+          "objective_score": 76.70339826839825,
+          "alpha": 0.5,
+          "long_word_cer": 0.17003823953823954,
+          "top1_rate": 0.246
+        },
+        {
+          "cer": 0.2745553391053393,
+          "guardrail_violated": false,
+          "short_word_cer": 0.29898412698412696,
+          "top3_rate": 0.352,
+          "truncation_rate": 0.282,
+          "repeated_token_rate": 0.004,
+          "length_ratio": 0.9831795984807379,
+          "objective_score": 77.34446608946607,
+          "alpha": 0.8,
+          "long_word_cer": 0.1645836940836941,
+          "top1_rate": 0.256
+        },
+        {
+          "cer": 0.2731964646464649,
+          "guardrail_violated": false,
+          "short_word_cer": 0.29831746031746037,
+          "top3_rate": 0.354,
+          "truncation_rate": 0.262,
+          "repeated_token_rate": 0.004,
+          "length_ratio": 0.9932175800325557,
+          "objective_score": 77.50035353535353,
+          "alpha": 1,
+          "long_word_cer": 0.16494733044733045,
+          "top1_rate": 0.256
+        }
+      ],
+      "winning_alpha": 1
+    },
+    "mr-IN": {
+      "calibration_summaries": [
+        {
+          "cer": 0.3013356865356869,
+          "guardrail_violated": false,
+          "short_word_cer": 0.2807619047619047,
+          "top3_rate": 0.376,
+          "truncation_rate": 0.51,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.8489301366331529,
+          "objective_score": 74.67643134643131,
+          "alpha": 0,
+          "long_word_cer": 0.23323598623598626,
+          "top1_rate": 0.21
+        },
+        {
+          "cer": 0.29139441669441707,
+          "guardrail_violated": false,
+          "short_word_cer": 0.27631746031746024,
+          "top3_rate": 0.376,
+          "truncation_rate": 0.492,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.8646558391337974,
+          "objective_score": 75.6805583305583,
+          "alpha": 0.2,
+          "long_word_cer": 0.23323598623598626,
+          "top1_rate": 0.212
+        },
+        {
+          "cer": 0.2824950660450666,
+          "guardrail_violated": false,
+          "short_word_cer": 0.2829841269841269,
+          "top3_rate": 0.38,
+          "truncation_rate": 0.464,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.8811549368393916,
+          "objective_score": 76.18604895104889,
+          "alpha": 0.5,
+          "long_word_cer": 0.22573598623598629,
+          "top1_rate": 0.216
+        },
+        {
+          "cer": 0.27226645021645074,
+          "guardrail_violated": false,
+          "short_word_cer": 0.2909841269841269,
+          "top3_rate": 0.384,
+          "truncation_rate": 0.42,
+          "repeated_token_rate": 0.008,
+          "length_ratio": 0.9051301881928332,
+          "objective_score": 75.6489105339105,
+          "alpha": 0.8,
+          "long_word_cer": 0.22391780441780448,
+          "top1_rate": 0.216
+        },
+        {
+          "cer": 0.27114898989899033,
+          "guardrail_violated": false,
+          "short_word_cer": 0.2756507936507936,
+          "top3_rate": 0.386,
+          "truncation_rate": 0.4,
+          "repeated_token_rate": 0.01,
+          "length_ratio": 0.9200824954885279,
+          "objective_score": 77.84510101010096,
+          "alpha": 1,
+          "long_word_cer": 0.22791780441780446,
+          "top1_rate": 0.22
+        }
+      ],
+      "winning_alpha": 1
+    }
+  },
+  "authority": "KOTLIN_JVM_CANONICAL_FP32",
+  "frequency_reranking_status": "UNTESTED"
+}

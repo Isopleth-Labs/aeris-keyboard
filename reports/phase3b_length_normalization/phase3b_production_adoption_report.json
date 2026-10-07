@@ -1,0 +1,200 @@
+{
+  "audit_name": "PHASE_3B_PRODUCTION_ADOPTION_REPORT",
+  "authority": "Production Kotlin/JVM Runtime & Nothing Phone (3) A024",
+  "generated_at": "2026-09-18T15:33:00Z",
+  "provenance_and_governance": {
+    "PHASE_3B_LENGTH_NORMALIZATION_STATUS": "PASS",
+    "FROZEN_ALPHA_POLICY": 0.5,
+    "FREQUENCY_RERANKING_STATUS": "UNTESTED",
+    "CALIBRATION_SOURCE": "TRAIN_DERIVED",
+    "CALIBRATION_MODEL_EXPOSURE": "TRAINING_EXAMPLES_MAY_HAVE_BEEN_SEEN_BY_MODEL",
+    "FINAL_DEV_ROLE": "CONFIRMATORY_AFTER_PRIOR_EXPLORATORY_DEV_INSPECTION",
+    "corpus_unigram_frequency_bias_status": "UNTESTED_HYPOTHESIS"
+  },
+  "canonical_measurements": {
+    "immutable_reference_artifact": "reports/phase3b_length_normalization/phase3b_final_dev_verification.json",
+    "long_word_statuses": {
+      "LONG_WORD_STATUS_HI": "SUBSTANTIAL_IMPROVEMENT",
+      "LONG_WORD_STATUS_MR": "MODEST_IMPROVEMENT",
+      "LONG_WORD_STATUS_GU": "NEUTRAL",
+      "LONG_WORD_STATUS_PA": "SLIGHT_REGRESSION"
+    },
+    "exact_dev_cer_deltas": {
+      "hi-IN": -0.0594,
+      "mr-IN": -0.0272,
+      "gu-IN": -0.0282,
+      "pa-IN": -0.0087
+    }
+  },
+  "production_decoder_policy": {
+    "ACTIVE_TYPING": "INT8_KV_CPU_GREEDY_TOP1",
+    "ACTIVE_TYPING_LENGTH_NORMALIZATION": "NOT_APPLICABLE",
+    "DEBOUNCE_OR_WORD_BOUNDARY": "INT8_KV_CPU_BEAM3_TOP3",
+    "BEAM3_LENGTH_NORMALIZATION_ALPHA": 0.5,
+    "BEAM_WIDTH": 3,
+    "MAX_STEPS": 16,
+    "MASK_BOS_VIRAMA": true,
+    "TOKENIZER_SEMANTICS": "UNCHANGED",
+    "EOS_SEMANTICS": "UNCHANGED",
+    "DETERMINISTIC_TIE_BREAKING": "score DESC -> tokens.size DESC -> tokens CSV ASC"
+  },
+  "computational_contract": {
+    "PRODUCTION_LENGTH_NORMALIZATION_FORMULA": "CANONICAL_PHASE3B_FORMULA",
+    "NEURAL_FORWARD_PASS_COUNT_CHANGE": 0,
+    "BEAM_WIDTH_CHANGE": 0,
+    "MODEL_ASSET_CHANGE": 0,
+    "MODEL_WEIGHT_CHANGE": 0
+  },
+  "greedy_policy_invariance": {
+    "suite": "com.aeris.runtime.transliteration.GreedyPolicyInvarianceTest",
+    "total_evaluations": 48,
+    "matching_evaluations": 48,
+    "GREEDY_ALPHA0_VS_ALPHA05_TOKEN_MATCH": "100.00%",
+    "greedy_invariance_status": "PASS"
+  },
+  "fp32_to_int8_regression_gate": {
+    "suite": "com.aeris.runtime.transliteration.MultilingualDevV2QualityTest",
+    "scoring_semantics": "Historical Pair-Row Authority (Uncollapsed)",
+    "decoder_policy": "beamWidth=3, alpha=0.5, maxSteps=16",
+    "gates": {
+      "MAX_ALLOWED_TOP1_REGRESSION_PP": 1.0,
+      "MAX_ALLOWED_CER_REGRESSION": 0.01
+    },
+    "languages": {
+      "hi-IN": {
+        "evaluation_rows": 1207,
+        "FP32_ALPHA05_BEAM_TOP1": 0.2113,
+        "INT8_ALPHA05_BEAM_TOP1": 0.2187,
+        "DELTA_TOP1_PP": 0.75,
+        "FP32_ALPHA05_BEAM_TOP3": 0.3662,
+        "INT8_ALPHA05_BEAM_TOP3": 0.3637,
+        "FP32_ALPHA05_MRR_AT_3": 0.2809,
+        "INT8_ALPHA05_MRR_AT_3": 0.2842,
+        "FP32_ALPHA05_CER": 0.2512,
+        "INT8_ALPHA05_CER": 0.2488,
+        "DELTA_CER": -0.0024,
+        "FP32_INT8_EXACT_OUTPUT_AGREEMENT": 0.9097,
+        "TOP1_GATE_STATUS": "PASS",
+        "CER_GATE_STATUS": "PASS",
+        "LANGUAGE_STATUS": "PASS",
+        "TOP1_DELTA_PP": 0.75,
+        "TOP1_REGRESSION_PP": 0.0
+      },
+      "mr-IN": {
+        "evaluation_rows": 1089,
+        "FP32_ALPHA05_BEAM_TOP1": 0.1745,
+        "INT8_ALPHA05_BEAM_TOP1": 0.1781,
+        "DELTA_TOP1_PP": 0.37,
+        "FP32_ALPHA05_BEAM_TOP3": 0.3058,
+        "INT8_ALPHA05_BEAM_TOP3": 0.3067,
+        "FP32_ALPHA05_MRR_AT_3": 0.2331,
+        "INT8_ALPHA05_MRR_AT_3": 0.236,
+        "FP32_ALPHA05_CER": 0.246,
+        "INT8_ALPHA05_CER": 0.2475,
+        "DELTA_CER": 0.0016,
+        "FP32_INT8_EXACT_OUTPUT_AGREEMENT": 0.865,
+        "TOP1_GATE_STATUS": "PASS",
+        "CER_GATE_STATUS": "PASS",
+        "LANGUAGE_STATUS": "PASS",
+        "TOP1_DELTA_PP": 0.37,
+        "TOP1_REGRESSION_PP": 0.0
+      },
+      "gu-IN": {
+        "evaluation_rows": 1000,
+        "FP32_ALPHA05_BEAM_TOP1": 0.081,
+        "INT8_ALPHA05_BEAM_TOP1": 0.088,
+        "DELTA_TOP1_PP": 0.7,
+        "FP32_ALPHA05_BEAM_TOP3": 0.132,
+        "INT8_ALPHA05_BEAM_TOP3": 0.133,
+        "FP32_ALPHA05_MRR_AT_3": 0.1033,
+        "INT8_ALPHA05_MRR_AT_3": 0.1078,
+        "FP32_ALPHA05_CER": 0.2645,
+        "INT8_ALPHA05_CER": 0.2629,
+        "DELTA_CER": -0.0016,
+        "FP32_INT8_EXACT_OUTPUT_AGREEMENT": 0.861,
+        "TOP1_GATE_STATUS": "PASS",
+        "CER_GATE_STATUS": "PASS",
+        "LANGUAGE_STATUS": "PASS",
+        "TOP1_DELTA_PP": 0.7,
+        "TOP1_REGRESSION_PP": 0.0
+      },
+      "pa-IN": {
+        "evaluation_rows": 1000,
+        "FP32_ALPHA05_BEAM_TOP1": 0.035,
+        "INT8_ALPHA05_BEAM_TOP1": 0.037,
+        "DELTA_TOP1_PP": 0.2,
+        "FP32_ALPHA05_BEAM_TOP3": 0.099,
+        "INT8_ALPHA05_BEAM_TOP3": 0.103,
+        "FP32_ALPHA05_MRR_AT_3": 0.0632,
+        "INT8_ALPHA05_MRR_AT_3": 0.0677,
+        "FP32_ALPHA05_CER": 0.3157,
+        "INT8_ALPHA05_CER": 0.321,
+        "DELTA_CER": 0.0053,
+        "FP32_INT8_EXACT_OUTPUT_AGREEMENT": 0.882,
+        "TOP1_GATE_STATUS": "PASS",
+        "CER_GATE_STATUS": "PASS",
+        "LANGUAGE_STATUS": "PASS",
+        "TOP1_DELTA_PP": 0.2,
+        "TOP1_REGRESSION_PP": 0.0
+      }
+    },
+    "FP32_TO_INT8_REGRESSION_GATE_STATUS": "PASS"
+  },
+  "physical_device_confirmation": {
+    "device": "Nothing Phone (3) A024 (Qualcomm SM8735, Android 17 / API 37)",
+    "test_suite": "com.aeris.runtime.transliteration.PhysicalSemanticDiagnosticTest",
+    "CANONICAL_12_MATCH": "100.00% (12/12)",
+    "COMPREHENSIVE_GREEDY_MATCH": "97.92% (47/48)",
+    "COMPREHENSIVE_BEAM3_TOP1_MATCH": "91.67% (44/48)",
+    "COMPREHENSIVE_BEAM3_TOP3_SET_MATCH": "93.75% (45/48)",
+    "COMPREHENSIVE_BEAM3_ORDER_MATCH": "89.58% (43/48)",
+    "INT8_FULL_VS_KV_GREEDY_MATCH": "47/48",
+    "INT8_FULL_VS_KV_BEAM3_TOP1_MATCH": "44/48",
+    "INT8_FULL_VS_KV_TOP3_SET_MATCH": "45/48",
+    "INT8_FULL_VS_KV_ORDER_MATCH": "43/48",
+    "INT8_FULL_VS_KV_EXACT_TOKEN_PARITY_STATUS": "DIAGNOSTIC_DIVERGENCE_ACCEPTED",
+    "INT8_KV_IMPLEMENTATION_DEFECT_STATUS": "NOT_DETECTED",
+    "INT8_FULL_VS_KV_TOKEN_PARITY_ROLE": "DIAGNOSTIC_ONLY",
+    "unresolved_divergent_fixture_count": 5,
+    "reconciliation_artifact": "reports/phase3b_length_normalization/int8_full_vs_kv_semantic_reconciliation_report.json"
+  },
+  "production_ime_e2e": {
+    "device": "Nothing Phone (3) A024",
+    "flavor": "int8Production",
+    "test_suite": "com.aeris.app.ImeProductionE2ETest",
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "PRODUCTION_NEURAL_BACKEND": "ONNX_INT8_KV_CPU",
+    "PRODUCTION_BEAM_ALPHA": 0.5,
+    "ACTIVE_TYPING_USES_GREEDY": "PASS",
+    "WORD_BOUNDARY_USES_BEAM3_ALPHA05": "PASS",
+    "IME_PRODUCTION_E2E_STATUS": "PASS"
+  },
+  "final_verdict": {
+    "PHASE_3B_LENGTH_NORMALIZATION_STATUS": "PASS",
+    "FROZEN_ALPHA_POLICY": 0.5,
+    "PRODUCTION_BEAM_ALPHA": 0.5,
+    "PRODUCTION_BEAM_LENGTH_NORMALIZATION_STATUS": "ADOPTED",
+    "FP32_TO_INT8_REGRESSION_GATE_STATUS": "PASS",
+    "FP32_FULL_VS_KV_NUMERICAL_SEMANTICS_STATUS": "PASS",
+    "INT8_FULL_VS_KV_EXACT_TOKEN_PARITY_STATUS": "DIAGNOSTIC_DIVERGENCE_ACCEPTED",
+    "INT8_KV_IMPLEMENTATION_DEFECT_STATUS": "NOT_DETECTED",
+    "PHASE_3B_PRODUCTION_ADOPTION_STATUS": "PASS",
+    "ABSOLUTE_TRANSLITERATION_QUALITY_STATUS": "NEEDS_IMPROVEMENT",
+    "NEXT": "PHASE_3C_BEAM_COVERAGE_PROBE"
+  },
+  "production_semantic_authority": {
+    "FP32_FULL_VS_KV_NUMERICAL_SEMANTICS_STATUS": "PASS",
+    "FP32_FULL_VS_KV_MAX_ABS_LOGIT_DELTA": "0.000002_OR_LESS",
+    "PRODUCTION_NEURAL_BACKEND": "ONNX_INT8_KV_CPU",
+    "FP32_TO_PRODUCTION_INT8_REGRESSION_GATE_STATUS": "PASS",
+    "GREEDY_POLICY_INVARIANCE_STATUS": "PASS",
+    "IME_PRODUCTION_E2E_STATUS": "PASS",
+    "EDITOR_LAYOUT_INVARIANT_STATUS": "PASS",
+    "INT8_FULL_VS_KV_EXACT_IDENTITY": "NOT_GUARANTEED_UNDER_CURRENT_DYNAMIC_QUANTIZATION_TOPOLOGY",
+    "INT8_FULL_VS_KV_TOKEN_PARITY_ROLE": "DIAGNOSTIC_ONLY",
+    "INT8_FULL_VS_KV_DIVERGENCE_CLASS": "DYNAMIC_QUANTIZATION_NEAR_DECISION_BOUNDARY",
+    "INT8_KV_IMPLEMENTATION_DEFECT_STATUS": "NOT_DETECTED"
+  }
+}

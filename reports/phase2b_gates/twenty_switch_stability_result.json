@@ -1,0 +1,162 @@
+{
+  "test": "CleanOrtMemoryBenchmarkTest - 20-Switch Sequential Session Stability",
+  "device": "Nothing Phone (3) A024 (SM8735 / Android 17)",
+  "switchSequence": "hi -> mr -> gu -> pa -> hi -> ... (20 cycles)",
+  "MAX_RESIDENT_LANGUAGE_MODELS": 1,
+  "switches": [
+    {
+      "switchIndex": 1,
+      "language": "hi-IN",
+      "pssMb": 101.25,
+      "javaMb": 23.26,
+      "nativeMb": 31.99
+    },
+    {
+      "switchIndex": 2,
+      "language": "mr-IN",
+      "pssMb": 118.21,
+      "javaMb": 40.34,
+      "nativeMb": 32.03
+    },
+    {
+      "switchIndex": 3,
+      "language": "gu-IN",
+      "pssMb": 130.8,
+      "javaMb": 58.04,
+      "nativeMb": 32.07
+    },
+    {
+      "switchIndex": 4,
+      "language": "pa-IN",
+      "pssMb": 147.46,
+      "javaMb": 75.19,
+      "nativeMb": 32.09
+    },
+    {
+      "switchIndex": 5,
+      "language": "hi-IN",
+      "pssMb": 162.98,
+      "javaMb": 91.4,
+      "nativeMb": 32.12
+    },
+    {
+      "switchIndex": 6,
+      "language": "mr-IN",
+      "pssMb": 95.37,
+      "javaMb": 19.2,
+      "nativeMb": 32.11
+    },
+    {
+      "switchIndex": 7,
+      "language": "gu-IN",
+      "pssMb": 88.09,
+      "javaMb": 12.21,
+      "nativeMb": 32.14
+    },
+    {
+      "switchIndex": 8,
+      "language": "pa-IN",
+      "pssMb": 91.5,
+      "javaMb": 15.53,
+      "nativeMb": 32.16
+    },
+    {
+      "switchIndex": 9,
+      "language": "hi-IN",
+      "pssMb": 90.81,
+      "javaMb": 14.6,
+      "nativeMb": 32.2
+    },
+    {
+      "switchIndex": 10,
+      "language": "mr-IN",
+      "pssMb": 91.57,
+      "javaMb": 15.53,
+      "nativeMb": 32.22
+    },
+    {
+      "switchIndex": 11,
+      "language": "gu-IN",
+      "pssMb": 91.86,
+      "javaMb": 16.06,
+      "nativeMb": 32.24
+    },
+    {
+      "switchIndex": 12,
+      "language": "pa-IN",
+      "pssMb": 91.38,
+      "javaMb": 15.46,
+      "nativeMb": 32.26
+    },
+    {
+      "switchIndex": 13,
+      "language": "hi-IN",
+      "pssMb": 90.65,
+      "javaMb": 14.66,
+      "nativeMb": 32.28
+    },
+    {
+      "switchIndex": 14,
+      "language": "mr-IN",
+      "pssMb": 91.41,
+      "javaMb": 15.48,
+      "nativeMb": 32.3
+    },
+    {
+      "switchIndex": 15,
+      "language": "gu-IN",
+      "pssMb": 92.0,
+      "javaMb": 16.11,
+      "nativeMb": 32.32
+    },
+    {
+      "switchIndex": 16,
+      "language": "pa-IN",
+      "pssMb": 91.54,
+      "javaMb": 15.46,
+      "nativeMb": 32.34
+    },
+    {
+      "switchIndex": 17,
+      "language": "hi-IN",
+      "pssMb": 90.79,
+      "javaMb": 14.6,
+      "nativeMb": 32.36
+    },
+    {
+      "switchIndex": 18,
+      "language": "mr-IN",
+      "pssMb": 92.08,
+      "javaMb": 15.58,
+      "nativeMb": 32.42
+    },
+    {
+      "switchIndex": 19,
+      "language": "gu-IN",
+      "pssMb": 92.19,
+      "javaMb": 16.06,
+      "nativeMb": 32.44
+    },
+    {
+      "switchIndex": 20,
+      "language": "pa-IN",
+      "pssMb": 91.77,
+      "javaMb": 15.54,
+      "nativeMb": 32.46
+    }
+  ],
+  "summary": {
+    "PSS_CYCLE_1_MB": 101.25,
+    "PSS_CYCLE_5_PEAK_PRE_GC_MB": 162.98,
+    "PSS_CYCLE_6_POST_GC_MB": 95.37,
+    "PSS_CYCLE_10_MB": 91.57,
+    "PSS_CYCLE_15_MB": 92.0,
+    "PSS_CYCLE_20_MB": 91.77,
+    "PSS_GROWTH_CYCLE_10_TO_20_MB": 0.2,
+    "NATIVE_HEAP_GROWTH_1_TO_20_MB": 0.47,
+    "JAVA_HEAP_STABLE_RANGE_MB": "14.60 - 16.11 MB",
+    "MEMORY_PLATEAU_STATUS": "STABLE",
+    "SESSION_LEAK_STATUS": "ZERO_LEAK",
+    "LANGUAGE_SWITCH_MEMORY_STABILITY": "PASS"
+  }
+}

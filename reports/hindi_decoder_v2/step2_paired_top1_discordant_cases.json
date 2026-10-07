@@ -1,0 +1,756 @@
+[
+  {
+    "id": 87,
+    "raw": "shammm",
+    "expected": [
+      "शाम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "शाम",
+    "rank_a": 1,
+    "top_b": "शम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 88,
+    "raw": "shammmm",
+    "expected": [
+      "शाम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "शाम",
+    "rank_a": 1,
+    "top_b": "शम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 89,
+    "raw": "shammmmm",
+    "expected": [
+      "शाम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "शाम",
+    "rank_a": 1,
+    "top_b": "शम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 90,
+    "raw": "shammmmmm",
+    "expected": [
+      "शाम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "शाम",
+    "rank_a": 1,
+    "top_b": "शम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 253,
+    "raw": "peddd",
+    "expected": [
+      "पेड़"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पेड़",
+    "rank_a": 1,
+    "top_b": "पेड्डा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 254,
+    "raw": "pedddd",
+    "expected": [
+      "पेड़"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पेड़",
+    "rank_a": 1,
+    "top_b": "पेड्डा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 255,
+    "raw": "peddddd",
+    "expected": [
+      "पेड़"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पेड़",
+    "rank_a": 1,
+    "top_b": "पेड्डा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 256,
+    "raw": "pedddddd",
+    "expected": [
+      "पेड़"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पेड़",
+    "rank_a": 1,
+    "top_b": "पेड्डा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 257,
+    "raw": "peeed",
+    "expected": [
+      "पेड़"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पेड़",
+    "rank_a": 1,
+    "top_b": "पीडा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 258,
+    "raw": "peeeed",
+    "expected": [
+      "पेड़"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पेड़",
+    "rank_a": 1,
+    "top_b": "पीडा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 575,
+    "raw": "apneeee",
+    "expected": [
+      "अपने"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "अपने",
+    "rank_a": 1,
+    "top_b": "अप्नी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 576,
+    "raw": "apneeeee",
+    "expected": [
+      "अपने"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "अपने",
+    "rank_a": 1,
+    "top_b": "अप्नी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 577,
+    "raw": "apneeeeee",
+    "expected": [
+      "अपने"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "अपने",
+    "rank_a": 1,
+    "top_b": "अप्नी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 721,
+    "raw": "sabkuchhh",
+    "expected": [
+      "सबकुछ"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "सबकुछ",
+    "rank_a": 1,
+    "top_b": "अबकुछ",
+    "rank_b": 2,
+    "category": "ELONGATION"
+  },
+  {
+    "id": 1110,
+    "raw": "paungaaa",
+    "expected": [
+      "पाऊंगा"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "पाऊँगा",
+    "rank_a": 2,
+    "top_b": "पाऊंगा",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1111,
+    "raw": "paungaaaa",
+    "expected": [
+      "पाऊंगा"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "पाऊँगा",
+    "rank_a": 2,
+    "top_b": "पाऊंगा",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1112,
+    "raw": "paungaaaaa",
+    "expected": [
+      "पाऊंगा"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "पाऊँगा",
+    "rank_a": 2,
+    "top_b": "पाऊंगा",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1113,
+    "raw": "paungaaaaaa",
+    "expected": [
+      "पाऊंगा"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "पाऊँगा",
+    "rank_a": 2,
+    "top_b": "पाऊंगा",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1167,
+    "raw": "sakuuungi",
+    "expected": [
+      "सकूंगी"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "सकूँगी",
+    "rank_a": 2,
+    "top_b": "सकूंगी",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1168,
+    "raw": "sakuuuungi",
+    "expected": [
+      "सकूंगी"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "सकूँगी",
+    "rank_a": 2,
+    "top_b": "सकूंगी",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1199,
+    "raw": "saaaki",
+    "expected": [
+      "सकी"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "सकी",
+    "rank_a": 1,
+    "top_b": "साक़ी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1200,
+    "raw": "saaaaki",
+    "expected": [
+      "सकी"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "सकी",
+    "rank_a": 1,
+    "top_b": "साक़ी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1225,
+    "raw": "laaage",
+    "expected": [
+      "लगे"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "लगे",
+    "rank_a": 1,
+    "top_b": "लागें",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1226,
+    "raw": "laaaage",
+    "expected": [
+      "लगे"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "लगे",
+    "rank_a": 1,
+    "top_b": "लागें",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1270,
+    "raw": "hoteeeee",
+    "expected": [
+      "होते"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "होते",
+    "rank_a": 1,
+    "top_b": "होती",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1271,
+    "raw": "hoteeeeee",
+    "expected": [
+      "होते"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "होते",
+    "rank_a": 1,
+    "top_b": "होती",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1278,
+    "raw": "hoooti",
+    "expected": [
+      "होती"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "होती",
+    "rank_a": 1,
+    "top_b": "हुती",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1279,
+    "raw": "hooooti",
+    "expected": [
+      "होती"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "होती",
+    "rank_a": 1,
+    "top_b": "हुती",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1472,
+    "raw": "muskuraaaaya",
+    "expected": [
+      "मुस्कुराया"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "मुसकराया",
+    "rank_a": 2,
+    "top_b": "मुस्कुराया",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1483,
+    "raw": "muskuraaayi",
+    "expected": [
+      "मुस्कुराई"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "मुस्करायी",
+    "rank_a": 2,
+    "top_b": "मुस्कुराई",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1484,
+    "raw": "muskuraaaayi",
+    "expected": [
+      "मुस्कुराई"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "मुस्करायी",
+    "rank_a": 2,
+    "top_b": "मुस्कुराई",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1495,
+    "raw": "muskuraaaate",
+    "expected": [
+      "मुस्कुराते"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "मुस्कराते",
+    "rank_a": 2,
+    "top_b": "मुस्कुराते",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1614,
+    "raw": "rukeee",
+    "expected": [
+      "रुके"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "रुके",
+    "rank_a": 1,
+    "top_b": "रूकी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1615,
+    "raw": "rukeeee",
+    "expected": [
+      "रुके"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "रुके",
+    "rank_a": 1,
+    "top_b": "रूकी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1616,
+    "raw": "rukeeeee",
+    "expected": [
+      "रुके"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "रुके",
+    "rank_a": 1,
+    "top_b": "रूकी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1617,
+    "raw": "rukeeeeee",
+    "expected": [
+      "रुके"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "रुके",
+    "rank_a": 1,
+    "top_b": "रूकी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1638,
+    "raw": "poochaaaaa",
+    "expected": [
+      "पूछा"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पूछा",
+    "rank_a": 1,
+    "top_b": "पुछा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1639,
+    "raw": "poochaaaaaa",
+    "expected": [
+      "पूछा"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "पूछा",
+    "rank_a": 1,
+    "top_b": "पुछा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1660,
+    "raw": "batanaaaaa",
+    "expected": [
+      "बताना"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "बताना",
+    "rank_a": 1,
+    "top_b": "बटना",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1661,
+    "raw": "batanaaaaaa",
+    "expected": [
+      "बताना"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "बताना",
+    "rank_a": 1,
+    "top_b": "बटना",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1662,
+    "raw": "baaatana",
+    "expected": [
+      "बताना"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "बताना",
+    "rank_a": 1,
+    "top_b": "बाँटना",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1663,
+    "raw": "baaaatana",
+    "expected": [
+      "बताना"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "बताना",
+    "rank_a": 1,
+    "top_b": "बाँटना",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1911,
+    "raw": "baaandhana",
+    "expected": [
+      "बांधना"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "बंधना",
+    "rank_a": 2,
+    "top_b": "बांधना",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 1912,
+    "raw": "baaaandhana",
+    "expected": [
+      "बांधना"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "बंधना",
+    "rank_a": 2,
+    "top_b": "बांधना",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 2213,
+    "raw": "kinheeeeee",
+    "expected": [
+      "किन्हें"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "किन्हें",
+    "rank_a": 1,
+    "top_b": "किन्ही",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 2727,
+    "raw": "andekhaaaaaa",
+    "expected": [
+      "अनदेखा"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "अंदेखा",
+    "rank_a": 2,
+    "top_b": "अनदेखा",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 2825,
+    "raw": "bechaaain",
+    "expected": [
+      "बेचैन"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "बेचैन",
+    "rank_a": 1,
+    "top_b": "बैचाईन",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 2826,
+    "raw": "bechaaaain",
+    "expected": [
+      "बेचैन"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "बेचैन",
+    "rank_a": 1,
+    "top_b": "बैचाईन",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 3301,
+    "raw": "chaaandi",
+    "expected": [
+      "चांदी"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "चांदी",
+    "rank_a": 1,
+    "top_b": "चाँदी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 3302,
+    "raw": "chaaaandi",
+    "expected": [
+      "चांदी"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "चांदी",
+    "rank_a": 1,
+    "top_b": "चाँदी",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 3549,
+    "raw": "vidyaaaalaya",
+    "expected": [
+      "विद्यालय"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "विद्यालय",
+    "rank_a": 1,
+    "top_b": "विधालय",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 4259,
+    "raw": "aaayushmann",
+    "expected": [
+      "आयुष्मान"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "आय़ुष्मान",
+    "rank_a": 2,
+    "top_b": "आयुष्मान",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 4260,
+    "raw": "aaaayushmann",
+    "expected": [
+      "आयुष्मान"
+    ],
+    "direction": "A_WRONG_B_CORRECT",
+    "top_a": "आय़ुष्मान",
+    "rank_a": 2,
+    "top_b": "आयुष्मान",
+    "rank_b": 1,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 4347,
+    "raw": "anupammmm",
+    "expected": [
+      "अनुपम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "अनुपम",
+    "rank_a": 1,
+    "top_b": "अनुपम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 4348,
+    "raw": "anupammmmm",
+    "expected": [
+      "अनुपम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "अनुपम",
+    "rank_a": 1,
+    "top_b": "अनुपम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 4349,
+    "raw": "anupammmmmm",
+    "expected": [
+      "अनुपम"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "अनुपम",
+    "rank_a": 1,
+    "top_b": "अनुपम्मा",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 5347,
+    "raw": "aaaatmanirbharta",
+    "expected": [
+      "आत्मनिर्भरता"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "आत्मनिर्भरता",
+    "rank_a": 1,
+    "top_b": "आत्मानिर्भरता",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  },
+  {
+    "id": 5348,
+    "raw": "aaaaatmanirbharta",
+    "expected": [
+      "आत्मनिर्भरता"
+    ],
+    "direction": "A_CORRECT_B_WRONG",
+    "top_a": "आत्मनिर्भरता",
+    "rank_a": 1,
+    "top_b": "आत्मानिर्भरता",
+    "rank_b": 2,
+    "category": "NORMALIZATION_VARIANT_COMPETITION"
+  }
+]

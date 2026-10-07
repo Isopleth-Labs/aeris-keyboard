@@ -1,0 +1,109 @@
+{
+  "phase": "4C-4",
+  "name": "Auto-Capitalization & Android Editor-Flag Synchronization",
+  "status": "CLOSED",
+  "targetDevice": "Nothing Phone (3) (A024, Android 17 / API 37)",
+  "closureTokens": {
+    "EDITOR_CAP_SENTENCES_STATUS": "PASS",
+    "EDITOR_CAP_WORDS_STATUS": "PASS",
+    "EDITOR_CAP_CHARACTERS_STATUS": "PASS",
+    "MANUAL_AUTO_SHIFT_ISOLATION_STATUS": "PASS",
+    "INDIC_AUTO_CAP_ISOLATION_STATUS": "PASS",
+    "EDITOR_CAP_STATE_LEAK_STATUS": "ZERO",
+    "PHASE_4C_4_STATUS": "CLOSED",
+    "PHASE_4C_NEXT": "PERSONAL_VOCABULARY_V1_DECISION"
+  },
+  "authoritativeSource": {
+    "productionAuthority": "InputConnection.getCursorCapsMode(requestedModes)",
+    "flagMapping": {
+      "TYPE_TEXT_FLAG_CAP_CHARACTERS": "0x1000 -> TextUtils.CAP_MODE_CHARACTERS",
+      "TYPE_TEXT_FLAG_CAP_WORDS": "0x2000 -> TextUtils.CAP_MODE_WORDS",
+      "TYPE_TEXT_FLAG_CAP_SENTENCES": "0x4000 -> TextUtils.CAP_MODE_SENTENCES"
+    },
+    "deterministicFallback": "Pure sentence/word boundary evaluator when IC context is unavailable"
+  },
+  "policyResolver": {
+    "module": "core-model",
+    "class": "com.aeris.core.model.capitalization.CapitalizationPolicyResolver",
+    "manualStates": [
+      "ManualShiftState.AUTO",
+      "ManualShiftState.MANUAL_SHIFTED",
+      "ManualShiftState.FORCE_LOWERCASE",
+      "ManualShiftState.CAPS_LOCKED"
+    ],
+    "effectiveStates": [
+      "ShiftState.OFF",
+      "ShiftState.SHIFTED",
+      "ShiftState.CAPS_LOCKED",
+      "ShiftState.AUTO_CAP_CHARACTERS"
+    ]
+  },
+  "consumptionAndIsolationRules": {
+    "oneShotConsumption": "Alphabetic letter commit consumes MANUAL_SHIFTED and FORCE_LOWERCASE back to AUTO. Spaces, punctuation, symbols, backspace, selection changes, and language switches do NOT consume one-shot manual state.",
+    "indicProfileSuppression": "All Indic profiles (hi-IN, mr-IN, gu-IN, pa-IN) strictly suppress editor auto-caps. Roman transliteration buffers and native script candidates remain unmodified.",
+    "keypadAndSecuritySuppression": "Password (variation 0x80/0x90/0xe0), phone (class 0x3), and numeric (class 0x2) layouts strictly suppress auto-capitalization and preserve keypads.",
+    "editorStateLeakage": "ZERO. Transitions between CAP_CHARACTERS, password, keypad, and normal text editors cleanly re-evaluate cursor caps mode without state persistence."
+  },
+  "unitTestResults": {
+    "suites": [
+      {
+        "suite": "com.aeris.ime.capitalization.CapitalizationPolicyResolverTest",
+        "tests": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      {
+        "suite": "com.aeris.ime.session.EditorSpecificLayoutPrecedenceTest",
+        "tests": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "suite": "com.aeris.ime.session.BackspaceRepeatTest",
+        "tests": 20,
+        "passed": 20,
+        "failed": 0
+      },
+      {
+        "suite": "com.aeris.ime.session.FourLanguageCycleAndPickerTest",
+        "tests": 10,
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "suite": "com.aeris.ime.session.HindiTransliterationTypingTest",
+        "tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "suite": "com.aeris.ime.session.ItransBenchmarkTypingTest",
+        "tests": 10,
+        "passed": 10,
+        "failed": 0
+      }
+    ],
+    "total": 71,
+    "passed": 71,
+    "failed": 0
+  },
+  "physicalDeviceSmokeResults": {
+    "testSuite": "com.aeris.app.ImeProductionE2ETest",
+    "targetDevice": "Nothing Phone (3) (A024, Android 17 / API 37)",
+    "status": "PASS",
+    "totalStatesTested": 14,
+    "totalStatesPassed": 14,
+    "state14AutoCapSmoke": {
+      "name": "state14_AUTO_CAPITALIZATION_AND_EDITOR_SYNC_SMOKE",
+      "status": "PASS",
+      "verifiedScenarios": [
+        "TYPE_TEXT_FLAG_CAP_SENTENCES initial cursor uppercase and period-space boundary re-computation",
+        "TYPE_TEXT_FLAG_CAP_WORDS word start uppercase and space boundary re-computation",
+        "TYPE_TEXT_FLAG_CAP_CHARACTERS AUTO_CAP_CHARACTERS rendering and continuous uppercase typing without Caps Lock underline",
+        "CAP_CHARACTERS to normal editor transition with zero state leak",
+        "English -> Hindi -> English cycle with Indic auto-caps suppression and English cursor restoration",
+        "Password, phone, and numeric keypad strict auto-cap suppression"
+      ]
+    }
+  }
+}

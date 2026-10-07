@@ -4,6 +4,18 @@ import com.aeris.core.model.key.KeyId
 import kotlinx.serialization.Serializable
 
 @Serializable
+enum class EditorLayoutMode {
+    TEXT,
+    PASSWORD,
+    EMAIL,
+    URI,
+    PHONE,
+    NUMBER;
+
+    val isKeypad: Boolean get() = this == PHONE || this == NUMBER
+}
+
+@Serializable
 enum class InputClass {
     TEXT,
     NUMBER,
@@ -31,17 +43,37 @@ enum class ImeAction {
     SEND,
     NEXT,
     DONE,
-    PREVIOUS
+    PREVIOUS,
+    ENTER
+}
+
+@Serializable
+data class NumericConfig(
+    val isDecimal: Boolean = false,
+    val isSigned: Boolean = false,
+    val decimalSeparator: String = "."
+)
+
+@Serializable
+data class CapitalizationFlags(
+    val capCharacters: Boolean = false,
+    val capWords: Boolean = false,
+    val capSentences: Boolean = false
+) {
+    val hasAny: Boolean get() = capCharacters || capWords || capSentences
 }
 
 @Serializable
 data class EditorContext(
+    val layoutMode: EditorLayoutMode = EditorLayoutMode.TEXT,
     val inputClass: InputClass = InputClass.TEXT,
     val variation: InputVariation = InputVariation.NORMAL,
     val imeAction: ImeAction = ImeAction.NONE,
     val isSensitive: Boolean = false,
     val isMultiline: Boolean = false,
-    val packageName: String? = null
+    val numericConfig: NumericConfig = NumericConfig(),
+    val packageName: String = "",
+    val capitalizationFlags: CapitalizationFlags = CapitalizationFlags()
 )
 
 @Serializable

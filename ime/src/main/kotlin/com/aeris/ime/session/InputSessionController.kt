@@ -186,6 +186,8 @@ class InputSessionController(
     private var isSystemDark = false
     private var currentLayoutSessionId: Long = 1L
     private var hostView: View? = null
+    var onContactInvalidate: ((android.graphics.Rect?) -> Unit)? = null
+    var onFullSurfaceInvalidate: ((com.aeris.ime.ui.ContactVisualHotState.FullSurfaceInvalidationSource) -> Unit)? = null
     var manualShiftState: ManualShiftState = ManualShiftState.AUTO
         internal set
 
@@ -240,6 +242,17 @@ class InputSessionController(
         val eventUpToTextNs = (tNow - lastUpHardwareNs).coerceAtLeast(0L)
         val softwareUpToTextNs = (tNow - lastUpCallbackNs).coerceAtLeast(0L)
         ContinuousTelemetryManager.recordUpDelivery(eventUpToTextNs, softwareUpToTextNs)
+
+        val eventDownToIcNs = (tNow - lastDownHardwareNs).coerceAtLeast(0L)
+        val eventDownToMutationNs = (tNow - lastDownHardwareNs).coerceAtLeast(0L)
+        val eventUpToIcNs = eventUpToTextNs
+        val eventUpToMutationNs = eventUpToTextNs
+        ContinuousTelemetryManager.recordAuthoritativeMutationDelivery(
+            eventDownToIcNs = eventDownToIcNs,
+            eventDownToMutationNs = eventDownToMutationNs,
+            eventUpToIcNs = eventUpToIcNs,
+            eventUpToMutationNs = eventUpToMutationNs
+        )
     }
 
     private fun commitTextViaAdapter(text: String) {
@@ -1023,6 +1036,30 @@ class InputSessionController(
         track.downKey = key
         TwoThumbRolloverTracer.recordDown(pointerId, hwDown, key.id, x, y)
 
+        val config = RuntimeKeyboardConfigStore.config.value
+
+        // F2.15R4 Contact Response Pipeline (Minimal Hot Path):
+        // hitTestKey() -> pointer slot write -> local visual contact ack -> dirty-rect invalidate
+        if (com.aeris.ime.ui.ContactVisualHotState.isContactAckMode(config.coreVisualMode)) {
+            val keyIndex = currentLayout.allKeys.indexOfFirst { it.id == key.id }
+            if (keyIndex >= 0) {
+                val scaleX = width / currentLayout.bounds.width.coerceAtLeast(1f)
+                val scaleY = height / currentLayout.bounds.height.coerceAtLeast(1f)
+                val dirtyRect = com.aeris.ime.ui.ContactVisualHotState.onPointerDown(
+                    pointerId = pointerId,
+                    keyIndex = keyIndex,
+                    visualBounds = key.visualBounds,
+                    scaleX = scaleX,
+                    scaleY = scaleY
+                )
+                if (dirtyRect != null) {
+                    val tDrawReq = System.nanoTime()
+                    onContactInvalidate?.invoke(dirtyRect)
+                    ContinuousTelemetryManager.recordContactToDrawRequest((tDrawReq - hwDown).coerceAtLeast(0L))
+                }
+            }
+        }
+
         // F2.13 Rollover & Sticking Elimination:
         // Conclude any key previously held on this pointerId cleanly.
         val prevKeyOnPointer = activeKeyPointers.remove(pointerId)
@@ -1050,7 +1087,6 @@ class InputSessionController(
         hysteresisCandidateStartMs = 0L
 
         // F2.13 Haptic Timing Point & Candidate V3 Execution:
-        val config = RuntimeKeyboardConfigStore.config.value
         fun fireHaptic() {
             if (config.vibrateOnKeypress && config.hapticIntensity != com.aeris.core.model.config.HapticIntensity.OFF) {
                 val handled = AerisHaptics.performHapticV3(context, hostView, config.hapticCandidateV3, isEnabled = true)
@@ -1140,7 +1176,7 @@ class InputSessionController(
         val downCpuNs = System.nanoTime() - tDown
         ContinuousTelemetryManager.recordDownHandlerCpu(downCpuNs)
 
-        // Asynchronous non-blocking telemetry hit reporting offloaded to Default dispatcher
+        // Asynchronous non-blocking telemetry and provisional TouchEvidence dispatch offloaded to Default dispatcher
         coroutineScope.launch(Dispatchers.Default) {
             val hitResult = touchTargetEngine.hitTest(x, y, width, height, currentLayout)
             if (hitResult != null) {
@@ -1151,6 +1187,32 @@ class InputSessionController(
                     downToHapticNs = (hapticRequestNs - tDown).coerceAtLeast(0L),
                     context = context
                 )
+            }
+
+            // Provisional DOWN-stage TouchEvidence (keyId, pointerId, x/y, Top-K spatial, timestamp)
+            val provisionalEvidence = touchLikelihoodProvider.computeTouchEvidence(
+                physicalX = x,
+                physicalY = y,
+                surfaceWidth = width,
+                surfaceHeight = height,
+                layout = currentLayout,
+                primaryKeyOverride = key,
+                touchMajorPx = touchMajorPx,
+                touchMinorPx = touchMinorPx,
+                orientationRad = orientationRad,
+                velocityX = velocityX,
+                velocityY = velocityY
+            )?.copy(
+                keyId = key.id,
+                pointerId = pointerId,
+                x = x,
+                y = y,
+                timestampNs = hwDown
+            )
+            if (provisionalEvidence != null) {
+                predictionCoordinator.onProvisionalTouchEvidence(provisionalEvidence)
+                val tMut = System.nanoTime()
+                ContinuousTelemetryManager.recordContactToCandidateMutation((tMut - hwDown).coerceAtLeast(0L))
             }
         }
     }
@@ -1316,6 +1378,9 @@ class InputSessionController(
 
     fun onTimeTick(currentTimeMs: Long, pointerId: Int = 0) {
         val action = gestureEngine.onTimeTick(currentTimeMs, currentLayoutSessionId, pointerId)
+        if (action != null) {
+            predictionCoordinator.retractProvisionalEvidence(pointerId)
+        }
         handleGestureAction(action)
     }
 
@@ -1353,14 +1418,23 @@ class InputSessionController(
         val yDp = y / density
         val now = System.currentTimeMillis()
 
+        // F2.15R4 Contact Visual Hot-State: Slot clear (< 1 microsecond primitive write)
+        val config = RuntimeKeyboardConfigStore.config.value
+        val isContactAck = com.aeris.ime.ui.ContactVisualHotState.isContactAckMode(config.coreVisualMode)
+        val dirtyRect = if (isContactAck) com.aeris.ime.ui.ContactVisualHotState.onPointerUp(pointerId) else null
+
         val pointerKey = activeKeyPointers.remove(pointerId) ?: track.downKey ?: activePressedKey
         if (activeKeyPointers.isEmpty()) {
             activePressedKey = null
-            _renderState.update { it.copy(pressedKeyId = null, activeTouchX = 0f, activeTouchY = 0f) }
+            if (_renderState.value.pressedKeyId != null || _renderState.value.activeTouchX != 0f || _renderState.value.activeTouchY != 0f) {
+                _renderState.update { it.copy(pressedKeyId = null, activeTouchX = 0f, activeTouchY = 0f) }
+            }
         } else {
             val remainingKey = activeKeyPointers.values.lastOrNull()
             activePressedKey = remainingKey
-            _renderState.update { it.copy(pressedKeyId = remainingKey?.id) }
+            if (config.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                _renderState.update { it.copy(pressedKeyId = remainingKey?.id) }
+            }
         }
         val tVisualClear = System.nanoTime()
         pressedStateClearNs = tVisualClear
@@ -1432,7 +1506,6 @@ class InputSessionController(
             return
         }
 
-        val config = RuntimeKeyboardConfigStore.config.value
         val trackActiveKey = if (track.isActive) track.hysteresisActiveKey else hysteresisActiveKey
         val effectiveAction = if (action is GestureAction.TapKey && config.boundedHysteresisEnabled && trackActiveKey != null && trackActiveKey.id != action.keyId) {
             // Apply bounded hysteresis retargeted key
@@ -1445,6 +1518,10 @@ class InputSessionController(
         handleKeyActionNs = tHandleAction
 
         handleGestureAction(effectiveAction, backspaceRepeated = repeated, backspaceTransferredToSwipe = transferredToSwipe)
+        predictionCoordinator.retractProvisionalEvidence(pointerId)
+        if (dirtyRect != null) {
+            onContactInvalidate?.invoke(dirtyRect)
+        }
 
         val committedKid = when (effectiveAction) {
             is GestureAction.TapKey -> effectiveAction.keyId
@@ -1505,6 +1582,23 @@ class InputSessionController(
     }
 
     fun onTouchCancel(pointerId: Int = -1) {
+        val config = RuntimeKeyboardConfigStore.config.value
+        if (com.aeris.ime.ui.ContactVisualHotState.isContactAckMode(config.coreVisualMode)) {
+            if (pointerId >= 0) {
+                val dirtyRect = com.aeris.ime.ui.ContactVisualHotState.onPointerUp(pointerId)
+                if (dirtyRect != null) {
+                    onContactInvalidate?.invoke(dirtyRect)
+                }
+            } else {
+                com.aeris.ime.ui.ContactVisualHotState.reset()
+                onFullSurfaceInvalidate?.invoke(com.aeris.ime.ui.ContactVisualHotState.FullSurfaceInvalidationSource.GESTURE_CANCEL_GLOBAL)
+            }
+        }
+        if (pointerId >= 0) {
+            predictionCoordinator.retractProvisionalEvidence(pointerId)
+        } else {
+            predictionCoordinator.reset()
+        }
         if (pointerId >= 0) {
             TwoThumbRolloverTracer.recordCancel(pointerId, System.nanoTime())
             val track = getPointerTrack(pointerId)
@@ -1595,6 +1689,7 @@ class InputSessionController(
                 }
             }
             is GestureAction.StartCursorGlide -> {
+                for (p in 0 until 10) predictionCoordinator.retractProvisionalEvidence(p)
                 AerisHaptics.performHaptic(hostView, HapticFeedbackType.CURSOR_TICK, config.hapticIntensity, config.vibrateOnKeypress)
                 _renderState.update { it.copy(activeGestureVisualState = GestureVisualState.CursorGlide(0f)) }
             }
@@ -1613,6 +1708,7 @@ class InputSessionController(
                 _renderState.update { it.copy(activeGestureVisualState = GestureVisualState.Idle) }
             }
             is GestureAction.StartDeleteSwipe -> {
+                for (p in 0 until 10) predictionCoordinator.retractProvisionalEvidence(p)
                 cancelBackspaceRepeat(clearHoldState = false)
                 hasTransferredToSwipeDelete = true
                 AerisHaptics.performHaptic(hostView, HapticFeedbackType.CURSOR_TICK, config.hapticIntensity, config.vibrateOnKeypress)
@@ -2078,8 +2174,9 @@ class InputSessionController(
                         }
                         if (action.charsToDeleteBeforeCursor > 0) {
                             inputConnectionAdapter.replaceTextBeforeCursor(action.charsToDeleteBeforeCursor, action.textToCommit)
+                            recordTextMutationComplete()
                         } else {
-                            inputConnectionAdapter.commitText(action.textToCommit)
+                            commitTextViaAdapter(action.textToCommit)
                         }
                         if (action.textToCommit.isNotEmpty()) {
                             val req = compositionSession.onCharacterTyped(action.textToCommit, latestTouchObservation)
@@ -2107,8 +2204,9 @@ class InputSessionController(
                         }
                         if (action.charsToDeleteBeforeCursor > 0) {
                             inputConnectionAdapter.replaceTextBeforeCursor(action.charsToDeleteBeforeCursor, action.textToCommit)
+                            recordTextMutationComplete()
                         } else {
-                            inputConnectionAdapter.commitText(action.textToCommit)
+                            commitTextViaAdapter(action.textToCommit)
                         }
                         if (action.textToCommit.isNotEmpty()) {
                             val req = compositionSession.onCharacterTyped(action.textToCommit, latestTouchObservation)
@@ -2130,7 +2228,7 @@ class InputSessionController(
                 // 1. Auto-switch after apostrophe (e.g. typing "'" in symbol mode returns to letters)
                 if (text == "'" && _renderState.value.layerType.isSymbols && config.autoSwitchAfterApostrophes) {
                     if (expectedCursorPosition >= 0) expectedCursorPosition += text.length
-                    inputConnectionAdapter.commitText(text)
+                    commitTextViaAdapter(text)
                     val req = compositionSession.onCharacterTyped(text, latestTouchObservation)
                     predictionCoordinator.submitRequest(req)
                     setLayer(LayerType.ALPHA_LOWER)
@@ -2162,8 +2260,9 @@ class InputSessionController(
 
                     if (plan.charsToDeleteBeforeCursor > 0) {
                         inputConnectionAdapter.replaceTextBeforeCursor(plan.charsToDeleteBeforeCursor, plan.textToCommit)
+                        recordTextMutationComplete()
                     } else {
-                        inputConnectionAdapter.commitText(plan.textToCommit)
+                        commitTextViaAdapter(plan.textToCommit)
                     }
                     predictionCoordinator.submitRequest(plan.postRequest)
 
@@ -2493,9 +2592,11 @@ class InputSessionController(
             ShiftState.AUTO_CAP_CHARACTERS -> ManualShiftState.AUTO
         }
         applyShiftState(newState)
+        onFullSurfaceInvalidate?.invoke(com.aeris.ime.ui.ContactVisualHotState.FullSurfaceInvalidationSource.SHIFT_STATE_TRANSITION)
     }
 
     private fun setLayer(newLayer: LayerType) {
+        onFullSurfaceInvalidate?.invoke(com.aeris.ime.ui.ContactVisualHotState.FullSurfaceInvalidationSource.LAYOUT_SWITCH)
         val shift = if (newLayer.isSymbols) {
             ShiftState.OFF
         } else {

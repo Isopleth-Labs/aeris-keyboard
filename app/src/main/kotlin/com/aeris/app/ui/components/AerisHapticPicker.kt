@@ -55,11 +55,12 @@ fun AerisHapticPicker(
 
         Spacer(modifier = Modifier.height(10.dp))
 
+        val displayedIntensities = listOf(HapticIntensity.OFF, HapticIntensity.LIGHT, HapticIntensity.MEDIUM)
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            HapticIntensity.values().forEach { intensity ->
+            displayedIntensities.forEach { intensity ->
                 val isSelected = intensity == selectedIntensity
                 val chipShape = RoundedCornerShape(8.dp)
                 val outlineColor = when {

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "languageTag": "hi",
+  "languageName": "Hindi (हिन्दी)",
+  "datasetIdentifier": "aksharantar-hindi-train-v1",
+  "sourceArchive": "hin.zip",
+  "sourceArchiveSha256": "208c2d1b128234e6dc777b750779b4f5e6214ab43244039349b530bf9868bdaf",
+  "trainingSourceFile": "hin_train.json",
+  "trainingSourceSha256": "888a7b5c8a9f7815d227c0ccf9eb52e45b892298f1b7f1fc81f9d654467561d6",
+  "normalizedStreamSha256": "929dacedeb5c28eb7f6f4eba36c4f2b18eef49701d8729e753cca3c71a2ad337",
+  "normalizationVersion": "aeris-indic-norm-v1",
+  "totalPairCount": 1299155,
+  "distinctPairCount": 1299144,
+  "uniqueRomanCount": 1064180,
+  "uniqueNativeCount": 1153742,
+  "duplicatePairCount": 11,
+  "licenseTiers": {
+    "upstreamDatasetLicense": "CC BY-SA 4.0 (Google Dakshina upstream); CC0-1.0 (IndicCorp, Samanantar, Existing, Wikidata); CC-BY-4.0 (AK-Freq)",
+    "aksharantarPackagingLicense": "CC-BY-4.0 (AI4Bharat / Madhani et al., 2022)",
+    "modelCodeLicense": "MIT",
+    "modelArtifactLicense": "Apache-2.0 / Aeris Keyboard Engine"
+  },
+  "licensingModel": {
+    "complianceStatus": "PASS_WITH_LICENSE_QUALIFICATION",
+    "notes": "Upstream Dakshina declares CC BY-SA 4.0 while Aksharantar packaging cites CC-BY-4.0. To ensure complete commercial-training safety, Dakshina is marked LICENSE_REVIEW_REQUIRED and excluded from default production training.",
+    "sources": [
+      {
+        "sourceId": "IndicCorp",
+        "pairCount": 956190,
+        "percentage": 73.60,
+        "spdxLicense": "CC0-1.0",
+        "provenanceType": "MINED_MONOLINGUAL_CORPUS",
+        "attributionRequired": false,
+        "authority": "AI4Bharat / IIT Madras",
+        "commercialStatus": "CLEARED_COMMERCIAL"
+      },
+      {
+        "sourceId": "Samanantar",
+        "pairCount": 152778,
+        "percentage": 11.76,
+        "spdxLicense": "CC0-1.0",
+        "provenanceType": "MINED_PARALLEL_CORPUS",
+        "attributionRequired": false,
+        "authority": "AI4Bharat",
+        "commercialStatus": "CLEARED_COMMERCIAL"
+      },
+      {
+        "sourceId": "Existing",
+        "pairCount": 131773,
+        "percentage": 10.14,
+        "spdxLicense": "CC0-1.0",
+        "provenanceType": "OPEN_RESEARCH_DATASETS",
+        "attributionRequired": false,
+        "authority": "IIT-B / Xlit-Crowd open repositories",
+        "commercialStatus": "CLEARED_COMMERCIAL"
+      },
+      {
+        "sourceId": "Dakshina",
+        "pairCount": 24727,
+        "percentage": 1.90,
+        "spdxLicense": "CC BY-SA 4.0 (Upstream) / CC-BY-4.0 (Packaged)",
+        "provenanceType": "MANUALLY_VERIFIED_GOLD",
+        "attributionRequired": true,
+        "attributionText": "Google LLC (Dakshina Dataset, Roark et al., 2020)",
+        "authority": "Google Research",
+        "commercialStatus": "LICENSE_REVIEW_REQUIRED",
+        "quarantineAction": "EXCLUDED_FROM_PRODUCTION_TRAINING_PENDING_REVIEW"
+      },
+      {
+        "sourceId": "Wikidata",
+        "pairCount": 24528,
+        "percentage": 1.89,
+        "spdxLicense": "CC0-1.0",
+        "provenanceType": "STRUCTURED_KNOWLEDGE_BASE",
+        "attributionRequired": false,
+        "authority": "Wikimedia Foundation",
+        "commercialStatus": "CLEARED_COMMERCIAL"
+      },
+      {
+        "sourceId": "AK-Freq",
+        "pairCount": 9159,
+        "percentage": 0.70,
+        "spdxLicense": "CC-BY-4.0",
+        "provenanceType": "CURATED_FREQUENCY_LIST",
+        "attributionRequired": true,
+        "attributionText": "AI4Bharat (Aksharantar Dataset, Madhani et al., 2022)",
+        "authority": "AI4Bharat",
+        "commercialStatus": "CLEARED_COMMERCIAL_WITH_ATTRIBUTION"
+      }
+    ],
+    "trainingConfigurations": {
+      "DEFAULT_CLEAN_EXCLUDING_DAKSHINA": {
+        "description": "Production training pool strictly excluding Dakshina (CC BY-SA 4.0) and all frozen evaluation leakage",
+        "totalPairCount": 1274263,
+        "dakshinaExcludedCount": 24588,
+        "leakagePurgedCount": 165,
+        "complianceStatus": "100%_COMMERCIALLY_CLEARED_ZERO_LEAKAGE",
+        "includedSources": ["IndicCorp", "Samanantar", "Existing", "Wikidata", "AK-Freq"]
+      },
+      "RESEARCH_EXPERIMENTAL_INCLUDING_DAKSHINA": {
+        "description": "Academic research baseline including Dakshina for zero-shot comparison against published benchmarks",
+        "totalPairCount": 1298851,
+        "dakshinaStatus": "LICENSE_REVIEW_REQUIRED",
+        "complianceStatus": "RESEARCH_ONLY"
+      }
+    },
+    "licenseTotals": {
+      "CC0-1.0": 1265269,
+      "CC-BY-4.0": 9159,
+      "LICENSE_REVIEW_REQUIRED_DAKSHINA": 24727,
+      "unverifiedOrNonCompliant": 0
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "n_total": 1085,
+  "isolated": {
+    "condition": "ISOLATED",
+    "n": 1085,
+    "duration_s": 0.0608830451965332,
+    "unknown_name_candidate_trigger_rate_pct": 93.27188940092167,
+    "unknown_name_candidate_trigger_count": 1012,
+    "false_name_top1_rate_pct": 86.63594470046083,
+    "false_name_top1_count": 940,
+    "false_name_top3_rate_pct": 93.27188940092167,
+    "false_name_top3_count": 1012,
+    "raw_latin_top3_visibility_rate_pct": 100.0,
+    "raw_latin_top3_visibility_count": 1085,
+    "space_autocommit_false_name_rate_pct": 86.63594470046083,
+    "space_autocommit_false_name_count": 940,
+    "per_category": {
+      "ORDINARY_ENGLISH_NOUNS": {
+        "n": 122,
+        "triggered": 122,
+        "false_top1": 111,
+        "false_top3": 122,
+        "latin_top3": 122,
+        "space_false": 111
+      },
+      "ORDINARY_ENGLISH_VERBS": {
+        "n": 99,
+        "triggered": 99,
+        "false_top1": 84,
+        "false_top3": 99,
+        "latin_top3": 99,
+        "space_false": 84
+      },
+      "ORDINARY_ENGLISH_ADJECTIVES": {
+        "n": 80,
+        "triggered": 80,
+        "false_top1": 65,
+        "false_top3": 80,
+        "latin_top3": 80,
+        "space_false": 65
+      },
+      "TECHNICAL_TERMS": {
+        "n": 117,
+        "triggered": 117,
+        "false_top1": 113,
+        "false_top3": 117,
+        "latin_top3": 117,
+        "space_false": 113
+      },
+      "BRANDS_AND_PRODUCTS": {
+        "n": 101,
+        "triggered": 101,
+        "false_top1": 95,
+        "false_top3": 101,
+        "latin_top3": 101,
+        "space_false": 95
+      },
+      "ACRONYMS": {
+        "n": 90,
+        "triggered": 87,
+        "false_top1": 87,
+        "false_top3": 87,
+        "latin_top3": 90,
+        "space_false": 87
+      },
+      "SOCIAL_AND_GAMING_WORDS": {
+        "n": 88,
+        "triggered": 88,
+        "false_top1": 87,
+        "false_top3": 88,
+        "latin_top3": 88,
+        "space_false": 87
+      },
+      "ROMAN_HINDI_NON_NAMES": {
+        "n": 108,
+        "triggered": 108,
+        "false_top1": 107,
+        "false_top3": 108,
+        "latin_top3": 108,
+        "space_false": 107
+      },
+      "SHORT_AMBIGUOUS_TOKENS": {
+        "n": 70,
+        "triggered": 70,
+        "false_top1": 62,
+        "false_top3": 70,
+        "latin_top3": 70,
+        "space_false": 62
+      },
+      "USERNAMES": {
+        "n": 70,
+        "triggered": 0,
+        "false_top1": 0,
+        "false_top3": 0,
+        "latin_top3": 70,
+        "space_false": 0
+      },
+      "EMAIL_FRAGMENTS": {
+        "n": 70,
+        "triggered": 70,
+        "false_top1": 63,
+        "false_top3": 70,
+        "latin_top3": 70,
+        "space_false": 63
+      },
+      "ORGANIZATION_NON_NAMES": {
+        "n": 70,
+        "triggered": 70,
+        "false_top1": 66,
+        "false_top3": 70,
+        "latin_top3": 70,
+        "space_false": 66
+      }
+    }
+  },
+  "causal_left_context": {
+    "condition": "CAUSAL_LEFT_CONTEXT",
+    "n": 1085,
+    "duration_s": 0.06255960464477539,
+    "unknown_name_candidate_trigger_rate_pct": 93.27188940092167,
+    "unknown_name_candidate_trigger_count": 1012,
+    "false_name_top1_rate_pct": 84.97695852534562,
+    "false_name_top1_count": 922,
+    "false_name_top3_rate_pct": 93.27188940092167,
+    "false_name_top3_count": 1012,
+    "raw_latin_top3_visibility_rate_pct": 100.0,
+    "raw_latin_top3_visibility_count": 1085,
+    "space_autocommit_false_name_rate_pct": 84.97695852534562,
+    "space_autocommit_false_name_count": 922,
+    "per_category": {
+      "ORDINARY_ENGLISH_NOUNS": {
+        "n": 122,
+        "triggered": 122,
+        "false_top1": 111,
+        "false_top3": 122,
+        "latin_top3": 122,
+        "space_false": 111
+      },
+      "ORDINARY_ENGLISH_VERBS": {
+        "n": 99,
+        "triggered": 99,
+        "false_top1": 84,
+        "false_top3": 99,
+        "latin_top3": 99,
+        "space_false": 84
+      },
+      "ORDINARY_ENGLISH_ADJECTIVES": {
+        "n": 80,
+        "triggered": 80,
+        "false_top1": 64,
+        "false_top3": 80,
+        "latin_top3": 80,
+        "space_false": 64
+      },
+      "TECHNICAL_TERMS": {
+        "n": 117,
+        "triggered": 117,
+        "false_top1": 113,
+        "false_top3": 117,
+        "latin_top3": 117,
+        "space_false": 113
+      },
+      "BRANDS_AND_PRODUCTS": {
+        "n": 101,
+        "triggered": 101,
+        "false_top1": 95,
+        "false_top3": 101,
+        "latin_top3": 101,
+        "space_false": 95
+      },
+      "ACRONYMS": {
+        "n": 90,
+        "triggered": 87,
+        "false_top1": 86,
+        "false_top3": 87,
+        "latin_top3": 90,
+        "space_false": 86
+      },
+      "SOCIAL_AND_GAMING_WORDS": {
+        "n": 88,
+        "triggered": 88,
+        "false_top1": 87,
+        "false_top3": 88,
+        "latin_top3": 88,
+        "space_false": 87
+      },
+      "ROMAN_HINDI_NON_NAMES": {
+        "n": 108,
+        "triggered": 108,
+        "false_top1": 106,
+        "false_top3": 108,
+        "latin_top3": 108,
+        "space_false": 106
+      },
+      "SHORT_AMBIGUOUS_TOKENS": {
+        "n": 70,
+        "triggered": 70,
+        "false_top1": 47,
+        "false_top3": 70,
+        "latin_top3": 70,
+        "space_false": 47
+      },
+      "USERNAMES": {
+        "n": 70,
+        "triggered": 0,
+        "false_top1": 0,
+        "false_top3": 0,
+        "latin_top3": 70,
+        "space_false": 0
+      },
+      "EMAIL_FRAGMENTS": {
+        "n": 70,
+        "triggered": 70,
+        "false_top1": 63,
+        "false_top3": 70,
+        "latin_top3": 70,
+        "space_false": 63
+      },
+      "ORGANIZATION_NON_NAMES": {
+        "n": 70,
+        "triggered": 70,
+        "false_top1": 66,
+        "false_top3": 70,
+        "latin_top3": 70,
+        "space_false": 66
+      }
+    }
+  }
+}

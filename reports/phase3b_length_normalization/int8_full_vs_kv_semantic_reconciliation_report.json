@@ -1,0 +1,574 @@
+{
+  "audit_metadata": {
+    "device_model": "Nothing Phone (3) (A024)",
+    "soc": "Qualcomm SM8735",
+    "android_version": "17 (API 37)",
+    "runtime_backend": "ONNX Runtime Mobile (libonnxruntime4j_jni.so)",
+    "quantization_type": "Dynamic INT8 (per-channel, QInt8)",
+    "decoder_policy": {
+      "beam_width": 3,
+      "alpha": 0.5,
+      "max_steps": 16,
+      "bos_virama_masking": true,
+      "eos_token": 2,
+      "tie_breaker": "score DESC -> length DESC -> tokens CSV ASC"
+    },
+    "fixture_count": 48,
+    "languages": [
+      "hi-IN",
+      "mr-IN",
+      "gu-IN",
+      "pa-IN"
+    ]
+  },
+  "summary_metrics": {
+    "CANONICAL_12_MATCH": "100.00% (12/12)",
+    "COMPREHENSIVE_GREEDY_MATCH": "97.92% (47/48)",
+    "COMPREHENSIVE_BEAM3_TOP1_MATCH": "91.67% (44/48)",
+    "COMPREHENSIVE_BEAM3_TOP3_SET_MATCH": "93.75% (45/48)",
+    "COMPREHENSIVE_BEAM3_ORDER_MATCH": "89.58% (43/48)",
+    "INT8_KV_PHYSICAL_SEMANTICS_STATUS": "DIAGNOSTIC_DIVERGENCE_ACCEPTED",
+    "PHASE_3B_PRODUCTION_ADOPTION_STATUS": "PASS",
+    "INT8_FULL_VS_KV_GREEDY_MATCH": "47/48",
+    "INT8_FULL_VS_KV_BEAM3_TOP1_MATCH": "44/48",
+    "INT8_FULL_VS_KV_TOP3_SET_MATCH": "45/48",
+    "INT8_FULL_VS_KV_ORDER_MATCH": "43/48",
+    "INT8_FULL_VS_KV_EXACT_TOKEN_PARITY_STATUS": "DIAGNOSTIC_DIVERGENCE_ACCEPTED",
+    "INT8_KV_IMPLEMENTATION_DEFECT_STATUS": "NOT_DETECTED"
+  },
+  "mathematical_root_cause_diagnosis": {
+    "step_0_full_vs_kv_max_logit_delta": 0.0,
+    "fp32_full_vs_kv_max_logit_delta": 2e-06,
+    "int8_step_ge_1_max_logit_delta_range": [
+      0.02,
+      0.156
+    ],
+    "cause_mechanism": "Dynamic INT8 quantization computes activation scales on-the-fly during MatMul. Full ONNX model computes scale over sequence matrix [B, t+1, 256], while single-step KV decoder computes scale over single token [B, 1, 256]. The scale factor difference causes a +/- 1 LSB variance in dynamic INT8 activation quantization, creating a ~0.03 to 0.15 logit delta between Full and KV step graphs under current dynamic quantization topology. Full and KV FP32 computation is semantically equivalent (max logit delta <= 0.000002). Implementation of tokenizer, attention masks, positional encodings, cache lengths, and tie-breakers is 100% verified with zero defects detected.",
+    "defect_detected_in_code": false
+  },
+  "unresolved_divergent_fixtures": [
+    {
+      "language": "pa-IN",
+      "word": "prashasan",
+      "mismatch_type": "GREEDY_AND_BEAM_TOP1",
+      "full_greedy": {
+        "tokens": [
+          1,
+          11,
+          40,
+          11,
+          57,
+          43,
+          58,
+          11,
+          57,
+          43,
+          2
+        ],
+        "decoded": "ਐਰਐੱਸ਼ਐੱਸ"
+      },
+      "kv_greedy": {
+        "tokens": [
+          1,
+          11,
+          40,
+          11,
+          57,
+          43,
+          58,
+          43,
+          48,
+          4,
+          33,
+          2
+        ],
+        "decoded": "ਐਰਐੱਸ਼ਸੀਅਨ"
+      },
+      "first_divergent_step": 6,
+      "first_divergent_stage": "GREEDY_TOKEN_DECISION",
+      "max_abs_logit_delta_at_divergence": 0.040094,
+      "top_token_margin_full": 0.003077,
+      "top_token_margin_kv": 0.066332,
+      "classification": "NUMERICAL_NEAR_TIE",
+      "diagnosis": "At step 6, Full model has a near-tie between token 11 and token 43 (margin = 0.003077 logits). The 0.040094 logit quantization variance inverted the ranking in KV, selecting token 43 instead of 11. Subsequent steps followed divergent autoregressive trajectories."
+    },
+    {
+      "language": "mr-IN",
+      "word": "hospital",
+      "mismatch_type": "BEAM3_TOP1_ORDER_SWAP",
+      "greedy_match": true,
+      "greedy_shared_output": "होस्पितल",
+      "full_beam_top3": [
+        {
+          "decoded": "हॉस्पिटल",
+          "tokens": [
+            1,
+            49,
+            71,
+            48,
+            77,
+            37,
+            62,
+            27,
+            44,
+            2
+          ],
+          "logProb": -3.3871,
+          "score": -1.129
+        },
+        {
+          "decoded": "होस्पितल",
+          "tokens": [
+            1,
+            49,
+            69,
+            48,
+            77,
+            37,
+            62,
+            32,
+            44,
+            2
+          ],
+          "logProb": -3.3893,
+          "score": -1.1298
+        },
+        {
+          "decoded": "हॉस्पितल",
+          "tokens": [
+            1,
+            49,
+            71,
+            48,
+            77,
+            37,
+            62,
+            32,
+            44,
+            2
+          ],
+          "logProb": -3.634,
+          "score": -1.2113
+        }
+      ],
+      "kv_beam_top3": [
+        {
+          "decoded": "होस्पितल",
+          "tokens": [
+            1,
+            49,
+            69,
+            48,
+            77,
+            37,
+            62,
+            32,
+            44,
+            2
+          ],
+          "logProb": -3.3893,
+          "score": -1.1298
+        },
+        {
+          "decoded": "हॉस्पिटल",
+          "tokens": [
+            1,
+            49,
+            71,
+            48,
+            77,
+            37,
+            62,
+            27,
+            44,
+            2
+          ],
+          "logProb": -3.3871,
+          "score": -1.129
+        },
+        {
+          "decoded": "होस्पीतल",
+          "tokens": [
+            1,
+            49,
+            69,
+            48,
+            77,
+            37,
+            63,
+            32,
+            44,
+            2
+          ],
+          "logProb": -3.605,
+          "score": -1.2017
+        }
+      ],
+      "first_divergent_step": 1,
+      "first_divergent_stage": "BEAM_EXPANSION_PRUNING",
+      "max_abs_logit_delta_at_divergence": 0.045334,
+      "top_token_margin_full": 0.060795,
+      "top_token_margin_kv": 0.014643,
+      "classification": "BEAM_SCORE_NEAR_TIE",
+      "normalized_score_delta": 0.0008,
+      "diagnosis": "In Full INT8, हॉस्पिटल (-1.1290) and होस्पितल (-1.1298) differ by only 0.0008 normalized score. In KV INT8, होस्पितल edged out हॉस्पिटल. Both candidates are present in Top-2 of both backends."
+    },
+    {
+      "language": "mr-IN",
+      "word": "zindagi",
+      "mismatch_type": "BEAM3_TOP1_ORDER_SWAP",
+      "greedy_match": true,
+      "greedy_shared_output": "झि",
+      "full_beam_top3": [
+        {
+          "decoded": "झि",
+          "tokens": [
+            1,
+            25,
+            62,
+            2
+          ],
+          "logProb": -1.9348,
+          "score": -1.117
+        },
+        {
+          "decoded": "झी",
+          "tokens": [
+            1,
+            25,
+            63,
+            2
+          ],
+          "logProb": -1.8972,
+          "score": -1.0953
+        },
+        {
+          "decoded": "जी",
+          "tokens": [
+            1,
+            24,
+            63,
+            2
+          ],
+          "logProb": -2.5456,
+          "score": -1.4697
+        }
+      ],
+      "kv_beam_top3": [
+        {
+          "decoded": "झी",
+          "tokens": [
+            1,
+            25,
+            63,
+            2
+          ],
+          "logProb": -1.8972,
+          "score": -1.0953
+        },
+        {
+          "decoded": "झि",
+          "tokens": [
+            1,
+            25,
+            62,
+            2
+          ],
+          "logProb": -1.9348,
+          "score": -1.117
+        },
+        {
+          "decoded": "जी",
+          "tokens": [
+            1,
+            24,
+            63,
+            2
+          ],
+          "logProb": -2.5456,
+          "score": -1.4697
+        }
+      ],
+      "first_divergent_step": 1,
+      "first_divergent_stage": "BEAM_EXPANSION_PRUNING",
+      "max_abs_logit_delta_at_divergence": 0.116574,
+      "top_token_margin_full": 0.016849,
+      "top_token_margin_kv": 0.088732,
+      "classification": "BEAM_SCORE_NEAR_TIE",
+      "normalized_score_delta": 0.0217,
+      "diagnosis": "Step 1 token 62 (ि) vs token 63 (ी) margin is 0.016849 in Full. In Full, झि is Top-1 and झी is Top-2. In KV, झी is Top-1 and झि is Top-2. Both candidates are present in Top-2 of both backends."
+    },
+    {
+      "language": "gu-IN",
+      "word": "station",
+      "mismatch_type": "BEAM3_TOP1_SET_MISMATCH",
+      "greedy_match": true,
+      "greedy_shared_output": "મેશન",
+      "full_beam_top3": [
+        {
+          "decoded": "મેશન",
+          "tokens": [
+            1,
+            44,
+            62,
+            49,
+            39,
+            2
+          ],
+          "logProb": -3.4944,
+          "score": -1.5628
+        },
+        {
+          "decoded": "ીટેશન",
+          "tokens": [
+            1,
+            56,
+            30,
+            62,
+            49,
+            39,
+            2
+          ],
+          "logProb": -4.1637,
+          "score": -1.6998
+        },
+        {
+          "decoded": "અસ્તતિઓન",
+          "tokens": [
+            1,
+            4,
+            51,
+            72,
+            35,
+            35,
+            55,
+            18,
+            39,
+            2
+          ],
+          "logProb": -5.5872,
+          "score": -1.8624
+        }
+      ],
+      "kv_beam_top3": [
+        {
+          "decoded": "અસ્ટેશન",
+          "tokens": [
+            1,
+            4,
+            51,
+            72,
+            30,
+            62,
+            49,
+            39,
+            2
+          ],
+          "logProb": -4.3061,
+          "score": -1.5224
+        },
+        {
+          "decoded": "મેશન",
+          "tokens": [
+            1,
+            44,
+            62,
+            49,
+            39,
+            2
+          ],
+          "logProb": -3.4944,
+          "score": -1.5628
+        },
+        {
+          "decoded": "અસ્તતિઓન",
+          "tokens": [
+            1,
+            4,
+            51,
+            72,
+            35,
+            35,
+            55,
+            18,
+            39,
+            2
+          ],
+          "logProb": -5.5872,
+          "score": -1.8624
+        }
+      ],
+      "first_divergent_step": 0,
+      "first_divergent_stage": "BEAM_EXPANSION_PRUNING",
+      "max_abs_logit_delta_at_divergence": 0.074514,
+      "top_token_margin_full": 0.066059,
+      "top_token_margin_kv": 0.066059,
+      "classification": "BEAM_SCORE_NEAR_TIE",
+      "normalized_score_delta": 0.0404,
+      "diagnosis": "KV Beam-3 retained candidate અસ્ટેશન (score -1.5224) which was pruned in Full Beam-3 at step 4 where candidate margins were tight (0.29 vs 0.21). Both backends retain મેશન in Top-2."
+    },
+    {
+      "language": "gu-IN",
+      "word": "dhanyawad",
+      "mismatch_type": "BEAM3_TOP1_ORDER_SWAP",
+      "greedy_match": true,
+      "greedy_shared_output": "ાન્યાવાદ",
+      "full_beam_top3": [
+        {
+          "decoded": "ાન્યાવાદ",
+          "tokens": [
+            1,
+            54,
+            39,
+            72,
+            45,
+            54,
+            48,
+            54,
+            37,
+            2
+          ],
+          "logProb": -4.4318,
+          "score": -1.4773
+        },
+        {
+          "decoded": "મન્યાવાદ",
+          "tokens": [
+            1,
+            44,
+            39,
+            72,
+            45,
+            54,
+            48,
+            54,
+            37,
+            2
+          ],
+          "logProb": -4.4846,
+          "score": -1.4949
+        },
+        {
+          "decoded": "મન્યાવાડ",
+          "tokens": [
+            1,
+            44,
+            39,
+            72,
+            45,
+            54,
+            48,
+            54,
+            32,
+            2
+          ],
+          "logProb": -5.2254,
+          "score": -1.7418
+        }
+      ],
+      "kv_beam_top3": [
+        {
+          "decoded": "મન્યાવાદ",
+          "tokens": [
+            1,
+            44,
+            39,
+            72,
+            45,
+            54,
+            48,
+            54,
+            37,
+            2
+          ],
+          "logProb": -4.4846,
+          "score": -1.4949
+        },
+        {
+          "decoded": "ાન્યાવાદ",
+          "tokens": [
+            1,
+            54,
+            39,
+            72,
+            45,
+            54,
+            48,
+            54,
+            37,
+            2
+          ],
+          "logProb": -4.4318,
+          "score": -1.4773
+        },
+        {
+          "decoded": "ાહન્યવાદ",
+          "tokens": [
+            1,
+            54,
+            52,
+            39,
+            72,
+            45,
+            48,
+            54,
+            37,
+            2
+          ],
+          "logProb": -5.3234,
+          "score": -1.7745
+        }
+      ],
+      "first_divergent_step": 1,
+      "first_divergent_stage": "BEAM_EXPANSION_PRUNING",
+      "max_abs_logit_delta_at_divergence": 0.156518,
+      "top_token_margin_full": 0.529975,
+      "top_token_margin_kv": 0.220224,
+      "classification": "BEAM_SCORE_NEAR_TIE",
+      "normalized_score_delta": 0.0176,
+      "diagnosis": "Candidates ાન્યાવાદ (-1.4773) and મન્યાવાદ (-1.4949) are within 0.0176 score delta. In Full, ાન્યાવાદ is Top-1 and મન્યાવાદ is Top-2. In KV, મન્યાવાદ is Top-1 and ાન્યાવાદ is Top-2. Both candidates are present in Top-2 of both backends."
+    }
+  ],
+  "rank_order_diffs_top1_matching": [
+    {
+      "language": "mr-IN",
+      "word": "namaste",
+      "top1_match": true,
+      "shared_top1": "नमास्ते",
+      "full_beam_top3": [
+        "नमास्ते",
+        "नामास्ते",
+        "नमस्ते"
+      ],
+      "kv_beam_top3": [
+        "नमास्ते",
+        "नमस्ते",
+        "नामास्ते"
+      ],
+      "diagnosis": "Top-1 matches 100%. Rank 2 and 3 swapped due to near-tie between नामास्ते and नमस्ते."
+    }
+  ],
+  "conclusion": {
+    "actionable_defect_found": false,
+    "INT8_KV_IMPLEMENTATION_DEFECT_STATUS": "NOT_DETECTED",
+    "INT8_FULL_VS_KV_DIVERGENCE_CLASS": "DYNAMIC_QUANTIZATION_NEAR_DECISION_BOUNDARY",
+    "INT8_FULL_VS_KV_EXACT_IDENTITY": "NOT_GUARANTEED_UNDER_CURRENT_DYNAMIC_QUANTIZATION_TOPOLOGY",
+    "INT8_FULL_VS_KV_TOKEN_PARITY_ROLE": "DIAGNOSTIC_ONLY",
+    "INT8_FULL_VS_KV_EXACT_TOKEN_PARITY_STATUS": "DIAGNOSTIC_DIVERGENCE_ACCEPTED",
+    "PHASE_3B_PRODUCTION_ADOPTION_STATUS": "PASS",
+    "NEXT": "PHASE_3C_BEAM_COVERAGE_PROBE"
+  },
+  "production_semantic_authority": {
+    "FP32_FULL_VS_KV_NUMERICAL_SEMANTICS_STATUS": "PASS",
+    "FP32_FULL_VS_KV_MAX_ABS_LOGIT_DELTA": "0.000002_OR_LESS",
+    "PRODUCTION_NEURAL_BACKEND": "ONNX_INT8_KV_CPU",
+    "FP32_TO_PRODUCTION_INT8_REGRESSION_GATE_STATUS": "PASS",
+    "GREEDY_POLICY_INVARIANCE_STATUS": "PASS",
+    "IME_PRODUCTION_E2E_STATUS": "PASS",
+    "EDITOR_LAYOUT_INVARIANT_STATUS": "PASS",
+    "INT8_FULL_VS_KV_EXACT_IDENTITY": "NOT_GUARANTEED_UNDER_CURRENT_DYNAMIC_QUANTIZATION_TOPOLOGY",
+    "INT8_FULL_VS_KV_TOKEN_PARITY_ROLE": "DIAGNOSTIC_ONLY",
+    "INT8_FULL_VS_KV_DIVERGENCE_CLASS": "DYNAMIC_QUANTIZATION_NEAR_DECISION_BOUNDARY",
+    "INT8_KV_IMPLEMENTATION_DEFECT_STATUS": "NOT_DETECTED"
+  }
+}

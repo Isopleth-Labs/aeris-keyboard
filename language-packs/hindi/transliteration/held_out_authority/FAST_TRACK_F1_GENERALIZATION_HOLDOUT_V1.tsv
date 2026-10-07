@@ -1,0 +1,519 @@
+id	domain	roman	devanagari
+F1_GEN_COMMERCE_BANKING_0001	COMMERCE_BANKING	upi pin enter karke payment confirm kar do	upi pin enter करके payment confirm कर दो
+F1_GEN_COMMERCE_BANKING_0002	COMMERCE_BANKING	mere bank account se balance deduct ho gaya	मेरे bank account से balance deduct हो गया
+F1_GEN_COMMERCE_BANKING_0003	COMMERCE_BANKING	kripya payment ka transaction id share karo	कृपया payment का transaction id share करो
+F1_GEN_COMMERCE_BANKING_0004	COMMERCE_BANKING	refund process hone me kitna time lagega	refund process होने में कितना time लगेगा
+F1_GEN_COMMERCE_BANKING_0005	COMMERCE_BANKING	card details save mat karna safe nahi hai	card details save मत करना safe नहीं है
+F1_GEN_COMMERCE_BANKING_0006	COMMERCE_BANKING	order dispatch ho gaya hai tracking link dekho	order dispatch हो गया है tracking link देखो
+F1_GEN_COMMERCE_BANKING_0007	COMMERCE_BANKING	credit card ka statement download kar liya	credit card का statement download कर लिया
+F1_GEN_COMMERCE_BANKING_0008	COMMERCE_BANKING	coupon code apply karke flat discount mila	coupon code apply करके flat discount मिला
+F1_GEN_COMMERCE_BANKING_0009	COMMERCE_BANKING	delivery agent ko cash on delivery de diya	delivery agent को cash on delivery दे दिया
+F1_GEN_COMMERCE_BANKING_0010	COMMERCE_BANKING	wallet me cashback credit ho chuka hai	wallet में cashback credit हो चुका है
+F1_GEN_COMMERCE_BANKING_0011	COMMERCE_BANKING	net banking se amount transfer kar raha hoon	net banking से amount transfer कर रहा हूँ
+F1_GEN_COMMERCE_BANKING_0012	COMMERCE_BANKING	monthly bill generate ho gaya payment baki hai	monthly bill generate हो गया payment बाकी है
+F1_GEN_COMMERCE_BANKING_0013	COMMERCE_BANKING	emi scheme par phone khareedna theek rahega	emi scheme पर phone खरीदना ठीक रहेगा
+F1_GEN_COMMERCE_BANKING_0014	COMMERCE_BANKING	kyc verification pending hai document upload karo	kyc verification pending है document upload करो
+F1_GEN_COMMERCE_BANKING_0015	COMMERCE_BANKING	cart me item add kiya par checkout fail hua	cart में item add किया पर checkout fail हुआ
+F1_GEN_COMMERCE_BANKING_0016	COMMERCE_BANKING	invoice copy email par bhej dena	invoice copy email पर भेज देना
+F1_GEN_COMMERCE_BANKING_0017	COMMERCE_BANKING	atm se cash withdraw karna padega	atm से cash withdraw करना पड़ेगा
+F1_GEN_COMMERCE_BANKING_0018	COMMERCE_BANKING	account number aur ifsc code recheck kar lo	account number और ifsc code recheck कर लो
+F1_GEN_COMMERCE_BANKING_0019	COMMERCE_BANKING	online payment gateway me error aa raha hai	online payment gateway में error आ रहा है
+F1_GEN_COMMERCE_BANKING_0020	COMMERCE_BANKING	minimum balance charge lag gaya bina notice ke	minimum balance charge लग गया बिना notice के
+F1_GEN_COMMERCE_BANKING_0021	COMMERCE_BANKING	subscription plan cancel karna chahta hoon	subscription plan cancel करना चाहता हूँ
+F1_GEN_COMMERCE_BANKING_0022	COMMERCE_BANKING	merchant ne return request accept kar li	merchant ने return request accept कर ली
+F1_GEN_COMMERCE_BANKING_0023	COMMERCE_BANKING	salary account me bonus transfer hua	salary account में bonus transfer हुआ
+F1_GEN_COMMERCE_BANKING_0024	COMMERCE_BANKING	fixed deposit renew karne ka deadline hai	fixed deposit renew करने का deadline है
+F1_GEN_COMMERCE_BANKING_0025	COMMERCE_BANKING	loan application approve hone me kitne din lagenge	loan application approve होने में कितने दिन लगेंगे
+F1_GEN_COMMERCE_BANKING_0026	COMMERCE_BANKING	statement password protect kiya hua hai	statement password protect किया हुआ है
+F1_GEN_COMMERCE_BANKING_0027	COMMERCE_BANKING	shopping cart me do aur item add kar lo	shopping cart में दो और item add कर लो
+F1_GEN_COMMERCE_BANKING_0028	COMMERCE_BANKING	instant refund aane me der nahi lagti	instant refund आने में देर नहीं लगती
+F1_GEN_COMMERCE_BANKING_0029	COMMERCE_BANKING	debit card expire hone wala hai renew karwao	debit card expire होने वाला है renew करवाओ
+F1_GEN_COMMERCE_BANKING_0030	COMMERCE_BANKING	fraud transaction alert ka sms aaya	fraud transaction alert का sms आया
+F1_GEN_COMMERCE_BANKING_0031	COMMERCE_BANKING	customer support ko receipt attach karke bhejo	customer support को receipt attach करके भेजो
+F1_GEN_COMMERCE_BANKING_0032	COMMERCE_BANKING	digital payment use karna bahut convenient hai	digital payment use करना बहुत convenient है
+F1_GEN_COMMERCE_BANKING_0033	COMMERCE_BANKING	auto debit setting off kar di maine	auto debit setting off कर दी मैंने
+F1_GEN_COMMERCE_BANKING_0034	COMMERCE_BANKING	cheque bounce hone par fine lag sakta hai	cheque bounce होने पर fine लग सकता है
+F1_GEN_COMMERCE_BANKING_0035	COMMERCE_BANKING	branch visit kiye bina account open hua	branch visit किये बिना account open हुआ
+F1_GEN_COMMERCE_BANKING_0036	COMMERCE_BANKING	saving account par interest rate kitna mil raha hai	saving account पर interest rate कितना मिल रहा है
+F1_GEN_COMMERCE_BANKING_0037	COMMERCE_BANKING	passbook entry machine se karwa lo	passbook entry machine से करवा लो
+F1_GEN_COMMERCE_BANKING_0038	COMMERCE_BANKING	delivery boy location par pahunch chuka hai	delivery boy location पर पहुँच चुका है
+F1_GEN_COMMERCE_BANKING_0039	COMMERCE_BANKING	gift voucher redeem karke shopping ki	gift voucher redeem करके shopping की
+F1_GEN_COMMERCE_BANKING_0040	COMMERCE_BANKING	daily limit exceed hone par alert mila	daily limit exceed होने पर alert मिला
+F1_GEN_TECH_DEVELOPER_0041	TECH_DEVELOPER	production server crash ho gaya logs check karo	production server crash हो गया logs check करो
+F1_GEN_TECH_DEVELOPER_0042	TECH_DEVELOPER	nayi pull request merge kar di maine	नयी pull request merge कर दी मैंने
+F1_GEN_TECH_DEVELOPER_0043	TECH_DEVELOPER	docker container restart karke dekho	docker container restart करके देखो
+F1_GEN_TECH_DEVELOPER_0044	TECH_DEVELOPER	database query optimize karni padegi	database query optimize करनी पड़ेगी
+F1_GEN_TECH_DEVELOPER_0045	TECH_DEVELOPER	frontend unit test pass ho gaye saare	frontend unit test pass हो गए सारे
+F1_GEN_TECH_DEVELOPER_0046	TECH_DEVELOPER	git rebase karne ke baad conflict solve kiya	git rebase करने के बाद conflict solve किया
+F1_GEN_TECH_DEVELOPER_0047	TECH_DEVELOPER	backend api response time slow hai	backend api response time slow है
+F1_GEN_TECH_DEVELOPER_0048	TECH_DEVELOPER	code review ke comments address kar diye	code review के comments address कर दिए
+F1_GEN_TECH_DEVELOPER_0049	TECH_DEVELOPER	release build banate waqt error aaya	release build बनाते वक़्त error आया
+F1_GEN_TECH_DEVELOPER_0050	TECH_DEVELOPER	memory leak detect hua profile run karo	memory leak detect हुआ profile run करो
+F1_GEN_TECH_DEVELOPER_0051	TECH_DEVELOPER	jwt auth token expire ho gaya login dobara karo	jwt auth token expire हो गया login दोबारा करो
+F1_GEN_TECH_DEVELOPER_0052	TECH_DEVELOPER	staging environment par deploy ho chuka hai	staging environment पर deploy हो चुका है
+F1_GEN_TECH_DEVELOPER_0053	TECH_DEVELOPER	local cache clear karke app test karo	local cache clear करके app test करो
+F1_GEN_TECH_DEVELOPER_0054	TECH_DEVELOPER	microservice architecture implement kiya hai	microservice architecture implement किया है
+F1_GEN_TECH_DEVELOPER_0055	TECH_DEVELOPER	jenkins pipeline fail hui script check karo	jenkins pipeline fail हुई script check करो
+F1_GEN_TECH_DEVELOPER_0056	TECH_DEVELOPER	unit test coverage eighty percent hona chahiye	unit test coverage eighty percent होना चाहिए
+F1_GEN_TECH_DEVELOPER_0057	TECH_DEVELOPER	json payload format me syntax error tha	json payload format में syntax error था
+F1_GEN_TECH_DEVELOPER_0058	TECH_DEVELOPER	rest api documentation swagger par available hai	rest api documentation swagger पर available है
+F1_GEN_TECH_DEVELOPER_0059	TECH_DEVELOPER	null pointer exception handle kar lo yahan	null pointer exception handle कर लो यहाँ
+F1_GEN_TECH_DEVELOPER_0060	TECH_DEVELOPER	master branch par direct push allow mat karo	master branch पर direct push allow मत करो
+F1_GEN_TECH_DEVELOPER_0061	TECH_DEVELOPER	hotfix release deploy kar di raat ko	hotfix release deploy कर दी रात को
+F1_GEN_TECH_DEVELOPER_0062	TECH_DEVELOPER	aws bucket permissions configure karni hain	aws bucket permissions configure करनी हैं
+F1_GEN_TECH_DEVELOPER_0063	TECH_DEVELOPER	terminal me curl request run karke response dekho	terminal में curl request run करके response देखो
+F1_GEN_TECH_DEVELOPER_0064	TECH_DEVELOPER	feature branch delete mat karna review baki hai	feature branch delete मत करना review बाकी है
+F1_GEN_TECH_DEVELOPER_0065	TECH_DEVELOPER	android manifest me permissions declare karo	android manifest में permissions declare करो
+F1_GEN_TECH_DEVELOPER_0066	TECH_DEVELOPER	gradle build sync successful ho gaya	gradle build sync successful हो गया
+F1_GEN_TECH_DEVELOPER_0067	TECH_DEVELOPER	redis cache invalidate karna padega	redis cache invalidate करना पड़ेगा
+F1_GEN_TECH_DEVELOPER_0068	TECH_DEVELOPER	load balancer health check fail kar raha hai	load balancer health check fail कर रहा है
+F1_GEN_TECH_DEVELOPER_0069	TECH_DEVELOPER	sql injection prevention ke liye prepared statement use karo	sql injection prevention के लिए prepared statement use करो
+F1_GEN_TECH_DEVELOPER_0070	TECH_DEVELOPER	github repository private karke access do	github repository private करके access दो
+F1_GEN_TECH_DEVELOPER_0071	TECH_DEVELOPER	client side rendering slow perform kar rahi hai	client side rendering slow perform कर रही है
+F1_GEN_TECH_DEVELOPER_0072	TECH_DEVELOPER	event driven architecture follow karna best rahega	event driven architecture follow करना best रहेगा
+F1_GEN_TECH_DEVELOPER_0073	TECH_DEVELOPER	dark mode toggle setting save ho rahi hai	dark mode toggle setting save हो रही है
+F1_GEN_TECH_DEVELOPER_0074	TECH_DEVELOPER	crashlytics report me top crash identify hua	crashlytics report में top crash identify हुआ
+F1_GEN_TECH_DEVELOPER_0075	TECH_DEVELOPER	offline sync background service me implement karo	offline sync background service में implement करो
+F1_GEN_WORK_OFFICE_0076	WORK_OFFICE	presentation slides ready karke manager ko bhejo	presentation slides ready करके manager को भेजो
+F1_GEN_WORK_OFFICE_0077	WORK_OFFICE	weekly status report send kar di sabko	weekly status report send कर दी सबको
+F1_GEN_WORK_OFFICE_0078	WORK_OFFICE	agenda document calendar invite me attach kiya	agenda document calendar invite में attach किया
+F1_GEN_WORK_OFFICE_0079	WORK_OFFICE	client call postpone ho gaya kal tak	client call postpone हो गया कल तक
+F1_GEN_WORK_OFFICE_0080	WORK_OFFICE	quarterly performance review agle hafte hai	quarterly performance review अगले हफ्ते है
+F1_GEN_WORK_OFFICE_0081	WORK_OFFICE	team feedback form fill kar do jaldi	team feedback form fill कर दो जल्दी
+F1_GEN_WORK_OFFICE_0082	WORK_OFFICE	hr policy document revise hua hai naya	hr policy document revise हुआ है नया
+F1_GEN_WORK_OFFICE_0083	WORK_OFFICE	leave approval manager se confirm karwao	leave approval manager से confirm करवाओ
+F1_GEN_WORK_OFFICE_0084	WORK_OFFICE	budget proposal draft finance team ko send karo	budget proposal draft finance team को send करो
+F1_GEN_WORK_OFFICE_0085	WORK_OFFICE	project deadline extend nahi ho sakti bilkul	project deadline extend नहीं हो सकती बिल्कुल
+F1_GEN_WORK_OFFICE_0086	WORK_OFFICE	conference room book kar liya maine	conference room book कर लिया मैंने
+F1_GEN_WORK_OFFICE_0087	WORK_OFFICE	onboarding session attend karna mandatory hai	onboarding session attend करना mandatory है
+F1_GEN_WORK_OFFICE_0088	WORK_OFFICE	daily standup call das baje schedule hai	daily standup call दस बजे schedule है
+F1_GEN_WORK_OFFICE_0089	WORK_OFFICE	training module complete karke certificate mila	training module complete करके certificate मिला
+F1_GEN_WORK_OFFICE_0090	WORK_OFFICE	spreadsheet me summary table create kar di	spreadsheet में summary table create कर दी
+F1_GEN_WORK_OFFICE_0091	WORK_OFFICE	interview round clear ho gaya feedback achha tha	interview round clear हो गया feedback अच्छा था
+F1_GEN_WORK_OFFICE_0092	WORK_OFFICE	remote work guidelines team lead ne share ki	remote work guidelines team lead ने share की
+F1_GEN_WORK_OFFICE_0093	WORK_OFFICE	resignation notice period formally serve kar raha hoon	resignation notice period formally serve कर रहा हूँ
+F1_GEN_WORK_OFFICE_0094	WORK_OFFICE	monthly target achieve karne par appreciation mila	monthly target achieve करने पर appreciation मिला
+F1_GEN_WORK_OFFICE_0095	WORK_OFFICE	appraisal discussion open aur transparent hona chahiye	appraisal discussion open और transparent होना चाहिए
+F1_GEN_WORK_OFFICE_0096	WORK_OFFICE	workplace harassment policy strict follow karni hogi	workplace harassment policy strict follow करनी होगी
+F1_GEN_WORK_OFFICE_0097	WORK_OFFICE	vendor contract finalize hone me delay hua	vendor contract finalize होने में delay हुआ
+F1_GEN_WORK_OFFICE_0098	WORK_OFFICE	timesheet submit kar do deadline se pehle	timesheet submit कर दो deadline से पहले
+F1_GEN_WORK_OFFICE_0099	WORK_OFFICE	expense reimbursement claim submit kar diya	expense reimbursement claim submit कर दिया
+F1_GEN_WORK_OFFICE_0100	WORK_OFFICE	quarterly townhall me ceo ne speech di	quarterly townhall में ceo ने speech दी
+F1_GEN_WORK_OFFICE_0101	WORK_OFFICE	annual general meeting ka minute document save karo	annual general meeting का minute document save करो
+F1_GEN_WORK_OFFICE_0102	WORK_OFFICE	priority task pehle khatam karna chahiye	priority task पहले ख़त्म करना चाहिए
+F1_GEN_WORK_OFFICE_0103	WORK_OFFICE	internal communication slack channel par karo	internal communication slack channel पर करो
+F1_GEN_WORK_OFFICE_0104	WORK_OFFICE	handover notes prepare karke colleague ko do	handover notes prepare करके colleague को दो
+F1_GEN_WORK_OFFICE_0105	WORK_OFFICE	business proposal reject ho gaya client side se	business proposal reject हो गया client side से
+F1_GEN_CASUAL_CHAT_0106	CASUAL_CHAT	kya chal raha hai aajkal kuch naya batao	क्या चल रहा है आजकल कुछ नया बताओ
+F1_GEN_CASUAL_CHAT_0107	CASUAL_CHAT	bhai plan drop ho gaya kya shaam ka	भाई plan drop हो गया क्या शाम का
+F1_GEN_CASUAL_CHAT_0108	CASUAL_CHAT	main raste me hoon bas five minutes me pahuche	मैं रास्ते में हूँ बस five minutes में पहुंचे
+F1_GEN_CASUAL_CHAT_0109	CASUAL_CHAT	tumne wo movie dekhi kya review kaisa laga	तुमने वो movie देखी क्या review कैसा लगा
+F1_GEN_CASUAL_CHAT_0110	CASUAL_CHAT	aaj mausam bahut pleasant hai walk par chalte hain	आज मौसम बहुत pleasant है walk पर चलते हैं
+F1_GEN_CASUAL_CHAT_0111	CASUAL_CHAT	mujhe lagta hai ye decision right nahi tha	मुझे लगता है ये decision right नहीं था
+F1_GEN_CASUAL_CHAT_0112	CASUAL_CHAT	sab dost milke plan banate hain	सब दोस्त मिलके plan बनाते हैं
+F1_GEN_CASUAL_CHAT_0113	CASUAL_CHAT	party me kaun kaun aa raha hai confirm karo	party में कौन कौन आ रहा है confirm करो
+F1_GEN_CASUAL_CHAT_0114	CASUAL_CHAT	mera mood bilkul off ho gaya news sunkar	मेरा mood बिल्कुल off हो गया news सुनकर
+F1_GEN_CASUAL_CHAT_0115	CASUAL_CHAT	chalo weekend pe koi trip plan karein	चलो weekend पे कोई trip plan करें
+F1_GEN_CASUAL_CHAT_0116	CASUAL_CHAT	usne call pick nahi kiya pata nahi kyun	उसने call pick नहीं किया पता नहीं क्यों
+F1_GEN_CASUAL_CHAT_0117	CASUAL_CHAT	bhai thoda adjust kar lo abhi ke liye	भाई थोड़ा adjust कर लो अभी के लिए
+F1_GEN_CASUAL_CHAT_0118	CASUAL_CHAT	bahut din baad aapse baat hui achha laga	बहुत दिन बाद आपसे बात हुई अच्छा लगा
+F1_GEN_CASUAL_CHAT_0119	CASUAL_CHAT	ye baat secretly rakhna kisi ko mat batana	ये बात secretly रखना किसी को मत बताना
+F1_GEN_CASUAL_CHAT_0120	CASUAL_CHAT	tumhari health ab kaisi hai pehle se behtar	तुम्हारी health अब कैसी है पहले से बेहतर
+F1_GEN_CASUAL_CHAT_0121	CASUAL_CHAT	aaj shaam ko milte hain coffee shop par	आज शाम को मिलते हैं coffee shop पर
+F1_GEN_CASUAL_CHAT_0122	CASUAL_CHAT	bhai ye joke sunkar hasi nahi ruki	भाई ये joke सुनकर हंसी नहीं रुकी
+F1_GEN_CASUAL_CHAT_0123	CASUAL_CHAT	apna daily routine share karo na mere saath	अपना daily routine share करो ना मेरे साथ
+F1_GEN_CASUAL_CHAT_0124	CASUAL_CHAT	woh situation handle karna thoda tricky tha	वह situation handle करना थोड़ा tricky था
+F1_GEN_CASUAL_CHAT_0125	CASUAL_CHAT	kal ki memories hamesha yaad rahengi	कल की memories हमेशा याद रहेंगी
+F1_GEN_CASUAL_CHAT_0126	CASUAL_CHAT	hum log garden me baithe the gappe maar rahe the	हम लोग garden में बैठे थे गप्पे मार रहे थे
+F1_GEN_CASUAL_CHAT_0127	CASUAL_CHAT	aaj subah jaldi neend khul gayi meri	आज सुबह जल्दी नींद खुल गयी मेरी
+F1_GEN_CASUAL_CHAT_0128	CASUAL_CHAT	bhai please time par pahunch jaana wahan	भाई please time पर पहुँच जाना वहाँ
+F1_GEN_CASUAL_CHAT_0129	CASUAL_CHAT	tumhare bina party me maza nahi aayega	तुम्हारे बिना party में मज़ा नहीं आएगा
+F1_GEN_CASUAL_CHAT_0130	CASUAL_CHAT	main to kehta hoon fresh start karte hain	मैं तो कहता हूँ fresh start करते हैं
+F1_GEN_CASUAL_CHAT_0131	CASUAL_CHAT	sab theek ho jaayega tension mat lo	सब ठीक हो जायेगा tension मत लो
+F1_GEN_CASUAL_CHAT_0132	CASUAL_CHAT	purani photos dekhkar puraani yaadein taaza hui	पुरानी photos देखकर पुरानी यादें ताज़ा हुई
+F1_GEN_CASUAL_CHAT_0133	CASUAL_CHAT	aaj ka din sach me bahut productive tha	आज का दिन सच में बहुत productive था
+F1_GEN_CASUAL_CHAT_0134	CASUAL_CHAT	bhai battery down ho gayi call cut sakta hai	भाई battery down हो गयी call कट सकता है
+F1_GEN_CASUAL_CHAT_0135	CASUAL_CHAT	kuch der aaram kar lo fir baat karenge	कुछ देर आराम कर लो फिर बात करेंगे
+F1_GEN_CASUAL_CHAT_0136	CASUAL_CHAT	ye gaana repeat mode par chal raha hai	ये गाना repeat mode पर चल रहा है
+F1_GEN_CASUAL_CHAT_0137	CASUAL_CHAT	sach batao kya scene hai tumhara	सच बताओ क्या scene है तुम्हारा
+F1_GEN_CASUAL_CHAT_0138	CASUAL_CHAT	kal subah exercise karne ka plan hai	कल सुबह exercise करने का plan है
+F1_GEN_CASUAL_CHAT_0139	CASUAL_CHAT	bhai raste me heavy traffic mil gaya	भाई रास्ते में heavy traffic मिल गया
+F1_GEN_CASUAL_CHAT_0140	CASUAL_CHAT	usne directly baat karne se mana kar diya	उसने directly बात करने से मना कर दिया
+F1_GEN_TRAVEL_COMMUTE_0141	TRAVEL_COMMUTE	metro station pahunchkar call karta hoon	metro station पहुँचकर call करता हूँ
+F1_GEN_TRAVEL_COMMUTE_0142	TRAVEL_COMMUTE	flight schedule delay ho gaya weather ki wajah se	flight schedule delay हो गया weather की वजह से
+F1_GEN_TRAVEL_COMMUTE_0143	TRAVEL_COMMUTE	cab driver ne ride cancel kar di achanak	cab driver ने ride cancel कर दी अचानक
+F1_GEN_TRAVEL_COMMUTE_0144	TRAVEL_COMMUTE	boarding pass download karke ready rakho	boarding pass download करके ready रखो
+F1_GEN_TRAVEL_COMMUTE_0145	TRAVEL_COMMUTE	train platform change ho gaya announcement suno	train platform change हो गया announcement सुनो
+F1_GEN_TRAVEL_COMMUTE_0146	TRAVEL_COMMUTE	hotel room check in time do baje hai	hotel room check in time दो बजे है
+F1_GEN_TRAVEL_COMMUTE_0147	TRAVEL_COMMUTE	highway par heavy traffic jam laga hua hai	highway पर heavy traffic jam लगा हुआ है
+F1_GEN_TRAVEL_COMMUTE_0148	TRAVEL_COMMUTE	expressway par toll tax online pay kiya	expressway पर toll tax online pay किया
+F1_GEN_TRAVEL_COMMUTE_0149	TRAVEL_COMMUTE	ticket booking confirm ho gayi berth number mila	ticket booking confirm हो गयी berth number मिला
+F1_GEN_TRAVEL_COMMUTE_0150	TRAVEL_COMMUTE	airport security check me time lagega	airport security check में time लगेगा
+F1_GEN_TRAVEL_COMMUTE_0151	TRAVEL_COMMUTE	baggage claim belt par wait kar raha hoon	baggage claim belt पर wait कर रहा हूँ
+F1_GEN_TRAVEL_COMMUTE_0152	TRAVEL_COMMUTE	live location share kar do map link dekhta hoon	live location share कर दो map link देखता हूँ
+F1_GEN_TRAVEL_COMMUTE_0153	TRAVEL_COMMUTE	auto rickshaw wale ne meter se chalne ko kaha	auto rickshaw वाले ने meter से चलने को कहा
+F1_GEN_TRAVEL_COMMUTE_0154	TRAVEL_COMMUTE	bus stop par khada hoon bus aane wali hai	bus stop पर खड़ा हूँ bus आने वाली है
+F1_GEN_TRAVEL_COMMUTE_0155	TRAVEL_COMMUTE	petrol pump par fuel bharwa liya maine	petrol pump पर fuel भरवा लिया मैंने
+F1_GEN_TRAVEL_COMMUTE_0156	TRAVEL_COMMUTE	round trip ticket book karna economical hai	round trip ticket book करना economical है
+F1_GEN_TRAVEL_COMMUTE_0157	TRAVEL_COMMUTE	passport renewal application process fast ho gaya	passport renewal application process fast हो गया
+F1_GEN_TRAVEL_COMMUTE_0158	TRAVEL_COMMUTE	tour package me food aur stay included hai	tour package में food और stay included है
+F1_GEN_TRAVEL_COMMUTE_0159	TRAVEL_COMMUTE	driver ko drop location explain kar di	driver को drop location explain कर दी
+F1_GEN_TRAVEL_COMMUTE_0160	TRAVEL_COMMUTE	car service karwane ke baad smooth chal rahi hai	car service करवाने के बाद smooth चल रही है
+F1_GEN_TRAVEL_COMMUTE_0161	TRAVEL_COMMUTE	parking lot full tha gaadi bahar park ki	parking lot full था गाड़ी बाहर park की
+F1_GEN_TRAVEL_COMMUTE_0162	TRAVEL_COMMUTE	local train ticket smart card se swipe kiya	local train ticket smart card से swipe किया
+F1_GEN_TRAVEL_COMMUTE_0163	TRAVEL_COMMUTE	luggage weight limit exceed mat hone dena	luggage weight limit exceed मत होने देना
+F1_GEN_TRAVEL_COMMUTE_0164	TRAVEL_COMMUTE	weekend road trip ka route map check karo	weekend road trip का route map check करो
+F1_GEN_TRAVEL_COMMUTE_0165	TRAVEL_COMMUTE	travel insurance policy khareedna safe step hai	travel insurance policy खरीदना safe step है
+F1_GEN_FOOD_DINING_0166	FOOD_DINING	restaurant menu dekhkar order decide karo	restaurant menu देखकर order decide करो
+F1_GEN_FOOD_DINING_0167	FOOD_DINING	dinner me spicy pasta order kiya tha	dinner में spicy pasta order किया था
+F1_GEN_FOOD_DINING_0168	FOOD_DINING	dessert section me chocolate ice cream li	dessert section में chocolate ice cream ली
+F1_GEN_FOOD_DINING_0169	FOOD_DINING	parcel pack karwa ke ghar le jaate hain	parcel pack करवा के घर ले जाते हैं
+F1_GEN_FOOD_DINING_0170	FOOD_DINING	bill amount me service charge included hai	bill amount में service charge included है
+F1_GEN_FOOD_DINING_0171	FOOD_DINING	starter me paneer tikka bahut crispy tha	starter में paneer tikka बहुत crispy था
+F1_GEN_FOOD_DINING_0172	FOOD_DINING	lunch me light diet lena prefer karta hoon	lunch में light diet लेना prefer करता हूँ
+F1_GEN_FOOD_DINING_0173	FOOD_DINING	coffee brewing machine se fresh espresso nikali	coffee brewing machine से fresh espresso निकाली
+F1_GEN_FOOD_DINING_0174	FOOD_DINING	breakfast buffet subah saat baje start hota hai	breakfast buffet सुबह सात बजे start होता है
+F1_GEN_FOOD_DINING_0175	FOOD_DINING	food delivery partner ne parcel deliver kar diya	food delivery partner ने parcel deliver कर दिया
+F1_GEN_FOOD_DINING_0176	FOOD_DINING	beverage menu me cold brew try karo	beverage menu में cold brew try करो
+F1_GEN_FOOD_DINING_0177	FOOD_DINING	table reservation pehle se confirm kar li thi	table reservation पहले से confirm कर ली थी
+F1_GEN_FOOD_DINING_0178	FOOD_DINING	fresh salad health ke liye bahut zaroori hai	fresh salad health के लिए बहुत ज़रूरी है
+F1_GEN_FOOD_DINING_0179	FOOD_DINING	chef special dish ka taste amazing tha	chef special dish का taste amazing था
+F1_GEN_FOOD_DINING_0180	FOOD_DINING	organic grocery store se vegetables purchase ki	organic grocery store से vegetables purchase की
+F1_GEN_FOOD_DINING_0181	FOOD_DINING	street food hygiene maintain karna important hai	street food hygiene maintain करना important है
+F1_GEN_FOOD_DINING_0182	FOOD_DINING	cold drink ki jagah coconut water piyo	cold drink की जगह coconut water पियो
+F1_GEN_FOOD_DINING_0183	FOOD_DINING	spicy snack khaane ka mood ho raha hai	spicy snack खाने का mood हो रहा है
+F1_GEN_FOOD_DINING_0184	FOOD_DINING	home delivery option select karke payment ki	home delivery option select करके payment की
+F1_GEN_FOOD_DINING_0185	FOOD_DINING	tiffin box me fresh roti aur sabzi rakhi	tiffin box में fresh roti और सब्जी रखी
+F1_GEN_BRANDS_ENTITIES_0186	BRANDS_ENTITIES	netflix series ka naya season release ho gaya	netflix series का नया season release हो गया
+F1_GEN_BRANDS_ENTITIES_0187	BRANDS_ENTITIES	amazon prime par fast delivery milti hai	amazon prime पर fast delivery मिलती है
+F1_GEN_BRANDS_ENTITIES_0188	BRANDS_ENTITIES	swiggy instamart se grocery order ki	swiggy instamart से grocery order की
+F1_GEN_BRANDS_ENTITIES_0189	BRANDS_ENTITIES	zomato gold membership renew karwai maine	zomato gold membership renew करवाई मैंने
+F1_GEN_BRANDS_ENTITIES_0190	BRANDS_ENTITIES	uber auto book karke jaldi pahuncho	uber auto book करके जल्दी पहुँचो
+F1_GEN_BRANDS_ENTITIES_0191	BRANDS_ENTITIES	youtube premium me ad free video streaming hoti hai	youtube premium में ad free video streaming होती है
+F1_GEN_BRANDS_ENTITIES_0192	BRANDS_ENTITIES	spotify playlist me favourite songs add kiye	spotify playlist में favourite songs add किये
+F1_GEN_BRANDS_ENTITIES_0193	BRANDS_ENTITIES	google maps me fastest route dikha raha hai	google maps में fastest route दिखा रहा है
+F1_GEN_BRANDS_ENTITIES_0194	BRANDS_ENTITIES	flipkart big billion days sale chal rahi hai	flipkart big billion days sale चल रही है
+F1_GEN_BRANDS_ENTITIES_0195	BRANDS_ENTITIES	apple watch me heart rate monitor accurate hai	apple watch में heart rate monitor accurate है
+F1_GEN_BRANDS_ENTITIES_0196	BRANDS_ENTITIES	samsung smart tv me airplay connect karo	samsung smart tv में airplay connect करो
+F1_GEN_BRANDS_ENTITIES_0197	BRANDS_ENTITIES	whatsapp backup google drive par save hota hai	whatsapp backup google drive पर save होता है
+F1_GEN_BRANDS_ENTITIES_0198	BRANDS_ENTITIES	instagram reel upload karke viral ho gayi	instagram reel upload करके viral हो गयी
+F1_GEN_BRANDS_ENTITIES_0199	BRANDS_ENTITIES	blinkit delivery das minute me aane ka promise karti hai	blinkit delivery दस minute में आने का promise करती है
+F1_GEN_BRANDS_ENTITIES_0200	BRANDS_ENTITIES	zepto delivery app use karke vegetables order ki	zepto delivery app use करके vegetables order की
+F1_GEN_BRANDS_ENTITIES_0201	BRANDS_ENTITIES	myntra discount coupon code apply kiya	myntra discount coupon code apply किया
+F1_GEN_BRANDS_ENTITIES_0202	BRANDS_ENTITIES	microsoft teams meeting link chat me send karo	microsoft teams meeting link chat में send करो
+F1_GEN_BRANDS_ENTITIES_0203	BRANDS_ENTITIES	airtel fiber broadband connection speed achhi hai	airtel fiber broadband connection speed अच्छी है
+F1_GEN_BRANDS_ENTITIES_0204	BRANDS_ENTITIES	jio sim card me network strong milta hai	jio sim card में network strong मिलता है
+F1_GEN_BRANDS_ENTITIES_0205	BRANDS_ENTITIES	tata sky recharge online portal se complete kiya	tata sky recharge online portal से complete किया
+F1_GEN_SHORT_AMBIGUOUS_0206	SHORT_AMBIGUOUS	to batao kab milna hai hum sabko	तो बताओ कब मिलना है हम सबको
+F1_GEN_SHORT_AMBIGUOUS_0207	SHORT_AMBIGUOUS	so rahe the kya jab maine call kiya	सो रहे थे क्या जब मैंने call किया
+F1_GEN_SHORT_AMBIGUOUS_0208	SHORT_AMBIGUOUS	is baat ko yahi khatam karte hain	इस बात को यही ख़त्म करते हैं
+F1_GEN_SHORT_AMBIGUOUS_0209	SHORT_AMBIGUOUS	us taraf jaana theek nahi rahega	उस तरफ जाना ठीक नहीं रहेगा
+F1_GEN_SHORT_AMBIGUOUS_0210	SHORT_AMBIGUOUS	in logon se dur rahna hi behtar hai	इन लोगों से दूर रहना ही बेहतर है
+F1_GEN_SHORT_AMBIGUOUS_0211	SHORT_AMBIGUOUS	or kya haal chaal hain dost	और क्या हाल चाल हैं दोस्त
+F1_GEN_SHORT_AMBIGUOUS_0212	SHORT_AMBIGUOUS	me aur mera bhai sath me rehte hain	मैं और मेरा भाई साथ में रहते हैं
+F1_GEN_SHORT_AMBIGUOUS_0213	SHORT_AMBIGUOUS	main kal subah aapse milunga	मैं कल सुबह आपसे मिलूँगा
+F1_GEN_SHORT_AMBIGUOUS_0214	SHORT_AMBIGUOUS	par tumne to mana kiya tha pehle	पर तुमने तो मना किया था पहले
+F1_GEN_SHORT_AMBIGUOUS_0215	SHORT_AMBIGUOUS	ab is par koi discussion nahi hoga	अब इस पर कोई discussion नहीं होगा
+F1_GEN_SHORT_AMBIGUOUS_0216	SHORT_AMBIGUOUS	ho sakta hai woh kal aane wala ho	हो सकता है वह कल आने वाला हो
+F1_GEN_SHORT_AMBIGUOUS_0217	SHORT_AMBIGUOUS	bhi hum log ready hain bilkul	भी हम लोग ready हैं बिल्कुल
+F1_GEN_SHORT_AMBIGUOUS_0218	SHORT_AMBIGUOUS	ki tumne uska message padha tha	कि तुमने उसका message पढ़ा था
+F1_GEN_SHORT_AMBIGUOUS_0219	SHORT_AMBIGUOUS	kaun kahta hai ki ye mushkil hai	कौन कहता है कि ये मुश्किल है
+F1_GEN_SHORT_AMBIGUOUS_0220	SHORT_AMBIGUOUS	ke paas kitna time bacha hai abhi	के पास कितना time बचा है अभी
+F1_GEN_SHORT_AMBIGUOUS_0221	SHORT_AMBIGUOUS	ko bata do ki kaam complete ho gaya	को बता दो कि काम complete हो गया
+F1_GEN_SHORT_AMBIGUOUS_0222	SHORT_AMBIGUOUS	se pehle check kar lena zaroor	से पहले check कर लेना ज़रूर
+F1_GEN_SHORT_AMBIGUOUS_0223	SHORT_AMBIGUOUS	ne kaha tha ki sab arrange ho jaayega	ने कहा था कि सब arrange हो जायेगा
+F1_GEN_SHORT_AMBIGUOUS_0224	SHORT_AMBIGUOUS	to aap kya sochte hain is baare me	तो आप क्या सोचते हैं इस बारे में
+F1_GEN_SHORT_AMBIGUOUS_0225	SHORT_AMBIGUOUS	so samajhkar kadam uthana chahiye	सोच समझकर कदम उठाना चाहिए
+F1_GEN_SHORT_AMBIGUOUS_0226	SHORT_AMBIGUOUS	is tarah ki baatein sunna pasand nahi	इस तरह की बातें सुनना पसंद नहीं
+F1_GEN_SHORT_AMBIGUOUS_0227	SHORT_AMBIGUOUS	us samay koi aur rasta nahi tha	उस समय कोई और रास्ता नहीं था
+F1_GEN_SHORT_AMBIGUOUS_0228	SHORT_AMBIGUOUS	in sab baaton ka koi matlab nahi	इन सब बातों का कोई मतलब नहीं
+F1_GEN_SHORT_AMBIGUOUS_0229	SHORT_AMBIGUOUS	par hum haar nahi maanenge	पर हम हार नहीं मानेंगे
+F1_GEN_SHORT_AMBIGUOUS_0230	SHORT_AMBIGUOUS	ab rona band karo aur aage badho	अब रोना बंद करो और आगे बढ़ो
+F1_GEN_SHORT_AMBIGUOUS_0231	SHORT_AMBIGUOUS	to ye baat final ho gayi	तो ये बात final हो गयी
+F1_GEN_SHORT_AMBIGUOUS_0232	SHORT_AMBIGUOUS	is book me bahut useful knowledge hai	इस book में बहुत useful knowledge है
+F1_GEN_SHORT_AMBIGUOUS_0233	SHORT_AMBIGUOUS	us din bahut tez baarish ho rahi thi	उस दिन बहुत तेज़ बारिश हो रही थी
+F1_GEN_SHORT_AMBIGUOUS_0234	SHORT_AMBIGUOUS	par koi baat nahi hum sambhal lenge	पर कोई बात नहीं हम संभाल लेंगे
+F1_GEN_SHORT_AMBIGUOUS_0235	SHORT_AMBIGUOUS	ab tum jaa sakte ho	अब तुम जा सकते हो
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0236	SENTENCE_INITIAL_ENGLISH	Okay kal subah baat karte hain	Okay कल सुबह बात करते हैं
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0237	SENTENCE_INITIAL_ENGLISH	Sorry main kal nahi aa saka	Sorry मैं कल नहीं आ सका
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0238	SENTENCE_INITIAL_ENGLISH	Sure hum sath milke kaam karenge	Sure हम साथ मिलके काम करेंगे
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0239	SENTENCE_INITIAL_ENGLISH	Actually mujhe is baare me pata nahi tha	Actually मुझे इस बारे में पता नहीं था
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0240	SENTENCE_INITIAL_ENGLISH	Please jaldi aao der ho rahi hai	Please जल्दी आओ देर हो रही है
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0241	SENTENCE_INITIAL_ENGLISH	Wait thoda ruko main aa raha hoon	Wait थोड़ा रुको मैं आ रहा हूँ
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0242	SENTENCE_INITIAL_ENGLISH	Done sab kaam complete ho gaya hai	Done सब काम complete हो गया है
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0243	SENTENCE_INITIAL_ENGLISH	Hello kaise ho sab log wahan	Hello कैसे हो सब लोग वहाँ
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0244	SENTENCE_INITIAL_ENGLISH	Thanks bhai tumne bahut madad ki	Thanks भाई तुमने बहुत मदद की
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0245	SENTENCE_INITIAL_ENGLISH	Alright hum naya plan banate hain	Alright हम नया plan बनाते हैं
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0246	SENTENCE_INITIAL_ENGLISH	Basically problem ye hai ki time kam hai	Basically problem ये है कि time कम है
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0247	SENTENCE_INITIAL_ENGLISH	Honestly mujhe ye idea pasand nahi aaya	Honestly मुझे ये idea पसंद नहीं आया
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0248	SENTENCE_INITIAL_ENGLISH	Finally flight land ho gayi safe	Finally flight land हो गयी safe
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0249	SENTENCE_INITIAL_ENGLISH	Definitely hum match jeetenge aaj	Definitely हम match जीतेंगे आज
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0250	SENTENCE_INITIAL_ENGLISH	Welcome aapka swagat hai hamare ghar	Welcome आपका स्वागत है हमारे घर
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0251	SENTENCE_INITIAL_ENGLISH	Great news sunkar bahut khushi hui	Great news सुनकर बहुत ख़ुशी हुई
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0252	SENTENCE_INITIAL_ENGLISH	Perfect time par tumhara call aaya	Perfect time पर तुम्हारा call आया
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0253	SENTENCE_INITIAL_ENGLISH	Listen dhyan se suno meri baat	Listen ध्यान से सुनो मेरी बात
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0254	SENTENCE_INITIAL_ENGLISH	Forget it purani baatein bhool jao	Forget it पुरानी बातें भूल जाओ
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0255	SENTENCE_INITIAL_ENGLISH	No problem main sambhal loonga sab	No problem मैं संभाल लूँगा सब
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0256	SENTENCE_INITIAL_ENGLISH	Never mind choti moti baatein hoti rehti hain	Never mind छोटी मोटी बातें होती रहती हैं
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0257	SENTENCE_INITIAL_ENGLISH	Good morning sabko have a nice day	Good morning सबको have a nice day
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0258	SENTENCE_INITIAL_ENGLISH	Bye kal milenge office me	Bye कल मिलेंगे office में
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0259	SENTENCE_INITIAL_ENGLISH	Congrats promotion ke liye party banti hai	Congrats promotion के लिए party बनती है
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0260	SENTENCE_INITIAL_ENGLISH	See you soon dhyan rakhna apna	See you soon ध्यान रखना अपना
+F1_GEN_SLANG_TYPOS_0261	SLANG_TYPOS	thnx bhai for the quick help	thnx bhai for the quick help
+F1_GEN_SLANG_TYPOS_0262	SLANG_TYPOS	plz document send kar do jaldi	plz document send कर दो जल्दी
+F1_GEN_SLANG_TYPOS_0263	SLANG_TYPOS	tomrw morning me milte hain	tomrw morning में मिलते हैं
+F1_GEN_SLANG_TYPOS_0264	SLANG_TYPOS	watsup kya chal raha hai	watsup क्या चल रहा है
+F1_GEN_SLANG_TYPOS_0265	SLANG_TYPOS	thx for sharing this link	thx for sharing this link
+F1_GEN_SLANG_TYPOS_0266	SLANG_TYPOS	msg ka reply kar dena jab free ho	msg का reply कर देना जब free हो
+F1_GEN_SLANG_TYPOS_0267	SLANG_TYPOS	koi prob nahi hai sab sorted hai	कोई prob नहीं है सब sorted है
+F1_GEN_SLANG_TYPOS_0268	SLANG_TYPOS	pls wait for two minutes	pls wait for two minutes
+F1_GEN_SLANG_TYPOS_0269	SLANG_TYPOS	pic share karo trip ki jaldi	pic share करो trip की जल्दी
+F1_GEN_SLANG_TYPOS_0270	SLANG_TYPOS	tym par pahunch jaana station	tym पर पहुँच जाना station
+F1_GEN_SLANG_TYPOS_0271	SLANG_TYPOS	bcoz of rain match cancel ho gaya	bcoz of rain match cancel हो गया
+F1_GEN_SLANG_TYPOS_0272	SLANG_TYPOS	gud job keep it up bro	gud job keep it up bro
+F1_GEN_SLANG_TYPOS_0273	SLANG_TYPOS	lyk this photo on my profile	lyk this photo on my profile
+F1_GEN_SLANG_TYPOS_0274	SLANG_TYPOS	gr8 performance by the whole team	gr8 performance by the whole team
+F1_GEN_SLANG_TYPOS_0275	SLANG_TYPOS	ur opinion matters a lot to us	ur opinion matters a lot to us
+F1_GEN_SLANG_TYPOS_0276	SLANG_TYPOS	c u later dhyan rakhna	c u later ध्यान रखना
+F1_GEN_SLANG_TYPOS_0277	SLANG_TYPOS	idk mujhe is baare me idea nahi	idk मुझे इस बारे में idea नहीं
+F1_GEN_SLANG_TYPOS_0278	SLANG_TYPOS	omg ye to maine socha hi nahi tha	omg ये तो मैंने सोचा ही नहीं था
+F1_GEN_SLANG_TYPOS_0279	SLANG_TYPOS	btw tumhara meeting kaisa raha	btw तुम्हारा meeting कैसा रहा
+F1_GEN_SLANG_TYPOS_0280	SLANG_TYPOS	asap document sign karke bhejo	asap document sign करके भेजो
+F1_GEN_OOV_ENGLISH_0281	OOV_ENGLISH	microservice deployment successfully verify ho gayi	microservice deployment successfully verify हो गयी
+F1_GEN_OOV_ENGLISH_0282	OOV_ENGLISH	hyperparameter tuning se model accuracy improve hui	hyperparameter tuning से model accuracy improve हुई
+F1_GEN_OOV_ENGLISH_0283	OOV_ENGLISH	kubernetes cluster manage karna complex task hai	kubernetes cluster manage करना complex task है
+F1_GEN_OOV_ENGLISH_0284	OOV_ENGLISH	cryptocurrency trading me high risk rehta hai	cryptocurrency trading में high risk रहता है
+F1_GEN_OOV_ENGLISH_0285	OOV_ENGLISH	blockchain technology transparency ensure karti hai	blockchain technology transparency ensure करती है
+F1_GEN_OOV_ENGLISH_0286	OOV_ENGLISH	multimodal model text aur image dono process karta hai	multimodal model text और image दोनों process करता है
+F1_GEN_OOV_ENGLISH_0287	OOV_ENGLISH	autonomous subagent workflow automate kar raha hai	autonomous subagent workflow automate कर रहा है
+F1_GEN_OOV_ENGLISH_0288	OOV_ENGLISH	fintech startup ne funding raise ki	fintech startup ने funding raise की
+F1_GEN_OOV_ENGLISH_0289	OOV_ENGLISH	edtech platform par live classes conduct hoti hain	edtech platform पर live classes conduct होती हैं
+F1_GEN_OOV_ENGLISH_0290	OOV_ENGLISH	timestamp and metadata log file me record hua	timestamp and metadata log file में record हुआ
+F1_GEN_OOV_ENGLISH_0291	OOV_ENGLISH	monorepo structure me packages manage karna easy hai	monorepo structure में packages manage करना easy है
+F1_GEN_OOV_ENGLISH_0292	OOV_ENGLISH	middleware authentication check handle karta hai	middleware authentication check handle करता है
+F1_GEN_OOV_ENGLISH_0293	OOV_ENGLISH	prompt engineering se response quality badhti hai	prompt engineering से response quality बढ़ती है
+F1_GEN_OOV_ENGLISH_0294	OOV_ENGLISH	serverless lambda function execute ho raha hai	serverless lambda function execute हो रहा है
+F1_GEN_OOV_ENGLISH_0295	OOV_ENGLISH	vector database semantic search ke liye use hota hai	vector database semantic search के लिए use होता है
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0296	INDIAN_ENGLISH_BORROWINGS	meeting ko prepone karke subah gyarah baje rakha	meeting को prepone करके सुबह ग्यारह बजे रखा
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0297	INDIAN_ENGLISH_BORROWINGS	company ka turnover fifty lakh cross kar gaya	company का turnover fifty lakh cross कर गया
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0298	INDIAN_ENGLISH_BORROWINGS	project budget do crore rupees approve hua	project budget दो crore rupees approve हुआ
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0299	INDIAN_ENGLISH_BORROWINGS	college ka batchmate kaafi saalon baad mila	college का batchmate काफी सालों बाद मिला
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0300	INDIAN_ENGLISH_BORROWINGS	last year college se pass out hua tha	last year college से pass out हुआ था
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0301	INDIAN_ENGLISH_BORROWINGS	aadhar card me address updation karwaya	aadhar card में address updation करवाया
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0302	INDIAN_ENGLISH_BORROWINGS	godown me fresh inventory unload ho rahi hai	godown में fresh inventory unload हो रही है
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0303	INDIAN_ENGLISH_BORROWINGS	traffic police ne overspeeding par challan kaata	traffic police ने overspeeding पर challan काटा
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0304	INDIAN_ENGLISH_BORROWINGS	ye jugaad temporary solution ke liye best hai	ये jugaad temporary solution के लिए best है
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0305	INDIAN_ENGLISH_BORROWINGS	shaam ko dhaba par khana khane chalein	शाम को dhaba पर खाना खाने चलें
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0306	INDIAN_ENGLISH_BORROWINGS	kirana store se household items khareed lo	kirana store से household items खरीद लो
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0307	INDIAN_ENGLISH_BORROWINGS	timepass karne ke liye video game khel rahe hain	timepass करने के लिए video game खेल रहे हैं
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0308	INDIAN_ENGLISH_BORROWINGS	basic fundas clear hona bahut zaroori hai	basic fundas clear होना बहुत ज़रूरी है
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0309	INDIAN_ENGLISH_BORROWINGS	cousin brother ki wedding ceremony attend karni hai	cousin brother की wedding ceremony attend करनी है
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0310	INDIAN_ENGLISH_BORROWINGS	rainy season me city me bandh announce hua	rainy season में city में bandh announce हुआ
+F1_GEN_ROMAN_HINDI_CORE_0311	ROMAN_HINDI_CORE	aapka bahut bahut dhanyawad dost	आपका बहुत बहुत धन्यवाद दोस्त
+F1_GEN_ROMAN_HINDI_CORE_0312	ROMAN_HINDI_CORE	kripya karke meri baat ko dhyan se suniye	कृपया करके मेरी बात को ध्यान से सुनिए
+F1_GEN_ROMAN_HINDI_CORE_0313	ROMAN_HINDI_CORE	hamaara desh pragati ke path par aage badh raha hai	हमारा देश प्रगति के पथ पर आगे बढ़ रहा है
+F1_GEN_ROMAN_HINDI_CORE_0314	ROMAN_HINDI_CORE	sach bolne se kabhi nahi darna chahiye	सच बोलने से कभी नहीं डरना चाहिए
+F1_GEN_ROMAN_HINDI_CORE_0315	ROMAN_HINDI_CORE	mehnat karne se hi safalta milti hai	मेहनत करने से ही सफलता मिलती है
+F1_GEN_ROMAN_HINDI_CORE_0316	ROMAN_HINDI_CORE	bado ka aadar aur samman karna hamari parampara hai	बड़ों का आदर और सम्मान करना हमारी परंपरा है
+F1_GEN_ROMAN_HINDI_CORE_0317	ROMAN_HINDI_CORE	hamesha sachai aur imandari ka rasta chuno	हमेशा सच्चाई और ईमानदारी का रास्ता चुनो
+F1_GEN_ROMAN_HINDI_CORE_0318	ROMAN_HINDI_CORE	subah subah taazi hawa me ghoomna swasthya ke liye labhdayak hai	सुबह सुबह ताज़ी हवा में घूमना स्वास्थ्य के लिए लाभदायक है
+F1_GEN_ROMAN_HINDI_CORE_0319	ROMAN_HINDI_CORE	gyan prapt karna jeevan ka mukhya uddeshya hai	ज्ञान प्राप्त करना जीवन का मुख्य उद्देश्य है
+F1_GEN_ROMAN_HINDI_CORE_0320	ROMAN_HINDI_CORE	dhairya aur sahas se har kathinai par vijay pa sakte hain	धैर्य और साहस से हर कठिनाई पर विजय पा सकते हैं
+F1_GEN_ROMAN_HINDI_CORE_0321	ROMAN_HINDI_CORE	manavta ki seva karna sabse bada dharam hai	मानवता की सेवा करना सबसे बड़ा धर्म है
+F1_GEN_ROMAN_HINDI_CORE_0322	ROMAN_HINDI_CORE	prakriti ka sanrakshan karna hum sabhi ka kartavya hai	प्रकृति का संरक्षण करना हम सभी का कर्तव्य है
+F1_GEN_ROMAN_HINDI_CORE_0323	ROMAN_HINDI_CORE	vidya ek aisa dhan hai jo baantne se badhta hai	विद्या एक ऐसा धन है जो बांटने से बढ़ता है
+F1_GEN_ROMAN_HINDI_CORE_0324	ROMAN_HINDI_CORE	samay ka sadupyog karke hi hum mahan ban sakte hain	समय का सदुपयोग करके ही हम महान बन सकते हैं
+F1_GEN_ROMAN_HINDI_CORE_0325	ROMAN_HINDI_CORE	krodh aur ahankar manushya ke sabse bade shatru hain	क्रोध और अहंकार मनुष्य के सबसे बड़े शत्रु हैं
+F1_GEN_ROMAN_HINDI_CORE_0326	ROMAN_HINDI_CORE	prem aur sadbhav se har dil ko jeeta ja sakta hai	प्रेम और सद्भाव से हर दिल को जीता जा सकता है
+F1_GEN_ROMAN_HINDI_CORE_0327	ROMAN_HINDI_CORE	aatmavishwas hi safalta ki pehli seedhi hai	आत्मविश्वास ही सफलता की पहली सीढ़ी है
+F1_GEN_ROMAN_HINDI_CORE_0328	ROMAN_HINDI_CORE	apne vishwas aur nishtha ko hamesha dridh rakho	अपने विश्वास और निष्ठा को हमेशा दृढ़ रखो
+F1_GEN_ROMAN_HINDI_CORE_0329	ROMAN_HINDI_CORE	sundarta dekhne wale ki aankhon me hoti hai	सुंदरता देखने वाले की आँखों में होती है
+F1_GEN_ROMAN_HINDI_CORE_0330	ROMAN_HINDI_CORE	har subah ek nayi aasha aur umang lekar aati hai	हर सुबह एक नयी आशा और उमंग लेकर आती है
+F1_GEN_ROMAN_HINDI_CORE_0331	ROMAN_HINDI_CORE	mitrata ka bandhan vishwas par aadharit hota hai	मित्रता का बंधन विश्वास पर आधारित होता है
+F1_GEN_ROMAN_HINDI_CORE_0332	ROMAN_HINDI_CORE	parivarik ekta me hi asali shakti hoti hai	पारिवारिक एकता में ही असली शक्ति होती है
+F1_GEN_ROMAN_HINDI_CORE_0333	ROMAN_HINDI_CORE	sahanshilta aur kshama mahan vyaktiyon ke gun hain	सहनशीलता और क्षमा महान व्यक्तियों के गुण हैं
+F1_GEN_ROMAN_HINDI_CORE_0334	ROMAN_HINDI_CORE	anushasan ke bina safalta prapt karna asambhav hai	अनुशासन के बिना सफलता प्राप्त करना असंभव है
+F1_GEN_ROMAN_HINDI_CORE_0335	ROMAN_HINDI_CORE	hamare vichar hi hamare bhavishya ka nirman karte hain	हमारे विचार ही हमारे भविष्य का निर्माण करते हैं
+F1_GEN_COMMERCE_BANKING_0336	COMMERCE_BANKING	otp share mat karna bank kabhi nahi mangta	otp share मत करना bank कभी नहीं मांगता
+F1_GEN_COMMERCE_BANKING_0337	COMMERCE_BANKING	payment link expire hone se pehle click karo	payment link expire होने से पहले click करो
+F1_GEN_COMMERCE_BANKING_0338	COMMERCE_BANKING	cash on delivery option select kiya maine	cash on delivery option select किया मैंने
+F1_GEN_COMMERCE_BANKING_0339	COMMERCE_BANKING	gift card balance check karne ke liye login karo	gift card balance check करने के लिए login करो
+F1_GEN_COMMERCE_BANKING_0340	COMMERCE_BANKING	credit score improve karne ke liye timely pay karo	credit score improve करने के लिए timely pay करो
+F1_GEN_COMMERCE_BANKING_0341	COMMERCE_BANKING	loan repayment schedule email par aaya tha	loan repayment schedule email पर आया था
+F1_GEN_COMMERCE_BANKING_0342	COMMERCE_BANKING	passbook update karwane bank branch jaana hai	passbook update करवाने bank branch जाना है
+F1_GEN_COMMERCE_BANKING_0343	COMMERCE_BANKING	daily spending limit set kar di card par	daily spending limit set कर दी card पर
+F1_GEN_COMMERCE_BANKING_0344	COMMERCE_BANKING	investment portfolio me mutual fund add kiye	investment portfolio में mutual fund add किये
+F1_GEN_COMMERCE_BANKING_0345	COMMERCE_BANKING	demat account verification successful ho gaya	demat account verification successful हो गया
+F1_GEN_COMMERCE_BANKING_0346	COMMERCE_BANKING	nps pension scheme me invest karna achha option hai	nps pension scheme में invest करना अच्छा option है
+F1_GEN_COMMERCE_BANKING_0347	COMMERCE_BANKING	tax deduction certificate download kar lo portal se	tax deduction certificate download कर लो portal से
+F1_GEN_COMMERCE_BANKING_0348	COMMERCE_BANKING	cheque deposit karne ke baad clear hone me do din lage	cheque deposit करने के बाद clear होने में दो दिन लगे
+F1_GEN_COMMERCE_BANKING_0349	COMMERCE_BANKING	crypto exchange par trade execute ho gaya	crypto exchange पर trade execute हो गया
+F1_GEN_COMMERCE_BANKING_0350	COMMERCE_BANKING	instant cash withdrawal limit exceed ho gayi	instant cash withdrawal limit exceed हो गयी
+F1_GEN_COMMERCE_BANKING_0351	COMMERCE_BANKING	billing cycle end date par invoice check karo	billing cycle end date पर invoice check करो
+F1_GEN_COMMERCE_BANKING_0352	COMMERCE_BANKING	online transaction secure gateway ke through perform karo	online transaction secure gateway के through perform करो
+F1_GEN_COMMERCE_BANKING_0353	COMMERCE_BANKING	fixed deposit interest quarterly credit hota hai	fixed deposit interest quarterly credit होता है
+F1_GEN_COMMERCE_BANKING_0354	COMMERCE_BANKING	customer care helpline number par complaint register ki	customer care helpline number पर complaint register की
+F1_GEN_COMMERCE_BANKING_0355	COMMERCE_BANKING	wallet balance auto reload feature enable kiya	wallet balance auto reload feature enable किया
+F1_GEN_TECH_DEVELOPER_0356	TECH_DEVELOPER	github action workflow trigger hua commit par	github action workflow trigger हुआ commit पर
+F1_GEN_TECH_DEVELOPER_0357	TECH_DEVELOPER	pull request review karne ke baad merge karo	pull request review करने के बाद merge करो
+F1_GEN_TECH_DEVELOPER_0358	TECH_DEVELOPER	typescript compilation error solve ho gaya	typescript compilation error solve हो गया
+F1_GEN_TECH_DEVELOPER_0359	TECH_DEVELOPER	env file me secret keys hide karke rakho	env file में secret keys hide करके रखो
+F1_GEN_TECH_DEVELOPER_0360	TECH_DEVELOPER	ssl certificate expire ho raha hai renew karo	ssl certificate expire हो रहा है renew करो
+F1_GEN_TECH_DEVELOPER_0361	TECH_DEVELOPER	nginx configuration file update kar di	nginx configuration file update कर दी
+F1_GEN_TECH_DEVELOPER_0362	TECH_DEVELOPER	domain name server propagation me time lagta hai	domain name server propagation में time लगता है
+F1_GEN_TECH_DEVELOPER_0363	TECH_DEVELOPER	database backup nightly cron job se hota hai	database backup nightly cron job से होता है
+F1_GEN_TECH_DEVELOPER_0364	TECH_DEVELOPER	graphql query me required fields specify karo	graphql query में required fields specify करो
+F1_GEN_TECH_DEVELOPER_0365	TECH_DEVELOPER	web socket connection establish ho chuka hai	web socket connection establish हो चुका है
+F1_GEN_TECH_DEVELOPER_0366	TECH_DEVELOPER	responsive design mobile screen par test karo	responsive design mobile screen पर test करो
+F1_GEN_TECH_DEVELOPER_0367	TECH_DEVELOPER	infinite scroll feature list view me add kiya	infinite scroll feature list view में add किया
+F1_GEN_TECH_DEVELOPER_0368	TECH_DEVELOPER	debounce function search input par lagao	debounce function search input पर लगाओ
+F1_GEN_TECH_DEVELOPER_0369	TECH_DEVELOPER	lazy loading image performance enhance karta hai	lazy loading image performance enhance करता है
+F1_GEN_TECH_DEVELOPER_0370	TECH_DEVELOPER	tree shaking se bundle size reduce hua	tree shaking से bundle size reduce हुआ
+F1_GEN_TECH_DEVELOPER_0373	TECH_DEVELOPER	api rate limiting abuse prevent karti hai	api rate limiting abuse prevent करती है
+F1_GEN_TECH_DEVELOPER_0374	TECH_DEVELOPER	oauth login flow redirect url verify karo	oauth login flow redirect url verify करो
+F1_GEN_TECH_DEVELOPER_0375	TECH_DEVELOPER	memory consumption decrease karne ke liye profiler use karo	memory consumption decrease करने के लिए profiler use करो
+F1_GEN_WORK_OFFICE_0376	WORK_OFFICE	quarterly business review meeting start hone wali hai	quarterly business review meeting start होने वाली है
+F1_GEN_WORK_OFFICE_0377	WORK_OFFICE	client satisfaction survey form circulate kiya	client satisfaction survey form circulate किया
+F1_GEN_WORK_OFFICE_0378	WORK_OFFICE	stakeholder alignment call schedule ho chuki hai	stakeholder alignment call schedule हो चुकी है
+F1_GEN_WORK_OFFICE_0379	WORK_OFFICE	weekly milestone achieve karne par bonus mila	weekly milestone achieve करने पर bonus मिला
+F1_GEN_WORK_OFFICE_0380	WORK_OFFICE	standup call me blockers discuss karenge	standup call में blockers discuss करेंगे
+F1_GEN_WORK_OFFICE_0381	WORK_OFFICE	product roadmap document update kar diya lead ne	product roadmap document update कर दिया lead ने
+F1_GEN_WORK_OFFICE_0382	WORK_OFFICE	action items sheet me owner assign karo	action items sheet में owner assign करो
+F1_GEN_WORK_OFFICE_0383	WORK_OFFICE	training webinar attend karne ka certificate download kiya	training webinar attend करने का certificate download किया
+F1_GEN_WORK_OFFICE_0384	WORK_OFFICE	cross functional team collaboration improve hui	cross functional team collaboration improve हुई
+F1_GEN_WORK_OFFICE_0385	WORK_OFFICE	deliverables delivery date se pehle finalize karo	deliverables delivery date से पहले finalize करो
+F1_GEN_WORK_OFFICE_0386	WORK_OFFICE	performance appraisal form submit kar diya	performance appraisal form submit कर दिया
+F1_GEN_WORK_OFFICE_0387	WORK_OFFICE	exit interview hr team conduct karegi	exit interview hr team conduct करेगी
+F1_GEN_WORK_OFFICE_0388	WORK_OFFICE	code of conduct guidelines acknowledge karni hain	code of conduct guidelines acknowledge करनी हैं
+F1_GEN_WORK_OFFICE_0389	WORK_OFFICE	security compliance audit report clean aayi	security compliance audit report clean आयी
+F1_GEN_WORK_OFFICE_0390	WORK_OFFICE	project management tool me sprint task move karo	project management tool में sprint task move करो
+F1_GEN_WORK_OFFICE_0391	WORK_OFFICE	strategic partnership agreement sign ho gaya	strategic partnership agreement sign हो गया
+F1_GEN_WORK_OFFICE_0392	WORK_OFFICE	employee wellness program company ne launch kiya	employee wellness program company ने launch किया
+F1_GEN_WORK_OFFICE_0393	WORK_OFFICE	virtual conference call zoom par organize ki	virtual conference call zoom पर organize की
+F1_GEN_WORK_OFFICE_0394	WORK_OFFICE	client feedback positive tha delivery time par hui	client feedback positive था delivery time पर हुई
+F1_GEN_WORK_OFFICE_0395	WORK_OFFICE	formal email template draft karke approval lo	formal email template draft करके approval लो
+F1_GEN_CASUAL_CHAT_0396	CASUAL_CHAT	aaj sham ko garden me walking ke liye chalte hain	आज शाम को garden में walking के लिए चलते हैं
+F1_GEN_CASUAL_CHAT_0397	CASUAL_CHAT	weekend trip par sab dost sath jaayenge	weekend trip पर सब दोस्त साथ जायेंगे
+F1_GEN_CASUAL_CHAT_0398	CASUAL_CHAT	tumne wo web series dekhi kya story kaisi thi	तुमने वो web series देखी क्या story कैसी थी
+F1_GEN_CASUAL_CHAT_0399	CASUAL_CHAT	bahut thand lag rahi hai garam chai peete hain	बहुत ठंड लग रही है गरम चाय पीते हैं
+F1_GEN_CASUAL_CHAT_0400	CASUAL_CHAT	bhai thoda patience rakho sab sort ho jaayega	भाई थोड़ा patience रखो सब sort हो जायेगा
+F1_GEN_CASUAL_CHAT_0401	CASUAL_CHAT	aaj office se aate waqt heavy traffic mila	आज office से आते वक़्त heavy traffic मिला
+F1_GEN_CASUAL_CHAT_0402	CASUAL_CHAT	purani photos dekhkar school ke din yaad aaye	पुरानी photos देखकर school के दिन याद आए
+F1_GEN_CASUAL_CHAT_0403	CASUAL_CHAT	kal subah exercise karne ka naya resolution liya	कल सुबह exercise करने का नया resolution लिया
+F1_GEN_CASUAL_CHAT_0404	CASUAL_CHAT	bhai ye reel share karo group me sab dekhenge	भाई ये reel share करो group में सब देखेंगे
+F1_GEN_CASUAL_CHAT_0405	CASUAL_CHAT	kuch der aaram karke fir market nikalte hain	कुछ देर आराम करके फिर market निकलते हैं
+F1_GEN_CASUAL_CHAT_0406	CASUAL_CHAT	tumhari nayi gaadi ka mileage kaisa chal raha hai	तुम्हारी नयी गाड़ी का mileage कैसा चल रहा है
+F1_GEN_CASUAL_CHAT_0407	CASUAL_CHAT	hum log cafe me baithe the shaam ko	हम लोग cafe में बैठे थे शाम को
+F1_GEN_CASUAL_CHAT_0408	CASUAL_CHAT	bhai ye baat kisi aur se share mat karna	भाई ये बात किसी और से share मत करना
+F1_GEN_CASUAL_CHAT_0409	CASUAL_CHAT	aaj ka din sach me bahut relaxing tha	आज का दिन सच में बहुत relaxing था
+F1_GEN_CASUAL_CHAT_0410	CASUAL_CHAT	tumhara call attend nahi kar saka driving kar raha tha	तुम्हारा call attend नहीं कर सका driving कर रहा था
+F1_GEN_CASUAL_CHAT_0411	CASUAL_CHAT	mobile screen guard replace karwana padega	mobile screen guard replace करवाना पड़ेगा
+F1_GEN_CASUAL_CHAT_0412	CASUAL_CHAT	aaj match dekhne ka plan cancel ho gaya	आज match देखने का plan cancel हो गया
+F1_GEN_CASUAL_CHAT_0413	CASUAL_CHAT	bhai laptop hang ho raha hai reboot karke dekho	भाई laptop hang हो रहा है reboot करके देखो
+F1_GEN_CASUAL_CHAT_0414	CASUAL_CHAT	subah ki fresh hawa me walk karna refreshing lagta hai	सुबह की fresh हवा में walk करना refreshing लगता है
+F1_GEN_CASUAL_CHAT_0415	CASUAL_CHAT	sab theek hai bhai sab sorted rahega	सब ठीक है भाई सब sorted रहेगा
+F1_GEN_TRAVEL_COMMUTE_0416	TRAVEL_COMMUTE	express train ka arrival time delay ho gaya	express train का arrival time delay हो गया
+F1_GEN_TRAVEL_COMMUTE_0417	TRAVEL_COMMUTE	airport lounge access card se redeem kiya	airport lounge access card से redeem किया
+F1_GEN_TRAVEL_COMMUTE_0418	TRAVEL_COMMUTE	hotel check out time barah baje hai	hotel check out time बारह बजे है
+F1_GEN_TRAVEL_COMMUTE_0419	TRAVEL_COMMUTE	highway par dhaba food enjoy kiya humne	highway पर dhaba food enjoy किया हमने
+F1_GEN_TRAVEL_COMMUTE_0420	TRAVEL_COMMUTE	metro smart card recharge online ho jata hai	metro smart card recharge online हो जाता है
+F1_GEN_TRAVEL_COMMUTE_0421	TRAVEL_COMMUTE	luggage belt par bag milne me der lagi	luggage belt पर bag मिलने में देर लगी
+F1_GEN_TRAVEL_COMMUTE_0422	TRAVEL_COMMUTE	flight boarding gate number check karo screen par	flight boarding gate number check करो screen पर
+F1_GEN_TRAVEL_COMMUTE_0423	TRAVEL_COMMUTE	cab driver ne navigation route follow kiya	cab driver ने navigation route follow किया
+F1_GEN_TRAVEL_COMMUTE_0424	TRAVEL_COMMUTE	travel itinerary download karke phone me save karo	travel itinerary download करके phone में save करो
+F1_GEN_TRAVEL_COMMUTE_0425	TRAVEL_COMMUTE	return journey ticket confirm ho chuki hai	return journey ticket confirm हो चुकी है
+F1_GEN_TRAVEL_COMMUTE_0426	TRAVEL_COMMUTE	mountain trek par walking shoes zaroori hain	mountain trek पर walking shoes ज़रूरी हैं
+F1_GEN_TRAVEL_COMMUTE_0427	TRAVEL_COMMUTE	local transport bus schedule verify kar lo	local transport bus schedule verify कर लो
+F1_GEN_TRAVEL_COMMUTE_0428	TRAVEL_COMMUTE	customs clearance me time nahi laga bilkul	customs clearance में time नहीं लगा बिल्कुल
+F1_GEN_TRAVEL_COMMUTE_0429	TRAVEL_COMMUTE	international roaming pack activate karwa liya	international roaming pack activate करवा लिया
+F1_GEN_TRAVEL_COMMUTE_0430	TRAVEL_COMMUTE	city tour bus guide ne historical places dikhaye	city tour bus guide ने historical places दिखाए
+F1_GEN_FOOD_DINING_0431	FOOD_DINING	street food stall se pani puri khayi	street food stall से पानी पूरी खायी
+F1_GEN_FOOD_DINING_0432	FOOD_DINING	dinner buffet me salad aur soup choose kiya	dinner buffet में salad और soup choose किया
+F1_GEN_FOOD_DINING_0433	FOOD_DINING	masala chai ke sath hot samosa order karo	मसाला चाय के साथ hot samosa order करो
+F1_GEN_FOOD_DINING_0434	FOOD_DINING	dessert counter par fresh pastry try ki	dessert counter पर fresh pastry try की
+F1_GEN_FOOD_DINING_0435	FOOD_DINING	organic brown bread bakery se purchase kiya	organic brown bread bakery से purchase किया
+F1_GEN_FOOD_DINING_0436	FOOD_DINING	veg thali me variety of dishes thi	veg thali में variety of dishes थी
+F1_GEN_FOOD_DINING_0437	FOOD_DINING	ice cream parlour me vanilla scoop liya	ice cream parlour में vanilla scoop लिया
+F1_GEN_FOOD_DINING_0438	FOOD_DINING	cold pressed juice health ke liye perfect hai	cold pressed juice health के लिए perfect है
+F1_GEN_FOOD_DINING_0439	FOOD_DINING	south indian dosa bahut crispy aur tasty tha	south indian dosa बहुत crispy और tasty था
+F1_GEN_FOOD_DINING_0440	FOOD_DINING	table advance book kar li celebration ke liye	table advance book कर ली celebration के लिए
+F1_GEN_BRANDS_ENTITIES_0441	BRANDS_ENTITIES	apple ipad par digital drawing easy hai	apple ipad पर digital drawing easy है
+F1_GEN_BRANDS_ENTITIES_0442	BRANDS_ENTITIES	samsung galaxy phone me camera clarity amazing hai	samsung galaxy phone में camera clarity amazing है
+F1_GEN_BRANDS_ENTITIES_0443	BRANDS_ENTITIES	google pixel phone me clean android ui milta hai	google pixel phone में clean android ui मिलता है
+F1_GEN_BRANDS_ENTITIES_0444	BRANDS_ENTITIES	amazon firestick se tv streaming fast hoti hai	amazon firestick से tv streaming fast होती है
+F1_GEN_BRANDS_ENTITIES_0445	BRANDS_ENTITIES	sony playstation par latest game enjoy kiya	sony playstation पर latest game enjoy किया
+F1_GEN_BRANDS_ENTITIES_0446	BRANDS_ENTITIES	boat bluetooth headphone battery backup long hai	boat bluetooth headphone battery backup long है
+F1_GEN_BRANDS_ENTITIES_0447	BRANDS_ENTITIES	zomato delivery tracking map accurate hai	zomato delivery tracking map accurate है
+F1_GEN_BRANDS_ENTITIES_0448	BRANDS_ENTITIES	swiggy genie se parcel drop karwaya	swiggy genie से parcel drop करवाया
+F1_GEN_BRANDS_ENTITIES_0449	BRANDS_ENTITIES	zepto ten minute grocery delivery useful hai	zepto ten minute grocery delivery useful है
+F1_GEN_BRANDS_ENTITIES_0450	BRANDS_ENTITIES	blinkit discount deal se savings hui	blinkit discount deal से savings हुई
+F1_GEN_SHORT_AMBIGUOUS_0451	SHORT_AMBIGUOUS	to kya hum kal shuru kar sakte hain	तो क्या हम कल शुरू कर सकते हैं
+F1_GEN_SHORT_AMBIGUOUS_0452	SHORT_AMBIGUOUS	so gaya tha jab tumhara message aaya	सो गया था जब तुम्हारा message आया
+F1_GEN_SHORT_AMBIGUOUS_0453	SHORT_AMBIGUOUS	is jagah par bahut shanti hai	इस जगह पर बहुत शांति है
+F1_GEN_SHORT_AMBIGUOUS_0454	SHORT_AMBIGUOUS	us vyakti ko maine pehle dekha hai	उस व्यक्ति को मैंने पहले देखा है
+F1_GEN_SHORT_AMBIGUOUS_0455	SHORT_AMBIGUOUS	in sab cheezon ki zaroorat nahi	इन सब चीज़ों की ज़रूरat नहीं
+F1_GEN_SHORT_AMBIGUOUS_0456	SHORT_AMBIGUOUS	or kuch chahiye to batao mujhe	और कुछ चाहिए तो बताओ मुझे
+F1_GEN_SHORT_AMBIGUOUS_0457	SHORT_AMBIGUOUS	me apne sapno ko poora karunga	मैं अपने सपनों को पूरा करूँगा
+F1_GEN_SHORT_AMBIGUOUS_0458	SHORT_AMBIGUOUS	main aapki help karne ke liye ready hoon	मैं आपकी help करने के लिए ready हूँ
+F1_GEN_SHORT_AMBIGUOUS_0459	SHORT_AMBIGUOUS	par aisa sochna galat hoga	पर ऐसा सोचना गलत होगा
+F1_GEN_SHORT_AMBIGUOUS_0460	SHORT_AMBIGUOUS	ab isme koi doubt nahi bacha	अब इसमें कोई doubt नहीं बचा
+F1_GEN_SHORT_AMBIGUOUS_0461	SHORT_AMBIGUOUS	bhi hum sab sath milkar challenge face karenge	भी हम सब साथ मिलकर challenge face करेंगे
+F1_GEN_SHORT_AMBIGUOUS_0462	SHORT_AMBIGUOUS	ho sakta hai rain stop ho jaaye	हो सकता है rain stop हो जाये
+F1_GEN_SHORT_AMBIGUOUS_0463	SHORT_AMBIGUOUS	ki humein mehnat karte rahna chahiye	कि हमें मेहनत करते रहना चाहिए
+F1_GEN_SHORT_AMBIGUOUS_0464	SHORT_AMBIGUOUS	kaun si movie dekhne ka plan hai	कौन सी movie देखने का plan है
+F1_GEN_SHORT_AMBIGUOUS_0465	SHORT_AMBIGUOUS	ko phone karke bata dena details	को phone करके बता देना details
+F1_GEN_SHORT_AMBIGUOUS_0466	SHORT_AMBIGUOUS	se batchmate ke sath project complete hua	से batchmate के साथ project complete हुआ
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0467	SENTENCE_INITIAL_ENGLISH	Okay main samajh gaya sab	Okay मैं समझ गया सब
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0468	SENTENCE_INITIAL_ENGLISH	Sorry agar meri baat se dukh hua	Sorry अगर मेरी बात से दुख हुआ
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0469	SENTENCE_INITIAL_ENGLISH	Sure hum kal time par aayenge	Sure हम कल time पर आएंगे
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0470	SENTENCE_INITIAL_ENGLISH	Actually wo problem pehle hi solve ho gayi thi	Actually वो problem पहले ही solve हो गयी थी
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0471	SENTENCE_INITIAL_ENGLISH	Please dhyan se driving karna	Please ध्यान से driving करना
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0472	SENTENCE_INITIAL_ENGLISH	Wait ek minute ruko main bag le loon	Wait एक minute रुको मैं bag ले लूँ
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0473	SENTENCE_INITIAL_ENGLISH	Done registration process complete ho chuka	Done registration process complete हो चुका
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0474	SENTENCE_INITIAL_ENGLISH	Hello sabhi ko shubh sandhya	Hello सभी को शुभ संध्या
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0475	SENTENCE_INITIAL_ENGLISH	Thanks aapka support bahut valuable raha	Thanks आपका support बहुत valuable रहा
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0476	SENTENCE_INITIAL_ENGLISH	Alright ab agla step plan karte hain	Alright अब अगला step plan करते हैं
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0477	SENTENCE_INITIAL_ENGLISH	Basically ye system design efficient hai	Basically ये system design efficient है
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0478	SENTENCE_INITIAL_ENGLISH	Honestly mujhe ye result expected nahi tha	Honestly मुझे ये result expected नहीं था
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0479	SENTENCE_INITIAL_ENGLISH	Finally exam over ho gaye	Finally exam over हो गए
+F1_GEN_SENTENCE_INITIAL_ENGLISH_0480	SENTENCE_INITIAL_ENGLISH	Definitely hum win karenge	Definitely हम win करेंगे
+F1_GEN_SLANG_TYPOS_0481	SLANG_TYPOS	pls call me back when u r free	pls call me back when u r free
+F1_GEN_SLANG_TYPOS_0482	SLANG_TYPOS	thnx for the party bro	thnx for the party bro
+F1_GEN_SLANG_TYPOS_0483	SLANG_TYPOS	gr8 to see u again after long time	gr8 to see u again after long time
+F1_GEN_SLANG_TYPOS_0484	SLANG_TYPOS	bcoz of office work late ho gaya	bcoz of office work late हो गया
+F1_GEN_SLANG_TYPOS_0485	SLANG_TYPOS	gud nyt take care sweet dreams	gud nyt take care sweet dreams
+F1_GEN_SLANG_TYPOS_0486	SLANG_TYPOS	lyk share aur subscribe karo	lyk share और subscribe करो
+F1_GEN_SLANG_TYPOS_0487	SLANG_TYPOS	watsup bro kya haal chaal	watsup bro क्या हाल चाल
+F1_GEN_SLANG_TYPOS_0488	SLANG_TYPOS	pic send karo na jaldi	pic send करो ना जल्दी
+F1_GEN_SLANG_TYPOS_0489	SLANG_TYPOS	tym waste mat karo padhai karo	tym waste मत करो पढ़ाई करो
+F1_GEN_SLANG_TYPOS_0490	SLANG_TYPOS	msg deliver ho gaya par blue tick nahi aaya	msg deliver हो गया पर blue tick नहीं आया
+F1_GEN_OOV_ENGLISH_0491	OOV_ENGLISH	containerization strategy devops team ne propose ki	containerization strategy devops team ने propose की
+F1_GEN_OOV_ENGLISH_0492	OOV_ENGLISH	zero trust architecture implement karna mandatory hai	zero trust architecture implement करना mandatory है
+F1_GEN_OOV_ENGLISH_0493	OOV_ENGLISH	synthetic data generation se model robust banta hai	synthetic data generation से model robust बनता है
+F1_GEN_OOV_ENGLISH_0494	OOV_ENGLISH	edge computing latency minimize karti hai	edge computing latency minimize करती है
+F1_GEN_OOV_ENGLISH_0495	OOV_ENGLISH	multithreading se processing speed improve hui	multithreading se processing speed improve हुई
+F1_GEN_OOV_ENGLISH_0496	OOV_ENGLISH	observability dashboard metrics display kar raha hai	observability dashboard metrics display कर रहा है
+F1_GEN_OOV_ENGLISH_0497	OOV_ENGLISH	feature flagging enable karke rollout control karo	feature flagging enable करके rollout control करो
+F1_GEN_OOV_ENGLISH_0498	OOV_ENGLISH	canary deployment se risk minimize hota hai	canary deployment से risk minimize होता है
+F1_GEN_OOV_ENGLISH_0499	OOV_ENGLISH	distributed tracing request flow debug karne me help karta hai	distributed tracing request flow debug करने में help करता है
+F1_GEN_OOV_ENGLISH_0500	OOV_ENGLISH	semantic search embeddings vector space me compute hoti hain	semantic search embeddings vector space में compute होती हैं
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0501	INDIAN_ENGLISH_BORROWINGS	exam me first class first pass out hua	exam में first class first pass out हुआ
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0502	INDIAN_ENGLISH_BORROWINGS	office timing prepone karke nau baje kiya	office timing prepone करके नौ बजे किया
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0503	INDIAN_ENGLISH_BORROWINGS	bank balance das lakh rupees cross kar gaya	bank balance दस lakh rupees cross कर गया
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0504	INDIAN_ENGLISH_BORROWINGS	dukaan me kirana items stock ho gaye	दुकान में kirana items stock हो गए
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0505	INDIAN_ENGLISH_BORROWINGS	engineers ne jugaad se machine fix kar di	engineers ने jugaad से machine fix कर दी
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0506	INDIAN_ENGLISH_BORROWINGS	evening time dhaba par dinner kiya	evening time dhaba पर dinner किया
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0507	INDIAN_ENGLISH_BORROWINGS	delhi me heavy rain ke baad bandh announce hua	delhi में heavy rain के बाद bandh announce हुआ
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0508	INDIAN_ENGLISH_BORROWINGS	office desk par tiffin box bhool gaya	office desk पर tiffin box भूल गया
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0509	INDIAN_ENGLISH_BORROWINGS	car overspeeding par police challan aayega	car overspeeding पर police challan आएगा
+F1_GEN_INDIAN_ENGLISH_BORROWINGS_0510	INDIAN_ENGLISH_BORROWINGS	college batchmates ne reunion plan kiya	college batchmates ने reunion plan किया
+F1_GEN_ROMAN_HINDI_CORE_0511	ROMAN_HINDI_CORE	vidyarthi jeevan me shishtachar ati aavashyak hai	विद्यार्थी जीवन में शिष्टाचार अति आवश्यक है
+F1_GEN_ROMAN_HINDI_CORE_0512	ROMAN_HINDI_CORE	satya aur ahimsa hamare mool aadarsh hain	सत्य और अहिंसा हमारे मूल आदर्श हैं
+F1_GEN_ROMAN_HINDI_CORE_0513	ROMAN_HINDI_CORE	swatantrata divas par rashtradhwaj phahrana garv ki baat hai	स्वतंत्रता दिवस पर राष्ट्रध्वज फहराना गर्व की बात है
+F1_GEN_ROMAN_HINDI_CORE_0514	ROMAN_HINDI_CORE	mata pita ki aagya ka palan karna shreshth kartavya hai	माता पिता की आज्ञा का पालन करना श्रेष्ठ कर्तव्य है
+F1_GEN_ROMAN_HINDI_CORE_0515	ROMAN_HINDI_CORE	paropkar se badhkar koi punyakarya nahi hai	परोपकार से बढ़कर कोई पुण्यकार्य नहीं है
+F1_GEN_ROMAN_HINDI_CORE_0516	ROMAN_HINDI_CORE	shiksha hi andhakar se prakash ki or le jaati hai	शिक्षा ही अंधकार से प्रकाश की ओर ले जाती है
+F1_GEN_ROMAN_HINDI_CORE_0517	ROMAN_HINDI_CORE	santosham param sukham ye pracheen kathan hai	संतोषं परमं सुखम् ये प्राचीन कथन है
+F1_GEN_ROMAN_HINDI_CORE_0518	ROMAN_HINDI_CORE	kartavyanishtha vyakti hamesha aadar paata hai	कर्तव्यनिष्ठ व्यक्ति हमेशा आदर पाता है
+F1_GEN_ROMAN_HINDI_CORE_0519	ROMAN_HINDI_CORE	samvedana aur karuna hi manushyata ki pehchan hain	संवेदना और करुणा ही मनुष्यता की पहचान हैं
+F1_GEN_ROMAN_HINDI_CORE_0520	ROMAN_HINDI_CORE	swachhata hamare vatavaran ke liye atyant mahatvapurna hai	स्वच्छता हमारे वातावरण के लिए अत्यंत महत्वपूर्ण है

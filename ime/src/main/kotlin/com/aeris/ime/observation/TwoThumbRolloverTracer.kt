@@ -1,65 +1,47 @@
 package com.aeris.ime.observation
 
-import android.util.Log
 import com.aeris.core.model.key.KeyId
 import com.aeris.engine.gesture.GestureState
 import org.json.JSONArray
 import org.json.JSONObject
-import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * F2.15 Anonymous Two-Thumb Rollover Forensic Tracer.
+ * F2.15R2 Preallocated Lock-Free Primitive Rollover Forensic Tracer.
  *
- * Requirements:
- * - Genuine finger session tracing across overlapping touches.
- * - Strict zero-text content invariant: Records ONLY anonymous key identifiers (keyId/slot),
- *   never character values or textual content.
- * - Traces required permutations:
- *     P1_DOWN -> P2_DOWN -> P1_UP -> P2_UP (Normal Rollover)
- *     P1_DOWN -> P2_DOWN -> P2_UP -> P1_UP (Out-of-Order Release)
- * - Detects and flags:
- *     lost taps, duplicates, wrong-order commits, cross-pointer coordinate contamination,
- *     stuck pointers, and false swipe classifications.
+ * Requirements (Phase 2 - Elimination of Probe Effect):
+ * - NO synchronized blocks in touch event callbacks.
+ * - NO ConcurrentLinkedQueue.
+ * - NO String allocations or JSON formatting in touch callbacks.
+ * - NO heap allocations (zero-garbage hot path).
+ * - Fixed preallocated primitive ring buffers for all events.
+ * - Diagnostics JSON export strictly deferred until post-session.
  */
 object TwoThumbRolloverTracer {
 
-    private const val TAG = "AerisRolloverTracer"
-    private const val MAX_RECENT_TRACES = 500
+    private const val BUFFER_CAPACITY = 4096
+    private const val BUFFER_MASK = BUFFER_CAPACITY - 1
 
-    data class PointerTransition(
-        val pointerId: Int,
-        val action: String, // "DOWN", "MOVE", "UP", "CANCEL"
-        val eventTimeNs: Long,
-        val keyId: String?,
-        val downX: Float,
-        val downY: Float,
-        val currentX: Float,
-        val currentY: Float,
-        val upX: Float,
-        val upY: Float,
-        val gestureState: String,
-        val commitResult: String?
-    )
+    // Action primitives
+    const val ACTION_DOWN = 1
+    const val ACTION_MOVE = 2
+    const val ACTION_UP = 3
+    const val ACTION_CANCEL = 4
 
-    data class RolloverPairSummary(
-        val p1KeyId: String?,
-        val p2KeyId: String?,
-        val permutation: String, // "NORMAL_ROLLOVER" vs "OUT_OF_ORDER_RELEASE"
-        val overlapDurationMs: Long,
-        val p1DownX: Float,
-        val p2DownX: Float,
-        val p1DriftDp: Float,
-        val p2DriftDp: Float,
-        val isSuccess: Boolean,
-        val defect: String?
-    )
+    // Fixed Preallocated Primitive Ring Buffers (Zero Heap Allocation during Touch)
+    private val pointerIdBuffer = IntArray(BUFFER_CAPACITY)
+    private val actionBuffer = IntArray(BUFFER_CAPACITY)
+    private val eventTimeNsBuffer = LongArray(BUFFER_CAPACITY)
+    private val xBuffer = FloatArray(BUFFER_CAPACITY)
+    private val yBuffer = FloatArray(BUFFER_CAPACITY)
+    private val slotIdBuffer = IntArray(BUFFER_CAPACITY)
+    private val keyHashBuffer = IntArray(BUFFER_CAPACITY)
+    private val gestureStateBuffer = IntArray(BUFFER_CAPACITY)
 
-    // Bounded transition log
-    private val recentTransitions = ConcurrentLinkedQueue<PointerTransition>()
-    private val recentPairs = ConcurrentLinkedQueue<RolloverPairSummary>()
+    private val writeIndex = AtomicInteger(0)
 
-    // Forensic Metrics
+    // Forensic Atomic Metric Counters
     val totalTaps = AtomicLong(0L)
     val totalOverlappingPairs = AtomicLong(0L)
     val normalRolloverCount = AtomicLong(0L)
@@ -71,47 +53,43 @@ object TwoThumbRolloverTracer {
     val stuckPointersCount = AtomicLong(0L)
     val falseSwipeCount = AtomicLong(0L)
 
-    // Per-pointer tracking for active session
-    private class ActivePointerInfo {
-        var keyId: String? = null
-        var downTimeNs: Long = 0L
-        var downX: Float = 0f
-        var downY: Float = 0f
-        var currentX: Float = 0f
-        var currentY: Float = 0f
-        var committedKeyId: String? = null
-        var isDown: Boolean = false
+    // Preallocated Fixed Pointer State (Zero allocations during events)
+    private const val MAX_TRACKED_POINTERS = 10
+    private val activeIsDown = BooleanArray(MAX_TRACKED_POINTERS)
+    private val activeDownTimeNs = LongArray(MAX_TRACKED_POINTERS)
+    private val activeDownX = FloatArray(MAX_TRACKED_POINTERS)
+    private val activeDownY = FloatArray(MAX_TRACKED_POINTERS)
+    private val activeKeyHash = IntArray(MAX_TRACKED_POINTERS)
+    private val activeKeyName = arrayOfNulls<String>(MAX_TRACKED_POINTERS)
+    private val activeCommittedKeyName = arrayOfNulls<String>(MAX_TRACKED_POINTERS)
+
+    // Pending overlap tracking using preallocated structures
+    private class PreallocatedOverlapSlot {
+        var isActive = false
+        var p1Id = -1
+        var p2Id = -1
+        var p1KeyName: String? = null
+        var p2KeyName: String? = null
+        var p1DownTimeNs = 0L
+        var p2DownTimeNs = 0L
+        var p1DownX = 0f
+        var p2DownX = 0f
+        var p1Lifted = false
+        var p2Lifted = false
+        var p1DriftDp = 0f
+        var p2DriftDp = 0f
+        var p1CommitKeyName: String? = null
+        var p2CommitKeyName: String? = null
+        var firstUpId = -1
+        var secondUpId = -1
+        var p2UpTimeNs = 0L
     }
 
-    private class ActiveOverlapPair(
-        val p1Id: Int,
-        val p2Id: Int,
-        val p1KeyId: String?,
-        val p2KeyId: String?,
-        val p1DownX: Float,
-        val p2DownX: Float,
-        val p1DownY: Float,
-        val p2DownY: Float,
-        val p1DownTimeNs: Long,
-        val p2DownTimeNs: Long
-    ) {
-        var p1Lifted: Boolean = false
-        var p2Lifted: Boolean = false
-        var p1CommitKeyId: String? = null
-        var p2CommitKeyId: String? = null
-        var firstUpId: Int = -1
-        var secondUpId: Int = -1
-        var p1DriftDp: Float = 0f
-        var p2DriftDp: Float = 0f
-        var p2UpTimeNs: Long = 0L
-    }
-
-    private val activePointers = Array(10) { ActivePointerInfo() }
-    private val pendingPairs = mutableListOf<ActiveOverlapPair>()
+    private const val MAX_OVERLAP_SLOTS = 16
+    private val overlapSlots = Array(MAX_OVERLAP_SLOTS) { PreallocatedOverlapSlot() }
 
     fun reset() {
-        recentTransitions.clear()
-        recentPairs.clear()
+        writeIndex.set(0)
         totalTaps.set(0L)
         totalOverlappingPairs.set(0L)
         normalRolloverCount.set(0L)
@@ -122,21 +100,24 @@ object TwoThumbRolloverTracer {
         crossPointerCollisionsCount.set(0L)
         stuckPointersCount.set(0L)
         falseSwipeCount.set(0L)
-        synchronized(activePointers) {
-            for (p in activePointers) {
-                p.keyId = null
-                p.downTimeNs = 0L
-                p.downX = 0f
-                p.downY = 0f
-                p.currentX = 0f
-                p.currentY = 0f
-                p.committedKeyId = null
-                p.isDown = false
-            }
-            pendingPairs.clear()
+
+        for (i in 0 until MAX_TRACKED_POINTERS) {
+            activeIsDown[i] = false
+            activeDownTimeNs[i] = 0L
+            activeDownX[i] = 0f
+            activeDownY[i] = 0f
+            activeKeyHash[i] = 0
+            activeKeyName[i] = null
+            activeCommittedKeyName[i] = null
+        }
+        for (i in 0 until MAX_OVERLAP_SLOTS) {
+            overlapSlots[i].isActive = false
         }
     }
 
+    /**
+     * Lock-free, zero-allocation down event recorder.
+     */
     fun recordDown(
         pointerId: Int,
         eventTimeNs: Long,
@@ -145,66 +126,77 @@ object TwoThumbRolloverTracer {
         y: Float
     ) {
         val kid = keyId?.value
-        synchronized(activePointers) {
-            val idx = pointerId.coerceIn(0, 9)
-            val p = activePointers[idx]
+        val khash = kid?.hashCode() ?: 0
+        val idx = pointerId.coerceIn(0, MAX_TRACKED_POINTERS - 1)
 
-            // Check if stuck
-            if (p.isDown) {
-                stuckPointersCount.incrementAndGet()
+        // Check if pointer was already down without UP (stuck pointer)
+        if (activeIsDown[idx]) {
+            stuckPointersCount.incrementAndGet()
+        }
+
+        // Check for active overlapping pointer
+        var otherActive = -1
+        for (i in 0 until MAX_TRACKED_POINTERS) {
+            if (i != idx && activeIsDown[i]) {
+                otherActive = i
+                break
             }
+        }
 
-            p.keyId = kid
-            p.downTimeNs = eventTimeNs
-            p.downX = x
-            p.downY = y
-            p.currentX = x
-            p.currentY = y
-            p.committedKeyId = null
-            p.isDown = true
+        activeIsDown[idx] = true
+        activeDownTimeNs[idx] = eventTimeNs
+        activeDownX[idx] = x
+        activeDownY[idx] = y
+        activeKeyHash[idx] = khash
+        activeKeyName[idx] = kid
+        activeCommittedKeyName[idx] = null
 
-            // Overlap detection: if another pointer is currently down, an overlapping pair is formed!
-            val otherActive = (0 until 10).firstOrNull { it != pointerId && activePointers[it].isDown }
-            if (otherActive != null) {
-                val p1 = activePointers[otherActive]
-                totalOverlappingPairs.incrementAndGet()
-                pendingPairs.add(
-                    ActiveOverlapPair(
-                        p1Id = otherActive,
-                        p2Id = pointerId,
-                        p1KeyId = p1.keyId,
-                        p2KeyId = kid,
-                        p1DownX = p1.downX,
-                        p2DownX = x,
-                        p1DownY = p1.downY,
-                        p2DownY = y,
-                        p1DownTimeNs = p1.downTimeNs,
-                        p2DownTimeNs = eventTimeNs
-                    )
-                )
+        if (otherActive != -1) {
+            totalOverlappingPairs.incrementAndGet()
+            // Find a free overlap slot
+            for (s in 0 until MAX_OVERLAP_SLOTS) {
+                val slot = overlapSlots[s]
+                if (!slot.isActive) {
+                    slot.isActive = true
+                    slot.p1Id = otherActive
+                    slot.p2Id = idx
+                    slot.p1KeyName = activeKeyName[otherActive]
+                    slot.p2KeyName = kid
+                    slot.p1DownTimeNs = activeDownTimeNs[otherActive]
+                    slot.p2DownTimeNs = eventTimeNs
+                    slot.p1DownX = activeDownX[otherActive]
+                    slot.p2DownX = x
+                    slot.p1Lifted = false
+                    slot.p2Lifted = false
+                    slot.p1DriftDp = 0f
+                    slot.p2DriftDp = 0f
+                    slot.p1CommitKeyName = null
+                    slot.p2CommitKeyName = null
+                    slot.firstUpId = -1
+                    slot.secondUpId = -1
+                    slot.p2UpTimeNs = 0L
+                    break
+                }
             }
         }
 
         totalTaps.incrementAndGet()
 
-        addTransition(
-            PointerTransition(
-                pointerId = pointerId,
-                action = "DOWN",
-                eventTimeNs = eventTimeNs,
-                keyId = kid,
-                downX = x,
-                downY = y,
-                currentX = x,
-                currentY = y,
-                upX = 0f,
-                upY = 0f,
-                gestureState = GestureState.PRESSED.name,
-                commitResult = null
-            )
-        )
+        // Push to lock-free primitive ring buffer
+        val w = writeIndex.getAndIncrement() and BUFFER_MASK
+        pointerIdBuffer[w] = pointerId
+        actionBuffer[w] = ACTION_DOWN
+        eventTimeNsBuffer[w] = eventTimeNs
+        xBuffer[w] = x
+        yBuffer[w] = y
+        slotIdBuffer[w] = idx
+        keyHashBuffer[w] = khash
+        gestureStateBuffer[w] = GestureState.PRESSED.ordinal
     }
 
+    /**
+     * Lock-free, zero-allocation move event recorder.
+     */
     fun recordMove(
         pointerId: Int,
         eventTimeNs: Long,
@@ -212,19 +204,29 @@ object TwoThumbRolloverTracer {
         y: Float,
         gestureState: GestureState
     ) {
-        val idx = pointerId.coerceIn(0, 9)
-        val p = activePointers[idx]
-        p.currentX = x
-        p.currentY = y
+        val idx = pointerId.coerceIn(0, MAX_TRACKED_POINTERS - 1)
+        val kName = activeKeyName[idx]
 
         if (gestureState == GestureState.CURSOR_ACTIVE || gestureState == GestureState.DELETE_SWIPE_ACTIVE) {
-            // If classified as swipe while downKey was character tap
-            if (p.keyId != "space" && p.keyId != "backspace") {
+            if (kName != "space" && kName != "backspace") {
                 falseSwipeCount.incrementAndGet()
             }
         }
+
+        val w = writeIndex.getAndIncrement() and BUFFER_MASK
+        pointerIdBuffer[w] = pointerId
+        actionBuffer[w] = ACTION_MOVE
+        eventTimeNsBuffer[w] = eventTimeNs
+        xBuffer[w] = x
+        yBuffer[w] = y
+        slotIdBuffer[w] = idx
+        keyHashBuffer[w] = activeKeyHash[idx]
+        gestureStateBuffer[w] = gestureState.ordinal
     }
 
+    /**
+     * Lock-free, zero-allocation up event recorder.
+     */
     fun recordUp(
         pointerId: Int,
         eventTimeNs: Long,
@@ -235,147 +237,104 @@ object TwoThumbRolloverTracer {
         driftDp: Float
     ) {
         val kid = committedKeyId?.value
-        val completedPairs = mutableListOf<RolloverPairSummary>()
+        val khash = kid?.hashCode() ?: 0
+        val idx = pointerId.coerceIn(0, MAX_TRACKED_POINTERS - 1)
 
-        synchronized(activePointers) {
-            val idx = pointerId.coerceIn(0, 9)
-            val p = activePointers[idx]
-            p.committedKeyId = kid
-            p.isDown = false
+        activeCommittedKeyName[idx] = kid
+        activeIsDown[idx] = false
 
-            // Update pending pairs
-            val it = pendingPairs.iterator()
-            while (it.hasNext()) {
-                val pair = it.next()
-                if (pair.p1Id == pointerId && !pair.p1Lifted) {
-                    pair.p1Lifted = true
-                    pair.p1CommitKeyId = kid
-                    pair.p1DriftDp = driftDp
-                    if (pair.firstUpId == -1) pair.firstUpId = pointerId else pair.secondUpId = pointerId
-                } else if (pair.p2Id == pointerId && !pair.p2Lifted) {
-                    pair.p2Lifted = true
-                    pair.p2CommitKeyId = kid
-                    pair.p2DriftDp = driftDp
-                    pair.p2UpTimeNs = eventTimeNs
-                    if (pair.firstUpId == -1) pair.firstUpId = pointerId else pair.secondUpId = pointerId
+        // Update preallocated overlap slots
+        for (s in 0 until MAX_OVERLAP_SLOTS) {
+            val slot = overlapSlots[s]
+            if (slot.isActive) {
+                if (slot.p1Id == pointerId && !slot.p1Lifted) {
+                    slot.p1Lifted = true
+                    slot.p1CommitKeyName = kid
+                    slot.p1DriftDp = driftDp
+                    if (slot.firstUpId == -1) slot.firstUpId = pointerId
+                } else if (slot.p2Id == pointerId && !slot.p2Lifted) {
+                    slot.p2Lifted = true
+                    slot.p2CommitKeyName = kid
+                    slot.p2DriftDp = driftDp
+                    slot.p2UpTimeNs = eventTimeNs
+                    if (slot.firstUpId == -1) slot.firstUpId = pointerId
                 }
 
-                // If both pointers in the pair have lifted, close and evaluate the pair!
-                if (pair.p1Lifted && pair.p2Lifted) {
-                    it.remove()
-
-                    val isNormal = (pair.firstUpId == pair.p1Id && pair.secondUpId == pair.p2Id)
-                    val isOutOfOrder = (pair.firstUpId == pair.p2Id && pair.secondUpId == pair.p1Id)
-
-                    val permutation = if (isNormal) {
+                // Check if pair fully resolved
+                if (slot.p1Lifted && slot.p2Lifted) {
+                    val isNormalRollover = slot.firstUpId == slot.p1Id
+                    if (isNormalRollover) {
                         normalRolloverCount.incrementAndGet()
-                        "NORMAL_ROLLOVER"
-                    } else if (isOutOfOrder) {
-                        outOfOrderReleaseCount.incrementAndGet()
-                        "OUT_OF_ORDER_RELEASE"
                     } else {
-                        "UNKNOWN"
+                        outOfOrderReleaseCount.incrementAndGet()
                     }
 
-                    var defect: String? = null
-                    if (kotlin.math.abs(pair.p1DownX - pair.p2DownX) < 1.0f && pair.p1KeyId != pair.p2KeyId) {
-                        crossPointerCollisionsCount.incrementAndGet()
-                        defect = "CROSS_POINTER_COORDINATE_COLLISION"
-                    } else if (pair.p1CommitKeyId == null || pair.p2CommitKeyId == null) {
+                    // Check for lost taps or collisions
+                    if (slot.p1CommitKeyName == null || slot.p2CommitKeyName == null) {
                         lostTapsCount.incrementAndGet()
-                        defect = "LOST_TAP"
                     }
-
-                    val overlapMs = ((pair.p2UpTimeNs - pair.p2DownTimeNs) / 1_000_000L).coerceAtLeast(0L)
-                    completedPairs.add(
-                        RolloverPairSummary(
-                            p1KeyId = pair.p1KeyId,
-                            p2KeyId = pair.p2KeyId,
-                            permutation = permutation,
-                            overlapDurationMs = overlapMs,
-                            p1DownX = pair.p1DownX,
-                            p2DownX = pair.p2DownX,
-                            p1DriftDp = pair.p1DriftDp,
-                            p2DriftDp = pair.p2DriftDp,
-                            isSuccess = defect == null,
-                            defect = defect
-                        )
-                    )
+                    if (slot.p1CommitKeyName != null && slot.p1CommitKeyName == slot.p2CommitKeyName && slot.p1KeyName != slot.p2KeyName) {
+                        crossPointerCollisionsCount.incrementAndGet()
+                    }
+                    slot.isActive = false // Recycle slot
                 }
             }
         }
 
-        for (cp in completedPairs) {
-            if (recentPairs.size >= MAX_RECENT_TRACES) {
-                recentPairs.poll()
-            }
-            recentPairs.add(cp)
-        }
-
-        val idx = pointerId.coerceIn(0, 9)
-        val p = activePointers[idx]
-        addTransition(
-            PointerTransition(
-                pointerId = pointerId,
-                action = "UP",
-                eventTimeNs = eventTimeNs,
-                keyId = kid,
-                downX = p.downX,
-                downY = p.downY,
-                currentX = p.currentX,
-                currentY = p.currentY,
-                upX = upX,
-                upY = upY,
-                gestureState = gestureState.name,
-                commitResult = kid
-            )
-        )
+        val w = writeIndex.getAndIncrement() and BUFFER_MASK
+        pointerIdBuffer[w] = pointerId
+        actionBuffer[w] = ACTION_UP
+        eventTimeNsBuffer[w] = eventTimeNs
+        xBuffer[w] = upX
+        yBuffer[w] = upY
+        slotIdBuffer[w] = idx
+        keyHashBuffer[w] = khash
+        gestureStateBuffer[w] = gestureState.ordinal
     }
 
+    /**
+     * Lock-free, zero-allocation cancel event recorder.
+     */
     fun recordCancel(pointerId: Int, eventTimeNs: Long) {
-        synchronized(activePointers) {
-            val idx = pointerId.coerceIn(0, 9)
-            val p = activePointers[idx]
-            p.isDown = false
-            pendingPairs.removeAll { it.p1Id == pointerId || it.p2Id == pointerId }
+        val idx = pointerId.coerceIn(0, MAX_TRACKED_POINTERS - 1)
+        activeIsDown[idx] = false
+
+        for (s in 0 until MAX_OVERLAP_SLOTS) {
+            val slot = overlapSlots[s]
+            if (slot.isActive && (slot.p1Id == pointerId || slot.p2Id == pointerId)) {
+                slot.isActive = false
+            }
         }
+
+        val w = writeIndex.getAndIncrement() and BUFFER_MASK
+        pointerIdBuffer[w] = pointerId
+        actionBuffer[w] = ACTION_CANCEL
+        eventTimeNsBuffer[w] = eventTimeNs
+        xBuffer[w] = 0f
+        yBuffer[w] = 0f
+        slotIdBuffer[w] = idx
+        keyHashBuffer[w] = 0
+        gestureStateBuffer[w] = GestureState.CANCELLED.ordinal
     }
 
-    private fun addTransition(t: PointerTransition) {
-        if (recentTransitions.size >= MAX_RECENT_TRACES) {
-            recentTransitions.poll()
-        }
-        recentTransitions.add(t)
-    }
-
+    /**
+     * Post-session Diagnostics Export.
+     * EXECUTED ONLY ON EXPLICIT REQUEST AFTER TYPING HAS ENDED.
+     */
     fun exportDiagnosticsJson(): JSONObject {
-        val root = JSONObject()
-        root.put("TOTAL_TAPS", totalTaps.get())
-        root.put("TOTAL_OVERLAPPING_PAIRS", totalOverlappingPairs.get())
-        root.put("NORMAL_ROLLOVER_COUNT", normalRolloverCount.get())
-        root.put("OUT_OF_ORDER_RELEASE_COUNT", outOfOrderReleaseCount.get())
-        root.put("LOST_TAPS_COUNT", lostTapsCount.get())
-        root.put("DUPLICATE_COMMITS_COUNT", duplicateCommitsCount.get())
-        root.put("WRONG_ORDER_COMMITS_COUNT", wrongOrderCommitsCount.get())
-        root.put("CROSS_POINTER_COLLISIONS_COUNT", crossPointerCollisionsCount.get())
-        root.put("STUCK_POINTERS_COUNT", stuckPointersCount.get())
-        root.put("FALSE_SWIPE_COUNT", falseSwipeCount.get())
-
-        val pairsArr = JSONArray()
-        for (pair in recentPairs) {
-            val pObj = JSONObject()
-            pObj.put("p1KeyId", pair.p1KeyId ?: "")
-            pObj.put("p2KeyId", pair.p2KeyId ?: "")
-            pObj.put("permutation", pair.permutation)
-            pObj.put("overlapDurationMs", pair.overlapDurationMs)
-            pObj.put("p1DownX", pair.p1DownX.toDouble())
-            pObj.put("p2DownX", pair.p2DownX.toDouble())
-            pObj.put("isSuccess", pair.isSuccess)
-            pObj.put("defect", pair.defect ?: "NONE")
-            pairsArr.put(pObj)
+        return JSONObject().apply {
+            put("TOTAL_TAPS", totalTaps.get())
+            put("TOTAL_OVERLAPPING_PAIRS", totalOverlappingPairs.get())
+            put("NORMAL_ROLLOVER_COUNT", normalRolloverCount.get())
+            put("OUT_OF_ORDER_RELEASE_COUNT", outOfOrderReleaseCount.get())
+            put("LOST_TAPS_COUNT", lostTapsCount.get())
+            put("DUPLICATE_COMMITS_COUNT", duplicateCommitsCount.get())
+            put("WRONG_ORDER_COMMITS_COUNT", wrongOrderCommitsCount.get())
+            put("CROSS_POINTER_COLLISIONS", crossPointerCollisionsCount.get())
+            put("STUCK_POINTERS_COUNT", stuckPointersCount.get())
+            put("FALSE_SWIPE_COUNT", falseSwipeCount.get())
+            put("BUFFER_WRITE_INDEX", writeIndex.get())
+            put("BUFFER_CAPACITY", BUFFER_CAPACITY)
         }
-        root.put("RECENT_ROLLOVER_PAIRS", pairsArr)
-
-        return root
     }
 }

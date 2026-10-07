@@ -1,0 +1,71 @@
+{
+  "phase": "PERSONAL_VOCABULARY_V1_DECISION",
+  "policy": {
+    "PERSONAL_VOCABULARY_V1_POLICY": "SESSION_ONLY",
+    "PERSISTENT_AUTOMATIC_LEARNING": "DEFER_POST_LAUNCH",
+    "PERSONAL_VOCABULARY_CLOUD_SYNC": "FORBIDDEN",
+    "PERSONAL_VOCABULARY_ACCOUNT_DEPENDENCY": "NONE",
+    "AUTOMATIC_LEARNED_WORD_DISK_PERSISTENCE": "ZERO"
+  },
+  "step0_regression_audit": {
+    "test_file": "ime/src/test/kotlin/com/aeris/ime/session/FourLanguageCycleAndPickerTest.kt",
+    "tests_defined": 10,
+    "tests_passed": 10,
+    "finding": "CONSOLIDATED_OR_RENAMED (Clerical typo in Phase 4C-4 JSON report; all 10 tests preserved and verified)",
+    "PHASE4C1_LANGUAGE_SWITCH_TEST_COVERAGE_STATUS": "PRESERVED"
+  },
+  "implementation_audit": {
+    "store": "InMemoryPersonalVocabularyStore",
+    "in_memory_only": true,
+    "disk_persistence": false,
+    "room_sqlite_presence": false,
+    "shared_preferences_presence": false,
+    "network_telemetry": false,
+    "serialization_on_process_death": false,
+    "reset_on_process_restart": true,
+    "reset_api": "InputSessionController.clearPersonalVocabulary()"
+  },
+  "security_exclusion_audit": {
+    "SECURE_FIELD_LEARNING_SUPPRESSION_STATUS": "PASS",
+    "password_fields": "SUPPRESSED",
+    "numeric_password_fields": "SUPPRESSED",
+    "incognito_ime_flag_no_personalized_learning": "SUPPRESSED",
+    "phone_keypad_mode": "SUPPRESSED",
+    "number_keypad_mode": "SUPPRESSED",
+    "email_and_uri_variations": "SUPPRESSED"
+  },
+  "language_behavior": {
+    "english_session_learning": "ENABLED",
+    "indic_transliteration_candidate_learning": "SUPPRESSED",
+    "indic_typing_learning": "SUPPRESSED",
+    "cross_language_vocabulary_leakage": "NONE",
+    "lexicon_assets_modified": false
+  },
+  "ui_truthfulness": {
+    "DictionaryScreen": "Truthful session-only wording displayed; SQLite references removed; post-launch features marked unavailable",
+    "HomeScreen": "Updated Dictionary description to 'Session learning & vocabulary'"
+  },
+  "privacy_audit": {
+    "INTERNET_PERMISSION": "ABSENT (tools:node=remove)",
+    "ACCESS_NETWORK_STATE_PERMISSION": "ABSENT (tools:node=remove)",
+    "NEW_PERMISSIONS": "NONE",
+    "APP_STORAGE_LEARNED_WORD_FILES": "ZERO"
+  },
+  "tests": {
+    "unit_suite": "com.aeris.ime.session.PersonalVocabularySessionPolicyTest",
+    "unit_tests_passed": 10,
+    "regression_suite": "com.aeris.ime.session.EditorSpecificLayoutPrecedenceTest",
+    "regression_tests_passed": "100%",
+    "physical_device": "Nothing Phone (3) [A024, Android 17]",
+    "physical_smoke_test": "com.aeris.app.ImeProductionE2ETest#state15_PERSONAL_VOCABULARY_SESSION_ONLY_SMOKE",
+    "physical_smoke_result": "PASS",
+    "full_connected_suite": "com.aeris.app.ImeProductionE2ETest (states 1-15)",
+    "full_connected_suite_result": "15/15 PASS"
+  },
+  "status": {
+    "SESSION_LEARNING_STATUS": "COMPLETE",
+    "PERSISTENT_PERSONAL_VOCABULARY_STATUS": "DEFER_POST_LAUNCH",
+    "PERSONAL_VOCABULARY_V1_STATUS": "CLOSED",
+    "PHASE_4C_NEXT": "OPTIONAL_KEYPRESS_SOUND"
+  }
+}

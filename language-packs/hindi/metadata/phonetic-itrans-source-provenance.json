@@ -1,0 +1,62 @@
+{
+  "formatVersion": "1.0",
+  "presetId": "hindi_phonetic_itrans",
+  "displayName": "Hindi Phonetic (ITRANS)",
+  "internalId": "HINDI_PHONETIC_ITRANS",
+  "provenanceClassification": "REFERENCE_IMPLEMENTATION",
+  "status": "RULES_VERIFIED",
+  "referenceImplementation": {
+    "organization": "SIL Global / keymanapp",
+    "keyboardId": "itrans_devanagari_hindi",
+    "name": "Hindi Devanagari Phonetic (ITRANS)",
+    "version": "1.4.0",
+    "repository": "https://github.com/keymanapp/keyboards",
+    "commitSha": "e4ade784966125bc3b37441fd57f0982bfea963a",
+    "kmnFilePath": "release/itrans/itrans_devanagari_hindi/source/itrans_devanagari_hindi.kmn",
+    "kmnSha256": "91f2b534bad751f9b8ce875a279414919a3af897112d0a0582a381f2a2bf210e",
+    "touchLayoutPath": "release/itrans/itrans_devanagari_hindi/source/itrans_devanagari_hindi.keyman-touch-layout",
+    "touchLayoutSha256": "4021e8d59236bba8e98ce77fda9f7cf6fe375e8c5ac9666047b3109543ffbd17",
+    "license": "MIT",
+    "licenseSha256": "ddee9ad127852354e49c959a090dc2c5d58bb99898b3f824ef655adf7e05e617",
+    "retrievedDate": "2026-09-03"
+  },
+  "secondaryAuthorities": [
+    {
+      "authority": "Microsoft Indic Phonetic",
+      "classification": "OFFICIAL_PLATFORM_BEHAVIOR_REFERENCE",
+      "note": "Windows 10/11 platform phonetic transliteration IME based on ISO 15919 / natural candidate models, distinct from deterministic ASCII ITRANS grammar."
+    },
+    {
+      "authority": "Unicode CLDR 48.2 / ISO 15919",
+      "classification": "TRANSLITERATION_STANDARD_REFERENCE",
+      "note": "Formal international transliteration standard with diacritical Latin orthography (ā, ī, ṭ, etc.), distinct from ASCII ITRANS keystroke syntax."
+    }
+  ],
+  "provenanceBreakdown": {
+    "corePhoneticGrammar": "REFERENCE_IMPLEMENTATION",
+    "mobileLatinQwertySurface": "PLATFORM_ADAPTATION",
+    "symbolPunctuationIsolation": "PLATFORM_ADAPTATION",
+    "canonicalDecomposedNuktas": "AERIS_EXTENSION",
+    "reversibleCompositionStateMachine": "AERIS_EXTENSION"
+  },
+  "mobileSurfaceSpecification": {
+    "surfaceType": "LATIN_QWERTY_WITH_DEVANAGARI_COMPOSER",
+    "keycapDisplay": "LATIN_QWERTY",
+    "resolver": "HindiItransResolver",
+    "spacebarLabel": "हिन्दी (Phonetic)",
+    "hinglishSeparation": "ENFORCED (Phonetic ITRANS emits Devanagari composing text directly; Hinglish remains separate in Phase 2B.2)"
+  },
+  "featureClassification": {
+    "HINDI_CORE": "Directly accessible via standard Latin QWERTY keystrokes",
+    "ADVANCED_DEVANAGARI": "Specialist / regional Devanagari (Avagraha, eyelash ra, non-Hindi nuktas)",
+    "SANSKRIT_ONLY": "Vedic vowels and accents (accessible via advanced symbols, not cluttering core)",
+    "AERIS_EXTENSION": "Canonical decomposed Unicode output and reversible backspace buffer",
+    "PLATFORM_ADAPTATION": "Standard Android mobile QWERTY key geometry"
+  },
+  "mappingTraceability": {
+    "file": "language-packs/hindi/mapping/phonetic_itrans_traceability.json",
+    "sha256": "0c9875d8cb696c9dd26620a4b986d0afad6e699414a880c8240b3c77f413c7b2",
+    "totalEntries": 218
+  },
+  "retrievedDate": "2026-09-03"
+}

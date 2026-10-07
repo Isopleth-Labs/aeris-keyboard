@@ -1,0 +1,122 @@
+{
+  "auditName": "AMBIGUOUS_ROMAN_AUDIT",
+  "auditDate": "2026-09-04T16:26:22Z",
+  "sourceFile": "aeris_hindi_curated_50k.tsv",
+  "sourceSha256": "0403ac8c9d8ef1f9b283c3599f89c89e12864ceacfa0159430f97cd4a61fe98a",
+  "summary": {
+    "uniqueRomanForms": 50070,
+    "unambiguousRomanFormCount": 48346,
+    "ambiguousRomanFormCount": 1724,
+    "ambiguousMappingCount": 3654,
+    "contextSensitiveCount": 1401,
+    "alternativeOnlyCount": 0,
+    "verifiedPrimaryAmongAmbiguousCount": 2253,
+    "reconciliationEquation": "3654 == 1401 (CONTEXT_SENSITIVE) + 0 (ALTERNATIVE_ONLY) + 2253 (VERIFIED_PRIMARY)",
+    "reconciliationVerified": true,
+    "assertionVerified": "ambiguousMappingCount == contextSensitiveCount + alternativeOnlyCount + verifiedPrimaryAmongAmbiguousCount"
+  },
+  "nativeQualityGovernanceAction": {
+    "rejectedMapping": "dudh -> दुध",
+    "rejectionReason": "REJECT_NONSTANDARD_NATIVE: Nonstandard informal Devanagari spelling rejected in favor of canonical standard दूध (दूध is preserved in V1 core).",
+    "promotedReplacement": "pujaarinon -> पुजारिनों (score=5, Existing, standard Hindi plural oblique noun)",
+    "impactOnAmbiguity": "dudh is no longer ambiguous; it maps exclusively to canonical दूध. Ambiguous forms decreased from 1,725 to 1,724; ambiguous mappings decreased from 3,656 to 3,654."
+  },
+  "classificationDefinitions": {
+    "CONTEXT_SENSITIVE": "Roman form maps to different native outputs depending on preceding/following sentential context (e.g. kal -> कल / काल).",
+    "ALTERNATIVE_ONLY": "Roman form maps to secondary dialectal or orthographic representations.",
+    "VERIFIED_PRIMARY_AMONG_AMBIGUOUS": "Roman form has one verified primary target among alternatives."
+  },
+  "governanceRule": "Every ambiguous mapping must have exactly one classification. ambiguousMappingCount == contextSensitiveCount + alternativeOnlyCount + verifiedPrimaryAmongAmbiguousCount.",
+  "representativeExamples": {
+    "main": {
+      "romanForm": "main",
+      "mappingsCount": 2,
+      "classification": "CONTEXT_SENSITIVE",
+      "rationale": "Distinct semantic/grammatical functions requiring sentential context to disambiguate (मैं vs मैन)",
+      "nativeTargets": [
+        {
+          "native": "मैन",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 40,
+          "category": "LOANWORD",
+          "source": "AERIS_CURATED_V1"
+        },
+        {
+          "native": "मैं",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 100,
+          "category": "PRONOUN",
+          "source": "AERIS_CURATED_V1"
+        }
+      ]
+    },
+    "kal": {
+      "romanForm": "kal",
+      "mappingsCount": 2,
+      "classification": "CONTEXT_SENSITIVE",
+      "rationale": "Distinct semantic/grammatical functions requiring sentential context to disambiguate (कल vs काल)",
+      "nativeTargets": [
+        {
+          "native": "काल",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 50,
+          "category": "NOUN",
+          "source": "AERIS_CURATED_V1"
+        },
+        {
+          "native": "कल",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 95,
+          "category": "TIME",
+          "source": "AERIS_CURATED_V1"
+        }
+      ]
+    },
+    "kaha": {
+      "romanForm": "kaha",
+      "mappingsCount": 2,
+      "classification": "CONTEXT_SENSITIVE",
+      "rationale": "Distinct semantic/grammatical functions requiring sentential context to disambiguate (कहा vs कहाँ)",
+      "nativeTargets": [
+        {
+          "native": "कहाँ",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 96,
+          "category": "QUESTION",
+          "source": "AERIS_CURATED_V1"
+        },
+        {
+          "native": "कहा",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 98,
+          "category": "VERB",
+          "source": "AERIS_CURATED_V1"
+        }
+      ]
+    },
+    "dudh": {
+      "romanForm": "dudh",
+      "mappingsCount": 1,
+      "classification": "UNAMBIGUOUS_AFTER_CORRECTION",
+      "rationale": "Standard Devanagari preference policy: dudh -> दुध rejected as REJECT_NONSTANDARD_NATIVE; dudh maps solely to canonical दूध.",
+      "nativeTargets": [
+        {
+          "native": "दूध",
+          "qualityTier": "VERIFIED_CORE",
+          "confidence": 98,
+          "category": "NOUN",
+          "source": "AERIS_CURATED_V1"
+        }
+      ]
+    }
+  },
+  "ambiguityDistributionByNativeCount": {
+    "2": 1560,
+    "3": 135,
+    "4": 21,
+    "5": 5,
+    "6": 2,
+    "8": 1
+  },
+  "auditVerdict": "PASS"
+}

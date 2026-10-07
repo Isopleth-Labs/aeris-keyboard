@@ -1,0 +1,18 @@
+{
+    "auditName": "HARDCASE_TRAIN_LEAKAGE_STRENGTHENED_AUDIT",
+    "auditDate": "2026-09-04T17:17:50.974071600Z",
+    "totalHardcaseRows": 320,
+    "artifactSha256": "12087f056190cc27c0dd8d11a5a1678cb60aedcbe44aafdc3410bb91ac6c5d58",
+    "benchmarksAudited": {
+        "AERIS_DEV_ROMAN_HINDI": 462,
+        "AERIS_HARDCASE_DEV_ROMAN_HINDI": 360,
+        "AERIS_FINAL_ROMAN_HINDI_EVAL": 1021,
+        "AERIS_REALWORLD_ROMAN_HINDI_EVAL": 309,
+        "SMALL_HELD_OUT_SANITY_SET": 67
+    },
+    "exactPairOverlap": 0,
+    "normalizedPairOverlap": 0,
+    "caseNormalizedPairOverlap": 0,
+    "phoneticAliasOverlap": 0,
+    "status": "PASS_ZERO_LEAKAGE"
+}

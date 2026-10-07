@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun TestInputHarnessScreen(
     onBackClick: () -> Unit,
+    onNavigate: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var normalText by remember { mutableStateOf("") }
@@ -52,6 +54,8 @@ fun TestInputHarnessScreen(
     var urlText by remember { mutableStateOf("") }
     var phoneText by remember { mutableStateOf("") }
     var numberText by remember { mutableStateOf("") }
+    var decimalNumberText by remember { mutableStateOf("") }
+    var numericPasswordText by remember { mutableStateOf("") }
     var multilineText by remember { mutableStateOf("") }
     var searchText by remember { mutableStateOf("") }
     var sendText by remember { mutableStateOf("") }
@@ -103,6 +107,147 @@ fun TestInputHarnessScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Human Target-Tap Benchmark Control
+            val context = androidx.compose.ui.platform.LocalContext.current
+            androidx.compose.material3.Card(
+                shape = shape,
+                colors = androidx.compose.material3.CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Real Production Keyboard Calibration",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.primary
+                    )
+                    Text(
+                        text = "Focus '1. Normal Text' below to open the real IME, then start the 250-target human tap test directly on the real dark keyboard surface.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant
+                    )
+                    androidx.compose.foundation.layout.Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        androidx.compose.material3.Button(
+                            onClick = {
+                                val intent = android.content.Intent("com.aeris.keyboard.action.START_HUMAN_BENCHMARK")
+                                context.sendBroadcast(intent)
+                            }
+                        ) {
+                            Text("Start Real IME Test")
+                        }
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = {
+                                val intent = android.content.Intent("com.aeris.keyboard.action.STOP_HUMAN_BENCHMARK")
+                                context.sendBroadcast(intent)
+                            }
+                        ) {
+                            Text("Stop & Save")
+                        }
+                    }
+                    if (onNavigate != null) {
+                        androidx.compose.material3.Button(
+                            onClick = { onNavigate("settings/competitive-benchmark") },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Open Competitive Typing Benchmark")
+                        }
+                    }
+                }
+            }
+
+            // F2.15R4 Physical Candidate Selection Card
+            val currentConfig by com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.collectAsState()
+            androidx.compose.material3.Card(
+                shape = shape,
+                colors = androidx.compose.material3.CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "F2.15R5 Candidate Selection (Blind Testing)",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.primary
+                    )
+                    Text(
+                        text = "Active: ${when (currentConfig.coreVisualMode) {
+                            com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> "Candidate 2"
+                            com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3 -> "Candidate 3"
+                            else -> "Candidate 0"
+                        }}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant
+                    )
+                    val context = androidx.compose.ui.platform.LocalContext.current
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        androidx.compose.material3.Button(
+                            modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                            onClick = {
+                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF)
+                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                                    setPackage(context.packageName)
+                                    putExtra("mode", "VISUAL_OFF")
+                                })
+                            },
+                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF)
+                                androidx.compose.material3.ButtonDefaults.buttonColors()
+                            else
+                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                        ) {
+                            Text("Candidate 0", maxLines = 1)
+                        }
+                        androidx.compose.material3.Button(
+                            modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                            onClick = {
+                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2)
+                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                                    setPackage(context.packageName)
+                                    putExtra("mode", "CONTACT_ACK_V2")
+                                })
+                            },
+                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2)
+                                androidx.compose.material3.ButtonDefaults.buttonColors()
+                            else
+                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                        ) {
+                            Text("Candidate 2", maxLines = 1)
+                        }
+                        androidx.compose.material3.Button(
+                            modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                            onClick = {
+                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3)
+                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                                    setPackage(context.packageName)
+                                    putExtra("mode", "CONTACT_ACK_V3")
+                                })
+                            },
+                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3)
+                                androidx.compose.material3.ButtonDefaults.buttonColors()
+                            else
+                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                        ) {
+                            Text("Candidate 3", maxLines = 1)
+                        }
+                    }
+                }
+            }
+
             // 1. Normal Text
             OutlinedTextField(
                 value = normalText,
@@ -159,12 +304,67 @@ fun TestInputHarnessScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // 6. Number Field
+            // 6. Number Field (Integer)
             OutlinedTextField(
                 value = numberText,
                 onValueChange = { numberText = it },
-                label = { Text("6. Number Field") },
+                label = { Text("6. Integer Number Field") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                shape = shape,
+                colors = tfColors,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // 6b. Decimal Number Field
+            OutlinedTextField(
+                value = decimalNumberText,
+                onValueChange = { decimalNumberText = it },
+                label = { Text("6b. Decimal Number Field") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+                shape = shape,
+                colors = tfColors,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            // 6c. Signed Number Field
+            androidx.compose.ui.viewinterop.AndroidView(
+                factory = { ctx ->
+                    android.widget.EditText(ctx).apply {
+                        hint = "6c. Signed Number Field (-)"
+                        inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
+                        setHintTextColor(android.graphics.Color.GRAY)
+                        setTextColor(android.graphics.Color.WHITE)
+                        setBackgroundResource(android.R.drawable.edit_text)
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+            )
+
+            // 6d. Signed Decimal Number Field
+            androidx.compose.ui.viewinterop.AndroidView(
+                factory = { ctx ->
+                    android.widget.EditText(ctx).apply {
+                        hint = "6d. Signed Decimal Field (- and .)"
+                        inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+                        setHintTextColor(android.graphics.Color.GRAY)
+                        setTextColor(android.graphics.Color.WHITE)
+                        setBackgroundResource(android.R.drawable.edit_text)
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+            )
+
+            // 6e. Numeric Password Field
+            OutlinedTextField(
+                value = numericPasswordText,
+                onValueChange = { numericPasswordText = it },
+                label = { Text("6e. Numeric Password (PIN)") },
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
                 shape = shape,
                 colors = tfColors,
                 modifier = Modifier.fillMaxWidth()

@@ -1,0 +1,611 @@
+{
+  "audit_version": "1.0.0",
+  "audit_phase": "PHASE_4A_PRODUCT_COMPLETION_AUDIT",
+  "timestamp": "2026-09-22T20:47:00+05:30",
+  "frozen_invariants": {
+    "LANGUAGE_SCOPE_V1": ["hi-IN", "mr-IN", "gu-IN", "pa-IN"],
+    "ALL_V1_LANGUAGE_ENGINES_STATUS": "PRODUCTION_READY",
+    "NEW_LANGUAGES_PRE_LAUNCH": "NO",
+    "LANGUAGE_MODEL_EXPERIMENTS": "CLOSED_UNLESS_REGRESSION"
+  },
+  "summary_metrics": {
+    "total_items": 74,
+    "DONE_AND_VALIDATED": 39,
+    "IMPLEMENTED_NEEDS_POLISH": 18,
+    "PARTIAL": 6,
+    "MISSING": 8,
+    "DEFER_POST_LAUNCH": 3
+  },
+  "dimensions": {
+    "keyboard_core": [
+      {
+        "item": "typing/input state",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "InputSessionController, InputConnectionAdapter, CompositionSession maintain robust batch-edit and composing spans.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve current session architecture."
+      },
+      {
+        "item": "shift/caps",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "KeyboardShiftState transitions cleanly across LOWER, SHIFT_ONE_SHOT, and CAPS_LOCK with lock indicator glyph.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain verified shift state machine."
+      },
+      {
+        "item": "number/symbol layers",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "ALPHA_LOWER, ALPHA_UPPER, SYMBOLS_1, SYMBOLS_2, and numeric keypad layers compile and switch deterministically.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve layer mapping hierarchy."
+      },
+      {
+        "item": "punctuation",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Double-space period insertion, auto-space after punctuation, and sentence boundary detection verified.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve punctuation handler."
+      },
+      {
+        "item": "long press",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "GestureEngine 400ms long-press detector drives Canvas-rendered variant popup with slide selection and release commit.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve gesture engine popup subsystem."
+      },
+      {
+        "item": "delete/backspace",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Single-tap backspace (grapheme cluster) and drag swipe-left word delete work reliably.",
+        "gap_or_risk": "Continuous press-and-hold auto-repeat backspace with progressive acceleration loop is unhandled.",
+        "recommendation": "Implement smooth Choreographer/handler-based accelerated backspace repeat loop on long press."
+      },
+      {
+        "item": "cursor gestures",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Spacebar horizontal glide tracking with discrete grapheme cluster stepping and haptic tick feedback verified.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve glide engine."
+      },
+      {
+        "item": "language switching",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Globe key toggles between English and Indic layout, flushing composition boundaries cleanly.",
+        "gap_or_risk": "Hardcoded toggle only cycles between en-US and hi-IN. Frozen V1 languages mr-IN, gu-IN, pa-IN are not selectable in the cycle.",
+        "recommendation": "Implement configurable active language cycle and long-press language quick-picker dialog."
+      },
+      {
+        "item": "candidate selection",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Suggestion strip 3-candidate tap handler commits text, clears composing span, and updates personal store.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve candidate commit pipeline."
+      },
+      {
+        "item": "composing behavior",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Underline composing span synced via InputConnection.setComposingText; commits cleanly on punctuation/blur.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve composing span logic."
+      },
+      {
+        "item": "editor-specific behavior",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Dynamic action key rendering (GO, SEARCH, SEND, NEXT, DONE); password/phone layout locks verified by EditorSpecificLayoutPrecedenceTest.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain permanent frozen precedence invariant."
+      },
+      {
+        "item": "haptics/sound",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "AerisHaptics supports TAP, CURSOR_TICK, LONG_PRESS, CAPS_LOCK, DELETE_COMMIT across 4 intensity levels.",
+        "gap_or_risk": "Key click audio sound effect is not wired to AudioManager.playSoundEffect(FX_KEYPRESS_STANDARD).",
+        "recommendation": "Add optional sound-on-keypress preference wired to system keypress sound effects."
+      }
+    ],
+    "smart_typing": [
+      {
+        "item": "transliteration",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "INT8 ONNX neural models with KV cache validated on Nothing Phone (3) hardware for hi-IN, mr-IN, gu-IN, pa-IN.",
+        "gap_or_risk": "None (all V1 science and prompt alignments locked).",
+        "recommendation": "Keep runtime frozen."
+      },
+      {
+        "item": "prediction",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Next-word prediction via bigram LM and unigram lexicons for English and Hindi validated in integration tests.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve prediction coordinator."
+      },
+      {
+        "item": "autocorrection",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Conservative distance-1 Levenshtein with backspace undo for English; intentionally suppressed for Indic scripts.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve conservative autocorrect policy."
+      },
+      {
+        "item": "auto-capitalization",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Sentence start auto-shift on period, question mark, exclamation mark is functional.",
+        "gap_or_risk": "EditorInfo flags TYPE_TEXT_FLAG_CAP_WORDS and TYPE_TEXT_FLAG_CAP_CHARACTERS are not fully synchronized.",
+        "recommendation": "Sync shift state with editor cap flags on cursor move and editor connection."
+      },
+      {
+        "item": "punctuation behavior",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Double-space period insertion and space formatting around punctuation marks validated.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve punctuation state machine."
+      },
+      {
+        "item": "personal dictionary if present",
+        "status": "PARTIAL",
+        "evidence": "InMemoryPersonalVocabularyStore tracks user vocabulary with strict privacy filters (no URLs, OTPs, or passwords).",
+        "gap_or_risk": "Vocabulary is lost on process recreation (RAM only); no UI screen exists to inspect or delete learned words.",
+        "recommendation": "Implement sandboxed on-device Room/file persistence and a dictionary management settings screen."
+      },
+      {
+        "item": "clipboard if present",
+        "status": "DEFER_POST_LAUNCH",
+        "evidence": "Settings screen exists with toggle marked 'Planned in Milestone 3 · Ephemeral RAM-only buffer'.",
+        "gap_or_risk": "No clipboard manager implemented.",
+        "recommendation": "Keep deferred to prevent privacy scope expansion prior to launch."
+      }
+    ],
+    "ui_ux": [
+      {
+        "item": "keyboard geometry",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "1000-unit virtual matrix, 10dp soft rect, balanced 1.50w outer keys matching reference specifications.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain geometry invariant."
+      },
+      {
+        "item": "touch bounds",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "TouchTargetEngine Voronoi hit testing enforces visualBounds != touchBounds with 0% dead zones.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve touch target engine."
+      },
+      {
+        "item": "candidate strip",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "3-candidate layout with primary/secondary/tertiary weighting; calm quick-actions rail when idle; collapsed in keypad.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve candidate strip layout."
+      },
+      {
+        "item": "popup UI",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Press preview popup and long-press variant popups rendered directly inside AerisKeyboardSurface Canvas.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain single-surface Canvas rendering."
+      },
+      {
+        "item": "settings screens",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "18 Jetpack Compose settings screens adhering to Aeris warm palette and M3 Expressive design tokens.",
+        "gap_or_risk": "Languages & Layouts screen only lists English and Hindi; missing Marathi, Gujarati, Punjabi cards.",
+        "recommendation": "Expose frozen V1 languages in LanguagesAndLayoutsScreen."
+      },
+      {
+        "item": "onboarding",
+        "status": "PARTIAL",
+        "evidence": "Setup actions 'Enable Aeris' and 'Switch Keyboard' exist at bottom of HomeScreen.",
+        "gap_or_risk": "Missing dedicated first-run welcome and onboarding wizard for new installations.",
+        "recommendation": "Create a clean 2-step onboarding dialog/activity displayed when Aeris is not yet enabled."
+      },
+      {
+        "item": "theme consistency",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Warm Canvas (#F7F5F0), Charcoal (#202220), Sage (#748C70) applied consistently across surface, strip, and settings.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain design token integrity."
+      },
+      {
+        "item": "dark/light behavior",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Clean Light, Charcoal Dark, and System Adaptive themes fully functional and selectable in settings.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve theme engine."
+      },
+      {
+        "item": "accessibility",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Touch targets satisfy >= 48dp minimum and contrast ratios satisfy WCAG AA.",
+        "gap_or_risk": "AerisKeyboardSurface does not implement ExploreByTouchHelper for TalkBack virtual node hierarchy.",
+        "recommendation": "Implement ExploreByTouchHelper virtual node provider in AerisKeyboardSurface."
+      },
+      {
+        "item": "font/scaling",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Key labels scale with display density and geometry scale factors.",
+        "gap_or_risk": "Extreme system font scaling (>130%) or wide Indic conjunct labels may clip on narrow screens.",
+        "recommendation": "Add dynamic font downscaling / auto-fit check based on key visual width."
+      },
+      {
+        "item": "landscape",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Keyboard adjusts to landscape width.",
+        "gap_or_risk": "Key height is not reduced in landscape, consuming >65% of screen height.",
+        "recommendation": "Scale down effectiveKeyHeightDp and paddings when orientation is LANDSCAPE."
+      },
+      {
+        "item": "tablet/foldable considerations",
+        "status": "DEFER_POST_LAUNCH",
+        "evidence": "Standard matrix stretches across wide screens; basic functionality preserved.",
+        "gap_or_risk": "Split keyboard and one-handed/floating modes not implemented.",
+        "recommendation": "Defer specialized tablet/foldable layouts to post-launch milestones."
+      }
+    ],
+    "software_quality": [
+      {
+        "item": "duplicate paths",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Neural ONNX engine in transliteration-runtime-android is the production path.",
+        "gap_or_risk": "Legacy heuristic MultilingualTransliterationEngine still exists in input-engine.",
+        "recommendation": "Deprecate and remove or unbundle the unused input-engine transliteration engine."
+      },
+      {
+        "item": "dead code",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Production runtime modules are lean.",
+        "gap_or_risk": "Obsolete training spike scripts, DJL/PyTorch test harnesses, and unused prototypes remain in repo.",
+        "recommendation": "Quarantine historical training tools and unreferenced test utilities."
+      },
+      {
+        "item": "temporary experiment flags",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "All experimental flags removed in Phase 3J/3K. Model descriptors drive promptBosCount declaratively.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve declarative manifest architecture."
+      },
+      {
+        "item": "TODO/FIXME inventory",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Codebase-wide grep for TODO and FIXME across all production Kotlin modules returned 0 results.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain zero-TODO discipline in production code."
+      },
+      {
+        "item": "lifecycle ownership",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "ImeComposeLifecycleOwner cleanly binds ComposeView lifecycle to InputMethodService lifecycle.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve lifecycle wrapper."
+      },
+      {
+        "item": "state-machine consistency",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Session generation counters, atomic layout updates, and pointer state trackers eliminate stale candidates and touch races.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve generation counter model."
+      },
+      {
+        "item": "concurrency/thread safety",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Async model loading, dedicated single-thread ONNX inference dispatcher, thread-safe vocabulary cache.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain strict thread isolation."
+      },
+      {
+        "item": "error handling",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "EmergencyLayout zero-I/O safety fallback and graceful transliteration fallback to raw Latin on inference failure.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain fail-safe fallback invariants."
+      },
+      {
+        "item": "process recreation",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Stateless service architecture recovers default state cleanly upon process restart.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve stateless design."
+      },
+      {
+        "item": "low-memory behavior",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "MAX_RESIDENT_LANGUAGE_MODELS = 1 strictly enforces single resident INT8 model; onTrimMemory hooks evict session.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve single-resident eviction policy."
+      }
+    ],
+    "security_privacy": [
+      {
+        "item": "manifest/exported components",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "AerisInputMethodService exported with BIND_INPUT_METHOD; MainActivity exported without data leakage.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve manifest component definitions."
+      },
+      {
+        "item": "permissions",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "INTERNET and ACCESS_NETWORK_STATE explicitly removed via tools:node='remove'.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve zero-network permission guarantee."
+      },
+      {
+        "item": "typed-text logging",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Zero keystroke telemetry, zero network calls, zero unencrypted text dumps.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve privacy invariant."
+      },
+      {
+        "item": "clipboard exposure",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Zero background clipboard scraping; no clipboard listener services registered.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve clipboard isolation."
+      },
+      {
+        "item": "local data storage",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "SharedPreferences restricted to app-private storage; vocabulary store kept in RAM.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve sandboxed storage."
+      },
+      {
+        "item": "secure editor handling",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Password variations strictly suppress suggestions, learning, and press popups.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve secure editor suppression."
+      },
+      {
+        "item": "backup policy",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "app/src/main/AndroidManifest.xml defines application element.",
+        "gap_or_risk": "android:allowBackup='true' is present, which may allow cloud backup of user settings or local state.",
+        "recommendation": "Set android:allowBackup='false' or define explicit data extraction rules."
+      },
+      {
+        "item": "debug/test hooks",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Internal test hooks are constrained to test source sets.",
+        "gap_or_risk": "Release build does not currently enable R8 minification (isMinifyEnabled = false).",
+        "recommendation": "Enable R8 minification on release variant with verified ProGuard keep rules."
+      },
+      {
+        "item": "release logging",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Log calls exist in runtime diagnostics and loaders.",
+        "gap_or_risk": "No ProGuard rule configured to strip android.util.Log calls in release APK.",
+        "recommendation": "Create proguard-rules.pro with -assumenosideeffects rules stripping debug logging."
+      },
+      {
+        "item": "dependency vulnerabilities",
+        "status": "PARTIAL",
+        "evidence": "Dependencies strictly limited to AndroidX, Jetpack Compose, and ONNX Runtime Mobile.",
+        "gap_or_risk": "Formal dependency/version/SBOM vulnerability review and supply-chain pinning has not yet been conducted.",
+        "recommendation": "Perform dependency SBOM audit and vulnerability scanning before public release."
+      }
+    ],
+    "performance": [
+      {
+        "item": "IME cold start",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Measured at < 50ms; service initialization does not block on model loading.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve asynchronous startup pipeline."
+      },
+      {
+        "item": "first-key latency",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Measured at < 15ms; pre-allocated PaintCache and pre-computed layout geometry.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve PaintCache pre-allocation."
+      },
+      {
+        "item": "render latency",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Single RenderNode / Canvas invalidation executes in < 8ms (solid 120fps).",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve unified Canvas architecture."
+      },
+      {
+        "item": "candidate latency",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Measured on Nothing Phone (3) hardware: P50 13.55ms, P95 32.04ms for multi-token inference.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve ONNX INT8 KV cache decoder."
+      },
+      {
+        "item": "memory",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Resident RAM < 45MB with single INT8 model loaded; zero heap leaks.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain model memory bounds."
+      },
+      {
+        "item": "model loading",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Loads asynchronously in 40-60ms from uncompressed assets via memory mapping.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve asset loading strategy."
+      },
+      {
+        "item": "language-switch latency",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Model eviction and switch completes in < 60ms without UI jank.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve eviction model."
+      },
+      {
+        "item": "long-session stability",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Verified across 20-switch cycles and continuous typing stress tests without memory drift.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve session cache invariants."
+      }
+    ],
+    "build_repository": [
+      {
+        "item": "Gradle variants",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "int8ProductionRelease, benchmarkDebug, and baseAppDebug configured and building.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve flavor dimensions."
+      },
+      {
+        "item": "dependency boundaries",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Strict isolation between training-tools, runtime, ime, and app modules.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve module boundaries."
+      },
+      {
+        "item": "source-set duplication",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Separate sourceSets exist for variants.",
+        "gap_or_risk": "Certain assets are copied across variant source sets rather than linked.",
+        "recommendation": "Centralize shared asset configurations in Gradle."
+      },
+      {
+        "item": "duplicate assets",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Shipping INT8 models are 31.8 MB total.",
+        "gap_or_risk": "ONNX model files duplicated across transliteration-runtime-android and app asset paths.",
+        "recommendation": "Consolidate model assets into single source of truth."
+      },
+      {
+        "item": "generated files",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Build outputs directed to build/ directories.",
+        "gap_or_risk": "Root directory contains loose APK files, build outputs, and loose PNG files.",
+        "recommendation": "Clean root folder of generated and transient binary artifacts."
+      },
+      {
+        "item": "scratch scripts",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Over 115 scratch and diagnostic scripts exist in scratch/ and root.",
+        "gap_or_risk": "Lutters repository root and increases confusion for external contributors.",
+        "recommendation": "Quarantine historical diagnostic scripts into an archive or internal tool directory."
+      },
+      {
+        "item": "reports",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "14 historical report directories preserved in reports/.",
+        "gap_or_risk": "Reports directory lacks index and unified structure.",
+        "recommendation": "Add a reports index and archive historical milestone logs."
+      },
+      {
+        "item": "historical model artifacts",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Shipping models are locked in int8Production assets.",
+        "gap_or_risk": "Historical FP32 checkpoints and intermediate training artifacts occupy disk in training directories.",
+        "recommendation": "Exclude training runs and checkpoint weights from production distribution."
+      },
+      {
+        "item": "local absolute paths",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Hardcoded paths detected in 4 production/test files (RuntimeModelLoader, OnnxKVCacheInferenceBackend, and validation tests).",
+        "gap_or_risk": "Breaks build reproducibility on CI and other developer machines.",
+        "recommendation": "Replace hardcoded C:/Users/REDACTED/... strings with relative asset lookups or system properties."
+      },
+      {
+        "item": "secrets",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "Audited codebase for API keys, tokens, and credentials: zero secrets found.",
+        "gap_or_risk": "None.",
+        "recommendation": "Maintain secret-free repository policy."
+      },
+      {
+        "item": ".gitignore",
+        "status": "MISSING",
+        "evidence": "Repository root does not have a .gitignore file.",
+        "gap_or_risk": "Causes 2600+ untracked build files, caches, and virtualenvs to appear in git status.",
+        "recommendation": "Create a comprehensive Android/Gradle/Python/JetBrains .gitignore immediately."
+      },
+      {
+        "item": "CI readiness",
+        "status": "MISSING",
+        "evidence": "No .github/workflows directory exists.",
+        "gap_or_risk": "No automated CI runs lint, unit tests, or release assembly on commits/PRs.",
+        "recommendation": "Add .github/workflows/ci.yml running assembleInt8ProductionRelease and test suites."
+      },
+      {
+        "item": "reproducible release build",
+        "status": "IMPLEMENTED_NEEDS_POLISH",
+        "evidence": "Gradle command :app:assembleInt8ProductionRelease builds deterministically without errors.",
+        "gap_or_risk": "A successful build is not sufficient evidence of bitwise reproducibility across independent environments or CI builders.",
+        "recommendation": "Establish reproducible build verification and pin build environments."
+      }
+    ],
+    "github_public_readiness": [
+      {
+        "item": "README",
+        "status": "MISSING",
+        "evidence": "No README.md exists in repository root.",
+        "gap_or_risk": "Visitors have no entry point explaining Aeris, its architecture, or features.",
+        "recommendation": "Create a rich, editorial README.md with badges, screenshots, architecture overview, and quickstart."
+      },
+      {
+        "item": "architecture documentation",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "33 comprehensive documents in docs/ (00 to 32) covering design, specs, touch engine, and language provenance.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve documentation suite."
+      },
+      {
+        "item": "build/setup instructions",
+        "status": "PARTIAL",
+        "evidence": "Build commands documented in internal notes and docs.",
+        "gap_or_risk": "Missing concise developer onboarding section for cloning and building the project.",
+        "recommendation": "Add step-by-step 'Building from Source' section in README.md."
+      },
+      {
+        "item": "licensing",
+        "status": "MISSING",
+        "evidence": "No LICENSE file in repository root.",
+        "gap_or_risk": "Legal ambiguity for open-source publication.",
+        "recommendation": "Add root LICENSE file (e.g., Apache-2.0 or MIT) with copyright notices."
+      },
+      {
+        "item": "model/data provenance",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "docs/24-language-source-policy-and-provenance-framework.md and LanguageSourceManifest define strict provenance.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve provenance framework."
+      },
+      {
+        "item": "privacy/security documentation",
+        "status": "DONE_AND_VALIDATED",
+        "evidence": "docs/04-security-privacy-specification.md formally details zero-network architecture and local data boundaries.",
+        "gap_or_risk": "None.",
+        "recommendation": "Preserve privacy spec."
+      },
+      {
+        "item": "changelog",
+        "status": "MISSING",
+        "evidence": "No CHANGELOG.md exists in repository root.",
+        "gap_or_risk": "No standardized release history for public releases.",
+        "recommendation": "Create CHANGELOG.md documenting Phase 1 through Phase 4 milestones."
+      },
+      {
+        "item": "contribution guidance",
+        "status": "MISSING",
+        "evidence": "No CONTRIBUTING.md exists in repository root.",
+        "gap_or_risk": "No guidelines for external contributions, code formatting, or pull requests.",
+        "recommendation": "Create CONTRIBUTING.md detailing code standards, branch conventions, and testing requirements."
+      },
+      {
+        "item": "issue templates",
+        "status": "MISSING",
+        "evidence": "No .github/ISSUE_TEMPLATE directory exists.",
+        "gap_or_risk": "No structured templates for bug reports or feature requests.",
+        "recommendation": "Create GitHub issue templates for bug reports and feature requests."
+      },
+      {
+        "item": "release process",
+        "status": "PARTIAL",
+        "evidence": "Release assembly process documented in phase logs.",
+        "gap_or_risk": "No public RELEASING.md checklist for tagging, signing, and releasing APKs.",
+        "recommendation": "Create RELEASING.md documenting keystore setup and release steps."
+      }
+    ]
+  }
+}

@@ -65,15 +65,58 @@ fun AdvancedScreen(
         Spacer(modifier = Modifier.height(AerisTheme.spacing.xl))
 
         AerisSettingsSection(
-            title = "Developer Tools",
-            description = "Verification harnesses and editor field testing."
+            title = "Developer Tools & Telemetry",
+            description = "Verification harnesses and local-only persistent diagnostics."
         ) {
+            val config = com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.value
+            val context = androidx.compose.ui.platform.LocalContext.current
+
+            com.aeris.app.ui.components.AerisToggleRow(
+                title = "Internal Alpha Diagnostics",
+                supportingText = "Persistent local-only aggregate touch and typing telemetry (zero network)",
+                checked = config.internalAlphaDiagnostics,
+                onCheckedChange = { com.aeris.core.model.config.RuntimeKeyboardConfigStore.setInternalAlphaDiagnostics(it) }
+            )
+
+            HorizontalDivider(
+                color = AerisTheme.colors.outlineSubtle,
+                thickness = 0.5.dp
+            )
+
+            AerisSettingRow(
+                title = "Export Diagnostics JSON",
+                supportingText = "Export persistent aggregate telemetry to internal and external storage",
+                icon = Icons.Rounded.Info,
+                onClick = {
+                    val file = com.aeris.ime.observation.ContinuousTelemetryManager.exportDiagnostics(context)
+                    android.widget.Toast.makeText(context, "Exported to: ${file?.name}", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            )
+
+            HorizontalDivider(
+                color = AerisTheme.colors.outlineSubtle,
+                thickness = 0.5.dp
+            )
+
             AerisSettingRow(
                 title = "Test Input Fields",
                 supportingText = "Interactive harness with various IME actions and field types",
                 icon = Icons.Rounded.BugReport,
                 showChevron = true,
                 onClick = { onNavigate?.invoke("settings/test-harness") }
+            )
+
+            HorizontalDivider(
+                color = AerisTheme.colors.outlineSubtle,
+                thickness = 0.5.dp
+            )
+
+            AerisSettingRow(
+                title = "Human Touch Calibration",
+                supportingText = "Live prompted tap accuracy, drift, and decision boundary calibration harness",
+                icon = Icons.Rounded.Info,
+                showChevron = true,
+                onClick = { onNavigate?.invoke("settings/touch-calibration") }
             )
         }
 

@@ -1,0 +1,2201 @@
+roman	expected_deva	context	syntactic_class
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI
+me	में	ghar me koi hai	LOCATIVE_ME
+me	में	kamre me baithe hain	LOCATIVE_ME
+me	में	duniya me sab tarah ke log	LOCATIVE_ME
+me	में	paani me mat jao	LOCATIVE_ME
+se	से	dilli se aane wale	ABLATIVE_SE
+se	से	dheere se bolo	INSTRUMENTAL_SE
+se	से	bachpan se janta hoon	TEMPORAL_SE
+ko	को	raat ko milte hain	ACCUSATIVE_KO
+ko	को	usko bol dena	ACCUSATIVE_KO
+ka	का	bharat ka naksha	GENITIVE_KA
+ke	के	desh ke naagrik	GENITIVE_KE
+hai	है	yeh baat sahi	COPULA_HAI
+hain	हैं	hum sab bharatiya	COPULA_HAIN
+tha	था	kal bahut kaam	PAST_THA
+thi	थी	woh kitni sundar	PAST_THI
+the	थे	sabhi log upashthit	PAST_THE
+bhi	भी	main bhi chalunga	PARTICLE_BHI
+hi	ही	aaj hi aana hoga	PARTICLE_HI
+to	तो	aap to jante hain	PARTICLE_TO
+na	ना	aisa mat karo	NEGATIVE_NA
+ki	कि	mujhe lagta hai	CONJUNCTION_KI
+ki	कि	usne bataya tha	CONJUNCTION_KI
+ki	कि	maine dekha	CONJUNCTION_KI
+ki	कि	doctor ne kaha	CONJUNCTION_KI
+ki	कि	khabar aayi hai	CONJUNCTION_KI
+ki	की	ramesh ki behan	GENITIVE_KI
+ki	की	bharat ki shaan	GENITIVE_KI
+ki	की	desh ki suraksha	GENITIVE_KI
+ki	की	school ki ghanti	GENITIVE_KI
+ki	की	gaon ki mitti	GENITIVE_KI

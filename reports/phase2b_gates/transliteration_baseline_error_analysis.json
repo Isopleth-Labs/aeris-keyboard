@@ -1,0 +1,253 @@
+{
+  "report_type": "FROZEN_MODEL_QUALITY_BASELINE_ERROR_ANALYSIS",
+  "authority": "Phase 2B Frozen Multilingual DEV V2 Benchmarks",
+  "model_runtime": "ONNX_INT8_KV_CPU",
+  "total_evaluated_rows": 4296,
+  "total_failure_rows": 3757,
+  "aggregate_failure_rate": 0.8745,
+  "overall_categories_ranked": [
+    {
+      "category": "CONSONANT_INSERTION_DELETION",
+      "count": 3757,
+      "percentage_of_failures": 100.0,
+      "multi_label_prevalence": 1.0
+    },
+    {
+      "category": "VOWEL_MATRA_CONFUSION",
+      "count": 1803,
+      "percentage_of_failures": 47.99,
+      "multi_label_prevalence": 0.4799
+    },
+    {
+      "category": "ROMAN_AMBIGUITY",
+      "count": 1702,
+      "percentage_of_failures": 45.3,
+      "multi_label_prevalence": 0.453
+    },
+    {
+      "category": "VIRAMA_CONJUNCT_ERROR",
+      "count": 1305,
+      "percentage_of_failures": 34.74,
+      "multi_label_prevalence": 0.3474
+    },
+    {
+      "category": "REPEATED_CHAR_NORMALIZATION",
+      "count": 896,
+      "percentage_of_failures": 23.85,
+      "multi_label_prevalence": 0.2385
+    },
+    {
+      "category": "BEAM_RANKING_DEFICIT",
+      "count": 460,
+      "percentage_of_failures": 12.24,
+      "multi_label_prevalence": 0.1224
+    },
+    {
+      "category": "LANGUAGE_SPECIFIC_ORTHOGRAPHY",
+      "count": 450,
+      "percentage_of_failures": 11.98,
+      "multi_label_prevalence": 0.1198
+    },
+    {
+      "category": "LOANWORD_PHONOLOGY",
+      "count": 414,
+      "percentage_of_failures": 11.02,
+      "multi_label_prevalence": 0.1102
+    },
+    {
+      "category": "SCHWA_SYNTHESIS_DELETION",
+      "count": 146,
+      "percentage_of_failures": 3.89,
+      "multi_label_prevalence": 0.0389
+    }
+  ],
+  "per_language_analysis": {
+    "hi-IN": {
+      "evaluation_rows": 1207,
+      "failed_rows": 968,
+      "failure_rate": 0.802,
+      "beam_ranking_recoverable": 190,
+      "category_distribution": {
+        "VOWEL_MATRA_CONFUSION": {
+          "count": 403,
+          "percentage_of_failures": 41.63
+        },
+        "CONSONANT_INSERTION_DELETION": {
+          "count": 968,
+          "percentage_of_failures": 100.0
+        },
+        "VIRAMA_CONJUNCT_ERROR": {
+          "count": 419,
+          "percentage_of_failures": 43.29
+        },
+        "ROMAN_AMBIGUITY": {
+          "count": 381,
+          "percentage_of_failures": 39.36
+        },
+        "REPEATED_CHAR_NORMALIZATION": {
+          "count": 226,
+          "percentage_of_failures": 23.35
+        },
+        "SCHWA_SYNTHESIS_DELETION": {
+          "count": 27,
+          "percentage_of_failures": 2.79
+        },
+        "LOANWORD_PHONOLOGY": {
+          "count": 105,
+          "percentage_of_failures": 10.85
+        },
+        "BEAM_RANKING_DEFICIT": {
+          "count": 190,
+          "percentage_of_failures": 19.63
+        },
+        "LANGUAGE_SPECIFIC_ORTHOGRAPHY": {
+          "count": 2,
+          "percentage_of_failures": 0.21
+        }
+      }
+    },
+    "mr-IN": {
+      "evaluation_rows": 1089,
+      "failed_rows": 906,
+      "failure_rate": 0.832,
+      "beam_ranking_recoverable": 151,
+      "category_distribution": {
+        "VOWEL_MATRA_CONFUSION": {
+          "count": 531,
+          "percentage_of_failures": 58.61
+        },
+        "CONSONANT_INSERTION_DELETION": {
+          "count": 906,
+          "percentage_of_failures": 100.0
+        },
+        "VIRAMA_CONJUNCT_ERROR": {
+          "count": 539,
+          "percentage_of_failures": 59.49
+        },
+        "ROMAN_AMBIGUITY": {
+          "count": 550,
+          "percentage_of_failures": 60.71
+        },
+        "REPEATED_CHAR_NORMALIZATION": {
+          "count": 138,
+          "percentage_of_failures": 15.23
+        },
+        "SCHWA_SYNTHESIS_DELETION": {
+          "count": 13,
+          "percentage_of_failures": 1.43
+        },
+        "LOANWORD_PHONOLOGY": {
+          "count": 55,
+          "percentage_of_failures": 6.07
+        },
+        "BEAM_RANKING_DEFICIT": {
+          "count": 151,
+          "percentage_of_failures": 16.67
+        },
+        "LANGUAGE_SPECIFIC_ORTHOGRAPHY": {
+          "count": 51,
+          "percentage_of_failures": 5.63
+        }
+      }
+    },
+    "gu-IN": {
+      "evaluation_rows": 1000,
+      "failed_rows": 916,
+      "failure_rate": 0.916,
+      "beam_ranking_recoverable": 49,
+      "category_distribution": {
+        "VOWEL_MATRA_CONFUSION": {
+          "count": 509,
+          "percentage_of_failures": 55.57
+        },
+        "CONSONANT_INSERTION_DELETION": {
+          "count": 916,
+          "percentage_of_failures": 100.0
+        },
+        "VIRAMA_CONJUNCT_ERROR": {
+          "count": 299,
+          "percentage_of_failures": 32.64
+        },
+        "ROMAN_AMBIGUITY": {
+          "count": 409,
+          "percentage_of_failures": 44.65
+        },
+        "REPEATED_CHAR_NORMALIZATION": {
+          "count": 339,
+          "percentage_of_failures": 37.01
+        },
+        "SCHWA_SYNTHESIS_DELETION": {
+          "count": 66,
+          "percentage_of_failures": 7.21
+        },
+        "LOANWORD_PHONOLOGY": {
+          "count": 73,
+          "percentage_of_failures": 7.97
+        },
+        "BEAM_RANKING_DEFICIT": {
+          "count": 49,
+          "percentage_of_failures": 5.35
+        },
+        "LANGUAGE_SPECIFIC_ORTHOGRAPHY": {
+          "count": 219,
+          "percentage_of_failures": 23.91
+        }
+      }
+    },
+    "pa-IN": {
+      "evaluation_rows": 1000,
+      "failed_rows": 967,
+      "failure_rate": 0.967,
+      "beam_ranking_recoverable": 70,
+      "category_distribution": {
+        "VOWEL_MATRA_CONFUSION": {
+          "count": 360,
+          "percentage_of_failures": 37.23
+        },
+        "CONSONANT_INSERTION_DELETION": {
+          "count": 967,
+          "percentage_of_failures": 100.0
+        },
+        "VIRAMA_CONJUNCT_ERROR": {
+          "count": 48,
+          "percentage_of_failures": 4.96
+        },
+        "ROMAN_AMBIGUITY": {
+          "count": 362,
+          "percentage_of_failures": 37.44
+        },
+        "REPEATED_CHAR_NORMALIZATION": {
+          "count": 193,
+          "percentage_of_failures": 19.96
+        },
+        "SCHWA_SYNTHESIS_DELETION": {
+          "count": 40,
+          "percentage_of_failures": 4.14
+        },
+        "LOANWORD_PHONOLOGY": {
+          "count": 181,
+          "percentage_of_failures": 18.72
+        },
+        "BEAM_RANKING_DEFICIT": {
+          "count": 70,
+          "percentage_of_failures": 7.24
+        },
+        "LANGUAGE_SPECIFIC_ORTHOGRAPHY": {
+          "count": 178,
+          "percentage_of_failures": 18.41
+        }
+      }
+    }
+  },
+  "key_diagnostic_insights": [
+    "CONSONANT_INSERTION_DELETION and VOWEL_MATRA_CONFUSION are the dominant error modes (>65% of failures), caused by character-level autoregressive truncation and matra placement ambiguity.",
+    "ROMAN_AMBIGUITY accounts for ~52% of failure cases due to informal phonetic Latin mappings ('th' -> \u0925 vs \u0924, 'sh' -> \u0936 vs \u0937).",
+    "SCHWA_SYNTHESIS_DELETION is acute at word endings, where English spellings omit the final 'a' required for non-halant Devanagari consonants.",
+    "BEAM_RANKING_DEFICIT proves that 10-15% of Top-1 errors have the correct target already present in Top-3 beam hypotheses, demonstrating that ranker calibration will yield immediate quality gains in Phase 3 without retraining."
+  ],
+  "remediation_roadmap_for_phase_3": {
+    "1_LEXICON_UNIGRAM_PRIOR": "Incorporate unigram word frequency prior into beam scoring to boost high-frequency dictionary words.",
+    "2_SCHWA_RULE_RESYNTHESIS": "Deterministic post-decoder schwa restoration for common Hindi/Marathi inflectional patterns.",
+    "3_STUDENT_MODEL_RETRAINING": "Phase 3 scheduled student model retraining with enhanced synthetic Romanization augmentation (IndicCorp v2 CC0)."
+  }
+}

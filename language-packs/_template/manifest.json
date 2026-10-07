@@ -1,0 +1,14 @@
+{
+  "languageTag": "xx-IN",
+  "scriptTag": "Xxxx",
+  "status": "PLANNED",
+  "keyboardSources": [],
+  "unicodeVersion": "17.0",
+  "cldrVersion": "48.2",
+  "lexiconSources": [],
+  "transliterationSources": [],
+  "compilerVersion": "aeris-pack-compiler-v1.0.0",
+  "sourceRevision": "rev-template",
+  "generatedArtifactSha256": null,
+  "retrievedDate": "2026-09-02"
+}

@@ -1,0 +1,152 @@
+{
+  "AERIS_HINDI_REFERENCE_BENCHMARK_10112": {
+    "benchmarkName": "AERIS_HINDI_REFERENCE_BENCHMARK_10112",
+    "rowCount": 10112,
+    "benchmarkSha256": "12eb3497f09391a31cd5b3457ec12089ae2a6e1b60c92d450b74fa810b03d269",
+    "top1": 57.8521,
+    "top1Count": 5850,
+    "top3": 79.5787,
+    "top3Count": 8047,
+    "mrr": 0.685959,
+    "sourceBreakdown": {
+      "AK-Freq": {
+        "total": 3647,
+        "top1": 2002,
+        "top1Pct": 54.89
+      },
+      "AK-NEF": {
+        "total": 826,
+        "top1": 458,
+        "top1Pct": 55.45
+      },
+      "AK-NEI": {
+        "total": 1188,
+        "top1": 732,
+        "top1Pct": 61.62
+      },
+      "Dakshina": {
+        "total": 4451,
+        "top1": 2658,
+        "top1Pct": 59.72
+      }
+    }
+  },
+  "AKSHARANTAR_OFFICIAL_HINDI_TEST": {
+    "benchmarkName": "AKSHARANTAR_OFFICIAL_HINDI_TEST",
+    "rowCount": 5661,
+    "benchmarkSha256": "719afbd3c2d575c549b88bd3c37f3d4527ee00b62ae954a75dc63c55c6f73575",
+    "note": "AK-Freq (3,647) + AK-NEF (826) + AK-NEI (1,188) only, excludes Dakshina (4,451)",
+    "top1": 56.3858,
+    "top1Count": 3192,
+    "top3": 77.2832,
+    "top3Count": 4375,
+    "mrr": 0.667653
+  },
+  "AERIS_FINAL_ROMAN_HINDI_EVAL": {
+    "benchmarkName": "AERIS_FINAL_ROMAN_HINDI_EVAL",
+    "rowCount": 1021,
+    "benchmarkSha256": "8589a61c18b37bace9ac20d4174004c5e61cbe065001ca76c9e7cc184f920237",
+    "top1": 67.9726,
+    "top1Count": 694,
+    "top3": 86.5818,
+    "top3Count": 884,
+    "mrr": 0.769262
+  },
+  "AERIS_REALWORLD_ROMAN_HINDI_EVAL": {
+    "benchmarkName": "AERIS_REALWORLD_ROMAN_HINDI_EVAL",
+    "rowCount": 309,
+    "benchmarkSha256": "ff7a3f94341d637d60d4f45cfcb6d6f852dfc544fbf8f0471a97fe5150443fa1",
+    "top1": 65.3722,
+    "top1Count": 202,
+    "top3": 86.4078,
+    "top3Count": 267,
+    "mrr": 0.750809,
+    "categoryBreakdown": {
+      "AA_A_VARIATION": {
+        "total": 15,
+        "top1": 13,
+        "top1Pct": 86.67
+      },
+      "ASPIRATION_VARIATION": {
+        "total": 15,
+        "top1": 13,
+        "top1Pct": 86.67
+      },
+      "COLLOQUIAL_VOWEL_SHORTENING": {
+        "total": 19,
+        "top1": 10,
+        "top1Pct": 52.63
+      },
+      "CONSONANT_CLUSTER": {
+        "total": 15,
+        "top1": 14,
+        "top1Pct": 93.33
+      },
+      "HINGLISH": {
+        "total": 18,
+        "top1": 13,
+        "top1Pct": 72.22
+      },
+      "I_EE_VARIATION": {
+        "total": 15,
+        "top1": 11,
+        "top1Pct": 73.33
+      },
+      "LOANWORD": {
+        "total": 17,
+        "top1": 14,
+        "top1Pct": 82.35
+      },
+      "LONG_VOWEL": {
+        "total": 19,
+        "top1": 15,
+        "top1Pct": 78.95
+      },
+      "NAME": {
+        "total": 18,
+        "top1": 14,
+        "top1Pct": 77.78
+      },
+      "NASALIZATION_AMBIGUITY": {
+        "total": 15,
+        "top1": 7,
+        "top1Pct": 46.67
+      },
+      "NASALIZED_VOWEL": {
+        "total": 19,
+        "top1": 4,
+        "top1Pct": 21.05
+      },
+      "PHONETIC_MISSPELLING": {
+        "total": 18,
+        "top1": 8,
+        "top1Pct": 44.44
+      },
+      "SENTENCE_CONTEXT": {
+        "total": 40,
+        "top1": 21,
+        "top1Pct": 52.5
+      },
+      "SLANG": {
+        "total": 18,
+        "top1": 6,
+        "top1Pct": 33.33
+      },
+      "SMS_SPELLING": {
+        "total": 18,
+        "top1": 14,
+        "top1Pct": 77.78
+      },
+      "U_OO_VARIATION": {
+        "total": 15,
+        "top1": 11,
+        "top1Pct": 73.33
+      },
+      "VW_VARIATION": {
+        "total": 15,
+        "top1": 14,
+        "top1Pct": 93.33
+      }
+    }
+  }
+}

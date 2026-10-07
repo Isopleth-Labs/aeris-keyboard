@@ -32,6 +32,51 @@ class InputConnectionAdapter {
         }
     }
 
+    fun setComposingText(text: CharSequence) {
+        val ic = inputConnection ?: return
+        try {
+            ic.setComposingText(text, 1)
+        } catch (_: Exception) {
+            commitText(text)
+        }
+    }
+
+    fun finishComposingText() {
+        val ic = inputConnection ?: return
+        try {
+            ic.finishComposingText()
+        } catch (_: Exception) {}
+    }
+
+    /**
+     * Accepts a candidate into the active composing region.
+     * Uses setComposingText -> finishComposingText, falling back to delete+commit if needed.
+     */
+    fun acceptComposingCandidate(text: CharSequence, fallbackReplacementLength: Int = 0) {
+        val ic = inputConnection ?: return
+        try {
+            ic.beginBatchEdit()
+            if (fallbackReplacementLength > 0) {
+                // Ensure active composing span or preceding chars are safely replaced
+                ic.deleteSurroundingText(fallbackReplacementLength, 0)
+                ic.commitText(text, 1)
+            } else {
+                val ok = ic.setComposingText(text, 1)
+                if (ok) {
+                    ic.finishComposingText()
+                } else {
+                    ic.commitText(text, 1)
+                }
+            }
+            ic.endBatchEdit()
+        } catch (_: Exception) {
+            if (fallbackReplacementLength > 0) {
+                deleteCharactersBeforeCursor(fallbackReplacementLength)
+            }
+            commitText(text)
+        }
+    }
+
     fun handleBackspace() {
         val ic = inputConnection ?: return
         try {
@@ -123,6 +168,39 @@ class InputConnectionAdapter {
         } catch (_: Exception) {}
     }
 
+    fun hasSelection(): Boolean {
+        val ic = inputConnection ?: return false
+        return try {
+            val selected = ic.getSelectedText(0)
+            !selected.isNullOrEmpty()
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun getTextBeforeCursor(length: Int = 2000): String? {
+        val ic = inputConnection ?: return null
+        return try {
+            ic.getTextBeforeCursor(length, 0)?.toString()
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Queries the Android InputConnection for the current capitalization mode at the cursor position.
+     * Maps directly to InputConnection.getCursorCapsMode(reqModes).
+     */
+    fun getCursorCapsMode(reqModes: Int): Int {
+        if (reqModes == 0) return 0
+        val ic = inputConnection ?: return 0
+        return try {
+            ic.getCursorCapsMode(reqModes)
+        } catch (_: Exception) {
+            0
+        }
+    }
+
     fun deleteCharactersBeforeCursor(count: Int) {
         if (count <= 0) return
         val ic = inputConnection ?: return
@@ -133,18 +211,54 @@ class InputConnectionAdapter {
         } catch (_: Exception) {}
     }
 
+    fun replaceTextBeforeCursor(charsToDelete: Int, newText: CharSequence) {
+        val ic = inputConnection ?: return
+        try {
+            ic.beginBatchEdit()
+            if (charsToDelete > 0) {
+                ic.deleteSurroundingText(charsToDelete, 0)
+            }
+            ic.commitText(newText, 1)
+            ic.endBatchEdit()
+        } catch (_: Exception) {}
+    }
+
     fun deleteWordsBeforeCursor(wordsToDelete: Int) {
         if (wordsToDelete <= 0) return
         val ic = inputConnection ?: return
         try {
             ic.beginBatchEdit()
-            val before = ic.getTextBeforeCursor(1000, 0)
+            val before = ic.getTextBeforeCursor(2000, 0)
             if (!before.isNullOrEmpty()) {
-                val charsToDelete = GraphemeClusterNavigator.calculateWordDeletionCharCount(before, wordsToDelete)
-                if (charsToDelete > 0) {
-                    ic.deleteSurroundingText(charsToDelete, 0)
+                val pending = WordBoundaryNavigator.findDeletionRange(before, wordsToDelete)
+                if (pending.charsToDelete > 0) {
+                    ic.deleteSurroundingText(pending.charsToDelete, 0)
                 }
             }
+            ic.endBatchEdit()
+        } catch (_: Exception) {}
+    }
+
+    fun sendKeyEvent(keyCode: Int) {
+        val ic = inputConnection ?: return
+        try {
+            ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, keyCode))
+            ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, keyCode))
+        } catch (_: Exception) {}
+    }
+
+    fun performContextMenuAction(id: Int) {
+        val ic = inputConnection ?: return
+        try {
+            ic.performContextMenuAction(id)
+        } catch (_: Exception) {}
+    }
+
+    fun deleteSurroundingText(beforeLength: Int, afterLength: Int) {
+        val ic = inputConnection ?: return
+        try {
+            ic.beginBatchEdit()
+            ic.deleteSurroundingText(beforeLength, afterLength)
             ic.endBatchEdit()
         } catch (_: Exception) {}
     }

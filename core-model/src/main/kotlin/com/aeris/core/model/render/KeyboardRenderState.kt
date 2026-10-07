@@ -1,8 +1,11 @@
 package com.aeris.core.model.render
 
+import com.aeris.core.model.config.CoreVisualMode
 import com.aeris.core.model.config.HapticIntensity
 import com.aeris.core.model.geometry.AerisRect
+import com.aeris.core.model.key.CompiledKey
 import com.aeris.core.model.key.KeyId
+import com.aeris.core.model.key.KeyType
 import com.aeris.core.model.layout.CompiledLayout
 import com.aeris.core.model.layout.KeyGeometry
 import com.aeris.core.model.layout.LayoutOptions
@@ -11,6 +14,7 @@ import com.aeris.core.model.session.EditorContext
 import com.aeris.core.model.session.LayerType
 import com.aeris.core.model.session.ShiftState
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 @Serializable
 enum class ThemeMode {
@@ -42,9 +46,16 @@ enum class KeyVisualState {
 
 @Serializable
 data class SuggestionStripMetrics(
-    val expandedHeightDp: Float = 30f,
-    val collapsedHeightDp: Float = 28f
+    val expandedHeightDp: Float = 44f,
+    val collapsedHeightDp: Float = 44f
 )
+
+@Serializable
+enum class PressTonalProfile {
+    VERY_SUBTLE, // ~2% luminance delta: delicate optical touch confirmation on smooth glass
+    SUBTLE,      // ~4% luminance delta: soft tonal compression
+    CURRENT      // ~10.4% luminance delta: dark mechanical key depression
+}
 
 @Serializable
 data class KeyboardColors(
@@ -63,7 +74,63 @@ data class KeyboardColors(
     val suggestionText: Long = 0xFF252622,
     val dividerColor: Long = 0xFFDEDDD7,
     val keyBorderColor: Long = 0x16000000      // Subtle 0.75dp tonal edge (~20% reduced outline contrast)
-)
+) {
+    fun resolveKeyPressedSurface(profile: PressTonalProfile, isDark: Boolean = false): Long {
+        return when (profile) {
+            PressTonalProfile.CURRENT -> keyPressedSurface
+            PressTonalProfile.SUBTLE -> if (isDark) 0xFF32332F else 0xFFF0EEE7
+            PressTonalProfile.VERY_SUBTLE -> if (isDark) 0xFF2E2F2C else 0xFFF5F4EE
+        }
+    }
+
+    fun resolveActionKeyPressed(profile: PressTonalProfile): Long {
+        return when (profile) {
+            PressTonalProfile.CURRENT -> actionKeyPressed
+            PressTonalProfile.SUBTLE -> 0xFF8A9A76
+            PressTonalProfile.VERY_SUBTLE -> 0xFF8E9E7A
+        }
+    }
+
+    /**
+     * F2.15R4 Contact Acknowledgement Profiles:
+     * C2: Restrained dark tonal acknowledgement (~2.0% luminance lift: #323532 -> #383B38)
+     * C3: Slightly stronger restrained dark tonal acknowledgement (~4.0% luminance lift: #323532 -> #404340)
+     * Guaranteed zero white/cream flash (#E1E0D9), zero border flash, and zero geometry mutation.
+     */
+    fun resolveContactAckSurface(
+        isAction: Boolean,
+        isModifier: Boolean,
+        isDark: Boolean = true,
+        mode: CoreVisualMode = CoreVisualMode.CONTACT_ACK_V1
+    ): Long {
+        return when (mode) {
+            CoreVisualMode.CONTACT_ACK_V2 -> when {
+                isAction -> if (isDark) 0xFF586E54 else 0xFF8A9A76
+                isModifier -> if (isDark) 0xFF2D302D else 0xFFDFDDD6
+                else -> if (isDark) 0xFF383B38 else 0xFFEFECE5
+            }
+            CoreVisualMode.CONTACT_ACK_V3 -> when {
+                isAction -> if (isDark) 0xFF60765C else 0xFF92A27E
+                isModifier -> if (isDark) 0xFF333733 else 0xFFE5E3DC
+                else -> if (isDark) 0xFF404340 else 0xFFF5F2EB
+            }
+            else -> when { // CONTACT_ACK_V1 default
+                isAction -> if (isDark) 0xFF5C7258 else 0xFF8E9E7A
+                isModifier -> if (isDark) 0xFF303330 else 0xFFE2E0D9
+                else -> if (isDark) 0xFF3B3E3B else 0xFFF2EFE8
+            }
+        }
+    }
+
+    fun resolveContactAckSurface(key: CompiledKey, isDark: Boolean = true, mode: CoreVisualMode = CoreVisualMode.CONTACT_ACK_V1): Long {
+        return resolveContactAckSurface(
+            isAction = key.isAction || key.type == KeyType.ENTER,
+            isModifier = key.isModifier,
+            isDark = isDark,
+            mode = mode
+        )
+    }
+}
 
 @Serializable
 data class KeyboardTheme(
@@ -107,9 +174,27 @@ data class KeyboardRenderState(
     val theme: KeyboardTheme = KeyboardTheme(),
     val suggestionMetrics: SuggestionStripMetrics = SuggestionStripMetrics(),
     val vibrateOnKeypress: Boolean = true,
-    val hapticIntensity: HapticIntensity = HapticIntensity.BALANCED,
+    val hapticIntensity: HapticIntensity = HapticIntensity.SYSTEM,
     val keyPopupOnPress: Boolean = false,
     val activeGestureVisualState: GestureVisualState = GestureVisualState.Idle,
     val suggestionState: com.aeris.core.model.prediction.SuggestionState = com.aeris.core.model.prediction.SuggestionState.Idle,
-    val layoutSessionId: Long = 0L
+    val activeToolPanel: ActiveToolPanel = ActiveToolPanel.NONE,
+    val heightPreset: com.aeris.core.model.config.KeyboardHeightPreset = com.aeris.core.model.config.KeyboardHeightPreset.STANDARD,
+    val layoutSessionId: Long = 0L,
+    val benchmarkActive: Boolean = false,
+    val benchmarkTargetKeyId: KeyId? = null,
+    val benchmarkTargetLabel: String = "",
+    val benchmarkProgress: String = "",
+    val pressTonalProfile: PressTonalProfile = PressTonalProfile.VERY_SUBTLE,
+    val releaseDurationMs: Int = 0,
+    val pressBubbleStyle: PressBubbleStyle = PressBubbleStyle.OFF,
+    val pressIntensity: PressIntensity = PressIntensity.SOFT,
+    val bubbleFadeDurationMs: Int = 0,
+    val touchDeliveryMode: com.aeris.core.model.config.TouchDeliveryMode = com.aeris.core.model.config.TouchDeliveryMode.COMPOSE_POINTER_INPUT,
+    val coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK,
+    val hapticCandidateV3: com.aeris.core.model.config.HapticCandidateV3 = com.aeris.core.model.config.HapticCandidateV3.A,
+    val hapticTimingPoint: com.aeris.core.model.config.HapticTimingPoint = com.aeris.core.model.config.HapticTimingPoint.AFTER_HIT_TEST,
+    // Raw surface-pixel touch coordinate for glass bubble origin (not serialized)
+    @Transient val activeTouchX: Float = 0f,
+    @Transient val activeTouchY: Float = 0f
 )

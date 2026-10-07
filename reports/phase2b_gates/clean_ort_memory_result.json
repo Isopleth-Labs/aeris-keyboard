@@ -1,0 +1,58 @@
+{
+  "test": "com.aeris.runtime.transliteration.CleanOrtMemoryBenchmarkTest",
+  "device": "Nothing Phone (3) A024 (SM8735 / Android 17)",
+  "configuration": "ORT-only, single INT8-KV language, INTRA_OP_THREADS=1, INTER_OP_THREADS=1, CPU_SPINNING=DISABLED",
+  "singleLanguageFreshProcess": {
+    "hi-IN": {
+      "language": "Hindi",
+      "languageTag": "hi-IN",
+      "pid": 12688,
+      "BASELINE_PROCESS_PSS_MB": 48.68,
+      "READY_PROCESS_PSS_MB": 96.31,
+      "MODEL_SESSION_PSS_DELTA_MB": 47.63,
+      "JAVA_HEAP_DELTA_MB": 15.31,
+      "NATIVE_HEAP_DELTA_MB": 19.7,
+      "PEAK_PROCESS_PSS_MB": 98.74,
+      "POST_CLOSE_PSS_MB": 92.19
+    },
+    "mr-IN": {
+      "language": "Marathi",
+      "languageTag": "mr-IN",
+      "pid": 12748,
+      "BASELINE_PROCESS_PSS_MB": 48.69,
+      "READY_PROCESS_PSS_MB": 96.57,
+      "MODEL_SESSION_PSS_DELTA_MB": 47.88,
+      "JAVA_HEAP_DELTA_MB": 15.31,
+      "NATIVE_HEAP_DELTA_MB": 19.7,
+      "PEAK_PROCESS_PSS_MB": 99.87,
+      "POST_CLOSE_PSS_MB": 93.33
+    },
+    "gu-IN": {
+      "language": "Gujarati",
+      "languageTag": "gu-IN",
+      "pid": 12827,
+      "BASELINE_PROCESS_PSS_MB": 48.3,
+      "READY_PROCESS_PSS_MB": 95.94,
+      "MODEL_SESSION_PSS_DELTA_MB": 47.64,
+      "JAVA_HEAP_DELTA_MB": 15.31,
+      "NATIVE_HEAP_DELTA_MB": 19.7,
+      "PEAK_PROCESS_PSS_MB": 99.88,
+      "POST_CLOSE_PSS_MB": 93.39
+    },
+    "pa-IN": {
+      "language": "Punjabi",
+      "languageTag": "pa-IN",
+      "pid": 12906,
+      "BASELINE_PROCESS_PSS_MB": 46.93,
+      "READY_PROCESS_PSS_MB": 96.54,
+      "MODEL_SESSION_PSS_DELTA_MB": 49.61,
+      "JAVA_HEAP_DELTA_MB": 15.31,
+      "NATIVE_HEAP_DELTA_MB": 19.7,
+      "PEAK_PROCESS_PSS_MB": 99.82,
+      "POST_CLOSE_PSS_MB": 93.31
+    }
+  },
+  "SINGLE_LANGUAGE_PEAK_PSS_MB": 99.88,
+  "MEMORY_REDUCTION_VS_PHASE2A_PCT": 71.7,
+  "ORT_INT8_MEMORY_STATUS": "PASS"
+}

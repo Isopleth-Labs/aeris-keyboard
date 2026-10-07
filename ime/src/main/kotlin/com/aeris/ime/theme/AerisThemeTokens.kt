@@ -86,23 +86,40 @@ object AerisThemeTokens {
         keyBorderColor = 0x16000000
     )
 
-    // --- 5. DARK (Pixel Charcoal Tonal) ---
+    // --- Production Geometry & Typography Tokens (Section 3 Visual System) ---
+    const val KEY_CORNER_RADIUS_DP: Float = 10.0f
+    const val BED_CORNER_RADIUS_DP: Float = 12.0f
+    const val LETTER_TEXT_SIZE_SP: Float = 21.0f
+    const val LETTER_TEXT_WEIGHT_NAME: String = "sans-serif"
+    const val LETTER_TEXT_WEIGHT_VALUE: Int = 450
+    const val ICON_STROKE_WEIGHT_DP: Float = 1.65f
+    const val ROW_GAP_DP: Float = 9.0f
+    const val COLUMN_GAP_DP: Float = 6.0f
+    const val SIDE_PADDING_DP: Float = 5.0f
+    const val SUGGESTION_RAIL_HEIGHT_DP: Float = 44.0f
+    const val BOTTOM_ROW_HEIGHT_DP: Float = 47.0f
+    const val SYSTEM_BOTTOM_INSET_DP: Float = 60.0f
+    const val TOOLBAR_TO_KEYBOARD_GAP_DP: Float = 8.0f
+    const val KEYBOARD_HEIGHT_NUMBER_ROW_ON_DP: Float = 258.0f
+    const val KEYBOARD_HEIGHT_NUMBER_ROW_OFF_DP: Float = 224.0f
+
+    // --- 5. DARK (Pixel Charcoal Tonal — Refined Production Contrast) ---
     val DARK = KeyboardColors(
-        keyboardBackground = 0xFF1F211F,
-        keyBedSurface = 0xFF252724,
-        keySurface = 0xFF3A3C39,
-        specialKeySurface = 0xFF30322F,
-        keyPressedSurface = 0xFF4B4E49,
-        actionKeySurface = 0xFF98A984,
-        actionKeyPressed = 0xFFA9B994,
-        labelColor = 0xFFF1F2ED,
-        secondaryLabelColor = 0xFFE5E6E1,
-        textAccent = 0xFF182015,
-        suggestionSurface = 0xFF1F211F,
-        suggestionPill = 0xFF30322F,
-        suggestionText = 0xFFF1F2ED,
-        dividerColor = 0xFF2D302C,
-        keyBorderColor = 0x10FFFFFF
+        keyboardBackground = 0xFF181A18,
+        keyBedSurface = 0xFF1E201E,
+        keySurface = 0xFF323532,
+        specialKeySurface = 0xFF272A27,
+        keyPressedSurface = 0xFF454945,
+        actionKeySurface = 0xFF52684E,
+        actionKeyPressed = 0xFF42553E,
+        labelColor = 0xFFF2F4EE,
+        secondaryLabelColor = 0xFFABAFAB,
+        textAccent = 0xFFF2F4EE,
+        suggestionSurface = 0xFF181A18,
+        suggestionPill = 0xFF272A27,
+        suggestionText = 0xFFF2F4EE,
+        dividerColor = 0xFF2A2D2A,
+        keyBorderColor = 0x0DFFFFFF
     )
 
     fun resolveTheme(

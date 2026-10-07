@@ -1,0 +1,62 @@
+# Teacher-to-Student Distillation Configuration
+# Aeris Hindi Neural Transliteration — Pinned IndicXlit Teacher Distillation
+# Architecture Status: EXPERIMENTAL (All parameters explicitly versioned; no silent defaults)
+
+teacher:
+  model_identifier: "ai4bharat/indic-xlit-all"
+  teacher_project: "AI4Bharat IndicXlit"
+  teacher_version: "v1.0.0"
+  pinned_revision: "indicxlit_hindi_v1.0"
+  framework: "fairseq / pytorch"
+  teacher_type: "indicxlit_transformer"
+  archive_file: "indicxlit-en-indic-v1.0.zip"
+  archive_sha256: "31dabc448c14dfac03015763d35cc4c895d8ee2b831fe23c64a5c5aea4f169ca"
+  checkpoint_path: "C:/Users/REDACTED/.gemini/antigravity-ide/brain/617201d8-3063-457d-ba9a-0b75b4fd7ed3/scratch/indicxlit_v1.0/transformer/indicxlit.pt"
+  source_teacher_sha256: "2f03fe0dfb2edc40f3c11f9293c4feda4fa8ed5366fec2981391606f224a09f7"
+  teacher_code_license: "MIT"
+  teacher_artifact_license: "MIT"
+
+  # Teacher Historical Dataset Provenance (Separate from Student Manifest)
+  teacherHistoricalTrainingDataset: "Aksharantar multilingual corpus (26M pairs across 21 Indic languages)"
+  teacherHistoricalDatasetVersion: "v1.0.0"
+  teacherHistoricalDatasetReference: "Madhani et al., 2022 (ACL Findings 2022: 'Aksharantar: Towards building open transliteration tools for the next billion users')"
+  teacherHistoricalDatasetCommit: "042cda8"
+  teacherHistoricalDatasetProvenanceRecord: "upstream AI4Bharat Aksharantar multi-script corpus release"
+
+  # Student Hindi Training Manifest (Governs Aeris Student Training Only)
+  studentHindiTrainingManifest: "language-packs/hindi/transliteration/TRAINING_DATA_MANIFEST.json"
+  studentTrainingDatasetPolicy: "DEFAULT_CLEAN_EXCLUDING_DAKSHINA"
+
+distillation_loss:
+  hard_soft_mixture:
+    hard_target_weight: 0.50     # Standard cross-entropy with ground-truth
+    soft_target_weight: 0.50     # KL divergence with temperature-scaled teacher probabilities
+  temperature: 2.0               # Softmax temperature for distillation softening
+  label_smoothing: 0.1
+
+inference_generation:
+  beam_size: 4
+  top_k: 5
+  max_decode_len: 64
+
+training_schedule:
+  random_seed: 42
+  batch_size: 256
+  learning_rate: 3.0e-4
+  optimizer: "AdamW"
+  warmup_steps: 2000
+  checkpoint_interval_steps: 1000
+  validation_interval_steps: 2500
+  early_stopping:
+    enabled: true
+    patience: 5
+    metric: "val_mrr"
+    mode: "max"
+  resume:
+    allow_resume: true
+    checkpoint_to_resume: null
+
+quality_gates:
+  min_eval_mrr: 0.85
+  min_top1_accuracy: 0.65
+  min_top3_accuracy: 0.85

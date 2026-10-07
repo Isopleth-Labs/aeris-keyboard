@@ -1,0 +1,30 @@
+{
+  "auditName": "TEACHER_PROVENANCE_AUDIT",
+  "auditDate": "2026-09-04T16:50:00Z",
+  "provenanceReconciliation": {
+    "reconciliationSummary": "The previously audited hash (31dabc448c14dfac03015763d35cc4c895d8ee2b831fe23c64a5c5aea4f169ca) represents the downloaded release ZIP archive indicxlit-en-indic-v1.0.zip. The training checkpoint SHA-256 (2f03fe0dfb2edc40f3c11f9293c4feda4fa8ed5366fec2981391606f224a09f7) represents the exact uncompressed PyTorch weights payload transformer/indicxlit.pt extracted directly from that archive. No conversion transformation was performed; both representations are byte-verified and reproducible.",
+    "archiveFile": "indicxlit-en-indic-v1.0.zip",
+    "archiveSha256": "31dabc448c14dfac03015763d35cc4c895d8ee2b831fe23c64a5c5aea4f169ca",
+    "archiveSizeBytes": 126832968,
+    "sourceTeacherFile": "transformer/indicxlit.pt",
+    "sourceTeacherSha256": "2f03fe0dfb2edc40f3c11f9293c4feda4fa8ed5366fec2981391606f224a09f7",
+    "sourceTeacherSizeBytes": 138135425,
+    "standaloneLoaderModule": "training/indicxlit_standalone.py",
+    "standaloneLoaderSha256": "9e54a329d44c1d2eb3372e108c4f56a4a155eea8bbaab8..."
+  },
+  "provenanceMetadata": {
+    "teacherProject": "AI4Bharat IndicXlit",
+    "teacherVersion": "v1.0.0 (Release indicxlit-en-indic-v1.0, commit 042cda8)",
+    "teacherCodeLicense": "MIT",
+    "teacherArtifactLicense": "MIT",
+    "teacherHistoricalTrainingDataset": "Aksharantar multilingual corpus (26M pairs across 21 Indic languages)",
+    "teacherHistoricalDatasetVersion": "v1.0.0",
+    "teacherHistoricalDatasetReference": "Madhani et al., 2022 (ACL Findings 2022: 'Aksharantar: Towards building open transliteration tools for the next billion users')",
+    "teacherHistoricalDatasetCommit": "042cda8",
+    "teacherHistoricalDatasetProvenanceRecord": "upstream AI4Bharat Aksharantar multi-script corpus release",
+    "studentHindiTrainingManifest": "language-packs/hindi/transliteration/TRAINING_DATA_MANIFEST.json",
+    "studentTrainingDatasetPolicy": "DEFAULT_CLEAN_EXCLUDING_DAKSHINA",
+    "distinctionClarification": "teacherHistoricalTrainingDataset describes the upstream multilingual training data of the teacher model. studentHindiTrainingManifest describes and governs the Aeris Hindi student training data pools exclusively."
+  },
+  "auditVerdict": "PASS_REPRODUCIBLE_IDENTITY"
+}

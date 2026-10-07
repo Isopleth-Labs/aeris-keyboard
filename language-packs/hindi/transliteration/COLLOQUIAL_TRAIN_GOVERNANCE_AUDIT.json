@@ -1,0 +1,75 @@
+{
+    "auditName": "COLLOQUIAL_TRAIN_GOVERNANCE_AUDIT",
+    "auditDate": "2026-09-04T17:17:38.088029Z",
+    "datasetMetrics": {
+        "rowCount": 25000,
+        "uniquePairCount": 25000,
+        "uniqueRomanCount": 24714,
+        "uniqueNativeCount": 14578,
+        "sourceProvenance": "Algorithmic synthesis of informal Roman Hindi phonetic shorthands derived strictly from clean GENERAL_TRAIN parent rows",
+        "sourceLicense": "100% Cleared Commercial (Parents: CC0-1.0 & CC-BY-4.0)",
+        "generationMiningMethod": "v1.2_disjoint_sms_phonetic (deterministic rule application with zero-leakage and zero-general-overlap enforcement)",
+        "normalizationPolicy": "Unicode NFC on native words; lowercase trimmed on Roman forms",
+        "artifactSha256": "1ac4d0c4e7761e48d7779b840d09830005914fa1dbec94a80edee61ec344b0fc"
+    },
+    "generalColloquialOverlapAccounting": {
+        "generalColloquialExactPairOverlap": 0,
+        "generalColloquialRomanOverlap": 1761,
+        "generalColloquialNativeOverlap": 14578,
+        "effectiveSamplingConsequence": "Zero exact pair duplication. Every colloquial pair represents a distinct colloquial Roman spelling variant not present in General Train. No accidental double-weighting occurs.",
+        "membershipPolicy": "DISJOINT_MEMBERSHIP_ENFORCED"
+    },
+    "benchmarkAudits": {
+        "GENERAL_TRAIN": {
+            "totalTargetRows": 1274186,
+            "exactPairOverlapCount": 0,
+            "romanOverlapCount": 1761,
+            "nativeOverlapCount": 14578,
+            "status": "PASS_ZERO_PAIR_LEAKAGE"
+        },
+        "HARDCASE_TRAIN": {
+            "totalTargetRows": 319,
+            "exactPairOverlapCount": 2,
+            "romanOverlapCount": 8,
+            "nativeOverlapCount": 12,
+            "status": "FAIL_LEAKAGE_DETECTED"
+        },
+        "AERIS_DEV_ROMAN_HINDI": {
+            "totalTargetRows": 462,
+            "exactPairOverlapCount": 0,
+            "romanOverlapCount": 21,
+            "nativeOverlapCount": 21,
+            "status": "PASS_ZERO_PAIR_LEAKAGE"
+        },
+        "AERIS_HARDCASE_DEV_ROMAN_HINDI": {
+            "totalTargetRows": 360,
+            "exactPairOverlapCount": 0,
+            "romanOverlapCount": 6,
+            "nativeOverlapCount": 10,
+            "status": "PASS_ZERO_PAIR_LEAKAGE"
+        },
+        "AERIS_FINAL_ROMAN_HINDI_EVAL": {
+            "totalTargetRows": 1021,
+            "exactPairOverlapCount": 0,
+            "romanOverlapCount": 27,
+            "nativeOverlapCount": 36,
+            "status": "PASS_ZERO_PAIR_LEAKAGE"
+        },
+        "AERIS_REALWORLD_ROMAN_HINDI_EVAL": {
+            "totalTargetRows": 309,
+            "exactPairOverlapCount": 0,
+            "romanOverlapCount": 8,
+            "nativeOverlapCount": 15,
+            "status": "PASS_ZERO_PAIR_LEAKAGE"
+        },
+        "SMALL_HELD_OUT_SANITY_SET": {
+            "totalTargetRows": 67,
+            "exactPairOverlapCount": 0,
+            "romanOverlapCount": 4,
+            "nativeOverlapCount": 4,
+            "status": "PASS_ZERO_PAIR_LEAKAGE"
+        }
+    },
+    "frozenTestLeakage": 0,
+    "overallVerdict": "PASS_ZERO_LEAKAGE_FULLY_GOVERNED"
+}

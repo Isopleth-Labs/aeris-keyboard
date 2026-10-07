@@ -1,0 +1,1978 @@
+{
+  "presetId": "hindi_krutidev_unicode",
+  "displayName": "KrutiDev Familiar",
+  "languageTag": "hi-IN",
+  "scriptTag": "Deva",
+  "mappingProvenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+  "licenseStatus": "UNKNOWN_REQUIRES_REVIEW",
+  "authoritativeSources": [
+    {
+      "authority": "STATE_GOVERNMENT_PORTAL",
+      "title": "Himachal Pradesh Government eCabinet Kruti Dev 010 to Unicode Converter",
+      "uri": "https://ecabinet.hp.gov.in/KtoU.html",
+      "scriptUri": "https://ecabinet.hp.gov.in/Scripts/fontConverter.min.js",
+      "scriptSha256": "617aabeb784ac375e058242b18e94d5233f5903e771a8409f2b40d484d5d0848",
+      "htmlSha256": "7d2263ca7c877b479327048475fcecad11318613cd3bcee9c70608af9bfc01c7",
+      "retrievedDate": "2026-09-03"
+    },
+    {
+      "authority": "JUDICIAL_EXAM_BODY",
+      "title": "High Court of Judicature at Patna Computer Proficiency Typing Examination Technical Specification",
+      "uri": "https://patnahighcourt.gov.in",
+      "notes": "Specifies Kruti Dev 010 legacy typewriter font alongside Mangal (Remington Gail layout) for official typing tests."
+    }
+  ],
+  "singleKeyMappings": [
+    {
+      "sourceKey": "q",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "q",
+      "observedKrutiGlyph": "ु",
+      "referenceConverterOutput": "ु",
+      "aerisCanonicalCommit": "ु",
+      "unicodeCodePoints": [
+        "U+0941"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: chhota u matra; Shifted: pha"
+    },
+    {
+      "sourceKey": "Q",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "Q",
+      "observedKrutiGlyph": "फ",
+      "referenceConverterOutput": "फ",
+      "aerisCanonicalCommit": "फ",
+      "unicodeCodePoints": [
+        "U+092B"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: chhota u matra; Shifted: pha"
+    },
+    {
+      "sourceKey": "w",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "w",
+      "observedKrutiGlyph": "ू",
+      "referenceConverterOutput": "ू",
+      "aerisCanonicalCommit": "ू",
+      "unicodeCodePoints": [
+        "U+0942"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: bada u matra; Shifted: chandra o"
+    },
+    {
+      "sourceKey": "W",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "W",
+      "observedKrutiGlyph": "ॉ",
+      "referenceConverterOutput": "ॅ",
+      "aerisCanonicalCommit": "ॅ",
+      "unicodeCodePoints": [
+        "U+0945"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: bada u matra; Shifted: chandra o"
+    },
+    {
+      "sourceKey": "e",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "e",
+      "observedKrutiGlyph": "म",
+      "referenceConverterOutput": "म",
+      "aerisCanonicalCommit": "म",
+      "unicodeCodePoints": [
+        "U+092E"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ma; Shifted: half ma"
+    },
+    {
+      "sourceKey": "E",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "E",
+      "observedKrutiGlyph": "म्",
+      "referenceConverterOutput": "म्",
+      "aerisCanonicalCommit": "म्",
+      "unicodeCodePoints": [
+        "U+092E",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ma; Shifted: half ma"
+    },
+    {
+      "sourceKey": "r",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "r",
+      "observedKrutiGlyph": "त",
+      "referenceConverterOutput": "त",
+      "aerisCanonicalCommit": "त",
+      "unicodeCodePoints": [
+        "U+0924"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ta; Shifted: half ta"
+    },
+    {
+      "sourceKey": "R",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "R",
+      "observedKrutiGlyph": "त्",
+      "referenceConverterOutput": "त्",
+      "aerisCanonicalCommit": "त्",
+      "unicodeCodePoints": [
+        "U+0924",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ta; Shifted: half ta"
+    },
+    {
+      "sourceKey": "t",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "t",
+      "observedKrutiGlyph": "ज",
+      "referenceConverterOutput": "ज",
+      "aerisCanonicalCommit": "ज",
+      "unicodeCodePoints": [
+        "U+091C"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ja; Shifted: half ja"
+    },
+    {
+      "sourceKey": "T",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "T",
+      "observedKrutiGlyph": "ज्",
+      "referenceConverterOutput": "ज्",
+      "aerisCanonicalCommit": "ज्",
+      "unicodeCodePoints": [
+        "U+091C",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ja; Shifted: half ja"
+    },
+    {
+      "sourceKey": "y",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "y",
+      "observedKrutiGlyph": "ल",
+      "referenceConverterOutput": "ल",
+      "aerisCanonicalCommit": "ल",
+      "unicodeCodePoints": [
+        "U+0932"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full la; Shifted: half la"
+    },
+    {
+      "sourceKey": "Y",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "Y",
+      "observedKrutiGlyph": "ल्",
+      "referenceConverterOutput": "ल्",
+      "aerisCanonicalCommit": "ल्",
+      "unicodeCodePoints": [
+        "U+0932",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full la; Shifted: half la"
+    },
+    {
+      "sourceKey": "u",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "u",
+      "observedKrutiGlyph": "न",
+      "referenceConverterOutput": "न",
+      "aerisCanonicalCommit": "न",
+      "unicodeCodePoints": [
+        "U+0928"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full na; Shifted: half na"
+    },
+    {
+      "sourceKey": "U",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "U",
+      "observedKrutiGlyph": "न्",
+      "referenceConverterOutput": "न्",
+      "aerisCanonicalCommit": "न्",
+      "unicodeCodePoints": [
+        "U+0928",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full na; Shifted: half na"
+    },
+    {
+      "sourceKey": "i",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "i",
+      "observedKrutiGlyph": "प",
+      "referenceConverterOutput": "प",
+      "aerisCanonicalCommit": "प",
+      "unicodeCodePoints": [
+        "U+092A"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full pa; Shifted: half pa"
+    },
+    {
+      "sourceKey": "I",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "I",
+      "observedKrutiGlyph": "प्",
+      "referenceConverterOutput": "प्",
+      "aerisCanonicalCommit": "प्",
+      "unicodeCodePoints": [
+        "U+092A",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full pa; Shifted: half pa"
+    },
+    {
+      "sourceKey": "o",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "o",
+      "observedKrutiGlyph": "व",
+      "referenceConverterOutput": "व",
+      "aerisCanonicalCommit": "व",
+      "unicodeCodePoints": [
+        "U+0935"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full va; Shifted: half va"
+    },
+    {
+      "sourceKey": "O",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "O",
+      "observedKrutiGlyph": "व्",
+      "referenceConverterOutput": "व्",
+      "aerisCanonicalCommit": "व्",
+      "unicodeCodePoints": [
+        "U+0935",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full va; Shifted: half va"
+    },
+    {
+      "sourceKey": "p",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "p",
+      "observedKrutiGlyph": "च",
+      "referenceConverterOutput": "च",
+      "aerisCanonicalCommit": "च",
+      "unicodeCodePoints": [
+        "U+091A"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full cha; Shifted: half cha"
+    },
+    {
+      "sourceKey": "P",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "P",
+      "observedKrutiGlyph": "च्",
+      "referenceConverterOutput": "च्",
+      "aerisCanonicalCommit": "च्",
+      "unicodeCodePoints": [
+        "U+091A",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full cha; Shifted: half cha"
+    },
+    {
+      "sourceKey": "[",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "[",
+      "observedKrutiGlyph": "ख्",
+      "referenceConverterOutput": "ख्",
+      "aerisCanonicalCommit": "ख्",
+      "unicodeCodePoints": [
+        "U+0916",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half kha; Shifted: half ksha"
+    },
+    {
+      "sourceKey": "{",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "{",
+      "observedKrutiGlyph": "क्ष्",
+      "referenceConverterOutput": "क्ष्",
+      "aerisCanonicalCommit": "क्ष्",
+      "unicodeCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0937",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half kha; Shifted: half ksha"
+    },
+    {
+      "sourceKey": "]",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "]",
+      "observedKrutiGlyph": ",",
+      "referenceConverterOutput": ",",
+      "aerisCanonicalCommit": ",",
+      "unicodeCodePoints": [
+        "U+002C"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: comma; Shifted: dva conjunct"
+    },
+    {
+      "sourceKey": "}",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "}",
+      "observedKrutiGlyph": "द्व",
+      "referenceConverterOutput": "द्व",
+      "aerisCanonicalCommit": "द्व",
+      "unicodeCodePoints": [
+        "U+0926",
+        "U+094D",
+        "U+0935"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: comma; Shifted: dva conjunct"
+    },
+    {
+      "sourceKey": "a",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "a",
+      "observedKrutiGlyph": "ं",
+      "referenceConverterOutput": "ं",
+      "aerisCanonicalCommit": "ं",
+      "unicodeCodePoints": [
+        "U+0902"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: anusvara; Shifted: purna viram in standard KrutiDev (or chandrabindu on mobile adaptation)"
+    },
+    {
+      "sourceKey": "A",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "A",
+      "observedKrutiGlyph": "।",
+      "referenceConverterOutput": "।",
+      "aerisCanonicalCommit": "।",
+      "unicodeCodePoints": [
+        "U+0964"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: anusvara; Shifted: purna viram in standard KrutiDev (or chandrabindu on mobile adaptation)"
+    },
+    {
+      "sourceKey": "s",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "s",
+      "observedKrutiGlyph": "े",
+      "referenceConverterOutput": "े",
+      "aerisCanonicalCommit": "े",
+      "unicodeCodePoints": [
+        "U+0947"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: e matra; Shifted: ai matra"
+    },
+    {
+      "sourceKey": "S",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "S",
+      "observedKrutiGlyph": "ै",
+      "referenceConverterOutput": "ै",
+      "aerisCanonicalCommit": "ै",
+      "unicodeCodePoints": [
+        "U+0948"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: e matra; Shifted: ai matra"
+    },
+    {
+      "sourceKey": "d",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "d",
+      "observedKrutiGlyph": "क",
+      "referenceConverterOutput": "क",
+      "aerisCanonicalCommit": "क",
+      "unicodeCodePoints": [
+        "U+0915"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ka; Shifted: half ka"
+    },
+    {
+      "sourceKey": "D",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "D",
+      "observedKrutiGlyph": "क्",
+      "referenceConverterOutput": "क्",
+      "aerisCanonicalCommit": "क्",
+      "unicodeCodePoints": [
+        "U+0915",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ka; Shifted: half ka"
+    },
+    {
+      "sourceKey": "f",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "f",
+      "observedKrutiGlyph": "ि",
+      "referenceConverterOutput": "ि",
+      "aerisCanonicalCommit": "ि",
+      "unicodeCodePoints": [
+        "U+093F"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: chhoti i matra (pre-consonant typing); Shifted: half tha"
+    },
+    {
+      "sourceKey": "F",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "F",
+      "observedKrutiGlyph": "थ्",
+      "referenceConverterOutput": "थ्",
+      "aerisCanonicalCommit": "थ्",
+      "unicodeCodePoints": [
+        "U+0925",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: chhoti i matra (pre-consonant typing); Shifted: half tha"
+    },
+    {
+      "sourceKey": "g",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "g",
+      "observedKrutiGlyph": "ह",
+      "referenceConverterOutput": "ह",
+      "aerisCanonicalCommit": "ह",
+      "unicodeCodePoints": [
+        "U+0939"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: ha; Shifted: lla (Marathi/Vedic) or half bha"
+    },
+    {
+      "sourceKey": "G",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "G",
+      "observedKrutiGlyph": "ळ",
+      "referenceConverterOutput": "ळ",
+      "aerisCanonicalCommit": "ळ",
+      "unicodeCodePoints": [
+        "U+0933"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: ha; Shifted: lla (Marathi/Vedic) or half bha"
+    },
+    {
+      "sourceKey": "h",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "h",
+      "observedKrutiGlyph": "ी",
+      "referenceConverterOutput": "ी",
+      "aerisCanonicalCommit": "ी",
+      "unicodeCodePoints": [
+        "U+0940"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: badi i matra; Shifted: half bha (Hk=full bha)"
+    },
+    {
+      "sourceKey": "H",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "H",
+      "observedKrutiGlyph": "भ्",
+      "referenceConverterOutput": "भ्",
+      "aerisCanonicalCommit": "भ्",
+      "unicodeCodePoints": [
+        "U+092D",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: badi i matra; Shifted: half bha (Hk=full bha)"
+    },
+    {
+      "sourceKey": "j",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "j",
+      "observedKrutiGlyph": "र",
+      "referenceConverterOutput": "र",
+      "aerisCanonicalCommit": "र",
+      "unicodeCodePoints": [
+        "U+0930"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ra; Shifted: shra conjunct"
+    },
+    {
+      "sourceKey": "J",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "J",
+      "observedKrutiGlyph": "श्र",
+      "referenceConverterOutput": "श्र",
+      "aerisCanonicalCommit": "श्र",
+      "unicodeCodePoints": [
+        "U+0936",
+        "U+094D",
+        "U+0930"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ra; Shifted: shra conjunct"
+    },
+    {
+      "sourceKey": "k",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "k",
+      "observedKrutiGlyph": "ा",
+      "referenceConverterOutput": "ा",
+      "aerisCanonicalCommit": "ा",
+      "unicodeCodePoints": [
+        "U+093E"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: aa matra / vertical stem; Shifted: jnya conjunct"
+    },
+    {
+      "sourceKey": "K",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "K",
+      "observedKrutiGlyph": "ज्ञ",
+      "referenceConverterOutput": "ज्ञ",
+      "aerisCanonicalCommit": "ज्ञ",
+      "unicodeCodePoints": [
+        "U+091C",
+        "U+094D",
+        "U+091E"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: aa matra / vertical stem; Shifted: jnya conjunct"
+    },
+    {
+      "sourceKey": "l",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "l",
+      "observedKrutiGlyph": "स",
+      "referenceConverterOutput": "स",
+      "aerisCanonicalCommit": "स",
+      "unicodeCodePoints": [
+        "U+0938"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full sa; Shifted: half sa"
+    },
+    {
+      "sourceKey": "L",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "L",
+      "observedKrutiGlyph": "स्",
+      "referenceConverterOutput": "स्",
+      "aerisCanonicalCommit": "स्",
+      "unicodeCodePoints": [
+        "U+0938",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full sa; Shifted: half sa"
+    },
+    {
+      "sourceKey": ";",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": ";",
+      "observedKrutiGlyph": "य",
+      "referenceConverterOutput": "य",
+      "aerisCanonicalCommit": "य",
+      "unicodeCodePoints": [
+        "U+092F"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ya; Shifted: ruu"
+    },
+    {
+      "sourceKey": ":",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": ":",
+      "observedKrutiGlyph": "रू",
+      "referenceConverterOutput": "रू",
+      "aerisCanonicalCommit": "रू",
+      "unicodeCodePoints": [
+        "U+0930",
+        "U+0942"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ya; Shifted: ruu"
+    },
+    {
+      "sourceKey": "'",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "'",
+      "observedKrutiGlyph": "श्",
+      "referenceConverterOutput": "श्",
+      "aerisCanonicalCommit": "श्",
+      "unicodeCodePoints": [
+        "U+0936",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half sha; Shifted: half shha"
+    },
+    {
+      "sourceKey": "\"",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "\"",
+      "observedKrutiGlyph": "ष्",
+      "referenceConverterOutput": "ष्",
+      "aerisCanonicalCommit": "ष्",
+      "unicodeCodePoints": [
+        "U+0937",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half sha; Shifted: half shha"
+    },
+    {
+      "sourceKey": "z",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "z",
+      "observedKrutiGlyph": "्र",
+      "referenceConverterOutput": "्र",
+      "aerisCanonicalCommit": "्र",
+      "unicodeCodePoints": [
+        "U+094D",
+        "U+0930"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: rakar; Shifted: reph"
+    },
+    {
+      "sourceKey": "Z",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "Z",
+      "observedKrutiGlyph": "र्",
+      "referenceConverterOutput": "र्",
+      "aerisCanonicalCommit": "र्",
+      "unicodeCodePoints": [
+        "U+0930",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: rakar; Shifted: reph"
+    },
+    {
+      "sourceKey": "x",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "x",
+      "observedKrutiGlyph": "ग",
+      "referenceConverterOutput": "ग",
+      "aerisCanonicalCommit": "ग",
+      "unicodeCodePoints": [
+        "U+0917"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ga; Shifted: half ga"
+    },
+    {
+      "sourceKey": "X",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "X",
+      "observedKrutiGlyph": "ग्",
+      "referenceConverterOutput": "ग्",
+      "aerisCanonicalCommit": "ग्",
+      "unicodeCodePoints": [
+        "U+0917",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ga; Shifted: half ga"
+    },
+    {
+      "sourceKey": "c",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "c",
+      "observedKrutiGlyph": "ब",
+      "referenceConverterOutput": "ब",
+      "aerisCanonicalCommit": "ब",
+      "unicodeCodePoints": [
+        "U+092C"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ba; Shifted: half ba"
+    },
+    {
+      "sourceKey": "C",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "C",
+      "observedKrutiGlyph": "ब्",
+      "referenceConverterOutput": "ब्",
+      "aerisCanonicalCommit": "ब्",
+      "unicodeCodePoints": [
+        "U+092C",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full ba; Shifted: half ba"
+    },
+    {
+      "sourceKey": "v",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "v",
+      "observedKrutiGlyph": "अ",
+      "referenceConverterOutput": "अ",
+      "aerisCanonicalCommit": "अ",
+      "unicodeCodePoints": [
+        "U+0905"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel a; Shifted: full tta"
+    },
+    {
+      "sourceKey": "V",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "V",
+      "observedKrutiGlyph": "ट",
+      "referenceConverterOutput": "ट",
+      "aerisCanonicalCommit": "ट",
+      "unicodeCodePoints": [
+        "U+091F"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel a; Shifted: full tta"
+    },
+    {
+      "sourceKey": "b",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "b",
+      "observedKrutiGlyph": "इ",
+      "referenceConverterOutput": "इ",
+      "aerisCanonicalCommit": "इ",
+      "unicodeCodePoints": [
+        "U+0907"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel i; Shifted: full ttha"
+    },
+    {
+      "sourceKey": "B",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "B",
+      "observedKrutiGlyph": "ठ",
+      "referenceConverterOutput": "ठ",
+      "aerisCanonicalCommit": "ठ",
+      "unicodeCodePoints": [
+        "U+0920"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel i; Shifted: full ttha"
+    },
+    {
+      "sourceKey": "n",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "n",
+      "observedKrutiGlyph": "द",
+      "referenceConverterOutput": "द",
+      "aerisCanonicalCommit": "द",
+      "unicodeCodePoints": [
+        "U+0926"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full da; Shifted: full chha"
+    },
+    {
+      "sourceKey": "N",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "N",
+      "observedKrutiGlyph": "छ",
+      "referenceConverterOutput": "छ",
+      "aerisCanonicalCommit": "छ",
+      "unicodeCodePoints": [
+        "U+091B"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: full da; Shifted: full chha"
+    },
+    {
+      "sourceKey": "m",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "m",
+      "observedKrutiGlyph": "उ",
+      "referenceConverterOutput": "उ",
+      "aerisCanonicalCommit": "उ",
+      "unicodeCodePoints": [
+        "U+0909"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel u; Shifted: full dda"
+    },
+    {
+      "sourceKey": "M",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "M",
+      "observedKrutiGlyph": "ड",
+      "referenceConverterOutput": "ड",
+      "aerisCanonicalCommit": "ड",
+      "unicodeCodePoints": [
+        "U+0921"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel u; Shifted: full dda"
+    },
+    {
+      "sourceKey": ",",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": ",",
+      "observedKrutiGlyph": "ए",
+      "referenceConverterOutput": "ए",
+      "aerisCanonicalCommit": "ए",
+      "unicodeCodePoints": [
+        "U+090F"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel e; Shifted: full ddha"
+    },
+    {
+      "sourceKey": "<",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "<",
+      "observedKrutiGlyph": "ढ",
+      "referenceConverterOutput": "ढ",
+      "aerisCanonicalCommit": "ढ",
+      "unicodeCodePoints": [
+        "U+0922"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: independent vowel e; Shifted: full ddha"
+    },
+    {
+      "sourceKey": ".",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": ".",
+      "observedKrutiGlyph": "ण्",
+      "referenceConverterOutput": "ण्",
+      "aerisCanonicalCommit": "ण्",
+      "unicodeCodePoints": [
+        "U+0923",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half nna; Shifted: full jha"
+    },
+    {
+      "sourceKey": ">",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": ">",
+      "observedKrutiGlyph": "झ",
+      "referenceConverterOutput": "झ",
+      "aerisCanonicalCommit": "झ",
+      "unicodeCodePoints": [
+        "U+091D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half nna; Shifted: full jha"
+    },
+    {
+      "sourceKey": "/",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "/",
+      "observedKrutiGlyph": "ध्",
+      "referenceConverterOutput": "ध्",
+      "aerisCanonicalCommit": "ध्",
+      "unicodeCodePoints": [
+        "U+0927",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half dha; Shifted: half gha"
+    },
+    {
+      "sourceKey": "?",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "?",
+      "observedKrutiGlyph": "घ्",
+      "referenceConverterOutput": "घ्",
+      "aerisCanonicalCommit": "घ्",
+      "unicodeCodePoints": [
+        "U+0918",
+        "U+094D"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Unshifted: half dha; Shifted: half gha"
+    },
+    {
+      "sourceKey": "1",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "1",
+      "observedKrutiGlyph": "1",
+      "referenceConverterOutput": "1",
+      "aerisCanonicalCommit": "1",
+      "unicodeCodePoints": [
+        "U+0031"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 1"
+    },
+    {
+      "sourceKey": "!",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "!",
+      "observedKrutiGlyph": "!",
+      "referenceConverterOutput": "!",
+      "aerisCanonicalCommit": "!",
+      "unicodeCodePoints": [
+        "U+0021"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 1"
+    },
+    {
+      "sourceKey": "2",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "2",
+      "observedKrutiGlyph": "2",
+      "referenceConverterOutput": "2",
+      "aerisCanonicalCommit": "2",
+      "unicodeCodePoints": [
+        "U+0032"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 2"
+    },
+    {
+      "sourceKey": "@",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "@",
+      "observedKrutiGlyph": "/",
+      "referenceConverterOutput": "/",
+      "aerisCanonicalCommit": "/",
+      "unicodeCodePoints": [
+        "U+002F"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 2"
+    },
+    {
+      "sourceKey": "3",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "3",
+      "observedKrutiGlyph": "3",
+      "referenceConverterOutput": "3",
+      "aerisCanonicalCommit": "3",
+      "unicodeCodePoints": [
+        "U+0033"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 3 / Shift: ru"
+    },
+    {
+      "sourceKey": "#",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "#",
+      "observedKrutiGlyph": "रु",
+      "referenceConverterOutput": "रु",
+      "aerisCanonicalCommit": "रु",
+      "unicodeCodePoints": [
+        "U+0930",
+        "U+0941"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 3 / Shift: ru"
+    },
+    {
+      "sourceKey": "4",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "4",
+      "observedKrutiGlyph": "4",
+      "referenceConverterOutput": "4",
+      "aerisCanonicalCommit": "4",
+      "unicodeCodePoints": [
+        "U+0034"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 4"
+    },
+    {
+      "sourceKey": "$",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "$",
+      "observedKrutiGlyph": "+",
+      "referenceConverterOutput": "$",
+      "aerisCanonicalCommit": "$",
+      "unicodeCodePoints": [
+        "U+0024"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 4"
+    },
+    {
+      "sourceKey": "5",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "5",
+      "observedKrutiGlyph": "5",
+      "referenceConverterOutput": "5",
+      "aerisCanonicalCommit": "5",
+      "unicodeCodePoints": [
+        "U+0035"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 5 / Shift: visarga"
+    },
+    {
+      "sourceKey": "%",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "%",
+      "observedKrutiGlyph": "ः",
+      "referenceConverterOutput": "ः",
+      "aerisCanonicalCommit": "ः",
+      "unicodeCodePoints": [
+        "U+0903"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 5 / Shift: visarga"
+    },
+    {
+      "sourceKey": "6",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "6",
+      "observedKrutiGlyph": "6",
+      "referenceConverterOutput": "6",
+      "aerisCanonicalCommit": "6",
+      "unicodeCodePoints": [
+        "U+0036"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 6"
+    },
+    {
+      "sourceKey": "^",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "^",
+      "observedKrutiGlyph": "‘",
+      "referenceConverterOutput": "‘",
+      "aerisCanonicalCommit": "‘",
+      "unicodeCodePoints": [
+        "U+2018"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 6"
+    },
+    {
+      "sourceKey": "7",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "7",
+      "observedKrutiGlyph": "7",
+      "referenceConverterOutput": "7",
+      "aerisCanonicalCommit": "7",
+      "unicodeCodePoints": [
+        "U+0037"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 7"
+    },
+    {
+      "sourceKey": "&",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "&",
+      "observedKrutiGlyph": "-",
+      "referenceConverterOutput": "µ",
+      "aerisCanonicalCommit": "µ",
+      "unicodeCodePoints": [
+        "U+00B5"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 7"
+    },
+    {
+      "sourceKey": "8",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "8",
+      "observedKrutiGlyph": "8",
+      "referenceConverterOutput": "8",
+      "aerisCanonicalCommit": "8",
+      "unicodeCodePoints": [
+        "U+0038"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 8"
+    },
+    {
+      "sourceKey": "*",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "*",
+      "observedKrutiGlyph": "’",
+      "referenceConverterOutput": "’",
+      "aerisCanonicalCommit": "’",
+      "unicodeCodePoints": [
+        "U+2019"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 8"
+    },
+    {
+      "sourceKey": "9",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "9",
+      "observedKrutiGlyph": "9",
+      "referenceConverterOutput": "9",
+      "aerisCanonicalCommit": "9",
+      "unicodeCodePoints": [
+        "U+0039"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 9"
+    },
+    {
+      "sourceKey": "(",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "(",
+      "observedKrutiGlyph": ";",
+      "referenceConverterOutput": ";",
+      "aerisCanonicalCommit": ";",
+      "unicodeCodePoints": [
+        "U+003B"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 9"
+    },
+    {
+      "sourceKey": "0",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "0",
+      "observedKrutiGlyph": "0",
+      "referenceConverterOutput": "0",
+      "aerisCanonicalCommit": "0",
+      "unicodeCodePoints": [
+        "U+0030"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 0 / Shift: ddha conjunct"
+    },
+    {
+      "sourceKey": ")",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": ")",
+      "observedKrutiGlyph": "द्ध",
+      "referenceConverterOutput": "द्ध",
+      "aerisCanonicalCommit": "द्ध",
+      "unicodeCodePoints": [
+        "U+0926",
+        "U+094D",
+        "U+0927"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Digit 0 / Shift: ddha conjunct"
+    },
+    {
+      "sourceKey": "-",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "-",
+      "observedKrutiGlyph": ".",
+      "referenceConverterOutput": ".",
+      "aerisCanonicalCommit": ".",
+      "unicodeCodePoints": [
+        "U+002E"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Dash: period / Shift: vocalic r"
+    },
+    {
+      "sourceKey": "_",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "_",
+      "observedKrutiGlyph": "ऋ",
+      "referenceConverterOutput": "ऋ",
+      "aerisCanonicalCommit": "ऋ",
+      "unicodeCodePoints": [
+        "U+090B"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Dash: period / Shift: vocalic r"
+    },
+    {
+      "sourceKey": "=",
+      "layer": "UNSHIFTED",
+      "legacyByteOrCharacter": "=",
+      "observedKrutiGlyph": "त्र",
+      "referenceConverterOutput": "त्र",
+      "aerisCanonicalCommit": "त्र",
+      "unicodeCodePoints": [
+        "U+0924",
+        "U+094D",
+        "U+0930"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Equals: tra conjunct / Shift: nukta"
+    },
+    {
+      "sourceKey": "+",
+      "layer": "SHIFTED",
+      "legacyByteOrCharacter": "+",
+      "observedKrutiGlyph": "़",
+      "referenceConverterOutput": "़",
+      "aerisCanonicalCommit": "़",
+      "unicodeCodePoints": [
+        "U+093C"
+      ],
+      "verificationSources": [
+        "HP_ECABINET_GOVERNMENT_REFERENCE_CONVERTER",
+        "KRUTIDEV_010_OFFICIAL_CHART",
+        "HIGH_COURT_TYPING_SPECIFICATION"
+      ],
+      "confidence": "VERIFIED",
+      "provenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "notes": "Equals: tra conjunct / Shift: nukta"
+    }
+  ],
+  "statefulSequences": [
+    {
+      "sequenceName": "CHHOTI_I_PRE_CONSONANT",
+      "legacyKeystrokeSequence": [
+        "f",
+        "d"
+      ],
+      "actualKrutiVisualResult": "कि",
+      "referenceConverterResult": "कि",
+      "aerisCanonicalCommit": "कि",
+      "unicodeCodePoints": [
+        "U+0915",
+        "U+093F"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter muscle memory: pre-consonant f emits U+093F after the consonant"
+    },
+    {
+      "sequenceName": "CHHOTI_I_CONJUNCT_PRE_CONSONANT",
+      "legacyKeystrokeSequence": [
+        "f",
+        "D",
+        "r"
+      ],
+      "actualKrutiVisualResult": "क्ति",
+      "referenceConverterResult": "क्ति",
+      "aerisCanonicalCommit": "क्ति",
+      "unicodeCodePoints": [
+        "U+0915",
+        "U+094D",
+        "U+0924",
+        "U+093F"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Pre-consonant f moves past the full consonant cluster before placing U+093F"
+    },
+    {
+      "sequenceName": "REPH_POST_CONSONANT_REPOSITIONING",
+      "legacyKeystrokeSequence": [
+        "d",
+        "e",
+        "Z"
+      ],
+      "actualKrutiVisualResult": "कर्म",
+      "referenceConverterResult": "कर्म",
+      "aerisCanonicalCommit": "कर्म",
+      "unicodeCodePoints": [
+        "U+0915",
+        "U+0930",
+        "U+094D",
+        "U+092E"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter trailing reph Z repositions U+0930 U+094D before the target consonant"
+    },
+    {
+      "sequenceName": "REPH_AFTER_MATRA_REPOSITIONING",
+      "legacyKeystrokeSequence": [
+        "x",
+        "e",
+        "h",
+        "Z"
+      ],
+      "actualKrutiVisualResult": "गर्मी",
+      "referenceConverterResult": "गर्मी",
+      "aerisCanonicalCommit": "गर्मी",
+      "unicodeCodePoints": [
+        "U+0917",
+        "U+0930",
+        "U+094D",
+        "U+092E",
+        "U+0940"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Reph walks backwards past all vowel matras and positions U+0930 U+094D before base consonant"
+    },
+    {
+      "sequenceName": "STANDING_STEM_COMPLETION_KA",
+      "legacyKeystrokeSequence": [
+        "D",
+        "k"
+      ],
+      "actualKrutiVisualResult": "क",
+      "referenceConverterResult": "क",
+      "aerisCanonicalCommit": "क",
+      "unicodeCodePoints": [
+        "U+0915"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter half ka (D) completed into full ka by standing stem k"
+    },
+    {
+      "sequenceName": "STANDING_STEM_COMPLETION_BHA",
+      "legacyKeystrokeSequence": [
+        "H",
+        "k"
+      ],
+      "actualKrutiVisualResult": "भ",
+      "referenceConverterResult": "भ",
+      "aerisCanonicalCommit": "भ",
+      "unicodeCodePoints": [
+        "U+092D"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter half bha (H) completed into full bha by standing stem k"
+    },
+    {
+      "sequenceName": "RAKAR_SUBJOINED_RA",
+      "legacyKeystrokeSequence": [
+        "i",
+        "z"
+      ],
+      "actualKrutiVisualResult": "प्र",
+      "referenceConverterResult": "प्र",
+      "aerisCanonicalCommit": "प्र",
+      "unicodeCodePoints": [
+        "U+092A",
+        "U+094D",
+        "U+0930"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter z appends subjoined rakar to preceding consonant"
+    },
+    {
+      "sequenceName": "NUKTA_QA",
+      "legacyKeystrokeSequence": [
+        "d",
+        "+"
+      ],
+      "actualKrutiVisualResult": "क़",
+      "referenceConverterResult": "क़",
+      "aerisCanonicalCommit": "क़",
+      "unicodeCodePoints": [
+        "U+0915",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter + appends nukta, committing canonical decomposed U+0915 U+093C"
+    },
+    {
+      "sequenceName": "NUKTA_FA",
+      "legacyKeystrokeSequence": [
+        "Q",
+        "+"
+      ],
+      "actualKrutiVisualResult": "फ़",
+      "referenceConverterResult": "फ़",
+      "aerisCanonicalCommit": "फ़",
+      "unicodeCodePoints": [
+        "U+092B",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter + appends nukta, committing canonical decomposed U+092B U+093C"
+    },
+    {
+      "sequenceName": "NUKTA_ZA",
+      "legacyKeystrokeSequence": [
+        "t",
+        "+"
+      ],
+      "actualKrutiVisualResult": "ज़",
+      "referenceConverterResult": "ज़",
+      "aerisCanonicalCommit": "ज़",
+      "unicodeCodePoints": [
+        "U+091C",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter + appends nukta, committing canonical decomposed U+091C U+093C"
+    },
+    {
+      "sequenceName": "NUKTA_DDA",
+      "legacyKeystrokeSequence": [
+        "M",
+        "+"
+      ],
+      "actualKrutiVisualResult": "ड़",
+      "referenceConverterResult": "ड़",
+      "aerisCanonicalCommit": "ड़",
+      "unicodeCodePoints": [
+        "U+0921",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter + appends nukta, committing canonical decomposed U+0921 U+093C"
+    },
+    {
+      "sequenceName": "NUKTA_DDHA",
+      "legacyKeystrokeSequence": [
+        "<",
+        "+"
+      ],
+      "actualKrutiVisualResult": "ढ़",
+      "referenceConverterResult": "ढ़",
+      "aerisCanonicalCommit": "ढ़",
+      "unicodeCodePoints": [
+        "U+0922",
+        "U+093C"
+      ],
+      "provenance": "AERIS_EXTENSION",
+      "description": "Typewriter + appends nukta, committing canonical decomposed U+0922 U+093C"
+    }
+  ]
+}

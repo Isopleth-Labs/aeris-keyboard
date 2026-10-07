@@ -1,0 +1,88 @@
+{
+  "keyboard": "SwiftKey",
+  "mode": "NUMBER_ROW_OFF",
+  "device": "Nothing Phone 3 (A024)",
+  "screen_resolution_px": {
+    "width": 1260,
+    "height": 2800
+  },
+  "density_dpi": 480,
+  "scale_px_per_dp": 3.0,
+  "geometry_px": {
+    "KEY_CELL_WIDTH": 126,
+    "KEY_VISUAL_WIDTH": 110,
+    "KEY_TOUCH_WIDTH": 126,
+    "HORIZONTAL_PITCH": 126,
+    "KEY_CELL_HEIGHT": 155,
+    "KEY_VISUAL_HEIGHT": 137,
+    "KEY_TOUCH_HEIGHT": 155,
+    "VERTICAL_PITCH": 155,
+    "VISUAL_GAP_X": 16,
+    "VISUAL_GAP_Y": 18,
+    "SIDE_PADDING": 8,
+    "ROW_CENTER_Y": {
+      "toolbar": 1855,
+      "prediction": 1965,
+      "row_1_qwerty": 2105,
+      "row_2_asdf": 2260,
+      "row_3_zxcv": 2415,
+      "row_4_bottom": 2570
+    },
+    "ROW_STAGGER_X": {
+      "row_1": 0,
+      "row_2": 63,
+      "row_3": 0,
+      "row_4": 0
+    },
+    "TOP_RAIL_HEIGHT": 120,
+    "NUMBER_ROW_HEIGHT": 0,
+    "BOTTOM_ROW_HEIGHT": 137,
+    "TOTAL_IME_HEIGHT": 980,
+    "SYSTEM_BOTTOM_INSET": 112,
+    "SPACEBAR": {
+      "x_start": 386,
+      "x_end": 936,
+      "visual_width": 551,
+      "touch_width": 567,
+      "center_x": 661,
+      "center_y": 2570
+    },
+    "SHIFT": {
+      "x_start": 8,
+      "x_end": 145,
+      "visual_width": 137,
+      "center_x": 76
+    },
+    "BACKSPACE": {
+      "x_start": 1114,
+      "x_end": 1251,
+      "visual_width": 137,
+      "center_x": 1182
+    },
+    "ENTER": {
+      "x_start": 1079,
+      "x_end": 1251,
+      "visual_width": 173,
+      "center_x": 1165
+    }
+  },
+  "geometry_dp": {
+    "KEY_CELL_WIDTH": 42.0,
+    "KEY_VISUAL_WIDTH": 36.67,
+    "KEY_TOUCH_WIDTH": 42.0,
+    "HORIZONTAL_PITCH": 42.0,
+    "KEY_CELL_HEIGHT": 51.67,
+    "KEY_VISUAL_HEIGHT": 45.67,
+    "KEY_TOUCH_HEIGHT": 51.67,
+    "VERTICAL_PITCH": 51.67,
+    "VISUAL_GAP_X": 5.33,
+    "VISUAL_GAP_Y": 6.0,
+    "SIDE_PADDING": 2.67,
+    "TOP_RAIL_HEIGHT": 40.0,
+    "NUMBER_ROW_HEIGHT": 0.0,
+    "BOTTOM_ROW_HEIGHT": 45.67,
+    "TOTAL_IME_HEIGHT": 326.67,
+    "SYSTEM_BOTTOM_INSET": 37.33,
+    "SPACEBAR_WIDTH": 183.67
+  }
+}

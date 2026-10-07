@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "phase": "PHASE_3I_MARATHI_PRODUCTION_ADOPTION",
+    "phase_3i_status": "CLOSED",
+    "marathi_local_lexicon_v1": "PRODUCTION_READY",
+    "production_marathi_lexicon_status": "ADOPTED",
+    "generated_at": "2026-09-21T15:44:14.527423+00:00",
+    "neural_contract": {
+      "runtime_authority": "ONNX_INT8_KV_CPU",
+      "active_typing": "greedy Top-1",
+      "boundary_debounce": "Beam-3 Top-3",
+      "alpha": 0.5,
+      "max_steps": 16
+    },
+    "governance_note": "Phase 3I closed. Marathi adopted. Do not begin Gujarati or Punjabi intervention automatically."
+  },
+  "frozen_lexicon_asset": {
+    "source_tsv": "language-packs/marathi/transliteration/v2/MARATHI_LEXICON_CONSTRUCTION_SET_V1.tsv",
+    "source_tsv_sha256": "6cd4139fff0a027a9b7e5345b123a048ffa71bb099e62526aad6c90a27da6f07",
+    "production_asset_path": "models/transliteration/mr-IN_lexicon.json",
+    "production_asset_sha256": "85aab5c57e53cbec3c23fb81109b24cfc178fd4fa8b0f39a75a79b5b2894da60",
+    "serialized_asset_bytes": 465146,
+    "total_entries": 950,
+    "high_confidence_entries": 841,
+    "ambiguous_entries": 109,
+    "manifest_file": "reports/phase3i_marathi_production_adoption/MARATHI_PRODUCTION_LEXICON_V1_MANIFEST.json"
+  },
+  "physical_device_validation_nothing_phone_3": {
+    "device_model": "A024",
+    "device_hardware": "qcom",
+    "device_abi": "arm64-v8a",
+    "android_version": "17",
+    "api_level": 37,
+    "physical_confirmed": true,
+    "lookup_p50_us": 0.31,
+    "lookup_p95_us": 0.42,
+    "lookup_p99_us": 0.47,
+    "physical_p95_ceiling_us": 500.0,
+    "lexicon_load_time_ms": 143.95,
+    "java_heap_delta_bytes_after_load": 5042176,
+    "java_heap_delta_kb": 4924,
+    "process_pss_delta_kb": 3718,
+    "serialized_asset_bytes": 465146,
+    "benchmark_iterations": 60000,
+    "PHYSICAL_GATE_STATUS": "PASS"
+  },
+  "shipping_packaging_validation": {
+    "target_apk": "app/build/outputs/apk/int8Production/release/app-int8Production-release.apk",
+    "apk_size_bytes": 73233779,
+    "mr_in_lexicon_present_in_apk": true,
+    "apk_asset_sha256_exact_match": true,
+    "forbidden_dependencies_absent": true,
+    "internet_permission_absent": true,
+    "test_resources_absent": true,
+    "PACKAGING_VALIDATION_STATUS": "PASS"
+  },
+  "real_ime_integration_invariants": {
+    "HIGH_CONFIDENCE_PIN_RANK1_STATUS": "PASS",
+    "AMBIGUOUS_TOP1_PRESERVATION_STATUS": "PASS",
+    "LEXICON_MISS_RAW_PRODUCTION_NEURAL_PARITY_STATUS": "PASS",
+    "ASSET_LOAD_FAILURE_FALLBACK_STATUS": "PASS",
+    "LANGUAGE_SWITCH_STATUS": "PASS",
+    "SECURE_MODE_SUPPRESSION_STATUS": "PASS",
+    "NUMERIC_MODE_SUPPRESSION_STATUS": "PASS",
+    "CANDIDATE_SELECTION_STATUS": "PASS",
+    "RAW_ROMAN_SOURCE_OF_TRUTH_STATUS": "PASS",
+    "LEXICON_FORCE_COMMIT": false,
+    "CANDIDATE_HYGIENE": "OFF",
+    "LEXICON_PARSE_ON_KEYPRESS": false,
+    "LEXICON_DISK_IO_ON_KEYPRESS": false,
+    "LEXICON_INDEX_IMMUTABLE_AFTER_LOAD": true,
+    "LEXICON_LANGUAGE_SWITCH_CACHE_POLICY": "LAZY_CACHED_IMMUTABLE_INDEX",
+    "HINDI_BEHAVIOR_UNCHANGED_STATUS": "PASS"
+  },
+  "multilingual_matrix_status": {
+    "hi-IN": "PRODUCTION_READY",
+    "mr-IN": "PRODUCTION_READY",
+    "gu-IN": "DIFFERENT_INTERVENTION",
+    "pa-IN": "DIFFERENT_INTERVENTION"
+  }
+}

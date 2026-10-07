@@ -61,3 +61,7 @@ Keyboard IME Surface
 2. Do not convert the keyboard Canvas renderer into individual Compose Material Buttons.
 3. `visualBounds != touchBounds` must always be preserved.
 4. `EmergencyLayout` remains the immediate fallback for any layout validation or compile error.
+5. `EDITOR_LAYOUT_MODE > LANGUAGE_BINDING > USER_LAYOUT_PREFERENCE` is permanent: Multilingual expansion must never modify or bypass PHONE, NUMBER, or NUMERIC_PASSWORD editor keypad contracts.
+6. The transition regression test suite (`EditorSpecificLayoutPrecedenceTest.kt`) must pass 100% after every multilingual change.
+7. `AERIS LANGUAGE SOURCE POLICY`: For every language pack, authoritative source must follow `Official Standard > Unicode/CLDR > Licensed Corpus > Physical Inspection`. Key mappings must carry explicit provenance (`STANDARD`, `PLATFORM_ADAPTATION`, `AERIS_EXTENSION`), pinned versions (no "latest"), and validated SPDX licenses (fail closed on UNKNOWN or NC).
+

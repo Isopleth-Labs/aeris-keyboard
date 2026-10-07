@@ -1,0 +1,68 @@
+{
+  "HINDI_PRIMARY_FAILURE_MODE": "GENERATION_DOMINATED",
+  "MARATHI_PRIMARY_FAILURE_MODE": "GENERATION_DOMINATED",
+  "GUJARATI_PRIMARY_FAILURE_MODE": "GENERATION_DOMINATED",
+  "PUNJABI_PRIMARY_FAILURE_MODE": "GENERATION_DOMINATED",
+  "RANKING_RECOVERABLE_PERCENT_BY_LANGUAGE": {
+    "hi-IN": 20.041322314049587,
+    "mr-IN": 16.07538802660754,
+    "gu-IN": 5.639913232104121,
+    "pa-IN": 6.921487603305786
+  },
+  "MAX_TOP1_GAIN_FROM_PERFECT_TOP3_RERANKING_BY_LANGUAGE": {
+    "hi-IN": 16.072908036454017,
+    "mr-IN": 13.314967860422405,
+    "gu-IN": 5.2,
+    "pa-IN": 6.7
+  },
+  "DATA_QUALITY_STATUS_BY_LANGUAGE": {
+    "hi-IN": "CLEAN_STANDARDIZED",
+    "mr-IN": "CLEAN_STANDARDIZED",
+    "gu-IN": "CLEAN_STANDARDIZED",
+    "pa-IN": "CLEAN_STANDARDIZED"
+  },
+  "TRAIN_DEV_DISTRIBUTION_STATUS_BY_LANGUAGE": {
+    "hi-IN": "COHERENT_DISTRIBUTION",
+    "mr-IN": "COHERENT_DISTRIBUTION",
+    "gu-IN": "COHERENT_DISTRIBUTION",
+    "pa-IN": "COHERENT_DISTRIBUTION"
+  },
+  "PREMATURE_EOS_STATUS_BY_LANGUAGE": {
+    "hi-IN": "40.27%",
+    "mr-IN": "47.84%",
+    "gu-IN": "37.70%",
+    "pa-IN": "25.80%"
+  },
+  "TARGET_AMBIGUITY_STATUS_BY_LANGUAGE": {
+    "hi-IN": "137574 multi-target keys (13.13%)",
+    "mr-IN": "97696 multi-target keys (7.58%)",
+    "gu-IN": "94782 multi-target keys (10.31%)",
+    "pa-IN": "47558 multi-target keys (12.24%)"
+  },
+  "TEACHER_FORCED_DIAGNOSTIC_STATUS_BY_LANGUAGE": {
+    "hi-IN": "Next-Tok Acc = 79.82%, Mean NLL = 0.8378",
+    "mr-IN": "Next-Tok Acc = 81.18%, Mean NLL = 0.7370",
+    "gu-IN": "Next-Tok Acc = 77.38%, Mean NLL = 0.9708",
+    "pa-IN": "Next-Tok Acc = 74.06%, Mean NLL = 0.9788"
+  },
+  "TOP_5_IMPROVEMENT_HYPOTHESES": [
+    "FROZEN_MODEL_LOCAL_FREQUENCY_RERANKING",
+    "ROMAN_DIGRAPH_AUGMENTATION_AND_REBALANCING",
+    "TARGET_VARIANT_CANONICALIZATION_DEDUPLICATION",
+    "DECODER_LENGTH_PENALTY_CALIBRATION",
+    "GUJARATI_PUNJABI_SYNTHETIC_CONJUNCT_CURATION"
+  ],
+  "RECOMMENDED_PHASE_3B_EXPERIMENT": {
+    "EXPERIMENT_NAME": "PHASE_3B_FROZEN_MODEL_CORPUS_FREQUENCY_RERANKING_PILOT",
+    "FALSIFIABLE_HYPOTHESIS": "Re-ranking the frozen Beam-3 candidate hypotheses using normalized target unigram/bigram frequencies from each language's authoritative training corpus will recover at least 50% of the measured ranking-recoverable mass, yielding an immediate +8.0 to +10.0 percentage point gain in Beam Top-1 accuracy across all 4 languages without model retraining, architectural change, or runtime re-quantization.",
+    "JUSTIFICATION_FROM_MEASURED_EVIDENCE": {
+      "HINDI_RANKING_RECOVERABLE_PERCENT": 20.041322314049587,
+      "HINDI_MAX_TOP1_GAIN_PP": 16.072908036454017,
+      "MARATHI_MAX_TOP1_GAIN_PP": 13.314967860422405,
+      "GUJARATI_MAX_TOP1_GAIN_PP": 5.2,
+      "PUNJABI_MAX_TOP1_GAIN_PP": 6.7,
+      "ZERO_RETRAINING_REQUIRED": true,
+      "PRESERVES_FROZEN_PHASE_2B_RUNTIME": true
+    }
+  }
+}

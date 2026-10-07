@@ -1,7 +1,39 @@
 package com.aeris.engine.input
 
+import com.aeris.core.model.prediction.AutocorrectTransaction
 import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
+import com.aeris.core.model.prediction.SeparatorPolicy
+import com.aeris.core.model.touch.TouchObservation
+
+sealed class BackspacePlan {
+    data class DeleteOne(val postRequest: PredictionRequest) : BackspacePlan()
+    data class RevertAutocorrect(
+        val charsToDelete: Int,
+        val textToRestore: String,
+        val postRequest: PredictionRequest
+    ) : BackspacePlan()
+}
+
+data class WordSeparatorPlan(
+    val charsToDeleteBeforeCursor: Int,
+    val textToCommit: String,
+    val transaction: AutocorrectTransaction?,
+    val postRequest: PredictionRequest
+)
+
+data class CandidateAcceptancePlan(
+    val charsToDeleteBeforeCursor: Int,
+    val textToCommit: String,
+    val postAcceptanceRequest: PredictionRequest
+)
+
+enum class CompositionSource {
+    DIRECT,
+    ITRANS,
+    TRANSLITERATION
+}
 
 class CompositionSession(
     private var sessionGeneration: Long = 1L
@@ -10,66 +42,162 @@ class CompositionSession(
     private var requestSequence: Long = 0L
 
     private val currentComposingBuffer = StringBuilder()
+    private val currentComposingTouches = mutableListOf<TouchObservation>()
     private val precedingWordsHistory = mutableListOf<String>()
-    private var isSensitiveContext: Boolean = false
+    private var policy: PredictionPolicy = PredictionPolicy.Default
+
+    private var activeAutocorrectTransaction: AutocorrectTransaction? = null
 
     val currentGeneration: Long get() = sessionGeneration
     val currentRevision: Long get() = compositionRevision
+    val activeTransaction: AutocorrectTransaction? get() = activeAutocorrectTransaction
 
-    fun startNewSession(isSensitive: Boolean): Long {
+    fun startNewSession(newPolicy: PredictionPolicy): Long {
         sessionGeneration++
         compositionRevision = 0L
         requestSequence = 0L
         currentComposingBuffer.clear()
+        currentComposingTouches.clear()
         precedingWordsHistory.clear()
-        isSensitiveContext = isSensitive
+        policy = newPolicy
+        activeAutocorrectTransaction = null
         return sessionGeneration
     }
 
-    fun onCharacterTyped(char: String): PredictionRequest {
+    fun onCharacterTyped(char: String, observation: TouchObservation? = null): PredictionRequest {
         compositionRevision++
+        // Invalidate autocorrect revert on meaningful character input
+        activeAutocorrectTransaction = null
         currentComposingBuffer.append(char)
+        if (observation != null) {
+            currentComposingTouches.add(observation)
+        }
         requestSequence++
 
         return createPredictionRequest()
     }
 
-    fun onBackspace(): PredictionRequest {
+    fun replaceActiveComposition(
+        resolvedUnicodeText: String,
+        source: CompositionSource = CompositionSource.ITRANS
+    ): PredictionRequest {
         compositionRevision++
+        activeAutocorrectTransaction = null
+        currentComposingBuffer.clear()
+        currentComposingTouches.clear()
+        currentComposingBuffer.append(resolvedUnicodeText)
+        requestSequence++
+
+        return createPredictionRequest()
+    }
+
+    fun onBackspace(): BackspacePlan {
+        compositionRevision++
+        requestSequence++
+
+        val transaction = activeAutocorrectTransaction
+        if (transaction != null && transaction.sessionGeneration == sessionGeneration) {
+            // Autocorrect Undo: Revert back to original typo token
+            val charsToDelete = transaction.correctedToken.length + transaction.separator.length
+            val original = transaction.originalToken
+
+            activeAutocorrectTransaction = null
+            currentComposingBuffer.clear()
+            currentComposingTouches.clear()
+            currentComposingBuffer.append(original)
+
+            // Remove the corrected token from history
+            if (precedingWordsHistory.isNotEmpty()) {
+                precedingWordsHistory.removeAt(precedingWordsHistory.size - 1)
+            }
+
+            return BackspacePlan.RevertAutocorrect(
+                charsToDelete = charsToDelete,
+                textToRestore = original,
+                postRequest = createPredictionRequest()
+            )
+        }
+
+        // Normal backspace: delete from composing buffer if active
         if (currentComposingBuffer.isNotEmpty()) {
             currentComposingBuffer.deleteCharAt(currentComposingBuffer.length - 1)
+            if (currentComposingTouches.isNotEmpty()) {
+                currentComposingTouches.removeAt(currentComposingTouches.size - 1)
+            }
         }
-        requestSequence++
 
-        return createPredictionRequest()
+        return BackspacePlan.DeleteOne(
+            postRequest = createPredictionRequest()
+        )
     }
 
-    fun onWordSeparator(separator: String): PredictionRequest {
+    fun onWordSeparator(
+        separator: String,
+        correctionCandidate: String? = null
+    ): WordSeparatorPlan {
         compositionRevision++
-        if (currentComposingBuffer.isNotEmpty()) {
-            val finishedWord = currentComposingBuffer.toString().trim()
-            if (finishedWord.isNotEmpty()) {
-                precedingWordsHistory.add(finishedWord)
-                if (precedingWordsHistory.size > 5) {
-                    precedingWordsHistory.removeAt(0)
-                }
-            }
-            currentComposingBuffer.clear()
-        }
         requestSequence++
 
-        return createPredictionRequest()
+        val rawWord = currentComposingBuffer.toString().trim()
+
+        if (rawWord.isNotEmpty() && correctionCandidate != null && correctionCandidate != rawWord) {
+            // High-confidence Autocorrect Commit
+            val transaction = AutocorrectTransaction(
+                originalToken = rawWord,
+                correctedToken = correctionCandidate,
+                separator = separator,
+                sessionGeneration = sessionGeneration,
+                compositionRevision = compositionRevision
+            )
+            activeAutocorrectTransaction = transaction
+
+            precedingWordsHistory.add(correctionCandidate)
+            if (precedingWordsHistory.size > 5) {
+                precedingWordsHistory.removeAt(0)
+            }
+            currentComposingBuffer.clear()
+            currentComposingTouches.clear()
+
+            return WordSeparatorPlan(
+                charsToDeleteBeforeCursor = rawWord.length,
+                textToCommit = correctionCandidate + separator,
+                transaction = transaction,
+                postRequest = createPredictionRequest()
+            )
+        }
+
+        // Standard Word Separator Commit
+        activeAutocorrectTransaction = null
+        if (rawWord.isNotEmpty()) {
+            precedingWordsHistory.add(rawWord)
+            if (precedingWordsHistory.size > 5) {
+                precedingWordsHistory.removeAt(0)
+            }
+            currentComposingBuffer.clear()
+            currentComposingTouches.clear()
+        }
+
+        return WordSeparatorPlan(
+            charsToDeleteBeforeCursor = 0,
+            textToCommit = separator,
+            transaction = null,
+            postRequest = createPredictionRequest()
+        )
     }
 
     fun onExternalCursorOrSelectionChange() {
         compositionRevision++
         currentComposingBuffer.clear()
+        currentComposingTouches.clear()
+        activeAutocorrectTransaction = null
         requestSequence++
     }
 
     fun resetComposingState() {
         compositionRevision++
         currentComposingBuffer.clear()
+        currentComposingTouches.clear()
+        activeAutocorrectTransaction = null
         requestSequence++
     }
 
@@ -82,26 +210,27 @@ class CompositionSession(
         )
     }
 
+    fun getActiveComposingTouches(): List<TouchObservation> = currentComposingTouches.toList()
+
     fun createCandidateAcceptancePlan(
         candidate: PredictionCandidate,
-        addTrailingSpace: Boolean = true
+        separatorPolicy: SeparatorPolicy = SeparatorPolicy.SPACE
     ): CandidateAcceptancePlan {
-        val currentPrefix = currentComposingBuffer.toString()
-        val replacementLength = if (candidate.replacementSpanLength > 0) {
-            candidate.replacementSpanLength
-        } else {
-            currentPrefix.length
-        }
+        activeAutocorrectTransaction = null
 
-        val textToCommit = if (addTrailingSpace) {
-            "${candidate.commitText} "
-        } else {
-            candidate.commitText
+        val currentPrefix = currentComposingBuffer.toString()
+        val replacementLength = currentPrefix.length
+
+        val textToCommit = when (separatorPolicy) {
+            SeparatorPolicy.SPACE -> "${candidate.commitText} "
+            SeparatorPolicy.NONE -> candidate.commitText
+            SeparatorPolicy.CONTEXTUAL -> "${candidate.commitText} "
         }
 
         // Update internal context state
         compositionRevision++
         currentComposingBuffer.clear()
+        currentComposingTouches.clear()
         precedingWordsHistory.add(candidate.commitText.trim())
         if (precedingWordsHistory.size > 5) {
             precedingWordsHistory.removeAt(0)
@@ -115,6 +244,10 @@ class CompositionSession(
         )
     }
 
+    fun getPrecedingWords(): List<String> = precedingWordsHistory.toList()
+
+    fun getCurrentPredictionRequest(): PredictionRequest = createPredictionRequest()
+
     private fun createPredictionRequest(): PredictionRequest {
         return PredictionRequest(
             sessionGeneration = sessionGeneration,
@@ -122,14 +255,8 @@ class CompositionSession(
             requestSequence = requestSequence,
             composingPrefix = currentComposingBuffer.toString(),
             precedingWords = precedingWordsHistory.toList(),
-            languageTag = "en",
-            isSensitiveContext = isSensitiveContext
+            policy = policy,
+            touchSequence = currentComposingTouches.toList()
         )
     }
 }
-
-data class CandidateAcceptancePlan(
-    val charsToDeleteBeforeCursor: Int,
-    val textToCommit: String,
-    val postAcceptanceRequest: PredictionRequest
-)

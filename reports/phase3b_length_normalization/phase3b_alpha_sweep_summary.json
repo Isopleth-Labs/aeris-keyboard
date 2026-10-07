@@ -1,0 +1,190 @@
+{
+    "experiment_name": "PHASE_3B_FROZEN_MODEL_LENGTH_NORMALIZATION_AND_EOS_CALIBRATION",
+    "authority": "KOTLIN_JVM_CANONICAL_FP32",
+    "generated_at": "2026-09-18T13:48:04.695327900Z",
+    "alpha_grid": [
+        0.0
+    ],
+    "summaries": {
+        "gu-IN": [
+            {
+                "alpha": 0.0,
+                "beam_top1_count": 78,
+                "beam_top1_rate": 0.078,
+                "beam_top3_count": 130,
+                "beam_top3_rate": 0.13,
+                "mrr_at_3": 0.1015,
+                "mean_cer": 0.29266835248085243,
+                "premature_eos_count": 33,
+                "premature_eos_rate": 0.033,
+                "accuracy_by_source_length_bucket": {
+                    "1-3": {
+                        "total_examples": 2,
+                        "beam_top1_accuracy": 0.0,
+                        "mean_cer": 0.5166666666666667,
+                        "premature_eos_rate": 0.0
+                    },
+                    "4-5": {
+                        "total_examples": 55,
+                        "beam_top1_accuracy": 0.12727272727272726,
+                        "mean_cer": 0.36255411255411235,
+                        "premature_eos_rate": 0.01818181818181818
+                    },
+                    "6-8": {
+                        "total_examples": 431,
+                        "beam_top1_accuracy": 0.08816705336426914,
+                        "mean_cer": 0.3242251818817948,
+                        "premature_eos_rate": 0.048723897911832945
+                    },
+                    "9-12": {
+                        "total_examples": 512,
+                        "beam_top1_accuracy": 0.064453125,
+                        "mean_cer": 0.2577216593085736,
+                        "premature_eos_rate": 0.021484375
+                    },
+                    "13-+": {
+                        "total_examples": 0,
+                        "beam_top1_accuracy": 0.0,
+                        "mean_cer": 0.0,
+                        "premature_eos_rate": 0.0
+                    }
+                }
+            }
+        ],
+        "pa-IN": [
+            {
+                "alpha": 0.0,
+                "beam_top1_count": 32,
+                "beam_top1_rate": 0.032,
+                "beam_top3_count": 99,
+                "beam_top3_rate": 0.099,
+                "mrr_at_3": 0.06100000000000002,
+                "mean_cer": 0.3243674269358088,
+                "premature_eos_count": 14,
+                "premature_eos_rate": 0.014,
+                "accuracy_by_source_length_bucket": {
+                    "1-3": {
+                        "total_examples": 2,
+                        "beam_top1_accuracy": 0.5,
+                        "mean_cer": 0.125,
+                        "premature_eos_rate": 0.0
+                    },
+                    "4-5": {
+                        "total_examples": 98,
+                        "beam_top1_accuracy": 0.061224489795918366,
+                        "mean_cer": 0.3597829608033689,
+                        "premature_eos_rate": 0.0
+                    },
+                    "6-8": {
+                        "total_examples": 579,
+                        "beam_top1_accuracy": 0.025906735751295335,
+                        "mean_cer": 0.3272788332373821,
+                        "premature_eos_rate": 0.022452504317789293
+                    },
+                    "9-12": {
+                        "total_examples": 288,
+                        "beam_top1_accuracy": 0.034722222222222224,
+                        "mean_cer": 0.31411885760844144,
+                        "premature_eos_rate": 0.003472222222222222
+                    },
+                    "13-+": {
+                        "total_examples": 33,
+                        "beam_top1_accuracy": 0.0,
+                        "mean_cer": 0.26963701034556653,
+                        "premature_eos_rate": 0.0
+                    }
+                }
+            }
+        ],
+        "hi-IN": [
+            {
+                "alpha": 0.0,
+                "beam_top1_count": 239,
+                "beam_top1_rate": 0.1980115990057995,
+                "beam_top3_count": 433,
+                "beam_top3_rate": 0.3587406793703397,
+                "mrr_at_3": 0.2699530516431924,
+                "mean_cer": 0.3106533437105099,
+                "premature_eos_count": 123,
+                "premature_eos_rate": 0.10190555095277548,
+                "accuracy_by_source_length_bucket": {
+                    "1-3": {
+                        "total_examples": 4,
+                        "beam_top1_accuracy": 0.25,
+                        "mean_cer": 0.3416666666666667,
+                        "premature_eos_rate": 0.0
+                    },
+                    "4-5": {
+                        "total_examples": 103,
+                        "beam_top1_accuracy": 0.2621359223300971,
+                        "mean_cer": 0.3239019879796578,
+                        "premature_eos_rate": 0.019417475728155338
+                    },
+                    "6-8": {
+                        "total_examples": 526,
+                        "beam_top1_accuracy": 0.20912547528517111,
+                        "mean_cer": 0.3165200346759282,
+                        "premature_eos_rate": 0.0741444866920152
+                    },
+                    "9-12": {
+                        "total_examples": 468,
+                        "beam_top1_accuracy": 0.1752136752136752,
+                        "mean_cer": 0.28596833484654005,
+                        "premature_eos_rate": 0.11752136752136752
+                    },
+                    "13-+": {
+                        "total_examples": 106,
+                        "beam_top1_accuracy": 0.1792452830188679,
+                        "mean_cer": 0.37648391964429717,
+                        "premature_eos_rate": 0.25471698113207547
+                    }
+                }
+            }
+        ],
+        "mr-IN": [
+            {
+                "alpha": 0.0,
+                "beam_top1_count": 187,
+                "beam_top1_rate": 0.1717171717171717,
+                "beam_top3_count": 332,
+                "beam_top3_rate": 0.30486685032139577,
+                "mrr_at_3": 0.2301805938169576,
+                "mean_cer": 0.2731360349861363,
+                "premature_eos_count": 88,
+                "premature_eos_rate": 0.08080808080808081,
+                "accuracy_by_source_length_bucket": {
+                    "1-3": {
+                        "total_examples": 1,
+                        "beam_top1_accuracy": 0.0,
+                        "mean_cer": 0.75,
+                        "premature_eos_rate": 0.0
+                    },
+                    "4-5": {
+                        "total_examples": 26,
+                        "beam_top1_accuracy": 0.3076923076923077,
+                        "mean_cer": 0.3204212454212454,
+                        "premature_eos_rate": 0.0
+                    },
+                    "6-8": {
+                        "total_examples": 233,
+                        "beam_top1_accuracy": 0.21888412017167383,
+                        "mean_cer": 0.30350107689163486,
+                        "premature_eos_rate": 0.0944206008583691
+                    },
+                    "9-12": {
+                        "total_examples": 481,
+                        "beam_top1_accuracy": 0.19542619542619544,
+                        "mean_cer": 0.2668290072136227,
+                        "premature_eos_rate": 0.08523908523908524
+                    },
+                    "13-+": {
+                        "total_examples": 348,
+                        "beam_top1_accuracy": 0.09770114942528736,
+                        "mean_cer": 0.2566197883145014,
+                        "premature_eos_rate": 0.07183908045977011
+                    }
+                }
+            }
+        ]
+    }
+}

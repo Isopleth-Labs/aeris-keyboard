@@ -1,0 +1,142 @@
+# Training Data Mixture Configuration
+# Aeris Hindi Neural Transliteration — Governed Dataset Mixture
+# Enforces strict separation between TRAIN, DEV, and TEST partitions.
+# Mixture selection MUST use DEV only (AERIS_DEV_ROMAN_HINDI & AERIS_HARDCASE_DEV_ROMAN_HINDI).
+# Never tune or select mixture weights using FINAL or REALWORLD frozen test performance.
+
+active_mixture: "MIXTURE_CANDIDATE_A_AGGRESSIVE"
+
+# ─── Global Epoch & Sampling Budget ───
+sampling_parameters:
+  steps_per_epoch: 10000
+  batch_size: 32
+  total_examples_per_epoch: 320000
+  sampling_unit: "pair" # Roman-Hindi transliteration pair
+  sampling_seed: 42
+  with_replacement: true
+
+# ─── Hardcase Repetition & Redistribution Guard ───
+hardcase_controls:
+  total_hardcase_rows: 320
+  max_hardcase_repeats_per_epoch: 5
+  max_hardcase_exposures_per_epoch: 1600
+  redistribution_policy: "PROPORTIONAL_TO_REQUESTED_GENERAL_COLLOQUIAL_RATIO"
+  explanation: "When hardcase exposure reaches 320 rows * 5 = 1,600 examples, sampling stops. The remaining probability mass is redistributed between General and Colloquial in their requested relative ratio."
+
+# ─── Training Partitions (100% Governed) ───
+training_partitions:
+  - id: "AERIS_HINDI_GENERAL_TRAIN"
+    description: "General Hindi vocabulary derived from purified Aksharantar (purged of all 304 eval and 44 dev leakage rows, 22 short excluded)"
+    source_file: "language-packs/hindi/transliteration/source/aeris_hindi_general_train.tsv"
+    clean_pool_policy: "DEFAULT_CLEAN_EXCLUDING_DAKSHINA"
+    clean_pair_count: 1274197
+    artifact_sha256: "93e74ba24bf781464d19fcdc55bc5b79a80e4864372a05a0a265597f298a7c35"
+    license_tier: "CC0-1.0_AND_CC-BY-4.0"
+
+  - id: "AERIS_HINDI_COLLOQUIAL_TRAIN"
+    description: "Governed synthetic colloquial Roman typing patterns (SMS vowel shortening, aspiration, loanwords)"
+    source_file: "language-packs/hindi/transliteration/source/aeris_hindi_colloquial_train.tsv"
+    clean_pair_count: 25000
+    artifact_sha256: "1ac4d0c4e7761e48d7779b840d09830005914fa1dbec94a80edee61ec344b0fc"
+    license_tier: "100%_COMMERCIALLY_CLEARED_PARENTS"
+    generator_version: "v1.2_disjoint_sms_phonetic"
+
+  - id: "AERIS_HARDCASE_TRAIN_ROMAN_HINDI"
+    description: "Dedicated hard-case training partition, verified 100% mathematically disjoint from DEV and TEST"
+    source_file: "language-packs/hindi/transliteration/AERIS_HARDCASE_TRAIN_ROMAN_HINDI.tsv"
+    clean_pair_count: 320
+    artifact_sha256: "12087f056190cc27c0dd8d11a5a1678cb60aedcbe44aafdc3410bb91ac6c5d58"
+    license_tier: "AERIS_CURATED"
+
+# ─── Candidate Mixtures: Requested vs Effective Weights ───
+candidate_mixtures:
+  MIXTURE_CANDIDATE_A_AGGRESSIVE:
+    description: "Aggressive hardcase weighting (60 General / 30 Colloquial / 10 Hardcase)"
+    requested_mixture:
+      general: 0.60
+      colloquial: 0.30
+      hardcase: 0.10
+    effective_mixture:
+      general: 0.6633
+      colloquial: 0.3317
+      hardcase: 0.0050
+    exposure_accounting:
+      requested_exposure: { general: 192000, colloquial: 96000, hardcase: 32000 }
+      actual_exposure: { general: 212267, colloquial: 106133, hardcase: 1600 }
+      hardcase_cap_reached: true
+      hardcase_cap_reached_at_step: 500
+      mean_repeats_per_example: { general: 1.00, colloquial: 4.25, hardcase: 5.00 }
+      max_repeats_per_example: { general: 2, colloquial: 8, hardcase: 5 }
+    tuning_status: "EXPERIMENTAL"
+
+  MIXTURE_CANDIDATE_B_BALANCED:
+    description: "Balanced mixture with moderate hardcase exposure (70 General / 25 Colloquial / 5 Hardcase)"
+    requested_mixture:
+      general: 0.70
+      colloquial: 0.25
+      hardcase: 0.05
+    effective_mixture:
+      general: 0.7332
+      colloquial: 0.2618
+      hardcase: 0.0050
+    exposure_accounting:
+      requested_exposure: { general: 224000, colloquial: 80000, hardcase: 16000 }
+      actual_exposure: { general: 234611, colloquial: 83789, hardcase: 1600 }
+      hardcase_cap_reached: true
+      hardcase_cap_reached_at_step: 1000
+      mean_repeats_per_example: { general: 1.00, colloquial: 3.35, hardcase: 5.00 }
+      max_repeats_per_example: { general: 2, colloquial: 7, hardcase: 5 }
+    tuning_status: "PREPARED_FOR_DEV_EVAL"
+
+  MIXTURE_CANDIDATE_C_CONSERVATIVE:
+    description: "Conservative mixture prioritizing general vocabulary (75 General / 22 Colloquial / 3 Hardcase)"
+    requested_mixture:
+      general: 0.75
+      colloquial: 0.22
+      hardcase: 0.03
+    effective_mixture:
+      general: 0.7693
+      colloquial: 0.2257
+      hardcase: 0.0050
+    exposure_accounting:
+      requested_exposure: { general: 240000, colloquial: 70400, hardcase: 9600 }
+      actual_exposure: { general: 246186, colloquial: 72214, hardcase: 1600 }
+      hardcase_cap_reached: true
+      hardcase_cap_reached_at_step: 1667
+      mean_repeats_per_example: { general: 1.00, colloquial: 2.89, hardcase: 5.00 }
+      max_repeats_per_example: { general: 2, colloquial: 6, hardcase: 5 }
+    tuning_status: "PREPARED_FOR_DEV_EVAL"
+
+  MIXTURE_CANDIDATE_D_MINIMAL_HARDCASE:
+    description: "Low-repeat minimal hardcase exposure (80 General / 18 Colloquial / 2 Hardcase)"
+    requested_mixture:
+      general: 0.80
+      colloquial: 0.18
+      hardcase: 0.02
+    effective_mixture:
+      general: 0.8122
+      colloquial: 0.1828
+      hardcase: 0.0050
+    exposure_accounting:
+      requested_exposure: { general: 256000, colloquial: 57600, hardcase: 6400 }
+      actual_exposure: { general: 259918, colloquial: 58482, hardcase: 1600 }
+      hardcase_cap_reached: true
+      hardcase_cap_reached_at_step: 2500
+      mean_repeats_per_example: { general: 1.00, colloquial: 2.34, hardcase: 5.00 }
+      max_repeats_per_example: { general: 2, colloquial: 5, hardcase: 5 }
+    tuning_status: "PREPARED_FOR_DEV_EVAL"
+
+# ─── Strict Partition Authority Rules ───
+partition_governance:
+  rule_1: "AERIS_HARDCASE_DEV_ROMAN_HINDI is strictly for model tuning and selection (DEV). NEVER include in training."
+  rule_2: "AERIS_DEV_ROMAN_HINDI is strictly for checkpoint validation and early stopping (DEV). NEVER include in training."
+  rule_3: "All 4 evaluation benchmarks (AERIS_HINDI_REFERENCE_BENCHMARK_10112, AKSHARANTAR_OFFICIAL_HINDI_TEST, AERIS_FINAL_ROMAN_HINDI_EVAL, AERIS_REALWORLD_ROMAN_HINDI_EVAL) are permanently frozen and isolated from training."
+  rule_4: "General training data must source ONLY from DEFAULT_CLEAN_EXCLUDING_DAKSHINA and NEVER from unfiltered hin_train.json."
+  rule_5: "Dakshina dataset rows remain excluded under DEFAULT_CLEAN_EXCLUDING_DAKSHINA policy until commercial compatibility review is finalized."
+  rule_6: "Mixture ratios are selected on DEV ONLY, NEVER optimized on frozen TEST sets."
+  rule_7: "Effective mixture exposure is authoritative for training reproducibility."
+
+held_out_validation:
+  dev_set: "language-packs/hindi/transliteration/AERIS_DEV_ROMAN_HINDI.tsv"
+  hardcase_dev_set: "language-packs/hindi/transliteration/AERIS_HARDCASE_DEV_ROMAN_HINDI.tsv"
+  evaluation_metric: "mean_reciprocal_rank"

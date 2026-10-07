@@ -1,0 +1,138 @@
+{
+  "languageTag": "hi-IN",
+  "scriptTag": "Deva",
+  "status": "SOURCES_IDENTIFIED",
+  "inscriptStatus": "HINDI_INSCRIPT_FROZEN",
+  "predictionEngineStatus": "FROZEN",
+  "multilingualFoundationStatus": "MT-0_FROZEN",
+  "transliterationEngineArchitectureStatus": "MT-1_FROZEN",
+  "hindiTransliterationDataQuality": "BOOTSTRAP / PASS as measured",
+  "hindiLexicalQuality": "BOOTSTRAP / EXPANSION PENDING",
+  "keyboardSources": [
+    {
+      "authority": "NATIONAL_STANDARD",
+      "title": "BIS IS 16350:2016 Enhanced InScript Keyboard Layout for Indian Scripts",
+      "uri": "https://www.bis.gov.in/other/Keyboards_14062016.pdf",
+      "version": "IS 16350:2016",
+      "licenseSpdx": null,
+      "retrievedDate": "2026-09-02"
+    },
+    {
+      "authority": "GOVERNMENT_TECHNOLOGY_BODY",
+      "title": "MeitY TDIL Enhanced InScript Layout Specification",
+      "uri": "http://tdil-dc.in",
+      "version": "2016",
+      "licenseSpdx": null,
+      "retrievedDate": "2026-09-02"
+    },
+    {
+      "authority": "OPEN_SOURCE_KEYBOARD_REPOSITORY",
+      "title": "SIL Global Keyman Devanagari Phonetic Keyboard Layout (itrans_devanagari_hindi)",
+      "uri": "https://github.com/keymanapp/keyboards/tree/master/release/itrans/itrans_devanagari_hindi",
+      "version": "1.4.0 (commit f43bb59)",
+      "licenseSpdx": "MIT",
+      "retrievedDate": "2026-09-03"
+    }
+  ],
+  "unicodeVersion": "17.0",
+  "cldrVersion": "48.2",
+  "lexiconSources": [
+    {
+      "authority": "INTERNAL_CURATION",
+      "provenanceType": "AERIS_CURATED_BOOTSTRAP_TRAINING",
+      "title": "Aeris Curated Bootstrap Lexicon (Hindi)",
+      "version": "bootstrap-1.0",
+      "licenseSpdx": "CC0-1.0",
+      "status": "BOOTSTRAP",
+      "note": "Initial bootstrap vocabulary for engine validation. Not full production corpus."
+    }
+  ],
+  "evaluationSources": [
+    {
+      "authority": "PUBLIC_DOMAIN_LITERATURE",
+      "provenanceType": "AERIS_CURATED_EVALUATION_FIXTURE",
+      "title": "Munshi Premchand - Idgah (ईदगाह, 1933)",
+      "licenseSpdx": "CC-PD",
+      "status": "INDEPENDENT_OOD_EVALUATION",
+      "note": "Independent out-of-domain evaluation corpus (111 sentences, 1050 tokens, 472 unique tokens, 0 contamination)."
+    }
+  ],
+  "transliterationSources": [
+    {
+      "authority": "ACADEMIC_RESEARCH_BODY",
+      "provenanceType": "EXTERNAL_VERIFIED_CORPUS",
+      "title": "AI4Bharat IndicXlit (Hindi)",
+      "uri": "https://github.com/AI4Bharat/IndicXlit",
+      "version": "1.0",
+      "licenseSpdx": "MIT",
+      "retrievedDate": "2026-09-02"
+    }
+  ],
+  "compilerVersion": "aeris-pack-compiler-v1.0.0",
+  "sourceRevision": "rev-20260903-hi-bootstrap-v2",
+  "generatedArtifactSha256": "c2253134199666aacf16b7496d3b9add0e871c131f773529d756c9fddb093012",
+  "bigramArtifactSha256": "1cac728e0d6e455d5c342074e8edd5e4199245f074d2052c34a25c390eed6bf7",
+  "predictionStatus": "ENGINE_READY_LEXICON_BOOTSTRAP",
+  "retrievedDate": "2026-09-03",
+  "layoutPresets": [
+    {
+      "presetId": "hindi_transliteration",
+      "displayName": "Hindi Transliteration",
+      "status": "BOOTSTRAP",
+      "engineStatus": "FROZEN",
+      "dataQuality": "BOOTSTRAP / PASS",
+      "mappingProvenance": "PLATFORM_ADAPTATION",
+      "gridAdaptationProvenance": "PLATFORM_ADAPTATION",
+      "resolverProvenance": "AERIS_EXTENSION",
+      "licenseStatus": "CC0-1.0 / MIT",
+      "authority": "Aeris Natural Hindi Transliteration Model (PackedTransliterationLexicon AERX + Akshara State Engine)",
+      "datasetSource": "AI4Bharat IndicXlit / Aksharantar reference + Aeris Curated Bootstrap",
+      "binaryArtifact": "input-engine/src/main/resources/com/aeris/engine/input/transliteration/hi_translit.aerx",
+      "binaryArtifactSize": 13639,
+      "benchmarkLatencyP50": "1µs",
+      "benchmarkLatencyP95": "3µs",
+      "benchmarkLatencyP99": "7µs"
+    },
+    {
+      "presetId": "hindi_enhanced_inscript",
+      "displayName": "Enhanced InScript",
+      "status": "FROZEN",
+      "provenance": "STANDARD",
+      "authority": "BIS IS 16350:2016 / MeitY TDIL"
+    },
+    {
+      "presetId": "hindi_krutidev_unicode",
+      "displayName": "KrutiDev Familiar",
+      "status": "FROZEN",
+      "mappingProvenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+      "gridAdaptationProvenance": "PLATFORM_ADAPTATION",
+      "resolverProvenance": "AERIS_EXTENSION",
+      "licenseStatus": "UNKNOWN_REQUIRES_REVIEW",
+      "authority": "Himachal Pradesh Government eCabinet Converter (KtoU.html)",
+      "mappingChecksum": "58a3a61e8b2a10bf0ec6c96ed39cbf8439b87f6209afa416fb4eb73c4f271cc2"
+    },
+    {
+      "presetId": "hindi_remington",
+      "displayName": "Remington",
+      "status": "FROZEN",
+      "mappingProvenance": "REFERENCE_IMPLEMENTATION",
+      "gridAdaptationProvenance": "PLATFORM_ADAPTATION",
+      "resolverProvenance": "AERIS_EXTENSION",
+      "licenseStatus": "MIT",
+      "authority": "SIL Global Remington GAIL 1.1 (keymanapp/keyboards)",
+      "governmentUsage": "MP CPCT / CRPF HCM official guidelines",
+      "mappingChecksum": "b8e22079e93eb99acbe6abb05489456dde8fb6e414c971dbdec6350d6649a458"
+    },
+    {
+      "presetId": "hindi_phonetic_itrans",
+      "displayName": "Phonetic (ITRANS)",
+      "status": "FROZEN",
+      "mappingProvenance": "REFERENCE_IMPLEMENTATION",
+      "gridAdaptationProvenance": "PLATFORM_ADAPTATION",
+      "resolverProvenance": "AERIS_EXTENSION",
+      "licenseStatus": "MIT",
+      "authority": "Keyman Devanagari Phonetic 1.4.0 (SIL Global / keymanapp/keyboards: f43bb59)",
+      "mappingChecksum": "0c9875d8cb696c9dd26620a4b986d0afad6e699414a880c8240b3c77f413c7b2"
+    }
+  ]
+}

@@ -14,6 +14,19 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    flavorDimensions += listOf("distribution")
+    productFlavors {
+        create("int8Production") {
+            dimension = "distribution"
+        }
+        create("benchmark") {
+            dimension = "distribution"
+        }
+        create("baseApp") {
+            dimension = "distribution"
+        }
+    }
+
     buildFeatures {
         compose = true
     }
@@ -35,6 +48,7 @@ dependencies {
     implementation(project(":gesture-engine"))
     implementation(project(":input-engine"))
     implementation(project(":prediction-engine"))
+    implementation(project(":transliteration-runtime-android"))
 
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)
@@ -51,4 +65,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.onnxruntime.jvm)
+    testImplementation("org.json:json:20240303")
 }

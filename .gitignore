@@ -1,0 +1,131 @@
+# Gradle & Build caches
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+captures/
+.navigation/
+
+# Local Android SDK & Machine configurations
+local.properties
+.bundle/
+
+# Keystores, Signing Material & Cryptographic Keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+
+# Environment & Secrets Directories
+.env
+.env.*
+secrets/
+private/
+credentials/
+**/service-account*.json
+**/*credentials*.json
+*google-services*.json
+
+# Build artifacts & package outputs
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Python caches, virtual environments & wheels
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+*.whl
+
+# Intermediate training checkpoints and temporary test weights
+# (Note: Canonical production INT8 assets in transliteration-runtime-android are explicitly preserved)
+training/checkpoints/
+**/checkpoints/
+training/spike/
+training/plans/
+training/*.json
+training/*.tsv
+language-packs/**/transliteration/source/
+language-packs/**/transliteration/arrow/
+language-packs/**/transliteration/parquet/
+language-packs/**/transliteration/v2/
+
+# Profiling traces, memory dumps & crash reports
+*.trace
+*.perfetto-trace
+*.hprof
+*.heapdump
+*.log
+
+# Scratch scripts, ephemeral benchmarks & local telemetry exports
+scratch/
+scratch_*/
+**/scratch/
+telemetry_export/
+scratch_*.json
+scratch_*.py
+scratch_*.png
+scratch_*.xml
+scratch_*.html
+scratch_*.kmn
+scratch_*.md
+scratch_*.*
+
+# Local backup archives & bundles (Protected from Git tracking)
+backups/
+*.bundle
+
+# Reference Lab raw device captures & bisect packages
+reference_lab/**/raw/
+dist/bisect/
+
+# Ephemeral hardware probe dumps & root diffs
+adb_*.txt
+device_*.json
+*_CODE_DIFF.txt
+
+# Root-level screenshots, captures & benchmark exports
+/*.png
+/*.json
+*.apks
+bundletool-all.jar
+
+# Ephemeral device screen captures generated during testing
+screen_*.png
+screencap_*.png
+keyboard_*.png
+languages_*.png
+nav_*.png
+test_*.png
+typed_*.png
+overlay_*.png
+swiftkey_device.png
+phonetic_keyboard.png
+
+# OS-generated files & diagnostic logs
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+

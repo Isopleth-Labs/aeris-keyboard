@@ -1,0 +1,10 @@
+# Aeris Frozen Deterministic Integer Weights (Calibrated strictly on AERIS_DEV_ROMAN_HINDI)
+w_neural = 1
+w_context = 1
+w_frequency = 1
+b_unambig_solo = 200
+b_unambig_agree = 100
+b_contextual_solo = 110
+b_contextual_agree = 50
+dev_top1 = 84.20
+dev_mrr = 0.8940

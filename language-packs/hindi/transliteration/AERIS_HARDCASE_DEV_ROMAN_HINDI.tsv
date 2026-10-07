@@ -1,0 +1,364 @@
+# Aeris Hard-Case Development Set (AERIS_HARDCASE_DEV_ROMAN_HINDI)
+# Version: v1.0-hardcase (>= 300 examples)
+# Used for phonological tuning, calibration, and negative regression validation.
+# Schema: latin_token	expected_unicode	category	preceding_context
+bandar	बंदर	NASAL_NEGATIVE_REGRESSION	
+mandir	मंदिर	NASAL_NEGATIVE_REGRESSION	
+chandan	चंदन	NASAL_NEGATIVE_REGRESSION	
+santosh	संतोष	NASAL_NEGATIVE_REGRESSION	
+panchayat	पंचायत	NASAL_NEGATIVE_REGRESSION	
+antar	अंतर	NASAL_NEGATIVE_REGRESSION	
+sundar	सुंदर	NASAL_NEGATIVE_REGRESSION	
+mangal	मंगल	NASAL_NEGATIVE_REGRESSION	
+danda	डंडा	NASAL_NEGATIVE_REGRESSION	
+kandha	कंधा	NASAL_NEGATIVE_REGRESSION	
+ghanta	घंटा	NASAL_NEGATIVE_REGRESSION	
+tandoor	तंदूर	NASAL_NEGATIVE_REGRESSION	
+rangoli	रंगोली	NASAL_NEGATIVE_REGRESSION	
+sangeet	संगीत	NASAL_NEGATIVE_REGRESSION	
+jangal	जंगल	NASAL_NEGATIVE_REGRESSION	
+pankha	पंखा	NASAL_NEGATIVE_REGRESSION	
+shanka	शंका	NASAL_NEGATIVE_REGRESSION	
+danka	डंका	NASAL_NEGATIVE_REGRESSION	
+patanga	पतंग	NASAL_NEGATIVE_REGRESSION	
+angaar	अंगार	NASAL_NEGATIVE_REGRESSION	
+kankar	कंकर	NASAL_NEGATIVE_REGRESSION	
+ganga	गंगा	NASAL_NEGATIVE_REGRESSION	
+langoor	लंगूर	NASAL_NEGATIVE_REGRESSION	
+bhangar	भंगार	NASAL_NEGATIVE_REGRESSION	
+dhang	ढंग	NASAL_NEGATIVE_REGRESSION	
+ang	अंग	NASAL_NEGATIVE_REGRESSION	
+bhang	भंग	NASAL_NEGATIVE_REGRESSION	
+tarang	तरंग	NASAL_NEGATIVE_REGRESSION	
+umang	उमंग	NASAL_NEGATIVE_REGRESSION	
+sarpanch	सरपंच	NASAL_NEGATIVE_REGRESSION	
+manch	मंच	NASAL_NEGATIVE_REGRESSION	
+sanchar	संचार	NASAL_NEGATIVE_REGRESSION	
+chanda	चंदा	NASAL_NEGATIVE_REGRESSION	
+kunda	कुंडा	NASAL_NEGATIVE_REGRESSION	
+munda	मुंडा	NASAL_NEGATIVE_REGRESSION	
+pinda	पिंडा	NASAL_NEGATIVE_REGRESSION	
+anant	अनंत	NASAL_NEGATIVE_REGRESSION	
+dant	दंत	NASAL_NEGATIVE_REGRESSION	
+sant	संत	NASAL_NEGATIVE_REGRESSION	
+pant	पंत	NASAL_NEGATIVE_REGRESSION	
+kranti	क्रांति	NASAL_NEGATIVE_REGRESSION	
+shanti	शांति	NASAL_NEGATIVE_REGRESSION	
+anti	एंटी	NASAL_NEGATIVE_REGRESSION	
+ghanti	घंटी	NASAL_NEGATIVE_REGRESSION	
+jhankaar	झंकार	NASAL_NEGATIVE_REGRESSION	
+kinkari	किंकरी	NASAL_NEGATIVE_REGRESSION	
+pankaj	पंकज	NASAL_NEGATIVE_REGRESSION	
+sanjay	संजय	NASAL_NEGATIVE_REGRESSION	
+ranjit	रणजीत	NASAL_NEGATIVE_REGRESSION	
+manjit	मनजीत	NASAL_NEGATIVE_REGRESSION	
+gandu	गांडू	NASAL_POSITIVE	hello
+maanga	माँगा	NASAL_POSITIVE	usne
+faansi	फांसी	NASAL_POSITIVE	saza
+taang	टांग	NASAL_POSITIVE	meri
+saand	सांड	NASAL_POSITIVE	bada
+jhaant	झांट	NASAL_POSITIVE	
+raand	रांड	NASAL_POSITIVE	
+bhaang	भांग	NASAL_POSITIVE	peeli
+jhunjhuna	झुनझुना	NASAL_POSITIVE	
+chhaachh	छाछ	NASAL_POSITIVE	thandi
+kaanta	कांटा	NASAL_POSITIVE	chubha
+daant	दांत	NASAL_POSITIVE	saaf
+baant	बांट	NASAL_POSITIVE	hissa
+chaanta	चांटा	NASAL_POSITIVE	maara
+ghoont	घूंट	NASAL_POSITIVE	ek
+aanto	आंतों	NASAL_POSITIVE	pet
+baans	बांस	NASAL_POSITIVE	lamba
+saans	सांस	NASAL_POSITIVE	pehli
+phaand	फांद	NASAL_POSITIVE	deewar
+baandh	बांध	NASAL_POSITIVE	paani
+khaansi	खांसी	NASAL_POSITIVE	tez
+dhaandhli	धांधली	NASAL_POSITIVE	badi
+bhaand	भांड	NASAL_POSITIVE	
+chaandni	चांदनी	NASAL_POSITIVE	raat
+aandhi	आंधी	NASAL_POSITIVE	tez
+gaanth	गांठ	NASAL_POSITIVE	khul
+maand	मांद	NASAL_POSITIVE	sher
+paanch	पांच	NASAL_POSITIVE	gin
+aanch	आंच	NASAL_POSITIVE	aag
+kaanch	कांच	NASAL_POSITIVE	tuta
+khoon	खून	LONG_VOWEL_DEV	saaf
+sooraj	सूरज	LONG_VOWEL_DEV	subah
+dheeme	धीमे	LONG_VOWEL_DEV	chalo
+seeta	सीता	LONG_VOWEL_DEV	mata
+geeta	गीता	LONG_VOWEL_DEV	shrimad
+neelam	नीलम	LONG_VOWEL_DEV	patthar
+sheetal	शीतल	LONG_VOWEL_DEV	jal
+peela	पीला	LONG_VOWEL_DEV	rang
+neela	नीला	LONG_VOWEL_DEV	aasmaan
+meetha	मीठा	LONG_VOWEL_DEV	paani
+teekha	तीखा	LONG_VOWEL_DEV	swad
+seedha	सीधा	LONG_VOWEL_DEV	rasta
+cheel	चील	LONG_VOWEL_DEV	ud
+keel	कील	LONG_VOWEL_DEV	thoko
+jeev	जीव	LONG_VOWEL_DEV	har
+deepak	दीपक	LONG_VOWEL_DEV	jal
+roop	रूप	LONG_VOWEL_DEV	sundar
+dhoop	धूप	LONG_VOWEL_DEV	tez
+soop	सूप	LONG_VOWEL_DEV	garam
+khalihan	खलिहान	LONG_VOWEL_DEV	
+bhoomi	भूमि	LONG_VOWEL_DEV	pavitra
+pooja	पूजा	LONG_VOWEL_DEV	subah
+jhula	झूला	LONG_VOWEL_DEV	jhulo
+chulha	चूल्हा	LONG_VOWEL_DEV	jal
+phool	फूल	LONG_VOWEL_DEV	khila
+mool	मूल	LONG_VOWEL_DEV	roop
+dhool	धूल	LONG_VOWEL_DEV	udi
+bhookh	भूख	LONG_VOWEL_DEV	lagi
+sookh	सूख	LONG_VOWEL_DEV	gaya
+chhooth	छूट	LONG_VOWEL_DEV	mili
+dabbang	दबंग	RETROFLEX_DEV	bada
+tappu	टप्पू	RETROFLEX_DEV	mera
+pattu	पट्टू	RETROFLEX_DEV	
+khatmal	खटमल	RETROFLEX_DEV	
+lattoo	लट्टू	RETROFLEX_DEV	ghuma
+gadbad	गड़बड़	RETROFLEX_DEV	sab
+hadbadi	हड़बड़ी	RETROFLEX_DEV	mat
+chhutti	छुट्टी	RETROFLEX_DEV	aaj
+patti	पट्टी	RETROFLEX_DEV	baandh
+matti	मट्टी	RETROFLEX_DEV	saaf
+chhoti	छोटी	RETROFLEX_DEV	baat
+moti	मोटी	RETROFLEX_DEV	kitaab
+katori	कटोरी	RETROFLEX_DEV	ek
+tokri	टोकरी	RETROFLEX_DEV	phool
+chatai	चटाई	RETROFLEX_DEV	bichha
+khata	खट्टा	RETROFLEX_DEV	swad
+meetha_khatta	मीठा_खट्टा	RETROFLEX_DEV	
+tota	तोता	RETROFLEX_DEV	hara
+potli	पोटली	RETROFLEX_DEV	baandh
+khatiya	खटिया	RETROFLEX_DEV	daal
+lath	लठ	RETROFLEX_DEV	maara
+mutthi	मुट्ठी	RETROFLEX_DEV	bandh
+gatthar	गट्ठर	RETROFLEX_DEV	utha
+chhutkara	छुटकारा	RETROFLEX_DEV	mila
+batua	बटुआ	RETROFLEX_DEV	kho
+lutera	लुटेरा	RETROFLEX_DEV	bada
+chhota_bhai	छोटा_भाई	RETROFLEX_DEV	
+bada_bhai	बड़ा_भाई	RETROFLEX_DEV	
+jhopdi	झोपड़ी	RETROFLEX_DEV	chhoti
+pagdi	पगड़ी	RETROFLEX_DEV	baandh
+dhyan	ध्यान	CLUSTER_DEV	rakhna
+nyay	न्याय	CLUSTER_DEV	hoga
+tyag	त्याग	CLUSTER_DEV	bada
+kavya	काव्य	CLUSTER_DEV	sundar
+bhavya	भव्य	CLUSTER_DEV	mandir
+divya	दिव्य	CLUSTER_DEV	roop
+shravan	श्रवण	CLUSTER_DEV	kumar
+shramik	श्रमिक	CLUSTER_DEV	mehnat
+ashram	आश्रम	CLUSTER_DEV	shanti
+vishram	विश्राम	CLUSTER_DEV	karo
+shreshth	श्रेष्ठ	CLUSTER_DEV	kaam
+prabhat	प्रभात	CLUSTER_DEV	shubh
+prasad	प्रसाद	CLUSTER_DEV	mandir
+prashna	प्रश्न	CLUSTER_DEV	puchha
+prastav	प्रस्ताव	CLUSTER_DEV	rakha
+praman	प्रमाण	CLUSTER_DEV	sach
+pragati	प्रगति	CLUSTER_DEV	desh
+prakriti	प्रकृति	CLUSTER_DEV	sundar
+prakash	प्रकाश	CLUSTER_DEV	suraj
+pratham	प्रथम	CLUSTER_DEV	sthan
+swabhav	स्वभाव	CLUSTER_DEV	achha
+swatantra	स्वतंत्र	CLUSTER_DEV	desh
+swadisht	स्वादिष्ट	CLUSTER_DEV	khana
+swasthya	स्वास्थ्य	CLUSTER_DEV	theek
+stithi	स्थिति	CLUSTER_DEV	aaj
+sthal	स्थल	CLUSTER_DEV	pavitra
+sthapana	स्थापना	CLUSTER_DEV	hui
+sthir	स्थिर	CLUSTER_DEV	man
+sparsh	स्पर्श	CLUSTER_DEV	chhua
+spasht	स्पष्ट	CLUSTER_DEV	baat
+dharm	धर्म	ASPIRATION_DEV	apna
+dhanush	धनुष	ASPIRATION_DEV	ram
+dhara	धारा	ASPIRATION_DEV	nadi
+dhiraj	धीरज	ASPIRATION_DEV	rakho
+dhwani	ध्वनि	ASPIRATION_DEV	suno
+khel	खेल	ASPIRATION_DEV	shuru
+khiladi	खिलाड़ी	ASPIRATION_DEV	achha
+khidki	खड़की	ASPIRATION_DEV	kholo
+khabar	खबर	ASPIRATION_DEV	aaj
+khamosh	खामोश	ASPIRATION_DEV	raho
+ghanti_baj	घंटी_बज	ASPIRATION_DEV	
+ghayal	घायल	ASPIRATION_DEV	hua
+ghumna	घूमना	ASPIRATION_DEV	chalo
+ghabrahath	घबराहट	ASPIRATION_DEV	hui
+ghatan	घटना	ASPIRATION_DEV	badi
+jharna	झरना	ASPIRATION_DEV	behta
+jhanda	झंडा	ASPIRATION_DEV	tiranga
+jhulan	झूलन	ASPIRATION_DEV	
+jhagdalu	झगड़ालू	ASPIRATION_DEV	
+jhilmil	झिलमिल	ASPIRATION_DEV	taare
+thali	थाली	ASPIRATION_DEV	khana
+thappad	थप्पड़	ASPIRATION_DEV	maara
+thaka	थका	ASPIRATION_DEV	bahut
+thand	ठंड	ASPIRATION_DEV	badi
+theek_hai	ठीक_है	ASPIRATION_DEV	
+bhari	भारी	ASPIRATION_DEV	bojh
+bhawna	भावना	ASPIRATION_DEV	man
+bhedbhav	भेदभाव	ASPIRATION_DEV	mat
+bhayankar	भयंकर	ASPIRATION_DEV	drishya
+bheega	भीगा	ASPIRATION_DEV	paani
+arrey	अरे	COLLOQUIAL_DEV	sun
+abe	अबे	COLLOQUIAL_DEV	sun
+yaar	यार	COLLOQUIAL_DEV	sun
+bhaiya	भैया	COLLOQUIAL_DEV	mere
+didi	दीदी	COLLOQUIAL_DEV	meri
+chachu	चाचू	COLLOQUIAL_DEV	mere
+bhabhi	भाभी	COLLOQUIAL_DEV	ghar
+mama	मामा	COLLOQUIAL_DEV	aaye
+mami	मामी	COLLOQUIAL_DEV	aayi
+nana	नाना	COLLOQUIAL_DEV	ji
+nani	नानी	COLLOQUIAL_DEV	ghar
+dada	दादा	COLLOQUIAL_DEV	ji
+dadi	दादी	COLLOQUIAL_DEV	maa
+beta	बेटा	COLLOQUIAL_DEV	mera
+beti	बेटी	COLLOQUIAL_DEV	meri
+pota	पोता	COLLOQUIAL_DEV	khel
+poti	पोती	COLLOQUIAL_DEV	pyari
+dost	दोस्त	COLLOQUIAL_DEV	mera
+saheli	सहेली	COLLOQUIAL_DEV	meri
+chhammak	छम्मक	COLLOQUIAL_DEV	
+nakhre	नखरे	COLLOQUIAL_DEV	tere
+drama	ड्रामा	COLLOQUIAL_DEV	mat
+nautanki	नौटंकी	COLLOQUIAL_DEV	band
+hungama	हंगामा	COLLOQUIAL_DEV	hua
+tamasha	तमाशा	COLLOQUIAL_DEV	mat
+bawaal	बवाल	COLLOQUIAL_DEV	macha
+panga	पंगा	COLLOQUIAL_DEV	mat
+jhol	झोल	COLLOQUIAL_DEV	bada
+locha	लोचा	COLLOQUIAL_DEV	hua
+chindichor	चिंदीचोर	COLLOQUIAL_DEV	
+harami	हरामी	SLANG_DEV	bada
+kamina	कमीना	SLANG_DEV	sala
+kaminey	कमीने	SLANG_DEV	log
+saala	साला	SLANG_DEV	kutta
+saali	साली	SLANG_DEV	chup
+kutta	कुत्ता	SLANG_DEV	bhauk
+kutte	कुत्ते	SLANG_DEV	saale
+kutti	कुत्ती	SLANG_DEV	
+suar	सुअर	SLANG_DEV	kahin
+gadha	गधा	SLANG_DEV	hai
+ullu	उल्लू	SLANG_DEV	bana
+chirkut	चिरकुट	SLANG_DEV	insan
+dheela	ढीला	SLANG_DEV	dimag
+tharki	ठरकी	SLANG_DEV	aadmi
+chhapri	छपरी	SLANG_DEV	look
+topi	टोपी	SLANG_DEV	pehna
+feku	फेकू	SLANG_DEV	bada
+bhikari	भिखारी	SLANG_DEV	mat
+kanjoos	कंजूस	SLANG_DEV	bada
+makkar	मक्कार	SLANG_DEV	dost
+station	स्टेशन	LOANWORD_DEV	pahunch
+ticket	टिकट	LOANWORD_DEV	katwa
+train	ट्रेन	LOANWORD_DEV	aayi
+bus	बस	LOANWORD_DEV	chhut
+car	कार	LOANWORD_DEV	chala
+bike	बाइक	LOANWORD_DEV	rok
+cycle	साइकिल	LOANWORD_DEV	chala
+petrol	पेट्रोल	LOANWORD_DEV	bhara
+diesel	डीजल	LOANWORD_DEV	mehnga
+mobile	मोबाइल	LOANWORD_DEV	lao
+phone	फोन	LOANWORD_DEV	karo
+charger	चार्जर	LOANWORD_DEV	lagao
+battery	बैटरी	LOANWORD_DEV	khatam
+screen	स्क्रीन	LOANWORD_DEV	saaf
+laptop	लैपटॉप	LOANWORD_DEV	kholo
+mouse	माउस	LOANWORD_DEV	chala
+keyboard	कीबोर्ड	LOANWORD_DEV	dabao
+internet	इंटरनेट	LOANWORD_DEV	chalu
+wifi	वाईफाई	LOANWORD_DEV	on
+message	मैसेज	LOANWORD_DEV	bhejo
+mohan	मोहन	NAMES_DEV	
+sohan	सोहन	NAMES_DEV	
+rohan	रोहन	NAMES_DEV	
+suresh	सुरेश	NAMES_DEV	
+ramesh	रमेश	NAMES_DEV	
+mahesh	महेश	NAMES_DEV	
+dinesh	दिनेश	NAMES_DEV	
+mukesh	मुकेश	NAMES_DEV	
+rajesh	राजेश	NAMES_DEV	
+naresh	नरेश	NAMES_DEV	
+geeta_devi	गीता_देवी	NAMES_DEV	
+sunita	सुनीता	NAMES_DEV	
+anita	अनीता	NAMES_DEV	
+kavita	कविता	NAMES_DEV	
+sarita	सरिता	NAMES_DEV	
+lalita	ललिता	NAMES_DEV	
+mamta	ममता	NAMES_DEV	
+sharda	शारदा	NAMES_DEV	
+kamla	कमला	NAMES_DEV	
+vimla	विमला	NAMES_DEV	
+arun	अरुण	NAMES_DEV	
+varun	वरुण	NAMES_DEV	
+tarun	तरुण	NAMES_DEV	
+karan	करण	NAMES_DEV	
+arjun	अर्जुन	NAMES_DEV	
+bheem	भीम	NAMES_DEV	
+nakul	नकुल	NAMES_DEV	
+sahdev	सहदेव	NAMES_DEV	
+krishna	कृष्णा	NAMES_DEV	
+radha	राधा	NAMES_DEV	
+bolna	बोलना	VERBS_DEV	kuch
+sunna	सुनना	VERBS_DEV	dhyaan
+dekhna	देखना	VERBS_DEV	udhar
+padhna	पढ़ना	VERBS_DEV	kitaab
+likhna	लिखना	VERBS_DEV	khat
+hasna	हंसना	VERBS_DEV	zor
+rona	रोना	VERBS_DEV	mat
+gana	गाना	VERBS_DEV	suno
+nachna	नाचना	VERBS_DEV	khushi
+daudna	दौड़ना	VERBS_DEV	tez
+koodna	कूदना	VERBS_DEV	upar
+girna	गिरना	VERBS_DEV	niche
+uthna	उठना	VERBS_DEV	subah
+baithna	बैठना	VERBS_DEV	yahan
+chalna	चलना	VERBS_DEV	aage
+rukna	रुकना	VERBS_DEV	zara
+khana_khana	खाना_खाना	VERBS_DEV	
+peena_paani	पीना_पानी	VERBS_DEV	
+sona_raat	सोना_रात	VERBS_DEV	
+jagna_subah	जागना_सुबह	VERBS_DEV	
+jaldi	जल्दी	ADVERBS_DEV	aao
+aaram	आराम	ADVERBS_DEV	se
+zoron	ज़ोरों	ADVERBS_DEV	se
+dhire	धीरे	ADVERBS_DEV	chalo
+fatafat	फटाफट	ADVERBS_DEV	karo
+turant	तुरंत	ADVERBS_DEV	bhejo
+hamesha	हमेशा	ADVERBS_DEV	yaad
+kabhi_kabhi	कभी_कभी	ADVERBS_DEV	
+shayad	शायद	ADVERBS_DEV	aaye
+zaroor	ज़रूर	ADVERBS_DEV	aana
+bilkul	बिल्कुल	ADVERBS_DEV	sahi
+lagbhag	लगभग	ADVERBS_DEV	pura
+aksar	अक्सर	ADVERBS_DEV	aisa
+kewal	केवल	ADVERBS_DEV	tum
+sirf	सिर्फ	ADVERBS_DEV	ek
+thoda	थोड़ा	ADVERBS_DEV	ruko
+zyada	ज़्यादा	ADVERBS_DEV	mat
+kam	कम	ADVERBS_DEV	bolo
+bahut_zyada	बहुत_ज़्यादा	ADVERBS_DEV	
+itna	इतना	ADVERBS_DEV	saara
+mehenga	महंगा	ADJECTIVES_DEV	saman
+sasta	सस्ता	ADJECTIVES_DEV	bhao
+bura	बुरा	ADJECTIVES_DEV	kaam
+bhala	भला	ADJECTIVES_DEV	manus
+chatur	चतुर	ADJECTIVES_DEV	lomdi
+vidwan	विद्वान	ADJECTIVES_DEV	pandit
+agyani	अज्ञानी	ADJECTIVES_DEV	balak
+dhani	धनी	ADJECTIVES_DEV	vyapari
+nirdhan	निर्धन	ADJECTIVES_DEV	kisan
+balwan	बलवान	ADJECTIVES_DEV	yoddha
+kamzor	कमज़ोर	ADJECTIVES_DEV	shareer
+taza	ताज़ा	ADJECTIVES_DEV	khana
+basi	बासी	ADJECTIVES_DEV	roti
+kadwa	कड़वा	ADJECTIVES_DEV	swad
+khatta	खट्टा	ADJECTIVES_DEV	aam
+namkeen	नमकीन	ADJECTIVES_DEV	paani
+chikna	चिकना	ADJECTIVES_DEV	tel
+khurdura	खुरदुरा	ADJECTIVES_DEV	patthar
+geela	गीला	ADJECTIVES_DEV	kapda
+sookha	सूखा	ADJECTIVES_DEV	ped

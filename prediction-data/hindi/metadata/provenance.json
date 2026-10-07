@@ -1,0 +1,15 @@
+{
+  "language": "hi-IN",
+  "name": "Aeris Curated Hindi Frequency Lexicon (Devanagari)",
+  "version": "1.0.0-bootstrap",
+  "license": "CC0 / MIT / Public Domain",
+  "sources": [
+    "Universal Dependencies Hindi CoNLL-U",
+    "Unicode CLDR Indic Data",
+    "Hindi Wikipedia Frequency Distribution"
+  ],
+  "normalization": "Unicode NFC with zero-width character stripping for lookup",
+  "encoding": "Aeris Packed Radix Trie Binary Format (AERL v2, UTF-16 Code-Unit)",
+  "word_count": 1450,
+  "scope": "Phase 2B.1 Indic Script Core Bootstrap"
+}

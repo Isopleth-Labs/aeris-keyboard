@@ -88,10 +88,12 @@ class AerisInputMethodService : InputMethodService() {
                 }
                 "com.aeris.keyboard.action.SET_CORE_VISUAL_MODE" -> {
                     val modeStr = intent?.getStringExtra("mode")
-                    val mode = if (modeStr == "VISUAL_OFF") {
-                        com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
-                    } else {
-                        com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK
+                    val mode = when (modeStr) {
+                        "VISUAL_OFF", "C0", "Candidate 0" -> com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+                        "CONTACT_ACK_V2", "C2", "Candidate 2" -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2
+                        "CONTACT_ACK_V3", "C3", "Candidate 3" -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3
+                        "CONTACT_ACK_V1", "C1" -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V1
+                        else -> com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
                     }
                     RuntimeKeyboardConfigStore.setCoreVisualMode(mode)
                     android.util.Log.i("AerisAlphaReceiver", "Core visual mode SET to: $mode")

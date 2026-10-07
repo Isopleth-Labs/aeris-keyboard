@@ -1,0 +1,24 @@
+{
+  "program": "HINDI_DECODER_V2_QUALITY_HARDENING_ITERATION_2",
+  "task": "PHASE_8_STEP_7_GLOBAL_SCORE_CALIBRATION",
+  "generator_oracle_invariant_status": "PASS",
+  "known_names": {
+    "n": 174,
+    "pre_top1_pct": 77.58620689655173,
+    "step7_top1_pct": 98.85057471264368,
+    "top1_delta_pp": 21.26436781609195,
+    "status": "PASS"
+  },
+  "negative_control": {
+    "n": 1085,
+    "pre_false_top1_pct": 51.705069124423964,
+    "step7_false_top1_pct": 51.705069124423964,
+    "step7_latin_top3_pct": 100.0
+  },
+  "latency_ms": {
+    "p50": 0.0126,
+    "p95": 0.0225,
+    "p99": 0.0303,
+    "max": 0.0878
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "phase": "PHASE_3J_PUNJABI_PRODUCTION_ADOPTION",
+  "timestamp": "2026-09-22T17:25:00Z",
+  "status": {
+    "PA_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "PA_PROMPT_ALIGNMENT_FIX_STATUS": "ADOPTED",
+    "PA_PRODUCTION_DECODER_POLICY_STATUS": "ADOPTED",
+    "PA_NEXT": "NONE_UNLESS_REGRESSION",
+    "PA_CURRENT_CHECKPOINT_DECODER_PROMPT_BOS_COUNT": 2,
+    "PA_NEURAL_MODELS_MUTATED": false,
+    "PA_RETRAINING_REQUIRED": false,
+    "PA_PROMPT_ALIGNMENT_ACCOUNTS_FOR_PHASE3C_LOCAL_LOW_RANK_COMPONENT": true,
+    "PA_PROMPT_ALIGNMENT_CAUSAL_STATUS": "EXACTLY_CONFIRMED_FOR_PHASE3C_LOCAL_LOW_RANK_COMPONENT",
+    "HI_BEHAVIOR_UNCHANGED": "PASS",
+    "MR_BEHAVIOR_UNCHANGED": "PASS",
+    "GU_BEHAVIOR_UNCHANGED": "PASS",
+    "RAW_ROMAN_SOURCE_OF_TRUTH_STATUS": "PASS",
+    "SECURE_MODE_SUPPRESSION_STATUS": "PASS",
+    "NUMERIC_MODE_SUPPRESSION_STATUS": "PASS",
+    "CANDIDATE_SELECTION_STATUS": "PASS",
+    "LANGUAGE_SWITCH_STATUS": "PASS",
+    "EDITOR_LAYOUT_PRECEDENCE": "PASS"
+  },
+  "causality_ledger": {
+    "PHASE3C_LOCAL_GOLD_TOKEN_LOW_RANK_ROWS": 741,
+    "SINGLE_BOS_STEP0_GOLD_RANK_GT3_ROWS": 741,
+    "ROW_SET_INTERSECTION_COUNT": 741,
+    "ROW_SET_EXACT_EQUALITY": true,
+    "FIRST_NATIVE_TOKEN_FAILURE_POSITION_MATCH_COUNT": "741/741",
+    "mechanism_description": "OFF_CONTRACT_RESIDUAL_LOGITS_AFTER_BOS_SUPPRESSION",
+    "generalization_note": "Causality exactly confirmed for Phase 3C local low-rank component; not generalized to all remaining Punjabi errors"
+  },
+  "release_artifact_packaging": {
+    "task": ":app:assembleInt8ProductionRelease",
+    "apk_path": "app/build/outputs/apk/int8Production/release/app-int8Production-release.apk",
+    "apk_size_bytes": 73250163,
+    "apk_sha256": "d3e84b771c4be6af231277bc4463bb2d905e9dfaef7101aaff608d1ac1058fcc",
+    "punjabi_encoder_asset": "assets/models/transliteration/pa-IN_encoder_int8.onnx (3953107 bytes)",
+    "punjabi_decoder_asset": "assets/models/transliteration/pa-IN_decoder_step_int8.onnx (4014102 bytes)",
+    "runtime_descriptor_prompt_bos_count": {
+      "hi-IN": 1,
+      "mr-IN": 1,
+      "gu-IN": 2,
+      "pa-IN": 2
+    },
+    "manifest_internet_permission_present": false,
+    "manifest_network_state_permission_present": false,
+    "telemetry_providers_present": false,
+    "djl_entries_in_apk": 0,
+    "pytorch_entries_in_apk": 0,
+    "training_dependencies_in_apk": 0,
+    "test_resources_in_apk": 0
+  },
+  "physical_device_telemetry": {
+    "device_name": "Nothing Phone (3)",
+    "device_model": "A024",
+    "device_hardware": "Qualcomm Snapdragon 8s Gen 4 (qcom)",
+    "device_abi": "arm64-v8a",
+    "android_version": "17 (API 37)",
+    "is_physical": true,
+    "instrumentation_runner": "com.aeris.runtime.transliteration.PunjabiPhysicalNothingPhoneSmokeTest",
+    "instrumentation_result": "OK (1 test)",
+    "instrumentation_duration_seconds": 1.584,
+    "latency_metrics": {
+      "DEVICE_WORD_LATENCY_P50": 13.55,
+      "DEVICE_WORD_LATENCY_P95": 32.04,
+      "CRASH_ERROR_COUNT": 0,
+      "short_words_p50_ms": 10.45,
+      "short_words_p95_ms": 11.02,
+      "medium_words_p50_ms": 13.55,
+      "medium_words_p95_ms": 17.79,
+      "long_words_p50_ms": 30.78,
+      "long_words_p95_ms": 32.04
+    },
+    "probe_set_results": [
+      { "roman": "sat", "greedy": "ਸਤ", "beam3": ["ਸਤ", "ਸਾਤ", "ਸਾਟ"], "invalid_initial_marks": 0 },
+      { "roman": "shri", "greedy": "ਸ਼ਰੀ", "beam3": ["ਸ਼ਰੀ", "ਸ਼੍ਰੀ", "ਸਰੀ"], "invalid_initial_marks": 0 },
+      { "roman": "akal", "greedy": "ਅਕਲ", "beam3": ["ਅਕਾਲ", "ਅਕਲ", "ਅਕਲਾ"], "invalid_initial_marks": 0 },
+      { "roman": "punjab", "greedy": "ਪੁੰਜਾਬ", "beam3": ["ਪੁੰਜਾਬ", "ਪੰਜਾਬ", "ਪੁੰਜਬ"], "invalid_initial_marks": 0 },
+      { "roman": "mera", "greedy": "ਮੇਰਾ", "beam3": ["ਮੇਰਾ", "ਮੈਰਾ", "ਮਰਾ"], "invalid_initial_marks": 0 },
+      { "roman": "naam", "greedy": "ਨਾਮ", "beam3": ["ਨਾਮ", "ਨਮਾਮ", "ਨਮਾ"], "invalid_initial_marks": 0 },
+      { "roman": "tussi", "greedy": "ਤੁਸੀ", "beam3": ["ਤੁਸੀ", "ਤੁੱਸੀ", "ਟੁਸੀ"], "invalid_initial_marks": 0 },
+      { "roman": "haal", "greedy": "ਹਾਲ", "beam3": ["ਹਾਲ", "ਹਲਾਲ", "ਹੱਲ"], "invalid_initial_marks": 0 },
+      { "roman": "hai", "greedy": "ਹਾਈ", "beam3": ["ਹਾਈ", "ਹਹਾਈ", "ਹੈ"], "invalid_initial_marks": 0 },
+      { "roman": "ki", "greedy": "ਕੀ", "beam3": ["ਕੀ", "ਕੀਆਈ", " ਕਿ"], "invalid_initial_marks": 0 }
+    ],
+    "language_switch_cycle": [
+      { "step": 1, "language": "hi-IN", "prompt_bos": 1, "word": "namaste", "top3": ["नास्ते", "नामास्टे", "नमैस्ट"] },
+      { "step": 2, "language": "gu-IN", "prompt_bos": 2, "word": "kem", "top3": ["કેમ", "કેઇએમ", "કિમ"] },
+      { "step": 3, "language": "pa-IN", "prompt_bos": 2, "word": "sat", "top3": ["ਸਤ", "ਸਾਤ", "ਸਾਟ"] },
+      { "step": 4, "language": "mr-IN", "prompt_bos": 1, "word": "namaskar", "top3": ["नमसकर", "नामस्कर", "नामसकर"] },
+      { "step": 5, "language": "pa-IN", "prompt_bos": 2, "word": "punjab", "top3": ["ਪੁੰਜਾਬ", "ਪੰਜਾਬ", "ਪੁੰਜਬ"] }
+    ]
+  },
+  "terminal_freeze": {
+    "LANGUAGE_SCOPE_V1": "hi-IN, mr-IN, gu-IN, pa-IN",
+    "ALL_V1_LANGUAGE_ENGINES_STATUS": "PRODUCTION_READY",
+    "NEW_LANGUAGES_PRE_LAUNCH": "NO",
+    "HI_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "MR_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "GU_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "PA_LANGUAGE_STATUS": "PRODUCTION_READY"
+  }
+}

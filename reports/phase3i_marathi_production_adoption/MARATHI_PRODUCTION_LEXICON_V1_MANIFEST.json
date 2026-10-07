@@ -1,0 +1,23 @@
+{
+  "manifestVersion": "1.0.0",
+  "timestamp": "2026-09-21T21:10:00Z",
+  "language": "mr-IN",
+  "phase": "PHASE_3I_MARATHI_PRODUCTION_ADOPTION",
+  "sourceTsv": "language-packs/marathi/transliteration/v2/MARATHI_LEXICON_CONSTRUCTION_SET_V1.tsv",
+  "sourceTsvSha256": "6cd4139fff0a027a9b7e5345b123a048ffa71bb099e62526aad6c90a27da6f07",
+  "productionAssetFile": "models/transliteration/mr-IN_lexicon.json",
+  "productionAssetSha256": "85aab5c57e53cbec3c23fb81109b24cfc178fd4fa8b0f39a75a79b5b2894da60",
+  "serializedAssetBytes": 465146,
+  "totalEntries": 950,
+  "highConfidenceEntries": 841,
+  "ambiguousEntries": 109,
+  "governedPolicy": {
+    "LEXICON_FORCE_COMMIT": false,
+    "RAW_ROMAN_SOURCE_OF_TRUTH": true,
+    "CANDIDATE_HYGIENE": "OFF",
+    "LEXICON_PARSE_ON_KEYPRESS": false,
+    "LEXICON_DISK_IO_ON_KEYPRESS": false,
+    "LEXICON_INDEX_IMMUTABLE_AFTER_LOAD": true,
+    "LEXICON_LANGUAGE_SWITCH_CACHE_POLICY": "LAZY_CACHED_IMMUTABLE_INDEX"
+  }
+}

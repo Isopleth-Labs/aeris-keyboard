@@ -1,0 +1,2348 @@
+{
+  "auditName": "V1_EVAL_CROSS_AUDIT",
+  "auditDate": "2026-09-04T15:44:16Z",
+  "v1Source": {
+    "file": "aeris_hindi_core_lexicon_v1.tsv",
+    "sha256": "8b35532c0ded760c511cfbe764983a28f0911c18e9e465ad2ae43549774aff23",
+    "expectedSha256": "8b35532c0ded760c511cfbe764983a28f0911c18e9e465ad2ae43549774aff23",
+    "sha256Match": true,
+    "totalRows": 547,
+    "uniqueRomanForms": 533,
+    "uniqueNativeForms": 416,
+    "uniquePairs": 540
+  },
+  "crossMatch_AERIS_FINAL_ROMAN_HINDI_EVAL": {
+    "evalName": "AERIS_FINAL_ROMAN_HINDI_EVAL",
+    "evalRows": 1021,
+    "evalSha256": "8589a61c18b37bace9ac20d4174004c5e61cbe065001ca76c9e7cc184f920237",
+    "exactRomanNativePairOverlap": {
+      "count": 69,
+      "pairs": [
+        {
+          "romanForm": "sham",
+          "nativeForm": "शाम",
+          "pairHash": "6e902a9670ac0b0b",
+          "category": "CONVERSATIONAL"
+        },
+        {
+          "romanForm": "raat",
+          "nativeForm": "रात",
+          "pairHash": "a0bcb4bd00c3e7f0",
+          "category": "CONVERSATIONAL"
+        },
+        {
+          "romanForm": "khud",
+          "nativeForm": "खुद",
+          "pairHash": "f4958c74cb14476e",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "apne",
+          "nativeForm": "अपने",
+          "pairHash": "844a3ecc4086149f",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "apni",
+          "nativeForm": "अपनी",
+          "pairHash": "e8d090712b96e851",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "apna",
+          "nativeForm": "अपना",
+          "pairHash": "16059e84cc3ce19b",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "aapko",
+          "nativeForm": "आपको",
+          "pairHash": "7c19c6df00168835",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "isko",
+          "nativeForm": "इसको",
+          "pairHash": "4baa97b0b9932815",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "usko",
+          "nativeForm": "उसको",
+          "pairHash": "20db657c3632d8d7",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "mujhse",
+          "nativeForm": "मुझसे",
+          "pairHash": "bb8e5b372192c357",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "aapse",
+          "nativeForm": "आपसे",
+          "pairHash": "6cb4ff94720e4b28",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "tumse",
+          "nativeForm": "तुमसे",
+          "pairHash": "bdc8ab5dda318a60",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "isse",
+          "nativeForm": "इससे",
+          "pairHash": "a1d5fa92f1ad9e33",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "usse",
+          "nativeForm": "उससे",
+          "pairHash": "ef4044fe065b2bfc",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "laga",
+          "nativeForm": "लगा",
+          "pairHash": "3d19f3f93e3b2976",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hote",
+          "nativeForm": "होते",
+          "pairHash": "a8a9b674e860cbf8",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hoti",
+          "nativeForm": "होती",
+          "pairHash": "de16dd428f629b24",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hota",
+          "nativeForm": "होता",
+          "pairHash": "b46e449c12723e8d",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hua",
+          "nativeForm": "हुआ",
+          "pairHash": "73820e54323c2f80",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hue",
+          "nativeForm": "हुए",
+          "pairHash": "1d6f33b06ec5125a",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "chalna",
+          "nativeForm": "चलना",
+          "pairHash": "69a22cdb6e1f6336",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "rukna",
+          "nativeForm": "रुकना",
+          "pairHash": "d2cdf5f75b546e7b",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "poochna",
+          "nativeForm": "पूछना",
+          "pairHash": "bdef4a4ee679e9b7",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "poocha",
+          "nativeForm": "पूछा",
+          "pairHash": "11a71a21f22131dd",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "batana",
+          "nativeForm": "बताना",
+          "pairHash": "67ceea9191c8eda8",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bataya",
+          "nativeForm": "बताया",
+          "pairHash": "33e5c90b6b6adec8",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "batao",
+          "nativeForm": "बताओ",
+          "pairHash": "19848c9657516201",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "seekhna",
+          "nativeForm": "सीखना",
+          "pairHash": "c8ed3c035946cd53",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "sikhana",
+          "nativeForm": "सिखाना",
+          "pairHash": "6908c1eb55d6813d",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "rakhna",
+          "nativeForm": "रखना",
+          "pairHash": "458b189d7dafbd48",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "rakha",
+          "nativeForm": "रखा",
+          "pairHash": "a188b46b76a96ba2",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "kholna",
+          "nativeForm": "खोलना",
+          "pairHash": "20ef02635d47a362",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bhejna",
+          "nativeForm": "भेजना",
+          "pairHash": "0ce4b9dae805e3be",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bheja",
+          "nativeForm": "भेजा",
+          "pairHash": "4570619513fa6a98",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "mangna",
+          "nativeForm": "मांगना",
+          "pairHash": "989794325af13edb",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "milna",
+          "nativeForm": "मिलना",
+          "pairHash": "b3abcb034cacc9a7",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "mila",
+          "nativeForm": "मिला",
+          "pairHash": "16984d64d0ea8b2e",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "kisse",
+          "nativeForm": "किससे",
+          "pairHash": "67e673838d19e028",
+          "category": "QUESTION"
+        },
+        {
+          "romanForm": "zaroorat",
+          "nativeForm": "ज़रूरत",
+          "pairHash": "5903f7232fbed718",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "zarurat",
+          "nativeForm": "ज़रूरत",
+          "pairHash": "b224668f834a1332",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "sona",
+          "nativeForm": "सोना",
+          "pairHash": "252aba243fa070b4",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "kitab",
+          "nativeForm": "किताब",
+          "pairHash": "45575a44477d602c",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "test",
+          "nativeForm": "टेस्ट",
+          "pairHash": "712716e96923cd7d",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "keyboard",
+          "nativeForm": "कीबोर्ड",
+          "pairHash": "0d01242503eaba0f",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "screen",
+          "nativeForm": "स्क्रीन",
+          "pairHash": "a9313e43d3136fd7",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "software",
+          "nativeForm": "सॉफ्टवेयर",
+          "pairHash": "d55b7371e3212f2b",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "hardware",
+          "nativeForm": "हार्डवेयर",
+          "pairHash": "9e9b5a8eb3760dab",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "network",
+          "nativeForm": "नेटवर्क",
+          "pairHash": "f5b8889174da75b2",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "kar",
+          "nativeForm": "कर",
+          "pairHash": "250f4ea6ce0c3352",
+          "category": "AMBIGUOUS"
+        },
+        {
+          "romanForm": "dar",
+          "nativeForm": "डर",
+          "pairHash": "fc9903ad400d3992",
+          "category": "AMBIGUOUS"
+        },
+        {
+          "romanForm": "to",
+          "nativeForm": "तो",
+          "pairHash": "bbd79caba72ab5d5",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "me",
+          "nativeForm": "में",
+          "pairHash": "3ec9f994e5e18060",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "liye",
+          "nativeForm": "लिए",
+          "pairHash": "4aa6ec64cd3cbadc",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "piya",
+          "nativeForm": "पिया",
+          "pairHash": "b30ae67a9991f88a",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "badi",
+          "nativeForm": "बड़ी",
+          "pairHash": "0ab7f3bba2760c8e",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "gadi",
+          "nativeForm": "गाड़ी",
+          "pairHash": "bc0bcfb6b3cdd025",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "bechna",
+          "nativeForm": "बेचना",
+          "pairHash": "26fc3830fb457a6e",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "kharidna",
+          "nativeForm": "खरीदना",
+          "pairHash": "9ad250b3ceef7365",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "download",
+          "nativeForm": "डाउनलोड",
+          "pairHash": "46e01d506be93798",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "upload",
+          "nativeForm": "अपलोड",
+          "pairHash": "329443a1810088d0",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "update",
+          "nativeForm": "अपडेट",
+          "pairHash": "990535a09b2d4bd7",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "mein",
+          "nativeForm": "में",
+          "pairHash": "347c84266e65caf7",
+          "category": "SENTENCE_B"
+        },
+        {
+          "romanForm": "peena",
+          "nativeForm": "पीना",
+          "pairHash": "e3dfe3390986c5bb",
+          "category": "SENTENCE_C"
+        },
+        {
+          "romanForm": "ek",
+          "nativeForm": "एक",
+          "pairHash": "315884587868c099",
+          "category": "SENTENCE_H"
+        },
+        {
+          "romanForm": "band",
+          "nativeForm": "बंद",
+          "pairHash": "a7ee7e8a763cdf89",
+          "category": "SENTENCE_J"
+        },
+        {
+          "romanForm": "lag",
+          "nativeForm": "लग",
+          "pairHash": "e908cc4cedb8b2c0",
+          "category": "SENTENCE_J"
+        },
+        {
+          "romanForm": "naya",
+          "nativeForm": "नया",
+          "pairHash": "15d92a2b1a070f67",
+          "category": "SENTENCE_L"
+        },
+        {
+          "romanForm": "tez",
+          "nativeForm": "तेज़",
+          "pairHash": "cc51df55c8ec9141",
+          "category": "SENTENCE_O"
+        },
+        {
+          "romanForm": "aur",
+          "nativeForm": "और",
+          "pairHash": "6a643dd4ea066756",
+          "category": "SENTENCE_O"
+        }
+      ]
+    },
+    "romanFormOverlap": {
+      "count": 73,
+      "items": [
+        {
+          "romanForm": "sham",
+          "sampleNativeInEval": "शाम",
+          "category": "CONVERSATIONAL"
+        },
+        {
+          "romanForm": "raat",
+          "sampleNativeInEval": "रात",
+          "category": "CONVERSATIONAL"
+        },
+        {
+          "romanForm": "khud",
+          "sampleNativeInEval": "खुद",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "apne",
+          "sampleNativeInEval": "अपने",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "apni",
+          "sampleNativeInEval": "अपनी",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "apna",
+          "sampleNativeInEval": "अपना",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "aapko",
+          "sampleNativeInEval": "आपको",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "isko",
+          "sampleNativeInEval": "इसको",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "usko",
+          "sampleNativeInEval": "उसको",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "mujhse",
+          "sampleNativeInEval": "मुझसे",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "aapse",
+          "sampleNativeInEval": "आपसे",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "tumse",
+          "sampleNativeInEval": "तुमसे",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "isse",
+          "sampleNativeInEval": "इससे",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "usse",
+          "sampleNativeInEval": "उससे",
+          "category": "PRONOUN"
+        },
+        {
+          "romanForm": "laga",
+          "sampleNativeInEval": "लगा",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hote",
+          "sampleNativeInEval": "होते",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hoti",
+          "sampleNativeInEval": "होती",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hota",
+          "sampleNativeInEval": "होता",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hua",
+          "sampleNativeInEval": "हुआ",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "hue",
+          "sampleNativeInEval": "हुए",
+          "category": "AUXILIARY"
+        },
+        {
+          "romanForm": "chalna",
+          "sampleNativeInEval": "चलना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "rukna",
+          "sampleNativeInEval": "रुकना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "poochna",
+          "sampleNativeInEval": "पूछना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "poocha",
+          "sampleNativeInEval": "पूछा",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "batana",
+          "sampleNativeInEval": "बताना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bataya",
+          "sampleNativeInEval": "बताया",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "batao",
+          "sampleNativeInEval": "बताओ",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "seekhna",
+          "sampleNativeInEval": "सीखना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "sikhana",
+          "sampleNativeInEval": "सिखाना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "rakhna",
+          "sampleNativeInEval": "रखना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "rakha",
+          "sampleNativeInEval": "रखा",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "kholna",
+          "sampleNativeInEval": "खोलना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bhejna",
+          "sampleNativeInEval": "भेजना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bheja",
+          "sampleNativeInEval": "भेजा",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "mangna",
+          "sampleNativeInEval": "मांगना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "milna",
+          "sampleNativeInEval": "मिलना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "mila",
+          "sampleNativeInEval": "मिला",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "kisse",
+          "sampleNativeInEval": "किससे",
+          "category": "QUESTION"
+        },
+        {
+          "romanForm": "zaroorat",
+          "sampleNativeInEval": "ज़रूरत",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "zarurat",
+          "sampleNativeInEval": "ज़रूरत",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "waqt",
+          "sampleNativeInEval": "वक़्त",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "vakt",
+          "sampleNativeInEval": "वक़्त",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "sona",
+          "sampleNativeInEval": "सोना",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "kitab",
+          "sampleNativeInEval": "किताब",
+          "category": "VARIANT"
+        },
+        {
+          "romanForm": "test",
+          "sampleNativeInEval": "टेस्ट",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "keyboard",
+          "sampleNativeInEval": "कीबोर्ड",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "screen",
+          "sampleNativeInEval": "स्क्रीन",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "software",
+          "sampleNativeInEval": "सॉफ्टवेयर",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "hardware",
+          "sampleNativeInEval": "हार्डवेयर",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "network",
+          "sampleNativeInEval": "नेटवर्क",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "kar",
+          "sampleNativeInEval": "कर",
+          "category": "AMBIGUOUS"
+        },
+        {
+          "romanForm": "dar",
+          "sampleNativeInEval": "डर",
+          "category": "AMBIGUOUS"
+        },
+        {
+          "romanForm": "to",
+          "sampleNativeInEval": "तो",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "me",
+          "sampleNativeInEval": "में",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "liye",
+          "sampleNativeInEval": "लिए",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "piya",
+          "sampleNativeInEval": "पिया",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "diya",
+          "sampleNativeInEval": "दीया",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "badi",
+          "sampleNativeInEval": "बड़ी",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "gadi",
+          "sampleNativeInEval": "गाड़ी",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "romanForm": "gaye",
+          "sampleNativeInEval": "गाए",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "bechna",
+          "sampleNativeInEval": "बेचना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "kharidna",
+          "sampleNativeInEval": "खरीदना",
+          "category": "VERB"
+        },
+        {
+          "romanForm": "download",
+          "sampleNativeInEval": "डाउनलोड",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "upload",
+          "sampleNativeInEval": "अपलोड",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "update",
+          "sampleNativeInEval": "अपडेट",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "mein",
+          "sampleNativeInEval": "में",
+          "category": "SENTENCE_B"
+        },
+        {
+          "romanForm": "peena",
+          "sampleNativeInEval": "पीना",
+          "category": "SENTENCE_C"
+        },
+        {
+          "romanForm": "ek",
+          "sampleNativeInEval": "एक",
+          "category": "SENTENCE_H"
+        },
+        {
+          "romanForm": "band",
+          "sampleNativeInEval": "बंद",
+          "category": "SENTENCE_J"
+        },
+        {
+          "romanForm": "lag",
+          "sampleNativeInEval": "लग",
+          "category": "SENTENCE_J"
+        },
+        {
+          "romanForm": "naya",
+          "sampleNativeInEval": "नया",
+          "category": "SENTENCE_L"
+        },
+        {
+          "romanForm": "tez",
+          "sampleNativeInEval": "तेज़",
+          "category": "SENTENCE_O"
+        },
+        {
+          "romanForm": "aur",
+          "sampleNativeInEval": "और",
+          "category": "SENTENCE_O"
+        }
+      ]
+    },
+    "nativeFormOverlap": {
+      "count": 71,
+      "items": [
+        {
+          "nativeForm": "शाम",
+          "sampleRomanInEval": "sham",
+          "category": "CONVERSATIONAL"
+        },
+        {
+          "nativeForm": "रात",
+          "sampleRomanInEval": "raat",
+          "category": "CONVERSATIONAL"
+        },
+        {
+          "nativeForm": "खुद",
+          "sampleRomanInEval": "khud",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "अपने",
+          "sampleRomanInEval": "apne",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "अपनी",
+          "sampleRomanInEval": "apni",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "अपना",
+          "sampleRomanInEval": "apna",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "कुछ",
+          "sampleRomanInEval": "kuchh",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "आपको",
+          "sampleRomanInEval": "aapko",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "इसको",
+          "sampleRomanInEval": "isko",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "उसको",
+          "sampleRomanInEval": "usko",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "मुझसे",
+          "sampleRomanInEval": "mujhse",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "आपसे",
+          "sampleRomanInEval": "aapse",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "तुमसे",
+          "sampleRomanInEval": "tumse",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "इससे",
+          "sampleRomanInEval": "isse",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "उससे",
+          "sampleRomanInEval": "usse",
+          "category": "PRONOUN"
+        },
+        {
+          "nativeForm": "लगा",
+          "sampleRomanInEval": "laga",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "होते",
+          "sampleRomanInEval": "hote",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "होती",
+          "sampleRomanInEval": "hoti",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "होता",
+          "sampleRomanInEval": "hota",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "हुए",
+          "sampleRomanInEval": "huye",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "हुई",
+          "sampleRomanInEval": "huyi",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "हुआ",
+          "sampleRomanInEval": "hua",
+          "category": "AUXILIARY"
+        },
+        {
+          "nativeForm": "चलना",
+          "sampleRomanInEval": "chalna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "रुकना",
+          "sampleRomanInEval": "rukna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "पूछना",
+          "sampleRomanInEval": "poochna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "पूछा",
+          "sampleRomanInEval": "poocha",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "बताना",
+          "sampleRomanInEval": "batana",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "बताया",
+          "sampleRomanInEval": "bataya",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "बताओ",
+          "sampleRomanInEval": "batao",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "सीखना",
+          "sampleRomanInEval": "seekhna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "सिखाना",
+          "sampleRomanInEval": "sikhana",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "रखना",
+          "sampleRomanInEval": "rakhna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "रखा",
+          "sampleRomanInEval": "rakha",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "खोलना",
+          "sampleRomanInEval": "kholna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "भेजना",
+          "sampleRomanInEval": "bhejna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "भेजा",
+          "sampleRomanInEval": "bheja",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "मांगना",
+          "sampleRomanInEval": "mangna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "मिलना",
+          "sampleRomanInEval": "milna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "मिला",
+          "sampleRomanInEval": "mila",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "किससे",
+          "sampleRomanInEval": "kisse",
+          "category": "QUESTION"
+        },
+        {
+          "nativeForm": "ज़रूरत",
+          "sampleRomanInEval": "zaroorat",
+          "category": "VARIANT"
+        },
+        {
+          "nativeForm": "सुबह",
+          "sampleRomanInEval": "subha",
+          "category": "VARIANT"
+        },
+        {
+          "nativeForm": "सोना",
+          "sampleRomanInEval": "sona",
+          "category": "VARIANT"
+        },
+        {
+          "nativeForm": "किताब",
+          "sampleRomanInEval": "kitab",
+          "category": "VARIANT"
+        },
+        {
+          "nativeForm": "टेस्ट",
+          "sampleRomanInEval": "test",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "कीबोर्ड",
+          "sampleRomanInEval": "keyboard",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "स्क्रीन",
+          "sampleRomanInEval": "screen",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "सॉफ्टवेयर",
+          "sampleRomanInEval": "software",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "हार्डवेयर",
+          "sampleRomanInEval": "hardware",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "नेटवर्क",
+          "sampleRomanInEval": "network",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "कर",
+          "sampleRomanInEval": "kar",
+          "category": "AMBIGUOUS"
+        },
+        {
+          "nativeForm": "डर",
+          "sampleRomanInEval": "dar",
+          "category": "AMBIGUOUS"
+        },
+        {
+          "nativeForm": "तो",
+          "sampleRomanInEval": "to",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "nativeForm": "में",
+          "sampleRomanInEval": "me",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "nativeForm": "लिए",
+          "sampleRomanInEval": "liye",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "nativeForm": "पिया",
+          "sampleRomanInEval": "piya",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "nativeForm": "बड़ी",
+          "sampleRomanInEval": "badi",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "nativeForm": "गाड़ी",
+          "sampleRomanInEval": "gadi",
+          "category": "SHORT_TOKEN"
+        },
+        {
+          "nativeForm": "बेचना",
+          "sampleRomanInEval": "bechna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "खरीदना",
+          "sampleRomanInEval": "kharidna",
+          "category": "VERB"
+        },
+        {
+          "nativeForm": "डाउनलोड",
+          "sampleRomanInEval": "download",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "अपलोड",
+          "sampleRomanInEval": "upload",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "अपडेट",
+          "sampleRomanInEval": "update",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "नई",
+          "sampleRomanInEval": "nayee",
+          "category": "SENTENCE_A"
+        },
+        {
+          "nativeForm": "पीना",
+          "sampleRomanInEval": "peena",
+          "category": "SENTENCE_C"
+        },
+        {
+          "nativeForm": "एक",
+          "sampleRomanInEval": "ek",
+          "category": "SENTENCE_H"
+        },
+        {
+          "nativeForm": "बंद",
+          "sampleRomanInEval": "band",
+          "category": "SENTENCE_J"
+        },
+        {
+          "nativeForm": "लग",
+          "sampleRomanInEval": "lag",
+          "category": "SENTENCE_J"
+        },
+        {
+          "nativeForm": "नया",
+          "sampleRomanInEval": "naya",
+          "category": "SENTENCE_L"
+        },
+        {
+          "nativeForm": "तेज़",
+          "sampleRomanInEval": "tez",
+          "category": "SENTENCE_O"
+        },
+        {
+          "nativeForm": "और",
+          "sampleRomanInEval": "aur",
+          "category": "SENTENCE_O"
+        }
+      ]
+    }
+  },
+  "crossMatch_AERIS_REALWORLD_ROMAN_HINDI_EVAL": {
+    "evalName": "AERIS_REALWORLD_ROMAN_HINDI_EVAL",
+    "evalRows": 309,
+    "evalSha256": "ff7a3f94341d637d60d4f45cfcb6d6f852dfc544fbf8f0471a97fe5150443fa1",
+    "exactRomanNativePairOverlap": {
+      "count": 71,
+      "pairs": [
+        {
+          "romanForm": "nhi",
+          "nativeForm": "नहीं",
+          "pairHash": "e86b808382c442a5",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "romanForm": "hu",
+          "nativeForm": "हूँ",
+          "pairHash": "38647f45dbad746f",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "romanForm": "aaj",
+          "nativeForm": "आज",
+          "pairHash": "6fc4aded0cbd7b4f",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "aath",
+          "nativeForm": "आठ",
+          "pairHash": "d2593a54d29a5e98",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "aana",
+          "nativeForm": "आना",
+          "pairHash": "21219ee81eec42ae",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "peena",
+          "nativeForm": "पीना",
+          "pairHash": "e3dfe3390986c5bb",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "gaon",
+          "nativeForm": "गाँव",
+          "pairHash": "2cbd497ba0ca8aba",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "jahan",
+          "nativeForm": "जहाँ",
+          "pairHash": "d66d1f47c7220b47",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "yahan",
+          "nativeForm": "यहाँ",
+          "pairHash": "b3b07f8ce0ce3e99",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "wahan",
+          "nativeForm": "वहाँ",
+          "pairHash": "91508e67af0c1966",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "kahan",
+          "nativeForm": "कहाँ",
+          "pairHash": "08821f0abbded588",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "kyu",
+          "nativeForm": "क्यों",
+          "pairHash": "ba9fd66ca0e3e36d",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kyun",
+          "nativeForm": "क्यों",
+          "pairHash": "741e82bf2371610c",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kya",
+          "nativeForm": "क्या",
+          "pairHash": "893761026aa5faba",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaha",
+          "nativeForm": "कहा",
+          "pairHash": "9ab98fccb3b7a42f",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaisa",
+          "nativeForm": "कैसा",
+          "pairHash": "e0ccfdbf0e3ab9e2",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaisi",
+          "nativeForm": "कैसी",
+          "pairHash": "a89ae3d1d9839b7e",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaise",
+          "nativeForm": "कैसे",
+          "pairHash": "b5d865aef2b6cb39",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "waise",
+          "nativeForm": "वैसे",
+          "pairHash": "0deb392c6ef223ac",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "jaise",
+          "nativeForm": "जैसे",
+          "pairHash": "c686932e19d600e8",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hona",
+          "nativeForm": "होना",
+          "pairHash": "f7530ce0ac18c4e4",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hoti",
+          "nativeForm": "होती",
+          "pairHash": "de16dd428f629b24",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hota",
+          "nativeForm": "होता",
+          "pairHash": "b46e449c12723e8d",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hote",
+          "nativeForm": "होते",
+          "pairHash": "a8a9b674e860cbf8",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hoga",
+          "nativeForm": "होगा",
+          "pairHash": "7cf76d3878c07308",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hogi",
+          "nativeForm": "होगी",
+          "pairHash": "30c0b95ae78d0066",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "meeting",
+          "nativeForm": "मीटिंग",
+          "pairHash": "9a89a60c2aa3ff8d",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "office",
+          "nativeForm": "ऑफिस",
+          "pairHash": "16f497e1756fee0f",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "class",
+          "nativeForm": "क्लास",
+          "pairHash": "545e94c8e85a2abc",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "school",
+          "nativeForm": "स्कूल",
+          "pairHash": "4065d19e654ff7b2",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "college",
+          "nativeForm": "कॉलेज",
+          "pairHash": "70ce12aee94e207b",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "problem",
+          "nativeForm": "प्रॉब्लम",
+          "pairHash": "f655eec607af5fdd",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "bohot",
+          "nativeForm": "बहुत",
+          "pairHash": "6f4ed0f1a7a9194f",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "achha",
+          "nativeForm": "अच्छा",
+          "pairHash": "a17e40fdfcfa2348",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "acha",
+          "nativeForm": "अच्छा",
+          "pairHash": "3113dc783f009608",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "achhi",
+          "nativeForm": "अच्छी",
+          "pairHash": "8d14324493ff28f3",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "mujhe",
+          "nativeForm": "मुझे",
+          "pairHash": "2ede137fb527da7d",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "hume",
+          "nativeForm": "हमें",
+          "pairHash": "b776d62384be63a1",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "tumhe",
+          "nativeForm": "तुम्हें",
+          "pairHash": "741910eb83db90cc",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "hospital",
+          "nativeForm": "हॉस्पिटल",
+          "pairHash": "aaa552c2ecfb5f02",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "doctor",
+          "nativeForm": "डॉक्टर",
+          "pairHash": "f4a14e8f76785f7e",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "police",
+          "nativeForm": "पुलिस",
+          "pairHash": "53762a0d30aa341e",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "bank",
+          "nativeForm": "बैंक",
+          "pairHash": "8ba2e61e6e739b07",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "account",
+          "nativeForm": "अकाउंट",
+          "pairHash": "24b57318c95a0559",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "manager",
+          "nativeForm": "मैनेजर",
+          "pairHash": "3c4b0b09fe427759",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "hotel",
+          "nativeForm": "होटल",
+          "pairHash": "d9377a7a61dd95ee",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "karna",
+          "nativeForm": "करना",
+          "pairHash": "d92ceaffaf24016a",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "sikhna",
+          "nativeForm": "सीखना",
+          "pairHash": "32b462e0107691b9",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "sikhana",
+          "nativeForm": "सिखाना",
+          "pairHash": "6908c1eb55d6813d",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "samajhna",
+          "nativeForm": "समझना",
+          "pairHash": "82cdcef220dff80a",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "kaam",
+          "nativeForm": "काम",
+          "pairHash": "669d4c3d99327ec3",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "raat",
+          "nativeForm": "रात",
+          "pairHash": "a0bcb4bd00c3e7f0",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "baat",
+          "nativeForm": "बात",
+          "pairHash": "a71f1c169dc45714",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "saath",
+          "nativeForm": "साथ",
+          "pairHash": "9cc18dda5f3b8d96",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "naam",
+          "nativeForm": "नाम",
+          "pairHash": "3a990754186bc990",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "shaam",
+          "nativeForm": "शाम",
+          "pairHash": "5b23f82c8c81101f",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "kitab",
+          "nativeForm": "किताब",
+          "pairHash": "45575a44477d602c",
+          "category": "I_EE_VARIATION"
+        },
+        {
+          "romanForm": "main",
+          "nativeForm": "मैं",
+          "pairHash": "699773afc6b34a71",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "mein",
+          "nativeForm": "में",
+          "pairHash": "347c84266e65caf7",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "hain",
+          "nativeForm": "हैं",
+          "pairHash": "ee4e122a7d53bd95",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "hai",
+          "nativeForm": "है",
+          "pairHash": "7eaa3c552256f413",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "ghar",
+          "nativeForm": "घर",
+          "pairHash": "5b74af7208524013",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "desh",
+          "nativeForm": "देश",
+          "pairHash": "c9f07e838e63c6cb",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "parivar",
+          "nativeForm": "परिवार",
+          "pairHash": "288c736de3f451a4",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "karunga",
+          "nativeForm": "करूँगा",
+          "pairHash": "daeeb6da78cbefb8",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "jaunga",
+          "nativeForm": "जाऊँगा",
+          "pairHash": "533414ccf62e9061",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "jaungi",
+          "nativeForm": "जाऊँगी",
+          "pairHash": "635e60a22529f016",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "bhejo",
+          "nativeForm": "भेजो",
+          "pairHash": "31404a586d6bfe77",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "khao",
+          "nativeForm": "खाओ",
+          "pairHash": "bd03f7f3631bf94e",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "aao",
+          "nativeForm": "आओ",
+          "pairHash": "b26eee56110024ef",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "baitho",
+          "nativeForm": "बैठो",
+          "pairHash": "5fe033fcff411668",
+          "category": "SENTENCE_CONTEXT"
+        }
+      ]
+    },
+    "romanFormOverlap": {
+      "count": 72,
+      "items": [
+        {
+          "romanForm": "nhi",
+          "sampleNativeInEval": "नहीं",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "romanForm": "hu",
+          "sampleNativeInEval": "हूँ",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "romanForm": "aaj",
+          "sampleNativeInEval": "आज",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "aath",
+          "sampleNativeInEval": "आठ",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "aana",
+          "sampleNativeInEval": "आना",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "peena",
+          "sampleNativeInEval": "पीना",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "romanForm": "gaon",
+          "sampleNativeInEval": "गाँव",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "jahan",
+          "sampleNativeInEval": "जहाँ",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "yahan",
+          "sampleNativeInEval": "यहाँ",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "wahan",
+          "sampleNativeInEval": "वहाँ",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "kahan",
+          "sampleNativeInEval": "कहाँ",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "romanForm": "kyu",
+          "sampleNativeInEval": "क्यों",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kyun",
+          "sampleNativeInEval": "क्यों",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kya",
+          "sampleNativeInEval": "क्या",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaha",
+          "sampleNativeInEval": "कहा",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaisa",
+          "sampleNativeInEval": "कैसा",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaisi",
+          "sampleNativeInEval": "कैसी",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "kaise",
+          "sampleNativeInEval": "कैसे",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "waise",
+          "sampleNativeInEval": "वैसे",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "jaise",
+          "sampleNativeInEval": "जैसे",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hona",
+          "sampleNativeInEval": "होना",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hoti",
+          "sampleNativeInEval": "होती",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hota",
+          "sampleNativeInEval": "होता",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hote",
+          "sampleNativeInEval": "होते",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hoga",
+          "sampleNativeInEval": "होगा",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "hogi",
+          "sampleNativeInEval": "होगी",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "romanForm": "meeting",
+          "sampleNativeInEval": "मीटिंग",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "office",
+          "sampleNativeInEval": "ऑफिस",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "class",
+          "sampleNativeInEval": "क्लास",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "school",
+          "sampleNativeInEval": "स्कूल",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "college",
+          "sampleNativeInEval": "कॉलेज",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "problem",
+          "sampleNativeInEval": "प्रॉब्लम",
+          "category": "HINGLISH"
+        },
+        {
+          "romanForm": "bohot",
+          "sampleNativeInEval": "बहुत",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "achha",
+          "sampleNativeInEval": "अच्छा",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "acha",
+          "sampleNativeInEval": "अच्छा",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "achhi",
+          "sampleNativeInEval": "अच्छी",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "mujhe",
+          "sampleNativeInEval": "मुझे",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "hume",
+          "sampleNativeInEval": "हमें",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "tumhe",
+          "sampleNativeInEval": "तुम्हें",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "romanForm": "hospital",
+          "sampleNativeInEval": "हॉस्पिटल",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "doctor",
+          "sampleNativeInEval": "डॉक्टर",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "police",
+          "sampleNativeInEval": "पुलिस",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "bank",
+          "sampleNativeInEval": "बैंक",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "account",
+          "sampleNativeInEval": "अकाउंट",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "manager",
+          "sampleNativeInEval": "मैनेजर",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "hotel",
+          "sampleNativeInEval": "होटल",
+          "category": "LOANWORD"
+        },
+        {
+          "romanForm": "karna",
+          "sampleNativeInEval": "करना",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "sikhna",
+          "sampleNativeInEval": "सीखना",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "sikhana",
+          "sampleNativeInEval": "सिखाना",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "samajhna",
+          "sampleNativeInEval": "समझना",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "romanForm": "kaam",
+          "sampleNativeInEval": "काम",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "raat",
+          "sampleNativeInEval": "रात",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "baat",
+          "sampleNativeInEval": "बात",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "saath",
+          "sampleNativeInEval": "साथ",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "naam",
+          "sampleNativeInEval": "नाम",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "shaam",
+          "sampleNativeInEval": "शाम",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "romanForm": "kitab",
+          "sampleNativeInEval": "किताब",
+          "category": "I_EE_VARIATION"
+        },
+        {
+          "romanForm": "main",
+          "sampleNativeInEval": "मैं",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "mein",
+          "sampleNativeInEval": "में",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "hain",
+          "sampleNativeInEval": "हैं",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "hai",
+          "sampleNativeInEval": "है",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "romanForm": "ghar",
+          "sampleNativeInEval": "घर",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "desh",
+          "sampleNativeInEval": "देश",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "parivar",
+          "sampleNativeInEval": "परिवार",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "karungi",
+          "sampleNativeInEval": "करूंगी",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "karunga",
+          "sampleNativeInEval": "करूँगा",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "jaunga",
+          "sampleNativeInEval": "जाऊँगा",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "jaungi",
+          "sampleNativeInEval": "जाऊँगी",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "bhejo",
+          "sampleNativeInEval": "भेजो",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "khao",
+          "sampleNativeInEval": "खाओ",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "aao",
+          "sampleNativeInEval": "आओ",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "romanForm": "baitho",
+          "sampleNativeInEval": "बैठो",
+          "category": "SENTENCE_CONTEXT"
+        }
+      ]
+    },
+    "nativeFormOverlap": {
+      "count": 74,
+      "items": [
+        {
+          "nativeForm": "नहीं",
+          "sampleRomanInEval": "nhi",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "nativeForm": "हूँ",
+          "sampleRomanInEval": "hu",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "nativeForm": "करेंगे",
+          "sampleRomanInEval": "karege",
+          "category": "COLLOQUIAL_VOWEL_SHORTENING"
+        },
+        {
+          "nativeForm": "आज",
+          "sampleRomanInEval": "aaj",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "nativeForm": "आठ",
+          "sampleRomanInEval": "aath",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "nativeForm": "आना",
+          "sampleRomanInEval": "aana",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "nativeForm": "पीना",
+          "sampleRomanInEval": "peena",
+          "category": "LONG_VOWEL"
+        },
+        {
+          "nativeForm": "गाँव",
+          "sampleRomanInEval": "gaon",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "nativeForm": "जहाँ",
+          "sampleRomanInEval": "jahan",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "nativeForm": "यहाँ",
+          "sampleRomanInEval": "yahan",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "nativeForm": "वहाँ",
+          "sampleRomanInEval": "wahan",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "nativeForm": "कहाँ",
+          "sampleRomanInEval": "kahan",
+          "category": "NASALIZED_VOWEL"
+        },
+        {
+          "nativeForm": "क्यों",
+          "sampleRomanInEval": "kyu",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "क्या",
+          "sampleRomanInEval": "kya",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "कब",
+          "sampleRomanInEval": "kb",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "कहा",
+          "sampleRomanInEval": "kaha",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "कैसा",
+          "sampleRomanInEval": "kaisa",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "कैसी",
+          "sampleRomanInEval": "kaisi",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "कैसे",
+          "sampleRomanInEval": "kaise",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "वैसे",
+          "sampleRomanInEval": "waise",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "जैसे",
+          "sampleRomanInEval": "jaise",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "होना",
+          "sampleRomanInEval": "hona",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "होती",
+          "sampleRomanInEval": "hoti",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "होता",
+          "sampleRomanInEval": "hota",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "होते",
+          "sampleRomanInEval": "hote",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "होगा",
+          "sampleRomanInEval": "hoga",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "होगी",
+          "sampleRomanInEval": "hogi",
+          "category": "SMS_SPELLING"
+        },
+        {
+          "nativeForm": "मीटिंग",
+          "sampleRomanInEval": "meeting",
+          "category": "HINGLISH"
+        },
+        {
+          "nativeForm": "ऑफिस",
+          "sampleRomanInEval": "office",
+          "category": "HINGLISH"
+        },
+        {
+          "nativeForm": "क्लास",
+          "sampleRomanInEval": "class",
+          "category": "HINGLISH"
+        },
+        {
+          "nativeForm": "स्कूल",
+          "sampleRomanInEval": "school",
+          "category": "HINGLISH"
+        },
+        {
+          "nativeForm": "कॉलेज",
+          "sampleRomanInEval": "college",
+          "category": "HINGLISH"
+        },
+        {
+          "nativeForm": "प्रॉब्लम",
+          "sampleRomanInEval": "problem",
+          "category": "HINGLISH"
+        },
+        {
+          "nativeForm": "बहुत",
+          "sampleRomanInEval": "bohut",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "nativeForm": "अच्छा",
+          "sampleRomanInEval": "achha",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "nativeForm": "अच्छी",
+          "sampleRomanInEval": "achhi",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "nativeForm": "मुझे",
+          "sampleRomanInEval": "mujhe",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "nativeForm": "हमें",
+          "sampleRomanInEval": "hume",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "nativeForm": "तुम्हें",
+          "sampleRomanInEval": "tumhe",
+          "category": "PHONETIC_MISSPELLING"
+        },
+        {
+          "nativeForm": "हॉस्पिटल",
+          "sampleRomanInEval": "hospital",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "डॉक्टर",
+          "sampleRomanInEval": "doctor",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "पुलिस",
+          "sampleRomanInEval": "police",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "बैंक",
+          "sampleRomanInEval": "bank",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "अकाउंट",
+          "sampleRomanInEval": "account",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "मैनेजर",
+          "sampleRomanInEval": "manager",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "होटल",
+          "sampleRomanInEval": "hotel",
+          "category": "LOANWORD"
+        },
+        {
+          "nativeForm": "करना",
+          "sampleRomanInEval": "karna",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "nativeForm": "सीखना",
+          "sampleRomanInEval": "sikhna",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "nativeForm": "सिखाना",
+          "sampleRomanInEval": "sikhana",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "nativeForm": "समझना",
+          "sampleRomanInEval": "samajhna",
+          "category": "ASPIRATION_VARIATION"
+        },
+        {
+          "nativeForm": "काम",
+          "sampleRomanInEval": "kaam",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "nativeForm": "रात",
+          "sampleRomanInEval": "raat",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "nativeForm": "बात",
+          "sampleRomanInEval": "baat",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "nativeForm": "साथ",
+          "sampleRomanInEval": "saath",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "nativeForm": "नाम",
+          "sampleRomanInEval": "naam",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "nativeForm": "शाम",
+          "sampleRomanInEval": "shaam",
+          "category": "AA_A_VARIATION"
+        },
+        {
+          "nativeForm": "किताब",
+          "sampleRomanInEval": "kitab",
+          "category": "I_EE_VARIATION"
+        },
+        {
+          "nativeForm": "मैं",
+          "sampleRomanInEval": "main",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "nativeForm": "में",
+          "sampleRomanInEval": "mein",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "nativeForm": "हैं",
+          "sampleRomanInEval": "hain",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "nativeForm": "है",
+          "sampleRomanInEval": "hai",
+          "category": "NASALIZATION_AMBIGUITY"
+        },
+        {
+          "nativeForm": "घर",
+          "sampleRomanInEval": "ghar",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "शहर",
+          "sampleRomanInEval": "sheher",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "देश",
+          "sampleRomanInEval": "desh",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "परिवार",
+          "sampleRomanInEval": "parivar",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "करूँगा",
+          "sampleRomanInEval": "karunga",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "जाऊँगा",
+          "sampleRomanInEval": "jaunga",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "जाऊँगी",
+          "sampleRomanInEval": "jaungi",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "भेजो",
+          "sampleRomanInEval": "bhejo",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "खाओ",
+          "sampleRomanInEval": "khao",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "जाओ",
+          "sampleRomanInEval": "jaao",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "आओ",
+          "sampleRomanInEval": "aao",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "बैठो",
+          "sampleRomanInEval": "baitho",
+          "category": "SENTENCE_CONTEXT"
+        },
+        {
+          "nativeForm": "उठो",
+          "sampleRomanInEval": "uthho",
+          "category": "SENTENCE_CONTEXT"
+        }
+      ]
+    }
+  },
+  "governanceVerdict": {
+    "status": "PASS",
+    "policy": "Canonical V1 entries remain permitted in runtime shipping pack, but evaluation reports MUST report CURATED_SEEN and CURATED_UNSEEN partitions separately to prevent memorization masking generalization."
+  }
+}

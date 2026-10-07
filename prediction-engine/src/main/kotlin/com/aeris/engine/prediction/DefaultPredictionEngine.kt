@@ -2,25 +2,46 @@ package com.aeris.engine.prediction
 
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.PredictionLanguage
+import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.core.model.prediction.PredictionResult
-import com.aeris.engine.prediction.lexicon.EnglishLexiconData
-import com.aeris.engine.prediction.lexicon.PackedBinaryLexicon
-import com.aeris.engine.prediction.lm.SparseBigramModel
+import com.aeris.engine.prediction.autocorrect.AutocorrectCandidate
+import com.aeris.engine.prediction.indic.IndicUnicodeNormalizer
+import com.aeris.engine.prediction.model.EnglishPredictionModel
+import com.aeris.engine.prediction.model.HindiPredictionModel
+import com.aeris.engine.prediction.model.LanguagePredictionModel
 import com.aeris.engine.prediction.personal.InMemoryPersonalVocabularyStore
 import com.aeris.engine.prediction.personal.PersonalVocabularyStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/**
+ * Main prediction engine dispatcher for Aeris.
+ *
+ * Routes prediction requests to the active [LanguagePredictionModel] based on
+ * authoritative language binding ([PredictionPolicy.predictionLanguage]) with
+ * supporting script detection fallback.
+ */
 class DefaultPredictionEngine(
-    private val englishLexicon: PackedBinaryLexicon = EnglishLexiconData.createPackedLexicon(),
-    private val bigramModel: SparseBigramModel = SparseBigramModel.createDefaultEnglishModel(),
+    private val englishModel: LanguagePredictionModel = EnglishPredictionModel(),
+    private val hindiModel: LanguagePredictionModel = HindiPredictionModel(),
     private val personalVocabStore: PersonalVocabularyStore = InMemoryPersonalVocabularyStore()
 ) : PredictionEngine {
 
+    private val models: Map<PredictionLanguage, LanguagePredictionModel> = mapOf(
+        PredictionLanguage.ENGLISH to englishModel,
+        PredictionLanguage.HINDI to hindiModel
+    )
+
+    private fun resolveModel(policy: PredictionPolicy, composingPrefix: String): LanguagePredictionModel {
+        val targetLang = policy.predictionLanguage
+        return models[targetLang] ?: englishModel
+    }
+
     override suspend fun predict(request: PredictionRequest): PredictionResult = withContext(Dispatchers.Default) {
-        // Privacy Guard: Never generate predictions in sensitive/password contexts
-        if (request.isSensitiveContext) {
+        // Privacy Guard: Return empty if predictions are disallowed
+        if (!request.policy.predictionsAllowed) {
             return@withContext PredictionResult.empty(
                 sessionGeneration = request.sessionGeneration,
                 compositionRevision = request.compositionRevision,
@@ -29,11 +50,57 @@ class DefaultPredictionEngine(
         }
 
         val prefix = request.composingPrefix.trim()
+        val model = resolveModel(request.policy, prefix)
 
-        val candidates = if (prefix.isNotEmpty()) {
-            generatePrefixCompletions(prefix)
+        val candidates = if (prefix.isNotEmpty() || request.explicitCandidates.isNotEmpty()) {
+            val personalCandidates = if (request.policy.learningAllowed && model.language == PredictionLanguage.ENGLISH) {
+                personalVocabStore.findCandidates(prefix, limit = 2)
+            } else emptyList()
+
+            val modelCandidates = if (prefix.isNotEmpty()) {
+                model.predictCompletionsWithTouch(prefix, request.precedingWords, request.policy, request.touchSequence, limit = 6)
+            } else emptyList()
+
+            val blended = mutableListOf<PredictionCandidate>()
+            val seen = mutableSetOf<String>()
+
+            // 0. Explicit transliteration candidates (highest priority on rail)
+            for (tc in request.explicitCandidates) {
+                val key = if (model.language == PredictionLanguage.HINDI) tc.displayText else tc.displayText.lowercase()
+                if (seen.add(key)) {
+                    blended.add(tc)
+                }
+            }
+
+            // 1. High-priority corrections (score >= 300)
+            modelCandidates.filter { it.score >= 300 }.forEach {
+                if (seen.add(it.displayText.lowercase())) {
+                    blended.add(it)
+                }
+            }
+
+            // 2. Personal candidates (English only in 2B.1)
+            for (p in personalCandidates) {
+                if (seen.add(p.displayText.lowercase())) {
+                    blended.add(p.copy(score = p.score + 20))
+                }
+            }
+
+            // 3. Model completions
+            for (c in modelCandidates) {
+                val key = if (model.language == PredictionLanguage.HINDI) c.displayText else c.displayText.lowercase()
+                if (seen.add(key)) {
+                    blended.add(c)
+                }
+            }
+
+            blended.sortedWith(
+                compareByDescending<PredictionCandidate> { it.kind == CandidateKind.TRANSLITERATION }
+                    .thenByDescending { it.score }
+                    .thenBy { it.displayText }
+            )
         } else if (request.precedingWords.isNotEmpty()) {
-            generateNextWordPredictions(request.precedingWords)
+            model.predictNextWords(request.precedingWords, request.policy, limit = 3)
         } else {
             emptyList()
         }
@@ -46,66 +113,21 @@ class DefaultPredictionEngine(
         )
     }
 
-    private fun generatePrefixCompletions(prefix: String): List<PredictionCandidate> {
-        val result = mutableListOf<PredictionCandidate>()
-
-        // 1. Check personal vocabulary
-        val personalCandidates = personalVocabStore.findCandidates(prefix, limit = 2)
-        result.addAll(personalCandidates)
-
-        // 2. Query packed binary lexicon
-        val lexiconEntries = englishLexicon.findTopCompletions(prefix, limit = 4)
-        for (entry in lexiconEntries) {
-            if (result.any { it.commitText.equals(entry.word, ignoreCase = true) }) continue
-
-            val formattedWord = formatCasing(entry.word, prefix)
-            result.add(
-                PredictionCandidate(
-                    displayText = formattedWord,
-                    commitText = formattedWord,
-                    kind = CandidateKind.COMPLETION,
-                    source = "lexicon",
-                    score = entry.frequency,
-                    languageTag = "en",
-                    replacementSpanLength = prefix.length
-                )
-            )
-        }
-
-        // Sort by deterministic score descending
-        return result.sortedByDescending { it.score }
+    override fun evaluateWordCommit(token: String, policy: PredictionPolicy): AutocorrectCandidate? {
+        val model = resolveModel(policy, token)
+        return model.evaluateWordCommit(token, policy)
     }
 
-    private fun generateNextWordPredictions(precedingWords: List<String>): List<PredictionCandidate> {
-        if (precedingWords.isEmpty()) return emptyList()
-
-        // Check bigram transitions from last word
-        val lastWord = precedingWords.last()
-        // If 2+ words, try combined bigram context first
-        if (precedingWords.size >= 2) {
-            val twoWordContext = "${precedingWords[precedingWords.size - 2]} $lastWord"
-            val twoWordMatches = bigramModel.predictNextWords(twoWordContext, limit = 3)
-            if (twoWordMatches.isNotEmpty()) {
-                return twoWordMatches
-            }
-        }
-
-        return bigramModel.predictNextWords(lastWord, limit = 3)
-    }
-
-    private fun formatCasing(candidate: String, rawPrefix: String): String {
-        if (rawPrefix.isEmpty()) return candidate
-        val isAllUpper = rawPrefix.all { it.isUpperCase() } && rawPrefix.length > 1
-        val isTitleCase = rawPrefix.first().isUpperCase()
-
-        return when {
-            isAllUpper -> candidate.uppercase()
-            isTitleCase -> candidate.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
-            else -> candidate
+    override fun learnWord(word: String, policy: PredictionPolicy) {
+        if (policy.learningAllowed && policy.predictionLanguage == PredictionLanguage.ENGLISH) {
+            personalVocabStore.learnWord(word, policy)
         }
     }
 
-    fun learnWord(word: String, isSensitiveContext: Boolean) {
-        personalVocabStore.learnWord(word, isSensitiveContext)
+    override fun clearPersonalVocabulary() {
+        personalVocabStore.clear()
     }
+
+    override val personalVocabularySize: Int
+        get() = personalVocabStore.size
 }

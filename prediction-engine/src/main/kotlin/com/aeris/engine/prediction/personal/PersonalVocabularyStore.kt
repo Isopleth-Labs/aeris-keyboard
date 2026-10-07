@@ -2,11 +2,13 @@ package com.aeris.engine.prediction.personal
 
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.PredictionPolicy
 
 interface PersonalVocabularyStore {
-    fun learnWord(word: String, isSensitiveContext: Boolean)
+    fun learnWord(word: String, policy: PredictionPolicy)
     fun findCandidates(prefix: String, limit: Int = 3): List<PredictionCandidate>
     fun clear()
+    val size: Int get() = 0
 }
 
 class InMemoryPersonalVocabularyStore(
@@ -20,8 +22,8 @@ class InMemoryPersonalVocabularyStore(
     private val numericOrOtpPattern = Regex("^\\d{3,}$")
 
     @Synchronized
-    override fun learnWord(word: String, isSensitiveContext: Boolean) {
-        if (isSensitiveContext) return
+    override fun learnWord(word: String, policy: PredictionPolicy) {
+        if (!policy.learningAllowed) return
         val trimmed = word.trim()
         if (trimmed.length < 2 || trimmed.length > 30) return
 
@@ -56,8 +58,7 @@ class InMemoryPersonalVocabularyStore(
                     kind = CandidateKind.PERSONAL,
                     source = "personal_vocab",
                     score = 200 + freq.coerceAtMost(55),
-                    languageTag = "en",
-                    replacementSpanLength = prefix.length
+                    languageTag = "en"
                 )
             }
     }
@@ -66,4 +67,7 @@ class InMemoryPersonalVocabularyStore(
     override fun clear() {
         wordFrequencies.clear()
     }
+
+    override val size: Int
+        @Synchronized get() = wordFrequencies.size
 }

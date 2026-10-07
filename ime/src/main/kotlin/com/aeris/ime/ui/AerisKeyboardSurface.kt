@@ -95,8 +95,24 @@ fun AerisKeyboardSurface(
     val density = LocalDensity.current.density
     val view = LocalView.current
 
+    val drawInvalidationTrigger = remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val bitmapCache = remember { KeyboardBaseBitmapCache() }
+
     LaunchedEffect(view, sessionController) {
         sessionController?.attachHostView(view)
+        sessionController?.onContactInvalidate = { dirtyRect ->
+            drawInvalidationTrigger.intValue++
+            if (dirtyRect != null) {
+                ContactVisualHotState.dirtyRectInvalidationCount.incrementAndGet()
+                view.invalidate(dirtyRect)
+            }
+        }
+        sessionController?.onFullSurfaceInvalidate = { source ->
+            ContactVisualHotState.recordFullSurfaceInvalidation(source)
+            bitmapCache.invalidate()
+            drawInvalidationTrigger.intValue++
+            view.invalidate()
+        }
     }
 
     // F2.9 Glass Touch Response: Instant DOWN tonal compression + configurable release return (0ms instant glass)
@@ -225,7 +241,7 @@ fun AerisKeyboardSurface(
                                 deliveryMode = "DIRECT_MOTION_EVENT"
                             )
 
-                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK || ContactVisualHotState.isContactAckMode(coreVisualMode)) {
                                 val activeKeyId = sessionController.renderState.value.pressedKeyId
                                 android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
                                     val inputToPresentedNs = frameTimeNanos - cbTimeNs
@@ -247,7 +263,7 @@ fun AerisKeyboardSurface(
                                     val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
                                     com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
 
-                                    if (activeKeyId != null) {
+                                    if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK && activeKeyId != null) {
                                         sessionController.onFrameAcknowledged(activeKeyId)
                                     }
                                 }
@@ -286,7 +302,7 @@ fun AerisKeyboardSurface(
                                 callbackEntryNs = cbTimeNs,
                                 deliveryMode = "DIRECT_MOTION_EVENT"
                             )
-                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK || ContactVisualHotState.isContactAckMode(coreVisualMode)) {
                                 val activeKeyId = sessionController.renderState.value.pressedKeyId
                                 android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
                                     com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
@@ -294,7 +310,7 @@ fun AerisKeyboardSurface(
                                         eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
                                         skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
                                     )
-                                    if (activeKeyId != null) {
+                                    if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK && activeKeyId != null) {
                                         sessionController.onFrameAcknowledged(activeKeyId)
                                     }
                                 }
@@ -413,7 +429,7 @@ fun AerisKeyboardSurface(
                                 deliveryMode = "COMPOSE_POINTER_INPUT"
                             )
 
-                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK || ContactVisualHotState.isContactAckMode(coreVisualMode)) {
                                 val activeKeyId = sessionController.renderState.value.pressedKeyId
                                 // F2.13 Tactile & Visual Synchronization Measurement
                                 android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
@@ -436,7 +452,7 @@ fun AerisKeyboardSurface(
                                     val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
                                     com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
 
-                                    if (activeKeyId != null) {
+                                    if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK && activeKeyId != null) {
                                         sessionController.onFrameAcknowledged(activeKeyId)
                                     }
                                 }
@@ -557,6 +573,7 @@ fun AerisKeyboardSurface(
 
     Canvas(modifier = canvasModifier) {
         drawIntoCanvas { composeCanvas ->
+            val _trigger = drawInvalidationTrigger.intValue // Zero-recomposition Draw phase dependency
             val canvas = composeCanvas.nativeCanvas
 
             // Tick bubble animations and request continued invalidation if needed (experimental only)
@@ -577,6 +594,7 @@ fun AerisKeyboardSurface(
                 gestureVisualState = gestureVisualState,
                 density = density,
                 paintCache = paintCache,
+                bitmapCache = bitmapCache,
                 activeLanguageTag = activeLanguageTag,
                 lastReleasedKeyId = lastReleasedKeyId,
                 releaseAlpha = releaseAlpha,
@@ -654,6 +672,88 @@ private class KeyboardPaintCache {
         Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), 450, false)
     } else {
         Typeface.create("sans-serif", Typeface.NORMAL)
+    }
+}
+
+private class KeyboardBaseBitmapCache {
+    private var baseBitmap: android.graphics.Bitmap? = null
+    private var baseCanvas: Canvas? = null
+    private var isDirty: Boolean = true
+    private var lastWidth: Int = 0
+    private var lastHeight: Int = 0
+    private var lastLayoutHash: Int = 0
+    private var lastColorsHash: Int = 0
+    private var lastShiftState: ShiftState? = null
+    private var lastActionLabel: String? = null
+    private var lastImeAction: com.aeris.core.model.session.ImeAction? = null
+    private var lastActiveLanguageTag: String? = null
+    private var lastIsDark: Boolean = false
+
+    fun invalidate() {
+        isDirty = true
+    }
+
+    fun getOrCreateBitmap(width: Int, height: Int): Pair<android.graphics.Bitmap, Canvas>? {
+        if (width <= 0 || height <= 0) return null
+        val currentBitmap = baseBitmap
+        if (currentBitmap == null || lastWidth != width || lastHeight != height || currentBitmap.isRecycled) {
+            currentBitmap?.recycle()
+            val newBitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+            baseBitmap = newBitmap
+            baseCanvas = Canvas(newBitmap)
+            lastWidth = width
+            lastHeight = height
+            isDirty = true
+        }
+        val bmp = baseBitmap ?: return null
+        val cvs = baseCanvas ?: return null
+        return Pair(bmp, cvs)
+    }
+
+    fun isUpToDate(
+        width: Int,
+        height: Int,
+        compiledLayout: CompiledLayout,
+        colors: KeyboardColors,
+        shiftState: ShiftState,
+        actionLabel: String?,
+        imeAction: com.aeris.core.model.session.ImeAction,
+        activeLanguageTag: String,
+        isDark: Boolean
+    ): Boolean {
+        if (isDirty) return false
+        if (baseBitmap == null || lastWidth != width || lastHeight != height) return false
+        if (lastLayoutHash != compiledLayout.hashCode()) return false
+        if (lastColorsHash != colors.hashCode()) return false
+        if (lastShiftState != shiftState) return false
+        if (lastActionLabel != actionLabel) return false
+        if (lastImeAction != imeAction) return false
+        if (lastActiveLanguageTag != activeLanguageTag) return false
+        if (lastIsDark != isDark) return false
+        return true
+    }
+
+    fun markUpdated(
+        width: Int,
+        height: Int,
+        compiledLayout: CompiledLayout,
+        colors: KeyboardColors,
+        shiftState: ShiftState,
+        actionLabel: String?,
+        imeAction: com.aeris.core.model.session.ImeAction,
+        activeLanguageTag: String,
+        isDark: Boolean
+    ) {
+        isDirty = false
+        lastWidth = width
+        lastHeight = height
+        lastLayoutHash = compiledLayout.hashCode()
+        lastColorsHash = colors.hashCode()
+        lastShiftState = shiftState
+        lastActionLabel = actionLabel
+        lastImeAction = imeAction
+        lastActiveLanguageTag = activeLanguageTag
+        lastIsDark = isDark
     }
 }
 
@@ -749,471 +849,384 @@ private fun drawKeyLabel(
 }
 
 
-private fun drawKeyboard(
+private fun drawSingleKey(
     canvas: Canvas,
-    canvasSize: Size,
-    compiledLayout: CompiledLayout,
+    key: CompiledKey,
+    keyIndex: Int,
+    isContacted: Boolean,
+    scaleX: Float,
+    scaleY: Float,
+    density: Float,
+    scaleFactor: Float,
     colors: KeyboardColors,
+    paintCache: KeyboardPaintCache,
     shiftState: ShiftState,
     actionLabel: String?,
     imeAction: com.aeris.core.model.session.ImeAction,
-    activePointerKey: CompiledKey?,
+    activeLanguageTag: String,
+    coreVisualMode: com.aeris.core.model.config.CoreVisualMode,
+    isDark: Boolean,
     highlightedKeyId: KeyId? = null,
-    keyPopupOnPress: Boolean,
-    gestureVisualState: GestureVisualState,
-    density: Float,
-    paintCache: KeyboardPaintCache,
-    activeLanguageTag: String = compiledLayout.localeTag,
-    lastReleasedKeyId: KeyId? = null,
-    releaseAlpha: Float = 0f,
     pressTonalProfile: PressTonalProfile = PressTonalProfile.VERY_SUBTLE,
-    isDark: Boolean = false,
-    pressBubbleRenderer: PressBubbleRenderer? = null,
-    pressBubbleStyle: PressBubbleStyle = PressBubbleStyle.GLASS,
-    pressIntensity: PressIntensity = PressIntensity.BALANCED,
-    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+    keyPopupOnPress: Boolean = false
 ) {
-    val layoutW = compiledLayout.bounds.width.coerceAtLeast(1f)
-    val layoutH = compiledLayout.bounds.height.coerceAtLeast(1f)
-    val scaleX = canvasSize.width / layoutW
-    val scaleY = canvasSize.height / layoutH
-    val scaleFactor = scaleY // Scales proportionally when rendered in mini preview
+    if (key.type == KeyType.SPACER) return
+    val bounds = key.visualBounds
+    val isAction = key.isAction || key.type == KeyType.ENTER
+    val isShift = key.type == KeyType.SHIFT
+    val isBackspace = key.type == KeyType.BACKSPACE
+    val isLanguage = key.type == KeyType.LANGUAGE_SWITCH
+    val isSpace = key.type == KeyType.SPACE
+
+    val cx = bounds.centerX * scaleX
+    val cy = bounds.centerY * scaleY
+    val halfW = bounds.width * scaleX / 2f
+    val halfH = bounds.height * scaleY / 2f
 
     val rect = paintCache.rectF
-    val globeRect = paintCache.globeRect
+    rect.set(cx - halfW, cy - halfH, cx + halfW, cy + halfH)
+
     val fillPaint = paintCache.fillPaint
     val strokePaint = paintCache.strokePaint
     val iconStrokePaint = paintCache.iconStrokePaint
     val textPaint = paintCache.textPaint
+    val globeRect = paintCache.globeRect
 
     strokePaint.color = colors.keyBorderColor.toInt()
     strokePaint.strokeWidth = (0.5f * density * scaleFactor).coerceAtLeast(0.5f)
     val cornerRadius = com.aeris.ime.theme.AerisThemeTokens.KEY_CORNER_RADIUS_DP * density * scaleFactor
-    val bedCornerRadius = com.aeris.ime.theme.AerisThemeTokens.BED_CORNER_RADIUS_DP * density * scaleFactor
 
-    // Key bed: subtle tonal layer between IME surface and keycaps
-    fillPaint.color = colors.keyBedSurface.toInt()
-    val bedInsetH = com.aeris.ime.theme.AerisThemeTokens.SIDE_PADDING_DP * density * scaleFactor
-    val bedInsetV = 2.0f * density * scaleFactor
-    rect.set(bedInsetH, bedInsetV, canvasSize.width - bedInsetH, canvasSize.height - bedInsetV)
-    canvas.drawRoundRect(rect, bedCornerRadius, bedCornerRadius, fillPaint)
+    val restingColor = when {
+        isAction -> colors.actionKeySurface.toInt()
+        isShift && shiftState.isShifted -> colors.resolveKeyPressedSurface(pressTonalProfile, isDark).toInt()
+        key.isModifier -> colors.specialKeySurface.toInt()
+        else -> colors.keySurface.toInt()
+    }
 
-    for ((keyIndex, key) in compiledLayout.allKeys.withIndex()) {
-        if (key.type == KeyType.SPACER) continue
-        val bounds = key.visualBounds
-        val isVisualActive = coreVisualMode != com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
-        val isPressed = isVisualActive && (activePointerKey?.id == key.id)
-        val isReleaseDecaying = isVisualActive && !isPressed && key.id == lastReleasedKeyId && releaseAlpha > 0.01f
-        val isAction = key.isAction || key.type == KeyType.ENTER
-        val isShift = key.type == KeyType.SHIFT
-        val isBackspace = key.type == KeyType.BACKSPACE
-        val isLanguage = key.type == KeyType.LANGUAGE_SWITCH
-        val isSpace = key.type == KeyType.SPACE
+    fillPaint.color = if (isContacted) {
+        colors.resolveContactAckSurface(key, isDark, coreVisualMode).toInt()
+    } else {
+        restingColor
+    }
 
-        // 1. Immediate crisp pressed surface feedback with 100% label and keycap geometry stability (no abrupt shrinkage or bounce)
-        val cx = bounds.centerX * scaleX
-        val cy = bounds.centerY * scaleY
-        val halfW = bounds.width * scaleX / 2f
-        val halfH = bounds.height * scaleY / 2f
+    canvas.drawRoundRect(rect, cornerRadius, cornerRadius, fillPaint)
+    if (!isAction) {
+        canvas.drawRoundRect(rect, cornerRadius, cornerRadius, strokePaint)
+    }
+    if (key.id == highlightedKeyId) {
+        val hlPaint = paintCache.overlayStrokePaint
+        hlPaint.color = colors.textAccent.toInt()
+        hlPaint.strokeWidth = 2.5f * density * scaleFactor
+        canvas.drawRoundRect(rect, cornerRadius, cornerRadius, hlPaint)
+    }
 
-        rect.set(cx - halfW, cy - halfH, cx + halfW, cy + halfH)
+    // 3. Render Action Key Icon (Search, Send, Go, Done, Next, Return)
+    if (isAction && actionLabel == null) {
+        iconStrokePaint.color = colors.textAccent.toInt()
+        iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
+        iconStrokePaint.strokeCap = Paint.Cap.ROUND
+        iconStrokePaint.strokeJoin = Paint.Join.ROUND
 
-        // 2. Resolve Surface Color (Instant DOWN tonal compression, release return)
-        val restingColor = when {
-            isAction -> colors.actionKeySurface.toInt()
-            isShift && shiftState.isShifted -> colors.resolveKeyPressedSurface(pressTonalProfile, isDark).toInt()
-            key.isModifier -> colors.specialKeySurface.toInt()
-            else -> colors.keySurface.toInt()
-        }
-        val targetPressedColor = when {
-            isAction -> colors.resolveActionKeyPressed(pressTonalProfile).toInt()
-            else -> colors.resolveKeyPressedSurface(pressTonalProfile, isDark).toInt()
-        }
+        val p = paintCache.returnPath
+        p.reset()
 
-        // F2.13 Calm Core Press: Visual Core Mode (ONE_FRAME_ACK vs VISUAL_OFF)
-        fillPaint.color = when {
-            isPressed && coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK -> targetPressedColor
-            else -> restingColor
-        }
-
-        // Draw soft rectangular keycap with subtle edge stroke (6dp corner radius)
-        canvas.drawRoundRect(rect, cornerRadius, cornerRadius, fillPaint)
-        if (!isAction) {
-            canvas.drawRoundRect(rect, cornerRadius, cornerRadius, strokePaint)
-        }
-        if (key.id == highlightedKeyId) {
-            val hlPaint = paintCache.overlayStrokePaint
-            hlPaint.color = colors.textAccent.toInt()
-            hlPaint.strokeWidth = 2.5f * density * scaleFactor
-            canvas.drawRoundRect(rect, cornerRadius, cornerRadius, hlPaint)
-        }
-
-        // 3. Render Action Key Icon (Search, Send, Go, Done, Next, Return)
-        if (isAction && actionLabel == null) {
-            iconStrokePaint.color = colors.textAccent.toInt()
-            iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
-            iconStrokePaint.strokeCap = Paint.Cap.ROUND
-            iconStrokePaint.strokeJoin = Paint.Join.ROUND
-
-            val p = paintCache.returnPath
-            p.reset()
-
-            when (imeAction) {
-                com.aeris.core.model.session.ImeAction.SEARCH -> {
-                    val r = 5.0f * density * scaleFactor
-                    canvas.drawCircle(cx - 1.2f * density * scaleFactor, cy - 1.2f * density * scaleFactor, r, iconStrokePaint)
-                    canvas.drawLine(
-                        cx + 2.4f * density * scaleFactor,
-                        cy + 2.4f * density * scaleFactor,
-                        cx + 6.8f * density * scaleFactor,
-                        cy + 6.8f * density * scaleFactor,
-                        iconStrokePaint
-                    )
-                }
-                com.aeris.core.model.session.ImeAction.SEND -> {
-                    val tipX = cx + 5.5f * density * scaleFactor
-                    val tipY = cy
-                    val backTopX = cx - 5.5f * density * scaleFactor
-                    val backTopY = cy - 5.5f * density * scaleFactor
-                    val backBottomX = cx - 5.5f * density * scaleFactor
-                    val backBottomY = cy + 5.5f * density * scaleFactor
-                    val indentX = cx - 2.0f * density * scaleFactor
-
-                    p.moveTo(tipX, tipY)
-                    p.lineTo(backTopX, backTopY)
-                    p.lineTo(indentX, cy)
-                    p.lineTo(backBottomX, backBottomY)
-                    p.close()
-                    canvas.drawPath(p, iconStrokePaint)
-                }
-                com.aeris.core.model.session.ImeAction.GO,
-                com.aeris.core.model.session.ImeAction.NEXT -> {
-                    val arrowLength = 5.8f * density * scaleFactor
-                    val headSize = 4.2f * density * scaleFactor
-                    canvas.drawLine(cx - arrowLength, cy, cx + arrowLength, cy, iconStrokePaint)
-                    canvas.drawLine(cx + arrowLength - headSize, cy - headSize, cx + arrowLength, cy, iconStrokePaint)
-                    canvas.drawLine(cx + arrowLength - headSize, cy + headSize, cx + arrowLength, cy, iconStrokePaint)
-                }
-                com.aeris.core.model.session.ImeAction.PREVIOUS -> {
-                    val arrowLength = 5.8f * density * scaleFactor
-                    val headSize = 4.2f * density * scaleFactor
-                    canvas.drawLine(cx - arrowLength, cy, cx + arrowLength, cy, iconStrokePaint)
-                    canvas.drawLine(cx - arrowLength + headSize, cy - headSize, cx - arrowLength, cy, iconStrokePaint)
-                    canvas.drawLine(cx - arrowLength + headSize, cy + headSize, cx - arrowLength, cy, iconStrokePaint)
-                }
-                com.aeris.core.model.session.ImeAction.DONE -> {
-                    val checkStartX = cx - 5.2f * density * scaleFactor
-                    val checkStartY = cy + 0.2f * density * scaleFactor
-                    val checkMidX = cx - 1.2f * density * scaleFactor
-                    val checkMidY = cy + 4.2f * density * scaleFactor
-                    val checkEndX = cx + 5.5f * density * scaleFactor
-                    val checkEndY = cy - 3.8f * density * scaleFactor
-
-                    p.moveTo(checkStartX, checkStartY)
-                    p.lineTo(checkMidX, checkMidY)
-                    p.lineTo(checkEndX, checkEndY)
-                    canvas.drawPath(p, iconStrokePaint)
-                }
-                com.aeris.core.model.session.ImeAction.ENTER,
-                com.aeris.core.model.session.ImeAction.NONE -> {
-                    val arrowTipX = cx - 5.8f * density * scaleFactor
-                    val arrowTipY = cy + 1.8f * density * scaleFactor
-                    val cornerX = cx + 4.2f * density * scaleFactor
-                    val cornerY = cy + 1.8f * density * scaleFactor
-                    val topY = cy - 4.2f * density * scaleFactor
-
-                    p.moveTo(cornerX, topY)
-                    p.lineTo(cornerX, cornerY)
-                    p.lineTo(arrowTipX, arrowTipY)
-
-                    val headSize = 3.2f * density * scaleFactor
-                    p.moveTo(arrowTipX + headSize, arrowTipY - headSize)
-                    p.lineTo(arrowTipX, arrowTipY)
-                    p.lineTo(arrowTipX + headSize, arrowTipY + headSize)
-                    canvas.drawPath(p, iconStrokePaint)
-                }
-            }
-            continue
-        }
-
-        // 4. Render Backspace Key Icon (Normalized Bounds & Optical Centroid)
-        if (isBackspace) {
-            iconStrokePaint.color = colors.secondaryLabelColor.toInt()
-            iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
-            iconStrokePaint.strokeCap = Paint.Cap.ROUND
-            iconStrokePaint.strokeJoin = Paint.Join.ROUND
-
-            val p = paintCache.backspacePath
-            p.reset()
-
-            val noseX = cx - 8.0f * density * scaleFactor
-            val shoulderX = cx - 2.8f * density * scaleFactor
-            val backX = cx + 8.0f * density * scaleFactor
-            val topY = cy - 5.8f * density * scaleFactor
-            val bottomY = cy + 5.8f * density * scaleFactor
-            val r = 2.0f * density * scaleFactor
-
-            p.moveTo(noseX + 0.8f * density * scaleFactor, cy)
-            p.lineTo(shoulderX, topY)
-            p.lineTo(backX - r, topY)
-            p.quadTo(backX, topY, backX, topY + r)
-            p.lineTo(backX, bottomY - r)
-            p.quadTo(backX, bottomY, backX - r, bottomY)
-            p.lineTo(shoulderX, bottomY)
-            p.close()
-            canvas.drawPath(p, iconStrokePaint)
-
-            // Inner delete mark (X) centered inside rectangular body
-            val crossCenterX = (shoulderX + backX) / 2f
-            val crossArm = 2.5f * density * scaleFactor
-            canvas.drawLine(crossCenterX - crossArm, cy - crossArm, crossCenterX + crossArm, cy + crossArm, iconStrokePaint)
-            canvas.drawLine(crossCenterX - crossArm, cy + crossArm, crossCenterX + crossArm, cy - crossArm, iconStrokePaint)
-            continue
-        }
-
-        // 5. Render Shift Key Icon (Centered Bounds & Optical Stroke)
-        if (isShift) {
-            val isShiftActive = shiftState.isShifted
-            val shiftColor = if (isShiftActive) colors.actionKeySurface.toInt() else colors.secondaryLabelColor.toInt()
-            iconStrokePaint.color = shiftColor
-            iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
-            iconStrokePaint.strokeCap = Paint.Cap.ROUND
-            iconStrokePaint.strokeJoin = Paint.Join.ROUND
-
-            val p = paintCache.shiftPath
-            p.reset()
-
-            val tipX = cx
-            val tipY = cy - 6.8f * density * scaleFactor
-            val wingW = 6.0f * density * scaleFactor
-            val wingY = cy - 0.5f * density * scaleFactor
-            val stemW = 2.8f * density * scaleFactor
-            val stemBottomY = if (shiftState == ShiftState.CAPS_LOCKED) cy + 3.5f * density * scaleFactor else cy + 6.2f * density * scaleFactor
-
-            p.moveTo(tipX, tipY)
-            p.lineTo(cx + wingW, wingY)
-            p.lineTo(cx + stemW, wingY)
-            p.lineTo(cx + stemW, stemBottomY)
-            p.lineTo(cx - stemW, stemBottomY)
-            p.lineTo(cx - stemW, wingY)
-            p.lineTo(cx - wingW, wingY)
-            p.close()
-
-            if (shiftState == ShiftState.CAPS_LOCKED) {
-                paintCache.iconFillPaint.color = shiftColor
-                canvas.drawPath(p, paintCache.iconFillPaint)
-                canvas.drawRoundRect(
-                    cx - stemW,
-                    cy + 5.2f * density * scaleFactor,
-                    cx + stemW,
-                    cy + 7.2f * density * scaleFactor,
-                    1f * density * scaleFactor,
-                    1f * density * scaleFactor,
-                    paintCache.iconFillPaint
+        when (imeAction) {
+            com.aeris.core.model.session.ImeAction.SEARCH -> {
+                val r = 5.0f * density * scaleFactor
+                canvas.drawCircle(cx - 1.2f * density * scaleFactor, cy - 1.2f * density * scaleFactor, r, iconStrokePaint)
+                canvas.drawLine(
+                    cx + 2.4f * density * scaleFactor,
+                    cy + 2.4f * density * scaleFactor,
+                    cx + 6.8f * density * scaleFactor,
+                    cy + 6.8f * density * scaleFactor,
+                    iconStrokePaint
                 )
-            } else if (shiftState == ShiftState.SHIFTED || shiftState == ShiftState.AUTO_CAP_CHARACTERS) {
-                paintCache.iconFillPaint.color = shiftColor
-                canvas.drawPath(p, paintCache.iconFillPaint)
-            } else {
+            }
+            com.aeris.core.model.session.ImeAction.SEND -> {
+                val tipX = cx + 5.5f * density * scaleFactor
+                val tipY = cy
+                val backTopX = cx - 5.5f * density * scaleFactor
+                val backTopY = cy - 5.5f * density * scaleFactor
+                val backBottomX = cx - 5.5f * density * scaleFactor
+                val backBottomY = cy + 5.5f * density * scaleFactor
+                val indentX = cx - 2.0f * density * scaleFactor
+
+                p.moveTo(tipX, tipY)
+                p.lineTo(backTopX, backTopY)
+                p.lineTo(indentX, cy)
+                p.lineTo(backBottomX, backBottomY)
+                p.close()
                 canvas.drawPath(p, iconStrokePaint)
             }
-            continue
+            com.aeris.core.model.session.ImeAction.GO,
+            com.aeris.core.model.session.ImeAction.NEXT -> {
+                val arrowLength = 5.8f * density * scaleFactor
+                val headSize = 4.2f * density * scaleFactor
+                canvas.drawLine(cx - arrowLength, cy, cx + arrowLength, cy, iconStrokePaint)
+                canvas.drawLine(cx + arrowLength - headSize, cy - headSize, cx + arrowLength, cy, iconStrokePaint)
+                canvas.drawLine(cx + arrowLength - headSize, cy + headSize, cx + arrowLength, cy, iconStrokePaint)
+            }
+            com.aeris.core.model.session.ImeAction.PREVIOUS -> {
+                val arrowLength = 5.8f * density * scaleFactor
+                val headSize = 4.2f * density * scaleFactor
+                canvas.drawLine(cx - arrowLength, cy, cx + arrowLength, cy, iconStrokePaint)
+                canvas.drawLine(cx - arrowLength + headSize, cy - headSize, cx - arrowLength, cy, iconStrokePaint)
+                canvas.drawLine(cx - arrowLength + headSize, cy + headSize, cx - arrowLength, cy, iconStrokePaint)
+            }
+            com.aeris.core.model.session.ImeAction.DONE -> {
+                val checkStartX = cx - 5.2f * density * scaleFactor
+                val checkStartY = cy + 0.2f * density * scaleFactor
+                val checkMidX = cx - 1.2f * density * scaleFactor
+                val checkMidY = cy + 4.2f * density * scaleFactor
+                val checkEndX = cx + 5.5f * density * scaleFactor
+                val checkEndY = cy - 3.8f * density * scaleFactor
+
+                p.moveTo(checkStartX, checkStartY)
+                p.lineTo(checkMidX, checkMidY)
+                p.lineTo(checkEndX, checkEndY)
+                canvas.drawPath(p, iconStrokePaint)
+            }
+            com.aeris.core.model.session.ImeAction.ENTER,
+            com.aeris.core.model.session.ImeAction.NONE -> {
+                val arrowTipX = cx - 5.8f * density * scaleFactor
+                val arrowTipY = cy + 1.8f * density * scaleFactor
+                val cornerX = cx + 4.2f * density * scaleFactor
+                val cornerY = cy + 1.8f * density * scaleFactor
+                val topY = cy - 4.2f * density * scaleFactor
+
+                p.moveTo(cornerX, topY)
+                p.lineTo(cornerX, cornerY)
+                p.lineTo(arrowTipX, arrowTipY)
+
+                val headSize = 3.2f * density * scaleFactor
+                p.moveTo(arrowTipX + headSize, arrowTipY - headSize)
+                p.lineTo(arrowTipX, arrowTipY)
+                p.lineTo(arrowTipX + headSize, arrowTipY + headSize)
+                canvas.drawPath(p, iconStrokePaint)
+            }
         }
+        return
+    }
 
-        // 6. Render Language Switch Key Icon
-        if (isLanguage) {
-            iconStrokePaint.color = colors.secondaryLabelColor.toInt()
-            iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
-            iconStrokePaint.strokeCap = Paint.Cap.ROUND
-            iconStrokePaint.strokeJoin = Paint.Join.ROUND
+    // 4. Render Backspace Key Icon
+    if (isBackspace) {
+        iconStrokePaint.color = colors.secondaryLabelColor.toInt()
+        iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
+        iconStrokePaint.strokeCap = Paint.Cap.ROUND
+        iconStrokePaint.strokeJoin = Paint.Join.ROUND
 
-            val globeRadius = 6.5f * density * scaleFactor
-            val globeCenterY = cy - 3.2f * density * scaleFactor
-            canvas.drawCircle(cx, globeCenterY, globeRadius, iconStrokePaint)
-            canvas.drawLine(cx - globeRadius, globeCenterY, cx + globeRadius, globeCenterY, iconStrokePaint)
-            canvas.drawLine(cx, globeCenterY - globeRadius, cx, globeCenterY + globeRadius, iconStrokePaint)
-            globeRect.set(cx - globeRadius * 0.50f, globeCenterY - globeRadius, cx + globeRadius * 0.50f, globeCenterY + globeRadius)
-            canvas.drawOval(globeRect, iconStrokePaint)
+        val p = paintCache.backspacePath
+        p.reset()
 
-            // Subtle short label indicator below the globe
-            val shortTag = com.aeris.core.model.language.LanguageDefinitions.getByTag(key.secondaryLabel ?: activeLanguageTag)?.shortLabel ?: "EN"
-            textPaint.textSize = 8.5f * density * scaleFactor
-            textPaint.typeface = paintCache.sansMedium
-            textPaint.color = colors.secondaryLabelColor.toInt()
-            val textY = cy + 9.0f * density * scaleFactor - ((textPaint.descent() + textPaint.ascent()) / 2f)
-            canvas.drawText(shortTag, cx, textY, textPaint)
-            continue
+        val noseX = cx - 8.0f * density * scaleFactor
+        val shoulderX = cx - 2.8f * density * scaleFactor
+        val backX = cx + 8.0f * density * scaleFactor
+        val topY = cy - 5.8f * density * scaleFactor
+        val bottomY = cy + 5.8f * density * scaleFactor
+        val r = 2.0f * density * scaleFactor
+
+        p.moveTo(noseX + 0.8f * density * scaleFactor, cy)
+        p.lineTo(shoulderX, topY)
+        p.lineTo(backX - r, topY)
+        p.quadTo(backX, topY, backX, topY + r)
+        p.lineTo(backX, bottomY - r)
+        p.quadTo(backX, bottomY, backX - r, bottomY)
+        p.lineTo(shoulderX, bottomY)
+        p.close()
+        canvas.drawPath(p, iconStrokePaint)
+
+        val crossCenterX = (shoulderX + backX) / 2f
+        val crossArm = 2.5f * density * scaleFactor
+        canvas.drawLine(crossCenterX - crossArm, cy - crossArm, crossCenterX + crossArm, cy + crossArm, iconStrokePaint)
+        canvas.drawLine(crossCenterX - crossArm, cy + crossArm, crossCenterX + crossArm, cy - crossArm, iconStrokePaint)
+        return
+    }
+
+    // 5. Render Shift Key Icon
+    if (isShift) {
+        val isShiftActive = shiftState.isShifted
+        val shiftColor = if (isShiftActive) colors.actionKeySurface.toInt() else colors.secondaryLabelColor.toInt()
+        iconStrokePaint.color = shiftColor
+        iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
+        iconStrokePaint.strokeCap = Paint.Cap.ROUND
+        iconStrokePaint.strokeJoin = Paint.Join.ROUND
+
+        val p = paintCache.shiftPath
+        p.reset()
+
+        val tipX = cx
+        val tipY = cy - 6.8f * density * scaleFactor
+        val wingW = 6.0f * density * scaleFactor
+        val wingY = cy - 0.5f * density * scaleFactor
+        val stemW = 2.8f * density * scaleFactor
+        val stemBottomY = if (shiftState == ShiftState.CAPS_LOCKED) cy + 3.5f * density * scaleFactor else cy + 6.2f * density * scaleFactor
+
+        p.moveTo(tipX, tipY)
+        p.lineTo(cx + wingW, wingY)
+        p.lineTo(cx + stemW, wingY)
+        p.lineTo(cx + stemW, stemBottomY)
+        p.lineTo(cx - stemW, stemBottomY)
+        p.lineTo(cx - stemW, wingY)
+        p.lineTo(cx - wingW, wingY)
+        p.close()
+
+        if (shiftState == ShiftState.CAPS_LOCKED) {
+            paintCache.iconFillPaint.color = shiftColor
+            canvas.drawPath(p, paintCache.iconFillPaint)
+            canvas.drawRoundRect(
+                cx - stemW,
+                cy + 5.2f * density * scaleFactor,
+                cx + stemW,
+                cy + 7.2f * density * scaleFactor,
+                1f * density * scaleFactor,
+                1f * density * scaleFactor,
+                paintCache.iconFillPaint
+            )
+        } else if (shiftState == ShiftState.SHIFTED || shiftState == ShiftState.AUTO_CAP_CHARACTERS) {
+            paintCache.iconFillPaint.color = shiftColor
+            canvas.drawPath(p, paintCache.iconFillPaint)
+        } else {
+            canvas.drawPath(p, iconStrokePaint)
         }
+        return
+    }
 
-        // 6b. Render Emoji Key Icon (Clean Vector Smiley)
-        if (key.type == KeyType.ACTION_EMOJI) {
-            iconStrokePaint.color = colors.secondaryLabelColor.toInt()
-            iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
-            iconStrokePaint.strokeCap = Paint.Cap.ROUND
-            iconStrokePaint.strokeJoin = Paint.Join.ROUND
+    // 6. Render Language Switch Key Icon
+    if (isLanguage) {
+        iconStrokePaint.color = colors.secondaryLabelColor.toInt()
+        iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
+        iconStrokePaint.strokeCap = Paint.Cap.ROUND
+        iconStrokePaint.strokeJoin = Paint.Join.ROUND
 
-            val faceRadius = 6.8f * density * scaleFactor
-            canvas.drawCircle(cx, cy, faceRadius, iconStrokePaint)
+        val globeRadius = 6.5f * density * scaleFactor
+        val globeCenterY = cy - 3.2f * density * scaleFactor
+        canvas.drawCircle(cx, globeCenterY, globeRadius, iconStrokePaint)
+        canvas.drawLine(cx - globeRadius, globeCenterY, cx + globeRadius, globeCenterY, iconStrokePaint)
+        canvas.drawLine(cx, globeCenterY - globeRadius, cx, globeCenterY + globeRadius, iconStrokePaint)
+        globeRect.set(cx - globeRadius * 0.50f, globeCenterY - globeRadius, cx + globeRadius * 0.50f, globeCenterY + globeRadius)
+        canvas.drawOval(globeRect, iconStrokePaint)
 
-            // Eyes
-            val eyeOffsetX = 2.4f * density * scaleFactor
-            val eyeOffsetY = 1.8f * density * scaleFactor
-            val eyeRadius = 0.9f * density * scaleFactor
-            paintCache.iconFillPaint.color = colors.secondaryLabelColor.toInt()
-            canvas.drawCircle(cx - eyeOffsetX, cy - eyeOffsetY, eyeRadius, paintCache.iconFillPaint)
-            canvas.drawCircle(cx + eyeOffsetX, cy - eyeOffsetY, eyeRadius, paintCache.iconFillPaint)
+        val shortTag = com.aeris.core.model.language.LanguageDefinitions.getByTag(key.secondaryLabel ?: activeLanguageTag)?.shortLabel ?: "EN"
+        textPaint.textSize = 8.5f * density * scaleFactor
+        textPaint.typeface = paintCache.sansMedium
+        textPaint.color = colors.secondaryLabelColor.toInt()
+        val textY = cy + 9.0f * density * scaleFactor - ((textPaint.descent() + textPaint.ascent()) / 2f)
+        canvas.drawText(shortTag, cx, textY, textPaint)
+        return
+    }
 
-            // Smile Arc
-            val smileRect = paintCache.globeRect
-            val smileRadius = 3.6f * density * scaleFactor
-            smileRect.set(cx - smileRadius, cy - smileRadius + 0.6f * density * scaleFactor, cx + smileRadius, cy + smileRadius + 0.6f * density * scaleFactor)
-            canvas.drawArc(smileRect, 25f, 130f, false, iconStrokePaint)
-            continue
-        }
+    // 6b. Render Emoji Key Icon
+    if (key.type == KeyType.ACTION_EMOJI) {
+        iconStrokePaint.color = colors.secondaryLabelColor.toInt()
+        iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
+        iconStrokePaint.strokeCap = Paint.Cap.ROUND
+        iconStrokePaint.strokeJoin = Paint.Join.ROUND
 
-        // 7. Resolve Typography & Label
-        val rawLabel = if (isAction && actionLabel != null) actionLabel else key.primaryLabel
-        val label = if (isSpace && rawLabel == "English (US)") "English" else rawLabel
+        val faceRadius = 6.8f * density * scaleFactor
+        canvas.drawCircle(cx, cy, faceRadius, iconStrokePaint)
 
-        textPaint.color = when {
-            isAction -> colors.textAccent.toInt()
-            key.type == KeyType.CHARACTER -> colors.labelColor.toInt()
-            else -> colors.secondaryLabelColor.toInt()
-        }
+        val eyeOffsetX = 2.4f * density * scaleFactor
+        val eyeOffsetY = 1.8f * density * scaleFactor
+        val eyeRadius = 0.9f * density * scaleFactor
+        paintCache.iconFillPaint.color = colors.secondaryLabelColor.toInt()
+        canvas.drawCircle(cx - eyeOffsetX, cy - eyeOffsetY, eyeRadius, paintCache.iconFillPaint)
+        canvas.drawCircle(cx + eyeOffsetX, cy - eyeOffsetY, eyeRadius, paintCache.iconFillPaint)
 
-        val hasSecondary = key.secondaryLabel != null
-        val isKeypadDigit = key.type == KeyType.CHARACTER && (label.length == 1 && (label[0].isDigit() || label == "*" || label == "#"))
-        val isNumberRowDigit = key.id.value.contains("digit") || key.id.value.contains("_num_")
+        val smileRect = paintCache.globeRect
+        val smileRadius = 3.6f * density * scaleFactor
+        smileRect.set(cx - smileRadius, cy - smileRadius + 0.6f * density * scaleFactor, cx + smileRadius, cy + smileRadius + 0.6f * density * scaleFactor)
+        canvas.drawArc(smileRect, 25f, 130f, false, iconStrokePaint)
+        return
+    }
 
-        val indicMeta = IndicGlyphMetadata.classify(key.commitText ?: label)
-        val isIndic = label.any {
-            it in '\u0900'..'\u097F' ||  // Devanagari / Marathi
-            it in '\u0A80'..'\u0AFF' ||  // Gujarati
-            it in '\u0A00'..'\u0A7F'     // Gurmukhi / Punjabi
-        } || label.startsWith(IndicGlyphMetadata.DOTTED_CIRCLE)
+    // 7. Resolve Typography & Label
+    val rawLabel = if (isAction && actionLabel != null) actionLabel else key.primaryLabel
+    val label = if (isSpace && rawLabel == "English (US)") "English" else rawLabel
 
-        when {
-            isIndic && key.type == KeyType.CHARACTER -> {
-                when (indicMeta.classification) {
-                    IndicGlyphClassification.BASE -> {
-                        textPaint.textSize = (if (label.length > 1) 18.0f else 21.0f) * density * scaleFactor
-                        textPaint.typeface = paintCache.sansRegular
-                    }
-                    IndicGlyphClassification.LEFT_MATRA,
-                    IndicGlyphClassification.RIGHT_MATRA,
-                    IndicGlyphClassification.ABOVE_MARK,
-                    IndicGlyphClassification.BELOW_MARK -> {
-                        textPaint.textSize = 19.0f * density * scaleFactor
-                        textPaint.typeface = paintCache.sansRegular
-                    }
-                    IndicGlyphClassification.VIRAMA,
-                    IndicGlyphClassification.NUKTA -> {
-                        textPaint.textSize = 19.5f * density * scaleFactor
-                        textPaint.typeface = paintCache.sansRegular
-                    }
-                    IndicGlyphClassification.CONJUNCT -> {
-                        textPaint.textSize = 18.5f * density * scaleFactor
-                        textPaint.typeface = paintCache.sansRegular
-                    }
+    textPaint.color = when {
+        isAction -> colors.textAccent.toInt()
+        key.type == KeyType.CHARACTER -> colors.labelColor.toInt()
+        else -> colors.secondaryLabelColor.toInt()
+    }
+
+    val hasSecondary = key.secondaryLabel != null
+    val isKeypadDigit = key.type == KeyType.CHARACTER && (label.length == 1 && (label[0].isDigit() || label == "*" || label == "#"))
+    val isNumberRowDigit = key.id.value.contains("digit") || key.id.value.contains("_num_")
+
+    val indicMeta = IndicGlyphMetadata.classify(key.commitText ?: label)
+    val isIndic = label.any {
+        it in '\u0900'..'\u097F' ||
+        it in '\u0A80'..'\u0AFF' ||
+        it in '\u0A00'..'\u0A7F'
+    } || label.startsWith(IndicGlyphMetadata.DOTTED_CIRCLE)
+
+    when {
+        isIndic && key.type == KeyType.CHARACTER -> {
+            when (indicMeta.classification) {
+                IndicGlyphClassification.BASE -> {
+                    textPaint.textSize = (if (label.length > 1) 18.0f else 21.0f) * density * scaleFactor
+                    textPaint.typeface = paintCache.sansRegular
+                }
+                IndicGlyphClassification.LEFT_MATRA,
+                IndicGlyphClassification.RIGHT_MATRA,
+                IndicGlyphClassification.ABOVE_MARK,
+                IndicGlyphClassification.BELOW_MARK -> {
+                    textPaint.textSize = 19.0f * density * scaleFactor
+                    textPaint.typeface = paintCache.sansRegular
+                }
+                IndicGlyphClassification.VIRAMA,
+                IndicGlyphClassification.NUKTA -> {
+                    textPaint.textSize = 19.5f * density * scaleFactor
+                    textPaint.typeface = paintCache.sansRegular
+                }
+                IndicGlyphClassification.CONJUNCT -> {
+                    textPaint.textSize = 18.5f * density * scaleFactor
+                    textPaint.typeface = paintCache.sansRegular
                 }
             }
-            key.type == KeyType.CHARACTER && label.length == 1 && label[0].isLetter() -> {
-                textPaint.textSize = com.aeris.ime.theme.AerisThemeTokens.LETTER_TEXT_SIZE_SP * density * scaleFactor
-                textPaint.typeface = paintCache.sansRegular
-            }
-            isNumberRowDigit -> {
-                textPaint.textSize = 19.0f * density * scaleFactor
-                textPaint.typeface = paintCache.sansRegular
-            }
-            isKeypadDigit -> {
-                textPaint.textSize = (if (hasSecondary) 20.0f else 22.0f) * density * scaleFactor
-                textPaint.typeface = paintCache.sansRegular
-            }
-            isSpace -> {
-                textPaint.textSize = 13.0f * density * scaleFactor
-                textPaint.typeface = paintCache.sansRegular
-            }
-            key.type == KeyType.SYMBOL_SWITCH || key.type == KeyType.ALT_SYMBOL_SWITCH -> {
-                textPaint.textSize = 14.5f * density * scaleFactor
-                textPaint.typeface = paintCache.sansMedium
-            }
-            isAction -> {
-                textPaint.textSize = 16.0f * density * scaleFactor
-                textPaint.typeface = paintCache.sansMedium
-            }
-            else -> {
-                textPaint.textSize = 16.5f * density * scaleFactor
-                textPaint.typeface = paintCache.sansRegular
-            }
         }
+        key.type == KeyType.CHARACTER && label.length == 1 && label[0].isLetter() -> {
+            textPaint.textSize = com.aeris.ime.theme.AerisThemeTokens.LETTER_TEXT_SIZE_SP * density * scaleFactor
+            textPaint.typeface = paintCache.sansRegular
+        }
+        isNumberRowDigit -> {
+            textPaint.textSize = 19.0f * density * scaleFactor
+            textPaint.typeface = paintCache.sansRegular
+        }
+        isKeypadDigit -> {
+            textPaint.textSize = (if (hasSecondary) 20.0f else 22.0f) * density * scaleFactor
+            textPaint.typeface = paintCache.sansRegular
+        }
+        isSpace -> {
+            textPaint.textSize = 13.0f * density * scaleFactor
+            textPaint.typeface = paintCache.sansRegular
+        }
+        key.type == KeyType.SYMBOL_SWITCH || key.type == KeyType.ALT_SYMBOL_SWITCH -> {
+            textPaint.textSize = 14.5f * density * scaleFactor
+            textPaint.typeface = paintCache.sansMedium
+        }
+        isAction -> {
+            textPaint.textSize = 16.0f * density * scaleFactor
+            textPaint.typeface = paintCache.sansMedium
+        }
+        else -> {
+            textPaint.textSize = 16.5f * density * scaleFactor
+            textPaint.typeface = paintCache.sansRegular
+        }
+    }
 
-        val currentKeySurfaceColor = fillPaint.color
-        if (hasSecondary) {
-            val isPhoneKeypad = key.id.value.startsWith("phone_")
-            if (isPhoneKeypad) {
-                val primaryY = cy - (3.5f * density * scaleFactor)
-                val pTextY = primaryY - ((textPaint.descent() + textPaint.ascent()) / 2f)
-                drawKeyLabel(
-                    canvas = canvas,
-                    key = key,
-                    label = label,
-                    cx = cx,
-                    textY = pTextY,
-                    surfaceColor = currentKeySurfaceColor,
-                    textPaint = textPaint,
-                    paintCache = paintCache,
-                    colors = colors,
-                    density = density,
-                    scaleFactor = scaleFactor
-                )
-
-                val secText = key.secondaryLabel ?: ""
-                textPaint.textSize = (if (secText == "+") 12.0f else 8.5f) * density * scaleFactor
-                textPaint.typeface = paintCache.sansMedium
-                textPaint.color = colors.secondaryLabelColor.toInt()
-                val secY = cy + (9.0f * density * scaleFactor)
-                val sTextY = secY - ((textPaint.descent() + textPaint.ascent()) / 2f)
-                canvas.drawText(secText, cx, sTextY, textPaint)
-            } else {
-                // Alpha key with top-right secondary symbol (e.g. Row 1 digits when number row is OFF)
-                val primaryY = cy + (1.2f * density * scaleFactor)
-                val pTextY = primaryY - ((textPaint.descent() + textPaint.ascent()) / 2f)
-                drawKeyLabel(
-                    canvas = canvas,
-                    key = key,
-                    label = label,
-                    cx = cx,
-                    textY = pTextY,
-                    surfaceColor = currentKeySurfaceColor,
-                    textPaint = textPaint,
-                    paintCache = paintCache,
-                    colors = colors,
-                    density = density,
-                    scaleFactor = scaleFactor
-                )
-
-                val secText = key.secondaryLabel ?: ""
-                textPaint.textSize = 8.5f * density * scaleFactor
-                textPaint.typeface = paintCache.sansMedium
-                textPaint.color = colors.secondaryLabelColor.toInt()
-                val oldAlign = textPaint.textAlign
-                textPaint.textAlign = Paint.Align.RIGHT
-                val secRightX = (bounds.right * scaleX) - (4.0f * density * scaleFactor)
-                val secY = (bounds.top * scaleY) + (7.0f * density * scaleFactor)
-                canvas.drawText(secText, secRightX, secY, textPaint)
-                textPaint.textAlign = oldAlign
-            }
-        } else {
-            // Optical lift for single-letter Latin keys: aligns perceptual visual center with keycap center
-            val isSingleLetter = key.type == KeyType.CHARACTER && label.length == 1 && label[0].isLetter()
-            val opticalLift = if (isSingleLetter) 0.6f * density * scaleFactor else 0f
-            val textY = (cy - opticalLift) - ((textPaint.descent() + textPaint.ascent()) / 2f)
+    val currentKeySurfaceColor = fillPaint.color
+    if (hasSecondary) {
+        val isPhoneKeypad = key.id.value.startsWith("phone_")
+        if (isPhoneKeypad) {
+            val primaryY = cy - (3.5f * density * scaleFactor)
+            val pTextY = primaryY - ((textPaint.descent() + textPaint.ascent()) / 2f)
             drawKeyLabel(
                 canvas = canvas,
                 key = key,
                 label = label,
                 cx = cx,
-                textY = textY,
+                textY = pTextY,
                 surfaceColor = currentKeySurfaceColor,
                 textPaint = textPaint,
                 paintCache = paintCache,
@@ -1221,11 +1234,64 @@ private fun drawKeyboard(
                 density = density,
                 scaleFactor = scaleFactor
             )
-        }
 
-        // 8. Key Popup on Press
+            val secText = key.secondaryLabel ?: ""
+            textPaint.textSize = (if (secText == "+") 12.0f else 8.5f) * density * scaleFactor
+            textPaint.typeface = paintCache.sansMedium
+            textPaint.color = colors.secondaryLabelColor.toInt()
+            val secY = cy + (9.0f * density * scaleFactor)
+            val sTextY = secY - ((textPaint.descent() + textPaint.ascent()) / 2f)
+            canvas.drawText(secText, cx, sTextY, textPaint)
+        } else {
+            val primaryY = cy + (1.2f * density * scaleFactor)
+            val pTextY = primaryY - ((textPaint.descent() + textPaint.ascent()) / 2f)
+            drawKeyLabel(
+                canvas = canvas,
+                key = key,
+                label = label,
+                cx = cx,
+                textY = pTextY,
+                surfaceColor = currentKeySurfaceColor,
+                textPaint = textPaint,
+                paintCache = paintCache,
+                colors = colors,
+                density = density,
+                scaleFactor = scaleFactor
+            )
+
+            val secText = key.secondaryLabel ?: ""
+            textPaint.textSize = 8.5f * density * scaleFactor
+            textPaint.typeface = paintCache.sansMedium
+            textPaint.color = colors.secondaryLabelColor.toInt()
+            val oldAlign = textPaint.textAlign
+            textPaint.textAlign = Paint.Align.RIGHT
+            val secRightX = (bounds.right * scaleX) - (4.0f * density * scaleFactor)
+            val secY = (bounds.top * scaleY) + (7.0f * density * scaleFactor)
+            canvas.drawText(secText, secRightX, secY, textPaint)
+            textPaint.textAlign = oldAlign
+        }
+    } else {
+        val isSingleLetter = key.type == KeyType.CHARACTER && label.length == 1 && label[0].isLetter()
+        val opticalLift = if (isSingleLetter) 0.6f * density * scaleFactor else 0f
+        val textY = (cy - opticalLift) - ((textPaint.descent() + textPaint.ascent()) / 2f)
+        drawKeyLabel(
+            canvas = canvas,
+            key = key,
+            label = label,
+            cx = cx,
+            textY = textY,
+            surfaceColor = currentKeySurfaceColor,
+            textPaint = textPaint,
+            paintCache = paintCache,
+            colors = colors,
+            density = density,
+            scaleFactor = scaleFactor
+        )
+    }
+
+    if (keyPopupOnPress && isContacted && key.type == KeyType.CHARACTER && (label.length == 1 || isIndic)) {
         val matraChar = extractDevanagariMatra(key.commitText) ?: extractDevanagariMatra(label)
-        if (keyPopupOnPress && isPressed && key.type == KeyType.CHARACTER && (label.length == 1 || matraChar != null) && gestureVisualState is GestureVisualState.Idle) {
+        if (label.length == 1 || matraChar != null) {
             val popupRect = paintCache.popupRect
             val popupW = bounds.width * scaleX * 1.15f
             val popupH = bounds.height * scaleY * 1.25f
@@ -1255,8 +1321,8 @@ private fun drawKeyboard(
                 val clusterAdv = popupText.measureText(clusterText)
                 val matraAdv = (clusterAdv - cAdv).coerceAtLeast(0f)
 
-                val indicMeta = IndicGlyphMetadata.classify(matraChar.toString())
-                val circleCx = when (indicMeta.classification) {
+                val indicClass = IndicGlyphMetadata.classify(matraChar.toString())
+                val circleCx = when (indicClass.classification) {
                     IndicGlyphClassification.RIGHT_MATRA -> cx - (matraAdv / 2f)
                     IndicGlyphClassification.LEFT_MATRA -> cx + (matraAdv / 2f)
                     else -> cx
@@ -1266,7 +1332,7 @@ private fun drawKeyboard(
 
                 val maskPaint = paintCache.matraMaskPaint
                 maskPaint.color = colors.keySurface.toInt()
-                val maskPadding = if (indicMeta.classification == IndicGlyphClassification.BELOW_MARK) 0f else (0.4f * density * scaleFactor)
+                val maskPadding = if (indicClass.classification == IndicGlyphClassification.BELOW_MARK) 0f else (0.4f * density * scaleFactor)
                 val maskRadius = circleRadius + maskPadding
                 canvas.drawCircle(circleCx, circleCy, maskRadius, maskPaint)
 
@@ -1277,6 +1343,224 @@ private fun drawKeyboard(
                 canvas.drawCircle(circleCx, circleCy, circleRadius, circlePaint)
             } else {
                 canvas.drawText(label, cx, pTextY, popupText)
+            }
+        }
+    }
+}
+
+private fun drawBaseRestingKeyboard(
+    canvas: Canvas,
+    canvasSize: Size,
+    compiledLayout: CompiledLayout,
+    colors: KeyboardColors,
+    shiftState: ShiftState,
+    actionLabel: String?,
+    imeAction: com.aeris.core.model.session.ImeAction,
+    density: Float,
+    paintCache: KeyboardPaintCache,
+    activeLanguageTag: String,
+    isDark: Boolean,
+    highlightedKeyId: KeyId? = null,
+    pressTonalProfile: PressTonalProfile = PressTonalProfile.VERY_SUBTLE
+) {
+    val layoutW = compiledLayout.bounds.width.coerceAtLeast(1f)
+    val layoutH = compiledLayout.bounds.height.coerceAtLeast(1f)
+    val scaleX = canvasSize.width / layoutW
+    val scaleY = canvasSize.height / layoutH
+    val scaleFactor = scaleY
+
+    val rect = paintCache.rectF
+    val fillPaint = paintCache.fillPaint
+    val bedCornerRadius = com.aeris.ime.theme.AerisThemeTokens.BED_CORNER_RADIUS_DP * density * scaleFactor
+
+    fillPaint.color = colors.keyBedSurface.toInt()
+    val bedInsetH = com.aeris.ime.theme.AerisThemeTokens.SIDE_PADDING_DP * density * scaleFactor
+    val bedInsetV = 2.0f * density * scaleFactor
+    rect.set(bedInsetH, bedInsetV, canvasSize.width - bedInsetH, canvasSize.height - bedInsetV)
+    canvas.drawRoundRect(rect, bedCornerRadius, bedCornerRadius, fillPaint)
+
+    for ((keyIndex, key) in compiledLayout.allKeys.withIndex()) {
+        drawSingleKey(
+            canvas = canvas,
+            key = key,
+            keyIndex = keyIndex,
+            isContacted = false,
+            scaleX = scaleX,
+            scaleY = scaleY,
+            density = density,
+            scaleFactor = scaleFactor,
+            colors = colors,
+            paintCache = paintCache,
+            shiftState = shiftState,
+            actionLabel = actionLabel,
+            imeAction = imeAction,
+            activeLanguageTag = activeLanguageTag,
+            coreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF,
+            isDark = isDark,
+            highlightedKeyId = highlightedKeyId,
+            pressTonalProfile = pressTonalProfile
+        )
+    }
+}
+
+private fun drawKeyboard(
+    canvas: Canvas,
+    canvasSize: Size,
+    compiledLayout: CompiledLayout,
+    colors: KeyboardColors,
+    shiftState: ShiftState,
+    actionLabel: String?,
+    imeAction: com.aeris.core.model.session.ImeAction,
+    activePointerKey: CompiledKey?,
+    highlightedKeyId: KeyId? = null,
+    keyPopupOnPress: Boolean,
+    gestureVisualState: GestureVisualState,
+    density: Float,
+    paintCache: KeyboardPaintCache,
+    bitmapCache: KeyboardBaseBitmapCache,
+    activeLanguageTag: String = compiledLayout.localeTag,
+    lastReleasedKeyId: KeyId? = null,
+    releaseAlpha: Float = 0f,
+    pressTonalProfile: PressTonalProfile = PressTonalProfile.VERY_SUBTLE,
+    isDark: Boolean = false,
+    pressBubbleRenderer: PressBubbleRenderer? = null,
+    pressBubbleStyle: PressBubbleStyle = PressBubbleStyle.GLASS,
+    pressIntensity: PressIntensity = PressIntensity.BALANCED,
+    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+) {
+    val drawStartNs = System.nanoTime()
+    val widthInt = canvasSize.width.toInt()
+    val heightInt = canvasSize.height.toInt()
+    val layoutW = compiledLayout.bounds.width.coerceAtLeast(1f)
+    val layoutH = compiledLayout.bounds.height.coerceAtLeast(1f)
+    val scaleX = canvasSize.width / layoutW
+    val scaleY = canvasSize.height / layoutH
+    val scaleFactor = scaleY
+
+    val isContactAck = ContactVisualHotState.isContactAckMode(coreVisualMode)
+    val isVisualOff = coreVisualMode == com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+    val canUseBitmapCache = (isContactAck || isVisualOff) && widthInt > 0 && heightInt > 0
+
+    if (canUseBitmapCache) {
+        val isCached = bitmapCache.isUpToDate(
+            width = widthInt,
+            height = heightInt,
+            compiledLayout = compiledLayout,
+            colors = colors,
+            shiftState = shiftState,
+            actionLabel = actionLabel,
+            imeAction = imeAction,
+            activeLanguageTag = activeLanguageTag,
+            isDark = isDark
+        )
+        val bitmapPair = bitmapCache.getOrCreateBitmap(widthInt, heightInt)
+        if (bitmapPair != null) {
+            val (baseBitmap, baseCanvas) = bitmapPair
+            if (!isCached) {
+                baseCanvas.drawColor(android.graphics.Color.TRANSPARENT, android.graphics.PorterDuff.Mode.CLEAR)
+                drawBaseRestingKeyboard(
+                    canvas = baseCanvas,
+                    canvasSize = canvasSize,
+                    compiledLayout = compiledLayout,
+                    colors = colors,
+                    shiftState = shiftState,
+                    actionLabel = actionLabel,
+                    imeAction = imeAction,
+                    density = density,
+                    paintCache = paintCache,
+                    activeLanguageTag = activeLanguageTag,
+                    isDark = isDark,
+                    highlightedKeyId = highlightedKeyId,
+                    pressTonalProfile = pressTonalProfile
+                )
+                bitmapCache.markUpdated(
+                    width = widthInt,
+                    height = heightInt,
+                    compiledLayout = compiledLayout,
+                    colors = colors,
+                    shiftState = shiftState,
+                    actionLabel = actionLabel,
+                    imeAction = imeAction,
+                    activeLanguageTag = activeLanguageTag,
+                    isDark = isDark
+                )
+            }
+
+            // Blit cached resting keyboard
+            canvas.drawBitmap(baseBitmap, 0f, 0f, null)
+
+            // Redraw ONLY touched keys if in Contact Ack mode
+            if (isContactAck && ContactVisualHotState.activePointerCount > 0) {
+                for (slot in 0 until ContactVisualHotState.MAX_POINTERS) {
+                    val keyIndex = ContactVisualHotState.pressedPointerSlots[slot]
+                    if (keyIndex in compiledLayout.allKeys.indices) {
+                        val key = compiledLayout.allKeys[keyIndex]
+                        drawSingleKey(
+                            canvas = canvas,
+                            key = key,
+                            keyIndex = keyIndex,
+                            isContacted = true,
+                            scaleX = scaleX,
+                            scaleY = scaleY,
+                            density = density,
+                            scaleFactor = scaleFactor,
+                            colors = colors,
+                            paintCache = paintCache,
+                            shiftState = shiftState,
+                            actionLabel = actionLabel,
+                            imeAction = imeAction,
+                            activeLanguageTag = activeLanguageTag,
+                            coreVisualMode = coreVisualMode,
+                            isDark = isDark,
+                            highlightedKeyId = highlightedKeyId,
+                            pressTonalProfile = pressTonalProfile,
+                            keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle
+                        )
+                    }
+                }
+            }
+        }
+    } else {
+        // Fallback for legacy ONE_FRAME_ACK or uninitialized dimensions
+        drawBaseRestingKeyboard(
+            canvas = canvas,
+            canvasSize = canvasSize,
+            compiledLayout = compiledLayout,
+            colors = colors,
+            shiftState = shiftState,
+            actionLabel = actionLabel,
+            imeAction = imeAction,
+            density = density,
+            paintCache = paintCache,
+            activeLanguageTag = activeLanguageTag,
+            isDark = isDark,
+            highlightedKeyId = highlightedKeyId,
+            pressTonalProfile = pressTonalProfile
+        )
+        if (activePointerKey != null && coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
+            val keyIndex = compiledLayout.allKeys.indexOfFirst { it.id == activePointerKey.id }
+            if (keyIndex >= 0) {
+                drawSingleKey(
+                    canvas = canvas,
+                    key = activePointerKey,
+                    keyIndex = keyIndex,
+                    isContacted = true,
+                    scaleX = scaleX,
+                    scaleY = scaleY,
+                    density = density,
+                    scaleFactor = scaleFactor,
+                    colors = colors,
+                    paintCache = paintCache,
+                    shiftState = shiftState,
+                    actionLabel = actionLabel,
+                    imeAction = imeAction,
+                    activeLanguageTag = activeLanguageTag,
+                    coreVisualMode = coreVisualMode,
+                    isDark = isDark,
+                    highlightedKeyId = highlightedKeyId,
+                    pressTonalProfile = pressTonalProfile,
+                    keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle
+                )
             }
         }
     }
@@ -1431,5 +1715,10 @@ private fun drawKeyboard(
         }
 
         GestureVisualState.Idle -> {}
+    }
+
+    val drawDurationNs = System.nanoTime() - drawStartNs
+    if (ContactVisualHotState.isContactAckMode(coreVisualMode)) {
+        ContactVisualHotState.recordDrawCpu(drawDurationNs)
     }
 }

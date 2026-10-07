@@ -1,0 +1,51 @@
+{
+  "formatVersion": "1.0",
+  "presetId": "hindi_remington",
+  "displayName": "Remington",
+  "provenanceClassification": "REFERENCE_IMPLEMENTATION",
+  "referenceImplementation": {
+    "organization": "SIL Global",
+    "specification": "Remington GAIL (SIL)",
+    "version": "1.1",
+    "repository": "https://github.com/keymanapp/keyboards",
+    "pinnedCommitSha": "dd59433095d60ed30ca2104fc3afb44d3c28767e",
+    "kmnFilePath": "release/r/remington_gail/source/remington_gail.kmn",
+    "kmnSha256": "1f737a35ce9c465d8465987f4a80cd67e83e35a1a5ae6a967b8b39be0fe90c66",
+    "touchLayoutPath": "release/r/remington_gail/source/remington_gail.keyman-touch-layout",
+    "touchLayoutSha256": "ba46f2ee0c9eb21f66d14f59df5e545373026179f47927f61ebe230539f45733",
+    "licenseFile": "release/r/remington_gail/LICENSE.md",
+    "licenseType": "MIT",
+    "licenseSha256": "fe0b53a89f16895f206ac41155d67ed6d2583d1b59e295d4490cb27ff95d0d5e"
+  },
+  "governmentUsageEvidence": [
+    {
+      "authority": "Madhya Pradesh Agency for Promotion of Information Technology (MAP_IT), Government of Madhya Pradesh",
+      "program": "Computer Proficiency Certification Test (CPCT)",
+      "rulebook": "CPCT Assessment Guidelines & Hindi Typing Module",
+      "url": "https://www.cpct.mp.gov.in",
+      "retrievedDate": "2026-09-03",
+      "classification": "GOVERNMENT_USAGE_REFERENCE"
+    },
+    {
+      "authority": "Central Reserve Police Force (CRPF), Ministry of Home Affairs, Government of India",
+      "program": "Head Constable (Ministerial) & ASI (Steno) Recruitment",
+      "rulebook": "Computer Skill Test Guidelines (Hindi 30 wpm in Mangal font using Remington GAIL layout)",
+      "url": "https://rect.crpf.gov.in",
+      "retrievedDate": "2026-09-03",
+      "classification": "GOVERNMENT_USAGE_REFERENCE"
+    }
+  ],
+  "provenanceBreakdown": {
+    "coreKeycapMapping": "REFERENCE_IMPLEMENTATION",
+    "mobile11ColumnGrid": "PLATFORM_ADAPTATION",
+    "preConsonantMatraResolver": "AERIS_EXTENSION",
+    "postClusterRephResolver": "AERIS_EXTENSION",
+    "canonicalDecomposedNuktas": "AERIS_EXTENSION"
+  },
+  "mappingTraceability": {
+    "file": "language-packs/hindi/mapping/remington_traceability.json",
+    "sha256": "b8e22079e93eb99acbe6abb05489456dde8fb6e414c971dbdec6350d6649a458",
+    "totalEntries": 112
+  },
+  "retrievedDate": "2026-09-03"
+}

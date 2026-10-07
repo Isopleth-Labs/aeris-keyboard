@@ -232,12 +232,26 @@ When Secure Typing Mode is active, all intelligence, persistence, and external e
 │  │ 3. Spell Checking Underlines:   DISABLED              │  │
 │  │ 4. Personalization / Learning:  SUSPENDED (NO DB WRITE)│  │
 │  │ 5. Clipboard History Capture:   DISABLED (NO LOGGING) │  │
-│  │ 6. Suggestion Bar UI:           HIDDEN                │  │
+│  │ 6. Suggestion Bar UI:           HIDDEN (0dp COLLAPSED)│  │
 │  │ 7. Visual Security Indicator:   LOCK ICON VISIBLE     │  │
 │  │ 8. Diagnostic Crash Logging:    FIELD CONTENT EXCLUDED│  │
 │  └───────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+### 5.2.1 Keypad Intelligence Lockdown Matrix (Permanent Invariant)
+
+To guarantee that prediction pipelines never leak into sensitive numerical/telephonic inputs or consume unnecessary cycles:
+
+| Feature / Policy | `PHONE` Keypad | `NUMBER` Keypad | `NUMERIC PASSWORD` (PIN) |
+|---|---|---|---|
+| **Prediction Engine** | ❌ **NEVER** | ❌ **NEVER** | ❌ **NEVER** |
+| **Autocorrect Engine** | ❌ **NEVER** | ❌ **NEVER** | ❌ **NEVER** |
+| **Personal Learning** | ❌ **NEVER** | ❌ **NEVER** | ❌ **NEVER** |
+| **Grammar / Spellcheck** | ❌ **NEVER** | ❌ **NEVER** | ❌ **NEVER** |
+| **Suggestion Rail UI** | **COLLAPSED (0dp)** | **COLLAPSED (0dp)** | **COLLAPSED (0dp)** |
+| **Secure Typing State** | Standard Telephony | Standard Numeric | **SECURE ACTIVE** |
+
 
 ### 5.3 Effective Settings Resolution Hierarchy
 

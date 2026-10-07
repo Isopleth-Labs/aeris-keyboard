@@ -1,0 +1,71 @@
+{
+  "diagnostic_name": "GUJARATI_CONDITIONAL_GENERATION_AND_LOW_RANK_DIAGNOSTIC",
+  "generated_at": "2026-09-21T21:46:00Z",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "dataset": "language-packs/gujarati/transliteration/v2/GUJARATI_DEV_V2.tsv",
+  "total_evaluation_rows": 1000,
+  "frozen_baseline_metrics": {
+    "decoder_contract": "BEAM_3_ALPHA_0_5_MAX_16",
+    "prompt_structure": "SINGLE_BOS [<s>]",
+    "top1_accuracy": 0.0810,
+    "top1_count": 81,
+    "top3_coverage": 0.1320,
+    "top3_count": 132,
+    "mean_cer": 0.2645,
+    "beam3_misses_count": 868,
+    "local_gold_token_low_rank_count": 658,
+    "local_gold_token_low_rank_percent_of_misses": 75.8065,
+    "local_gold_token_low_rank_percent_of_total": 65.8000,
+    "departure_step_distribution": {
+      "step_0": 658,
+      "step_gt_0": 0
+    },
+    "step_0_gold_token_ranks": {
+      "rank_1": 229,
+      "rank_2": 67,
+      "rank_3": 46,
+      "rank_gt_3": 658,
+      "rank_gt_10": 433
+    },
+    "step_0_combining_mark_pollution": {
+      "top1_is_combining_mark": 379,
+      "top3_contains_combining_mark": 891
+    }
+  },
+  "root_cause_analysis": {
+    "primary_root_cause": "TRAINING_INFERENCE_DECODER_PROMPT_ALIGNMENT_MISMATCH",
+    "mechanism_details": "In AmdOptimizedExecutionPlumbing.formatBatchDirect, tgtInputBuffer prepended BOS_TOKEN_ID (1) to TrainingRecord.targetTokenIds, which already began with BOS_TOKEN_ID from CanonicalGujaratiTokenizer.encodeTarget. Consequently, the model was trained with input sequence [BOS, BOS, c0, c1, ...] predicting target labels [BOS, c0, c1, ...]. At step_pos=0 (input [BOS]), the model learned to predict BOS (logit ~12.0). At step_pos=1 (input [BOS, BOS]), the model learned to predict the word's first native character c0. During runtime inference, the decoder passed a single BOS [BOS] at step_pos=0 and masked out BOS, forcing the model to generate from residual untrained output logits, leading to severe step-0 low-rank departures and matra hallucinations.",
+    "secondary_contributing_factor": "TRANSFER_PILOT_FRESH_TARGET_WEIGHTS_AT_500_STEPS",
+    "secondary_details": "Gujarati target embeddings and linear projection head were initialized fresh from random Gaussian weights (65,664 fresh parameters) due to script transition from Devanagari to Gujarati. At step_pos=0, untrained residual weights leaked frequent tokens (matras ા, ી and base vowel અ)."
+  },
+  "counterfactual_diagnostic_experiments": {
+    "experiment_1_combining_mark_mask_only_at_step_0": {
+      "description": "Masking all 20 combining marks (54..73) at step 0 under single-BOS prompt",
+      "step_0_gold_rank_le_3": 395,
+      "step_0_gold_rank_gt_3": 605,
+      "recovered_rows_at_step_0": 53,
+      "verdict": "INSUFFICIENT: Leaves 605 rows departing at step 0 because the underlying prompt misalignment is unaddressed."
+    },
+    "experiment_2_double_bos_prompt_alignment": {
+      "description": "Aligning inference prompt with training sequence contract: initial prompt [BOS, BOS] evaluated at step_pos=1",
+      "step_0_gold_rank_1_count": 967,
+      "step_0_gold_rank_1_percent": 96.70,
+      "step_0_gold_in_top3_count": 1000,
+      "step_0_gold_in_top3_percent": 100.00,
+      "step_0_gold_rank_gt_3_count": 0,
+      "step_0_gold_rank_gt_3_percent": 0.00,
+      "full_beam3_alpha05_top1_count": 583,
+      "full_beam3_alpha05_top1_rate": 0.5830,
+      "full_beam3_alpha05_top3_count": 829,
+      "full_beam3_alpha05_top3_rate": 0.8290,
+      "full_beam3_alpha05_mean_cer": 0.0814,
+      "verdict": "DECISIVE: Eliminates 100% of the 658 LOCAL_GOLD_TOKEN_LOW_RANK failures, boosts Top-1 from 8.1% to 58.3%, and boosts Top-3 coverage from 13.2% to 82.9% on frozen model weights without retraining."
+    }
+  },
+  "proposed_smallest_evidence_backed_intervention": {
+    "intervention_class": "DECODER_PROMPT_ALIGNMENT",
+    "description": "Configure the runtime decoder prompt initialization contract for Gujarati (and evaluate Punjabi) to initialize with the exact training prefix [BOS, BOS] at step_pos=1, eliminating the artificial off-by-one prompt shift.",
+    "alternative_intervention_class": "CLEAN_SINGLE_BOS_RETRAINING",
+    "alternative_description": "Fix formatBatchDirect to avoid double-BOS prepending and retrain the Gujarati model to 1000+ steps."
+  }
+}

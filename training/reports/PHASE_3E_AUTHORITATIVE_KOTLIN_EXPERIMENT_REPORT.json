@@ -1,0 +1,559 @@
+{
+    "reportName": "PHASE_3E_AUTHORITATIVE_KOTLIN_EXPERIMENT_REPORT",
+    "generatedAt": "2026-09-21T09:09:54.381983Z",
+    "modelTrainingAuthority": "KOTLIN_JVM_GRADLE",
+    "pythonTrainingRole": "NON_AUTHORITATIVE_DIAGNOSTIC_ONLY",
+    "holdoutRole": "FROZEN_DIAGNOSTIC_HOLDOUT",
+    "controlBatch": "256_BACKGROUND",
+    "treatmentBatch": "225_BACKGROUND_PLUS_31_REPAIR",
+    "treatmentVsControlEffect": "REPAIR_SUBSTITUTION_POLICY_EFFECT",
+    "learningRate": 1.5E-4,
+    "totalUpdates": 327,
+    "batchSize": 256,
+    "optimizerPolicy": "B1_CONSTANT_LR_WD0",
+    "gradientClamp": "[-1.0, 1.0]",
+    "precision": "FP32",
+    "inferencePolicy": "BEAM_3 + ALPHA_0_5 + MAX_STEPS_16 + BOS_VIRAMA_MASK",
+    "dataLedger": {
+        "backgroundTrainRows": 1272060,
+        "backgroundUniqueRomanKeys": 1047930,
+        "repairRows": 1362,
+        "repairUniqueRomanKeys": 1257,
+        "totalUpdates": 327,
+        "totalRepairExposures": 10137,
+        "meanRepairExposuresPerRow": 7.442731277533039,
+        "controlTotalBackgroundExposures": 83712,
+        "treatmentTotalBackgroundExposures": 73575,
+        "treatmentRepairRowsPerBatch": 31,
+        "treatmentBackgroundRowsPerBatch": 225,
+        "controlBackgroundRowsPerBatch": 256,
+        "realizedSampling": {
+            "totalUpdates": 327,
+            "repairBatchFraction": "31/256",
+            "targetMeanExposuresPerRow": 7.43,
+            "realizedMeanRowExposures": 7.442731277533039,
+            "minRepairRowExposures": 7,
+            "medianRepairRowExposures": 7,
+            "p95RepairRowExposures": 8,
+            "maxRepairRowExposures": 8,
+            "zeroExposureRepairRows": 0,
+            "meanRepairKeyExposures": 8.064439140811455
+        }
+    },
+    "historicalPhase3dReference": {
+        "phase": "PHASE_3D_TREATMENT",
+        "updates": 150,
+        "phase3dRepairRows": 626,
+        "phase3dRepairUniqueRomanKeys": 609,
+        "phase3dKeyCountReconciliation": "Confirmed 626 rows across 609 unique Roman keys from frozen Phase 3D artifact (17 homographic keys). 563 was an intermediate draft metric for non-overlapping keys.",
+        "meanRepairExposuresPerRow": 7.43,
+        "devTop1Rate": 0.2154,
+        "devTop3Rate": 0.3612,
+        "devCer": 0.3551,
+        "repairedKeysTop1Rate": 0.3514,
+        "repairedKeysTop3Rate": 0.5639,
+        "holdoutTop1Rate": 0.198,
+        "holdoutTop3Rate": 0.327,
+        "commonWordSanityScore": "4/13"
+    },
+    "decisionGates": {
+        "devTop1RegressionFloor": -0.5,
+        "devCerRegressionCeiling": 0.01,
+        "holdoutTop1RegressionFloor": -0.5,
+        "devTop1DeltaPp": -0.9942004971002477,
+        "devCerDelta": 0.026113835003197583,
+        "holdoutTop1DeltaPp": -6.599999999999998,
+        "devTop1Passed": false,
+        "devCerPassed": false,
+        "holdoutTop1Passed": false,
+        "strictMinus020PpDevTargetMet": false,
+        "strictMinus020PpHoldoutTargetMet": false,
+        "allDecisionGatesPassed": false
+    },
+    "controlMetrics": {
+        "dev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 240,
+            "top1Rate": 0.1988400994200497,
+            "top3Matches": 407,
+            "top3Rate": 0.3371996685998343,
+            "cer": 0.23992752078448093
+        },
+        "commonWordSanity": {
+            "totalRows": 13,
+            "uniqueKeys": 13,
+            "top1Matches": 4,
+            "top1Rate": 0.3076923076923077,
+            "top3Matches": 8,
+            "top3Rate": 0.6153846153846154,
+            "cer": 0.2830188679245283
+        },
+        "repairedKeys": {
+            "totalRows": 1362,
+            "uniqueKeys": 1257,
+            "top1Matches": 415,
+            "top1Rate": 0.30469897209985314,
+            "top3Matches": 604,
+            "top3Rate": 0.4434654919236417,
+            "cer": 0.314483647494764
+        },
+        "nonRepairedDev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 240,
+            "top1Rate": 0.1988400994200497,
+            "top3Matches": 407,
+            "top3Rate": 0.3371996685998343,
+            "cer": 0.23992752078448093
+        },
+        "holdout": {
+            "totalRows": 1000,
+            "uniqueKeys": 1000,
+            "top1Matches": 297,
+            "top1Rate": 0.297,
+            "top3Matches": 461,
+            "top3Rate": 0.461,
+            "cer": 0.21543530604486125
+        },
+        "trainedPatternKeysMaster": {
+            "totalRows": 89,
+            "uniqueKeys": 89,
+            "top1Matches": 37,
+            "top1Rate": 0.4157303370786517,
+            "top3Matches": 51,
+            "top3Rate": 0.5730337078651685,
+            "cer": 0.19964664310954064
+        },
+        "trueHeldOutTransferMaster": {
+            "totalRows": 102,
+            "uniqueKeys": 102,
+            "top1Matches": 38,
+            "top1Rate": 0.37254901960784315,
+            "top3Matches": 60,
+            "top3Rate": 0.5882352941176471,
+            "cer": 0.1882183908045977
+        },
+        "baseSeenHeldOutDiagnosticMaster": {
+            "totalRows": 3,
+            "uniqueKeys": 3,
+            "top1Matches": 2,
+            "top1Rate": 0.6666666666666666,
+            "top3Matches": 3,
+            "top3Rate": 1.0,
+            "cer": 0.05555555555555555
+        }
+    },
+    "treatmentMetrics": {
+        "dev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 228,
+            "top1Rate": 0.18889809444904723,
+            "top3Matches": 376,
+            "top3Rate": 0.3115161557580779,
+            "cer": 0.2660413557876785
+        },
+        "commonWordSanity": {
+            "totalRows": 13,
+            "uniqueKeys": 13,
+            "top1Matches": 3,
+            "top1Rate": 0.23076923076923078,
+            "top3Matches": 8,
+            "top3Rate": 0.6153846153846154,
+            "cer": 0.3584905660377358
+        },
+        "repairedKeys": {
+            "totalRows": 1362,
+            "uniqueKeys": 1257,
+            "top1Matches": 476,
+            "top1Rate": 0.34948604992657856,
+            "top3Matches": 709,
+            "top3Rate": 0.5205580029368576,
+            "cer": 0.28661188980183666
+        },
+        "nonRepairedDev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 228,
+            "top1Rate": 0.18889809444904723,
+            "top3Matches": 376,
+            "top3Rate": 0.3115161557580779,
+            "cer": 0.2660413557876785
+        },
+        "holdout": {
+            "totalRows": 1000,
+            "uniqueKeys": 1000,
+            "top1Matches": 231,
+            "top1Rate": 0.231,
+            "top3Matches": 360,
+            "top3Rate": 0.36,
+            "cer": 0.23951336966163983
+        },
+        "trainedPatternKeysMaster": {
+            "totalRows": 89,
+            "uniqueKeys": 89,
+            "top1Matches": 31,
+            "top1Rate": 0.34831460674157305,
+            "top3Matches": 49,
+            "top3Rate": 0.550561797752809,
+            "cer": 0.19434628975265017
+        },
+        "trueHeldOutTransferMaster": {
+            "totalRows": 102,
+            "uniqueKeys": 102,
+            "top1Matches": 36,
+            "top1Rate": 0.35294117647058826,
+            "top3Matches": 53,
+            "top3Rate": 0.5196078431372549,
+            "cer": 0.1925287356321839
+        },
+        "baseSeenHeldOutDiagnosticMaster": {
+            "totalRows": 3,
+            "uniqueKeys": 3,
+            "top1Matches": 2,
+            "top1Rate": 0.6666666666666666,
+            "top3Matches": 3,
+            "top3Rate": 1.0,
+            "cer": 0.05555555555555555
+        }
+    },
+    "deltas": {
+        "controlDevTop1": 0.1988400994200497,
+        "treatmentDevTop1": 0.18889809444904723,
+        "deltaDevTop1Pp": -0.9942004971002477,
+        "controlDevTop3": 0.3371996685998343,
+        "treatmentDevTop3": 0.3115161557580779,
+        "deltaDevTop3Pp": -2.5683512841756406,
+        "controlDevCer": 0.23992752078448093,
+        "treatmentDevCer": 0.2660413557876785,
+        "deltaDevCer": 0.026113835003197583,
+        "controlCommonWordTop1": 0.3076923076923077,
+        "treatmentCommonWordTop1": 0.23076923076923078,
+        "commonWordTop1DeltaPp": -7.6923076923076925,
+        "repairedKeyExactDeltaPp": 4.478707782672542,
+        "nonRepairedDevDeltaPp": -0.9942004971002477,
+        "holdoutDeltaPp": -6.599999999999998,
+        "trainedPatternKeysDeltaPp": -6.741573033707865,
+        "trueHeldOutTransferDeltaPp": -1.9607843137254888,
+        "baseSeenHeldOutDiagnosticDeltaPp": 0.0
+    },
+    "patternFamilyEvaluations": [
+        {
+            "patternHypothesis": "A_VS_AA_AMBIGUITY",
+            "trainedKeyCount": 17,
+            "controlTrainedAccuracy": 0.47058823529411764,
+            "treatmentTrainedAccuracy": 0.47058823529411764,
+            "trainedPatternDeltaPp": 0.0,
+            "trueHeldOutSampleCount": 17,
+            "controlTrueHeldOutAccuracy": 0.23529411764705882,
+            "treatmentTrueHeldOutAccuracy": 0.23529411764705882,
+            "trueHeldOutTransferDeltaPp": 0.0,
+            "transferEvidence": "SUFFICIENT_SAMPLE",
+            "baseSeenHeldOutCount": 3,
+            "controlBaseSeenAccuracy": 0.6666666666666666,
+            "treatmentBaseSeenAccuracy": 0.6666666666666666,
+            "baseSeenDiagnosticDeltaPp": 0.0
+        },
+        {
+            "patternHypothesis": "CONJUNCT_CCH_GEMINATE",
+            "trainedKeyCount": 18,
+            "controlTrainedAccuracy": 0.2777777777777778,
+            "treatmentTrainedAccuracy": 0.4444444444444444,
+            "trainedPatternDeltaPp": 16.666666666666664,
+            "trueHeldOutSampleCount": 20,
+            "controlTrueHeldOutAccuracy": 0.15,
+            "treatmentTrueHeldOutAccuracy": 0.2,
+            "trueHeldOutTransferDeltaPp": 5.000000000000002,
+            "transferEvidence": "SUFFICIENT_SAMPLE",
+            "baseSeenHeldOutCount": 0,
+            "controlBaseSeenAccuracy": 0.0,
+            "treatmentBaseSeenAccuracy": 0.0,
+            "baseSeenDiagnosticDeltaPp": 0.0
+        },
+        {
+            "patternHypothesis": "CONJUNCT_NY_NASAL",
+            "trainedKeyCount": 16,
+            "controlTrainedAccuracy": 0.3125,
+            "treatmentTrainedAccuracy": 0.5,
+            "trainedPatternDeltaPp": 18.75,
+            "trueHeldOutSampleCount": 20,
+            "controlTrueHeldOutAccuracy": 0.45,
+            "treatmentTrueHeldOutAccuracy": 0.35,
+            "trueHeldOutTransferDeltaPp": -10.000000000000004,
+            "transferEvidence": "SUFFICIENT_SAMPLE",
+            "baseSeenHeldOutCount": 0,
+            "controlBaseSeenAccuracy": 0.0,
+            "treatmentBaseSeenAccuracy": 0.0,
+            "baseSeenDiagnosticDeltaPp": 0.0
+        },
+        {
+            "patternHypothesis": "CONJUNCT_ST_SHT",
+            "trainedKeyCount": 18,
+            "controlTrainedAccuracy": 0.4444444444444444,
+            "treatmentTrainedAccuracy": 0.2222222222222222,
+            "trainedPatternDeltaPp": -22.22222222222222,
+            "trueHeldOutSampleCount": 20,
+            "controlTrueHeldOutAccuracy": 0.4,
+            "treatmentTrueHeldOutAccuracy": 0.5,
+            "trueHeldOutTransferDeltaPp": 9.999999999999998,
+            "transferEvidence": "SUFFICIENT_SAMPLE",
+            "baseSeenHeldOutCount": 0,
+            "controlBaseSeenAccuracy": 0.0,
+            "treatmentBaseSeenAccuracy": 0.0,
+            "baseSeenDiagnosticDeltaPp": 0.0
+        },
+        {
+            "patternHypothesis": "GLIDE_SEMI_VOWEL_PY",
+            "trainedKeyCount": 4,
+            "controlTrainedAccuracy": 0.75,
+            "treatmentTrainedAccuracy": 0.75,
+            "trainedPatternDeltaPp": 0.0,
+            "trueHeldOutSampleCount": 5,
+            "controlTrueHeldOutAccuracy": 0.6,
+            "treatmentTrueHeldOutAccuracy": 0.6,
+            "trueHeldOutTransferDeltaPp": 0.0,
+            "transferEvidence": "SUFFICIENT_SAMPLE",
+            "baseSeenHeldOutCount": 0,
+            "controlBaseSeenAccuracy": 0.0,
+            "treatmentBaseSeenAccuracy": 0.0,
+            "baseSeenDiagnosticDeltaPp": 0.0
+        },
+        {
+            "patternHypothesis": "NASALIZATION_AIN_DIPHTHONG",
+            "trainedKeyCount": 16,
+            "controlTrainedAccuracy": 0.5,
+            "treatmentTrainedAccuracy": 0.0,
+            "trainedPatternDeltaPp": -50.0,
+            "trueHeldOutSampleCount": 20,
+            "controlTrueHeldOutAccuracy": 0.55,
+            "treatmentTrueHeldOutAccuracy": 0.4,
+            "trueHeldOutTransferDeltaPp": -15.000000000000002,
+            "transferEvidence": "SUFFICIENT_SAMPLE",
+            "baseSeenHeldOutCount": 0,
+            "controlBaseSeenAccuracy": 0.0,
+            "treatmentBaseSeenAccuracy": 0.0,
+            "baseSeenDiagnosticDeltaPp": 0.0
+        }
+    ],
+    "probeWords": [
+        {
+            "roman": "main",
+            "gold": "मैं",
+            "controlTop1": "मैन",
+            "controlTop3": [
+                "मैन",
+                "मिन",
+                "एमएन"
+            ],
+            "treatmentTop1": "मैन",
+            "treatmentTop3": [
+                "मैन",
+                "मिन",
+                "मैं"
+            ]
+        },
+        {
+            "roman": "mera",
+            "gold": "मेरा",
+            "controlTop1": "मेरा",
+            "controlTop3": [
+                "मेरा",
+                "नेरा",
+                "एमएरए"
+            ],
+            "treatmentTop1": "मेरा",
+            "treatmentTop3": [
+                "मेरा",
+                "नेरा",
+                "एमएरए"
+            ]
+        },
+        {
+            "roman": "tum",
+            "gold": "तुम",
+            "controlTop1": "उम",
+            "controlTop3": [
+                "उम",
+                "तुम",
+                "अटीएम"
+            ],
+            "treatmentTop1": "तुम",
+            "treatmentTop3": [
+                "तुम",
+                "न",
+                "द्तुम"
+            ]
+        },
+        {
+            "roman": "kaise",
+            "gold": "कैसे",
+            "controlTop1": "अकैसे",
+            "controlTop3": [
+                "अकैसे",
+                "कैसे",
+                "अकाइस"
+            ],
+            "treatmentTop1": "अकैस",
+            "treatmentTop3": [
+                "अकैस",
+                "कैसे",
+                "कैस"
+            ]
+        },
+        {
+            "roman": "kya",
+            "gold": "क्या",
+            "controlTop1": "अक्या",
+            "controlTop3": [
+                "अक्या",
+                "क्या",
+                "अक्य"
+            ],
+            "treatmentTop1": "एक",
+            "treatmentTop3": [
+                "एक",
+                "का",
+                "अक"
+            ]
+        },
+        {
+            "roman": "ghar",
+            "gold": "घर",
+            "controlTop1": "ज़",
+            "controlTop3": [
+                "ज़",
+                "जार",
+                "ध"
+            ],
+            "treatmentTop1": "ज़",
+            "treatmentTop3": [
+                "ज़",
+                "अघ",
+                "अग़"
+            ]
+        },
+        {
+            "roman": "aaj",
+            "gold": "आज",
+            "controlTop1": "आज",
+            "controlTop3": [
+                "आज",
+                "अज",
+                "ओज"
+            ],
+            "treatmentTop1": "ाज",
+            "treatmentTop3": [
+                "ाज",
+                "आज",
+                ""
+            ]
+        },
+        {
+            "roman": "bharat",
+            "gold": "भारत",
+            "controlTop1": "भर",
+            "controlTop3": [
+                "भर",
+                "भारत",
+                "धार"
+            ],
+            "treatmentTop1": "भर",
+            "treatmentTop3": [
+                "भर",
+                "भारत",
+                "भर्य"
+            ]
+        },
+        {
+            "roman": "namaste",
+            "gold": "नमस्ते",
+            "controlTop1": "नास्ते",
+            "controlTop3": [
+                "नास्ते",
+                "मस्ते",
+                "नमास्ते"
+            ],
+            "treatmentTop1": "नास्ते",
+            "treatmentTop3": [
+                "नास्ते",
+                "नास्टे",
+                "एमएस्ट"
+            ]
+        },
+        {
+            "roman": "pyar",
+            "gold": "प्यार",
+            "controlTop1": "प्यार",
+            "controlTop3": [
+                "प्यार",
+                "पयार",
+                "पयर"
+            ],
+            "treatmentTop1": "पयार",
+            "treatmentTop3": [
+                "पयार",
+                "प्यार",
+                "पयर"
+            ]
+        },
+        {
+            "roman": "bahut",
+            "gold": "बहुत",
+            "controlTop1": "बहुत",
+            "controlTop3": [
+                "बहुत",
+                "अभात",
+                "भत"
+            ],
+            "treatmentTop1": "बहुत",
+            "treatmentTop3": [
+                "बहुत",
+                "अभा",
+                "भट"
+            ]
+        },
+        {
+            "roman": "accha",
+            "gold": "अच्छा",
+            "controlTop1": "अचा",
+            "controlTop3": [
+                "अचा",
+                "ओचा",
+                "एचए"
+            ],
+            "treatmentTop1": "अचा",
+            "treatmentTop3": [
+                "अचा",
+                "एचए",
+                "एचीए"
+            ]
+        },
+        {
+            "roman": "dhanyawad",
+            "gold": "धन्यवाद",
+            "controlTop1": "दान्यावाद",
+            "controlTop3": [
+                "दान्यावाद",
+                "धन्यावाद",
+                "धान्यावाद"
+            ],
+            "treatmentTop1": "दान्यावाद",
+            "treatmentTop3": [
+                "दान्यावाद",
+                "धान्यवाद",
+                "दान्यवाद"
+            ]
+        }
+    ],
+    "phase3eBroaderRepairStatus": "REJECTED",
+    "broaderRepairReason": "BACKGROUND_AND_TRANSFER_REGRESSION",
+    "observedBehavior": "CONSISTENT_WITH_CATASTROPHIC_INTERFERENCE_UNDER_THIS_FINE_TUNING_POLICY",
+    "internalRepresentationDriftCause": "NOT_DIRECTLY_MEASURED",
+    "modelArchitecture": {
+        "modelParams": 7487616,
+        "encoderBlocks": 4,
+        "decoderBlocks": 4
+    },
+    "terminalRecommendation": "NEXT = ADD_LOCAL_LEXICON_LAYER"
+}

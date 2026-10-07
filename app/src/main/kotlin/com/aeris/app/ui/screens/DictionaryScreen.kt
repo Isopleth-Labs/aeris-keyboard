@@ -19,17 +19,30 @@ fun DictionaryScreen(
 ) {
     AerisSubScreenScaffold(
         title = "Dictionary",
-        subtitle = "Personal words, shortcuts, and vocabulary models",
+        subtitle = "Session vocabulary & typing adaptation",
         onBackClick = onBackClick,
         modifier = modifier
     ) {
         AerisSettingsSection(
-            title = "Personal Dictionary",
-            description = "Custom words and text shortcuts saved in private sandbox storage."
+            title = "Session Learning",
+            description = "Aeris can adapt suggestions while the keyboard is running. Learned words are kept strictly in memory and are not permanently stored on disk in this version."
+        ) {
+            AerisSettingRow(
+                title = "In-memory adaptation",
+                supportingText = "Active for normal text sessions · Resets automatically on process restart",
+                enabled = true
+            )
+        }
+
+        Spacer(modifier = Modifier.height(AerisTheme.spacing.xl))
+
+        AerisSettingsSection(
+            title = "Persistent Vocabulary (Post-Launch)",
+            description = "Custom user dictionaries and shortcut expansion are planned for a future release."
         ) {
             AerisSettingRow(
                 title = "Personal words & abbreviations",
-                supportingText = "Planned in Milestone 2 · Local SQLite encrypted word store",
+                supportingText = "Deferred post-launch · Local user dictionary",
                 enabled = false
             )
 
@@ -40,7 +53,7 @@ fun DictionaryScreen(
 
             AerisSettingRow(
                 title = "Shortcut expansion",
-                supportingText = "Planned in Milestone 2 · e.g. 'omw' expands to 'On my way!'",
+                supportingText = "Deferred post-launch · Text shortcut expansion",
                 enabled = false
             )
         }

@@ -1,0 +1,41 @@
+{
+  "languageTag": "mr-IN",
+  "scriptTag": "Deva",
+  "status": "PLANNED",
+  "keyboardSources": [
+    {
+      "authority": "NATIONAL_STANDARD",
+      "title": "BIS IS 16350:2016 Enhanced InScript Keyboard Layout for Indian Scripts",
+      "uri": "https://www.bis.gov.in/other/Keyboards_14062016.pdf",
+      "version": "IS 16350:2016",
+      "licenseSpdx": null,
+      "retrievedDate": "2026-09-02"
+    }
+  ],
+  "unicodeVersion": "17.0",
+  "cldrVersion": "48.2",
+  "lexiconSources": [
+    {
+      "authority": "ACADEMIC_RESEARCH_BODY",
+      "title": "AI4Bharat IndicCorp v2 (Marathi)",
+      "uri": "https://huggingface.co/datasets/ai4bharat/IndicCorpV2",
+      "version": "2.0",
+      "licenseSpdx": "CC0-1.0",
+      "retrievedDate": "2026-09-02"
+    }
+  ],
+  "transliterationSources": [
+    {
+      "authority": "ACADEMIC_RESEARCH_BODY",
+      "title": "AI4Bharat IndicXlit (Marathi)",
+      "uri": "https://github.com/AI4Bharat/IndicXlit",
+      "version": "1.0",
+      "licenseSpdx": "MIT",
+      "retrievedDate": "2026-09-02"
+    }
+  ],
+  "compilerVersion": "aeris-pack-compiler-v1.0.0",
+  "sourceRevision": "rev-planned-marathi",
+  "generatedArtifactSha256": null,
+  "retrievedDate": "2026-09-02"
+}

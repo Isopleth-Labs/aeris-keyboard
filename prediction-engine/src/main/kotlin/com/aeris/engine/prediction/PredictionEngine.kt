@@ -1,12 +1,14 @@
 package com.aeris.engine.prediction
 
+import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.core.model.prediction.PredictionResult
+import com.aeris.engine.prediction.autocorrect.AutocorrectCandidate
 
 interface PredictionEngine {
-    /**
-     * Executes asynchronous, non-blocking prediction for the given request context.
-     * Returns a PredictionResult containing ranked candidates or empty list if cancelled/stale.
-     */
     suspend fun predict(request: PredictionRequest): PredictionResult
+    fun evaluateWordCommit(token: String, policy: PredictionPolicy): AutocorrectCandidate?
+    fun learnWord(word: String, policy: PredictionPolicy)
+    fun clearPersonalVocabulary() {}
+    val personalVocabularySize: Int get() = 0
 }

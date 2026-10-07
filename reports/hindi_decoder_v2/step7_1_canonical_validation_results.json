@@ -1,0 +1,1013 @@
+{
+  "timestamp": "2026-09-26T17:15:00+05:30",
+  "fingerprint": {
+    "git_commit": "2536cde",
+    "aerx_sha256": "999ce356d39739d639dd3702d2048df63e8e544374842b6b8ef287662c1163c7",
+    "onnx_sha256": "b8e8da4f5a16bbbae3a78664d92c2cf10c3a17a556399ab5f8c1a223818a9591",
+    "normalizer_version": "v2.0_elongation_collapse",
+    "colloquial_generator_version": "v2.0_phonological_reduction",
+    "chat_generator_version": "v1.0_lexicon",
+    "spatial_generator_version": "v2.0_gaussian_touch",
+    "unknown_name_generator_version": "v1.0_akshara_beam12",
+    "beam_policy": "beam_width=3",
+    "candidate_capacity": 16,
+    "ranker_version": "ContextualHindiRanker_v2_Step7_Frozen",
+    "mode": "SMART / NATURAL",
+    "context_policy": "causal_left_ngram_interp",
+    "touch_authority_versions": [
+      "TOUCH_ERROR_AUTHORITY_V1 (clean N=5000)",
+      "TOUCH_ERROR_AUTHORITY_V1_1 (noisy N=410)"
+    ]
+  },
+  "header_audit": {
+    "held_out_natural_roman_variants.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_natural_roman_variants.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "edf9dc8072a6840c759fa7860ce58af5b3793b1f1a45db7bcd34a5c154ba0705",
+      "declared_count": 5505,
+      "parsed_count": 5505,
+      "header_handling": "Detected and stripped: 'roman\texpected_deva\tvariant_type'",
+      "first_parsed_record": [
+        "shukrawarrr",
+        "शुक्रवार",
+        "ELONGATION_FINAL_CONSONANT"
+      ],
+      "last_parsed_record": [
+        "shatyamevajayate",
+        "सत्यमेवजयते",
+        "PHONETIC_NATURAL_VARIANT"
+      ],
+      "status": "OK"
+    },
+    "held_out_productive_morphology.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_productive_morphology.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "6e5b4550c0de87defd892b2d683f8a40d8d42b20c8a0a957e380903d3005bdc1",
+      "declared_count": 2200,
+      "parsed_count": 2200,
+      "header_handling": "Detected and stripped: 'roman\texpected_deva\tmorph_type'",
+      "first_parsed_record": [
+        "shukrawarkar",
+        "शुक्रवारकर",
+        "CONVERB_KAR"
+      ],
+      "last_parsed_record": [
+        "jinkebaaz",
+        "जिनकेबाज़",
+        "AGENT_BAAZ"
+      ],
+      "status": "OK"
+    },
+    "held_out_realistic_typos.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_realistic_typos.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "9ce757f1baeb8f365de5eba3eb102e61974ffa580b600edee2f53573addfdab9",
+      "declared_count": 5501,
+      "parsed_count": 5501,
+      "header_handling": "Detected and stripped: 'roman_typo\texpected_deva\ttypo_type'",
+      "first_parsed_record": [
+        "sgukrawar",
+        "शुक्रवार",
+        "QWERTY_SUBSTITUTION"
+      ],
+      "last_parsed_record": [
+        "jaith",
+        "अजीत",
+        "QWERTY_TRANSPOSITION"
+      ],
+      "status": "OK"
+    },
+    "held_out_ambiguous_roman.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_ambiguous_roman.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "1d15ef4e5be07ef864b380465e87719672d807da4bfbc544c9ebe27674ce6474",
+      "declared_count": 2200,
+      "parsed_count": 2200,
+      "header_handling": "Detected and stripped: 'roman\texpected_deva\tcontext\tambiguity_class'",
+      "first_parsed_record": [
+        "main",
+        "मैं",
+        "ghar ja raha hoon",
+        "PRONOUN_MAIN"
+      ],
+      "last_parsed_record": [
+        "match",
+        "match",
+        "string pattern nahi hua",
+        "LATIN_MATCH"
+      ],
+      "status": "OK"
+    },
+    "held_out_short_function_word_contexts.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_short_function_word_contexts.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "48bc0b086a76c912b2100b9e3445fdfea75a8ce50e75cf07102001b23b3f75a5",
+      "declared_count": 2200,
+      "parsed_count": 2200,
+      "header_handling": "Detected and stripped: 'roman\texpected_deva\tcontext\tsyntactic_class'",
+      "first_parsed_record": [
+        "ki",
+        "कि",
+        "mujhe lagta hai",
+        "CONJUNCTION_KI"
+      ],
+      "last_parsed_record": [
+        "ki",
+        "की",
+        "gaon ki mitti",
+        "GENITIVE_KI"
+      ],
+      "status": "OK"
+    },
+    "held_out_names_and_places.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\held_out_names_and_places.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "e8e1101fc606870093721008a540075b20ef1d0703f4ff920330d5d17de3196d",
+      "declared_count": 5074,
+      "parsed_count": 5074,
+      "header_handling": "Detected and stripped: 'roman\texpected_deva\tname_category'",
+      "first_parsed_record": [
+        "amit",
+        "अमित",
+        "KNOWN_NAME_LOOKUP"
+      ],
+      "last_parsed_record": [
+        "chandrapurdham",
+        "चंद्रपुरधाम",
+        "UNKNOWN_NAME_PHONETIC_GENERALIZATION"
+      ],
+      "status": "OK"
+    },
+    "code_switch_context_sentences.tsv": {
+      "manifest_path": "c:\\Users\\REDACTED\\Desktop\\aries keyboard\\language-packs\\hindi\\transliteration\\held_out_authority\\code_switch_context_sentences.tsv",
+      "manifest_version": "v2.0_held_out_authority",
+      "sha256": "8ee65727a4c830327d1d531dad8f1dad8ae0965355d8ad934b45da7460a046fe",
+      "declared_count": 5120,
+      "parsed_count": 5120,
+      "header_handling": "Detected and stripped: 'id\tdomain\troman\tdevanagari'",
+      "first_parsed_record": [
+        "CASUAL_CHAT_0001",
+        "CASUAL_CHAT",
+        "kal sham ko coffee pe milte hain",
+        "कल शाम को coffee पे मिलते हैं"
+      ],
+      "last_parsed_record": [
+        "EXPRESSIVE_ROMAN_TYPING_0320",
+        "EXPRESSIVE_ROMAN_TYPING",
+        "arre waaah kya baat hai",
+        "अरे वाह क्या बात है"
+      ],
+      "status": "OK"
+    }
+  },
+  "canonical_quality_matrix": {
+    "NATURAL_ROMAN_VARIANTS": {
+      "n": 5505,
+      "oracle_pct": 36.421435059037236,
+      "top10_pct": 35.65849227974569,
+      "top5_pct": 34.71389645776567,
+      "top3_pct": 33.805631244323344,
+      "top1_pct": 25.758401453224337,
+      "avg_candidates": 11.334241598546775,
+      "lat_p50_us": 488.7,
+      "lat_p95_us": 1087.38
+    },
+    "PRODUCTIVE_MORPHOLOGY": {
+      "n": 2200,
+      "oracle_pct": 46.77272727272727,
+      "top10_pct": 43.81818181818182,
+      "top5_pct": 27.636363636363637,
+      "top3_pct": 22.818181818181817,
+      "top1_pct": 9.272727272727273,
+      "avg_candidates": 11.099545454545455,
+      "lat_p50_us": 582.3,
+      "lat_p95_us": 962.3799999999995
+    },
+    "REALISTIC_TYPOS": {
+      "n": 5501,
+      "oracle_pct": 14.415560807125976,
+      "top10_pct": 14.306489729140157,
+      "top5_pct": 10.688965642610434,
+      "top3_pct": 7.598618433012179,
+      "top1_pct": 1.1816033448463916,
+      "avg_candidates": 10.828940192692238,
+      "lat_p50_us": 476.7,
+      "lat_p95_us": 1143.7
+    },
+    "AMBIGUOUS_ROMAN": {
+      "n": 2200,
+      "oracle_pct": 97.0909090909091,
+      "top10_pct": 97.0909090909091,
+      "top5_pct": 94.18181818181817,
+      "top3_pct": 91.22727272727272,
+      "top1_pct": 38.27272727272727,
+      "avg_candidates": 11.41,
+      "lat_p50_us": 235.0,
+      "lat_p95_us": 361.805
+    },
+    "SHORT_FUNCTION_CONTEXTS": {
+      "n": 2200,
+      "oracle_pct": 100.0,
+      "top10_pct": 100.0,
+      "top5_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 76.54545454545455,
+      "avg_candidates": 7.867272727272727,
+      "lat_p50_us": 124.4,
+      "lat_p95_us": 174.32999999999984
+    },
+    "KNOWN_NAME_LOOKUP": {
+      "n": 174,
+      "oracle_pct": 100.0,
+      "top10_pct": 100.0,
+      "top5_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 97.70114942528735,
+      "avg_candidates": 11.0,
+      "lat_p50_us": 341.5,
+      "lat_p95_us": 754.515
+    },
+    "UNKNOWN_NAMES": {
+      "n": 4924,
+      "oracle_pct": 51.80747359870025,
+      "top10_pct": 48.7408610885459,
+      "top5_pct": 20.897644191714054,
+      "top3_pct": 16.18602761982128,
+      "top1_pct": 8.103168155970755,
+      "avg_candidates": 11.198009748172218,
+      "lat_p50_us": 1021.9,
+      "lat_p95_us": 1766.4249999999986
+    },
+    "CODE_SWITCH": {
+      "n_sentences": 5120,
+      "n_tokens": 35008,
+      "oracle_pct": 94.88117001828154,
+      "top3_pct": 90.49360146252286,
+      "top1_pct": 65.9963436928702,
+      "latin_precision": 93.84615384615384,
+      "latin_recall": 35.88235294117647,
+      "latin_f1": 51.91489361702127,
+      "deva_precision": 77.38589211618257,
+      "deva_recall": 98.93899204244032,
+      "deva_f1": 86.84516880093132,
+      "macro_f1": 69.38003120897629,
+      "raw_latin_visible_pct": 100.0,
+      "false_native_conversion_rate": 19.926873857404022
+    },
+    "SPATIAL_TOUCH_CLEAN": {
+      "n": 5000,
+      "oracle_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 100.0,
+      "clean_false_pct": 0.0,
+      "rule_of_three_upper_pct": 0.06
+    },
+    "SPATIAL_TOUCH_NOISY": {
+      "n": 410,
+      "oracle_pct": 85.1219512195122,
+      "top3_pct": 81.70731707317073,
+      "top1_pct": 70.73170731707317,
+      "base_oracle_pct": 83.65853658536585,
+      "spatial_unique_recall_pct": 1.4634146341463417
+    },
+    "BORROWED_WORDS": {
+      "n": 18,
+      "oracle_pct": 88.88888888888889,
+      "top10_pct": 88.88888888888889,
+      "top5_pct": 88.88888888888889,
+      "top3_pct": 88.88888888888889,
+      "top1_pct": 88.88888888888889,
+      "avg_candidates": 9.555555555555555,
+      "lat_p50_us": 286.2,
+      "lat_p95_us": 564.7099999999997
+    },
+    "YOUTH_SLANG": {
+      "n": 24,
+      "oracle_pct": 83.33333333333334,
+      "top10_pct": 79.16666666666666,
+      "top5_pct": 75.0,
+      "top3_pct": 54.166666666666664,
+      "top1_pct": 37.5,
+      "avg_candidates": 8.5,
+      "lat_p50_us": 196.75,
+      "lat_p95_us": 439.97499999999985
+    },
+    "CORE_10K_SAMPLE": {
+      "n": 1000,
+      "oracle_pct": 100.0,
+      "top10_pct": 100.0,
+      "top5_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 97.6,
+      "avg_candidates": 8.812,
+      "lat_p50_us": 366.25,
+      "lat_p95_us": 933.2699999999999
+    },
+    "COMMON_50K_SAMPLE": {
+      "n": 1000,
+      "oracle_pct": 100.0,
+      "top10_pct": 100.0,
+      "top5_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 97.7,
+      "avg_candidates": 9.566,
+      "lat_p50_us": 535.8499999999999,
+      "lat_p95_us": 928.4499999999998
+    },
+    "GENERAL_150K_SAMPLE": {
+      "n": 1000,
+      "oracle_pct": 100.0,
+      "top10_pct": 100.0,
+      "top5_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 96.6,
+      "avg_candidates": 9.418,
+      "lat_p50_us": 553.6,
+      "lat_p95_us": 984.6899999999998
+    },
+    "EXTENDED_200K_SAMPLE": {
+      "n": 1000,
+      "oracle_pct": 100.0,
+      "top10_pct": 100.0,
+      "top5_pct": 100.0,
+      "top3_pct": 100.0,
+      "top1_pct": 96.89999999999999,
+      "avg_candidates": 9.87,
+      "lat_p50_us": 577.45,
+      "lat_p95_us": 1092.875
+    }
+  },
+  "diagnostic_traces": [
+    {
+      "token": "laptop",
+      "winning_candidate": "laptop",
+      "winning_script": "LATIN",
+      "winning_score": 195.0,
+      "runner_up_candidate": "लेपटोप",
+      "runner_up_score": 85.0,
+      "winning_margin": 110.0,
+      "candidates": [
+        {
+          "text": "laptop",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 195.0,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 110.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "लेपटोप",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON"
+          ],
+          "final_score": 85.0,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "लैपटाॅप",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON"
+          ],
+          "final_score": 85.0,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "meeting",
+      "winning_candidate": "meeting",
+      "winning_script": "LATIN",
+      "winning_score": 195.0,
+      "runner_up_candidate": "मीटिंग",
+      "runner_up_score": 91.88566381140046,
+      "winning_margin": 103.11433618859954,
+      "candidates": [
+        {
+          "text": "meeting",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 195.0,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 110.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "मीटिंग",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON",
+            "UNKNOWN_NAME_PHONETIC"
+          ],
+          "final_score": 91.88566381140046,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 6.8856638114004625,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "मेेतिनग",
+          "script": "DEVANAGARI",
+          "sources": [
+            "AKSHARA_FALLBACK",
+            "PHONOLOGICAL"
+          ],
+          "final_score": 45.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "shatabdi",
+      "winning_candidate": "शताब्दि",
+      "winning_script": "DEVANAGARI",
+      "winning_score": 91.10703595469482,
+      "runner_up_candidate": "शाताब्दी",
+      "runner_up_score": 85.0,
+      "winning_margin": 6.1070359546948225,
+      "candidates": [
+        {
+          "text": "शताब्दि",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON",
+            "UNKNOWN_NAME_PHONETIC"
+          ],
+          "final_score": 91.10703595469482,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 6.107035954694825,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "शाताब्दी",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON"
+          ],
+          "final_score": 85.0,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "shatabdi",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 5.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 5.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "kalll",
+      "winning_candidate": "कल",
+      "winning_script": "DEVANAGARI",
+      "winning_score": 77.74189009514026,
+      "runner_up_candidate": "कला",
+      "runner_up_score": 77.64244755064371,
+      "winning_margin": 0.09944254449655432,
+      "candidates": [
+        {
+          "text": "कल",
+          "script": "DEVANAGARI",
+          "sources": [
+            "ROMAN_VARIANT"
+          ],
+          "final_score": 77.74189009514026,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 47.5,
+            "context": 15.241890095140262,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "कला",
+          "script": "DEVANAGARI",
+          "sources": [
+            "ROMAN_VARIANT"
+          ],
+          "final_score": 77.64244755064371,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 47.5,
+            "context": 15.14244755064371,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "kalll",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 5.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 5.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "main",
+      "winning_candidate": "मैन",
+      "winning_script": "DEVANAGARI",
+      "winning_score": 152.06711030083383,
+      "runner_up_candidate": "मैं",
+      "runner_up_score": 134.6028025853024,
+      "winning_margin": 17.46430771553142,
+      "candidates": [
+        {
+          "text": "मैन",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON",
+            "NEURAL_BEAM",
+            "UNKNOWN_NAME_PHONETIC"
+          ],
+          "final_score": 152.06711030083383,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 0.0,
+            "neural": 59.06711030083383,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 8.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "मैं",
+          "script": "DEVANAGARI",
+          "sources": [
+            "AKSHARA_FALLBACK",
+            "EXACT_LEXICON"
+          ],
+          "final_score": 134.6028025853024,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 19.602802585302413,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "main",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 15.0,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 20.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": -40.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "bro",
+      "winning_candidate": "बरो",
+      "winning_script": "DEVANAGARI",
+      "winning_score": 53.0,
+      "runner_up_candidate": "ग्रो",
+      "runner_up_score": 10.0,
+      "winning_margin": 43.0,
+      "candidates": [
+        {
+          "text": "बरो",
+          "script": "DEVANAGARI",
+          "sources": [
+            "AKSHARA_FALLBACK",
+            "PHONOLOGICAL",
+            "UNKNOWN_NAME_PHONETIC"
+          ],
+          "final_score": 53.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 8.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "ग्रो",
+          "script": "DEVANAGARI",
+          "sources": [
+            "ERROR_CHANNEL"
+          ],
+          "final_score": 10.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 35.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "bro",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 5.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 5.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "chal",
+      "winning_candidate": "चाल",
+      "winning_script": "DEVANAGARI",
+      "winning_score": 152.194836758845,
+      "runner_up_candidate": "चला",
+      "runner_up_score": 100.12537096203455,
+      "winning_margin": 52.06946579681046,
+      "candidates": [
+        {
+          "text": "चाल",
+          "script": "DEVANAGARI",
+          "sources": [
+            "AKSHARA_FALLBACK",
+            "EXACT_LEXICON",
+            "PHONOLOGICAL",
+            "UNKNOWN_NAME_PHONETIC"
+          ],
+          "final_score": 152.194836758845,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 15.099473265107749,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 7.09536349373726,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "चला",
+          "script": "DEVANAGARI",
+          "sources": [
+            "EXACT_LEXICON"
+          ],
+          "final_score": 100.12537096203455,
+          "contributions": {
+            "exact": 35.0,
+            "lexical": 50.0,
+            "context": 15.125370962034557,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "chal",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 5.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 5.0
+          },
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "token": "google",
+      "winning_candidate": "गोोगले",
+      "winning_script": "DEVANAGARI",
+      "winning_score": 45.0,
+      "runner_up_candidate": "गूगले",
+      "runner_up_score": 8.0,
+      "winning_margin": 37.0,
+      "candidates": [
+        {
+          "text": "गोोगले",
+          "script": "DEVANAGARI",
+          "sources": [
+            "AKSHARA_FALLBACK",
+            "PHONOLOGICAL"
+          ],
+          "final_score": 45.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 1
+        },
+        {
+          "text": "गूगले",
+          "script": "DEVANAGARI",
+          "sources": [
+            "UNKNOWN_NAME_PHONETIC"
+          ],
+          "final_score": 8.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 8.0,
+            "spatial": 0.0,
+            "code_switch": 0.0
+          },
+          "rank": 2
+        },
+        {
+          "text": "google",
+          "script": "LATIN",
+          "sources": [
+            "RAW_LATIN"
+          ],
+          "final_score": 5.0,
+          "contributions": {
+            "exact": 0.0,
+            "lexical": 0.0,
+            "context": 0.0,
+            "neural": 0.0,
+            "proper_name": 0.0,
+            "colloquial": 0.0,
+            "unknown_name": 0.0,
+            "spatial": 0.0,
+            "code_switch": 5.0
+          },
+          "rank": 3
+        }
+      ]
+    }
+  ],
+  "collision_audit": [
+    {
+      "token": "main",
+      "context": [
+        "ghar",
+        "ja",
+        "raha",
+        "hoon"
+      ],
+      "expected": "मैं",
+      "actual_top1": "मैन",
+      "matches_expected": false,
+      "description": "Hindi 1st-person pronoun vs English main"
+    },
+    {
+      "token": "main",
+      "context": [
+        "the",
+        "road",
+        "was",
+        "closed"
+      ],
+      "expected": "main",
+      "actual_top1": "मैन",
+      "matches_expected": false,
+      "description": "English adjective main vs Hindi main"
+    },
+    {
+      "token": "soch",
+      "context": [
+        "meri",
+        "yeh"
+      ],
+      "expected": "सोच",
+      "actual_top1": "सोच",
+      "matches_expected": true,
+      "description": "Hindi noun soch (thought)"
+    },
+    {
+      "token": "soch",
+      "context": [
+        "dr",
+        "mr"
+      ],
+      "expected": "सोच",
+      "actual_top1": "सोच",
+      "matches_expected": true,
+      "description": "Contextual title honorific probe"
+    },
+    {
+      "token": "suraj",
+      "context": [
+        "aaj",
+        "ka"
+      ],
+      "expected": "सूरज",
+      "actual_top1": "सुराज",
+      "matches_expected": false,
+      "description": "Hindi noun suraj (sun)"
+    },
+    {
+      "token": "suraj",
+      "context": [
+        "mr"
+      ],
+      "expected": "सूरज",
+      "actual_top1": "सुराज",
+      "matches_expected": false,
+      "description": "Proper name suraj"
+    },
+    {
+      "token": "diwali",
+      "context": [
+        "shubh"
+      ],
+      "expected": "दिवाली",
+      "actual_top1": "दीवाली",
+      "matches_expected": false,
+      "description": "Festival diwali (lexical)"
+    },
+    {
+      "token": "diwali",
+      "context": [
+        "shrimati"
+      ],
+      "expected": "दिवाली",
+      "actual_top1": "दीवाली",
+      "matches_expected": false,
+      "description": "Title context diwali"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "experiment_name": "PHASE_3G_MULTILINGUAL_LOCAL_LEXICON_FEASIBILITY_STUDY",
+    "phase_3g_status": "CLOSED",
+    "PHASE_3G_ROW_LEVEL_DECODER_PROVENANCE_STATUS": "PASS",
+    "ROW_LEVEL_PREDICTION_ARTIFACT": "reports/phase3g_multilingual_lexicon_feasibility/canonical_beam3_alpha05_dev_predictions.json",
+    "ROW_LEVEL_DECODER_ALPHA": 0.5,
+    "ROW_LEVEL_BASELINE_PARITY_STATUS": "PASS",
+    "generated_at": "2026-09-21T14:15:23.963576200Z",
+    "frozen_production_authority": {
+      "HINDI_LOCAL_LEXICON_V1": "PRODUCTION_READY",
+      "NEURAL_MODELS": "FROZEN",
+      "TOKENIZER": "FROZEN",
+      "DECODER": "FROZEN",
+      "ONNX_KV_RUNTIME": "FROZEN"
+    },
+    "frozen_decoder_contract": {
+      "BEAM_WIDTH": 3,
+      "ALPHA": 0.5,
+      "MAX_STEPS": 16
+    }
+  },
+  "languages": {
+    "mr-IN": {
+      "source_inventory": {
+        "AUTHORIZED_SOURCE_COUNT": 2,
+        "TOTAL_CANDIDATE_ROWS": 1413649,
+        "UNIQUE_ROMAN_KEYS": 1294282,
+        "UNIQUE_NATIVE_TARGETS": 1401750,
+        "MULTI_TARGET_ROMAN_KEYS": 98009,
+        "SINGLETON_KEYS": 1191237,
+        "PROVENANCE_CLASSES": [
+          "AK-Freq",
+          "Existing",
+          "IndicCorp",
+          "Samanantar",
+          "Wikidata",
+          "provenance"
+        ]
+      },
+      "phase3c_diagnostic_taxonomy": {
+        "BEAM3_MISSING_COUNT": 756,
+        "GLOBAL_BEAM_PRUNING_PERCENT": 95.5026455026455,
+        "LOCAL_GOLD_TOKEN_LOW_RANK_PERCENT": 4.497354497354497,
+        "GLOBAL_BEAM_PRUNING_COUNT": 722,
+        "LOCAL_GOLD_TOKEN_LOW_RANK_COUNT": 34,
+        "taxonomy_role": "diagnostic taxonomy proportions, not direct causal attribution"
+      },
+      "lexical_failure_coverage": {
+        "TOTAL_EVAL_ROWS": 1089,
+        "RAW_TOP1_CORRECT": 190,
+        "RAW_TOP1_RATE": 0.17447199265381083,
+        "RAW_TOP3_CORRECT": 333,
+        "RAW_TOP3_RATE": 0.30578512396694213,
+        "UNIQUE_FAILED_TOP1_ROMAN_KEYS": 830,
+        "UNIQUE_FAILED_TOP3_ROMAN_KEYS": 699,
+        "FAILED_TOP1_WITH_LEXICON_COVERAGE": 0,
+        "FAILED_TOP3_WITH_LEXICON_COVERAGE": 0,
+        "TOP1_FAILURE_COVERAGE_RATE": 0.0,
+        "TOP3_FAILURE_COVERAGE_RATE": 0.0,
+        "FAILED_TOP1_WITH_GOLD_IN_LEXICON": 0,
+        "FAILED_TOP3_WITH_GOLD_IN_LEXICON": 0,
+        "CURRENT_REPO_LEXICAL_COVERAGE_OF_UNSEEN_DEV": "NEAR_ZERO",
+        "CAUSE": "DEV_KEY_DISJOINTNESS_PLUS_ABSENCE_OF_INDEPENDENT_CURATED_LEXICON",
+        "INTERPRETATION_NOTE": "Near-zero coverage is structurally expected due to train-dev disjointness; do not infer lexical knowledge is irrelevant"
+      },
+      "confidence_classification_feasibility": {
+        "POTENTIAL_HIGH_CONFIDENCE": 8790,
+        "AMBIGUOUS_OR_LOW_CONFIDENCE": 98009,
+        "UNUSABLE_INSUFFICIENT_PROVENANCE": 1187483
+      },
+      "simulation": {
+        "simulated_merged_top1_count": 190,
+        "simulated_merged_top1_rate": 0.17447199265381083,
+        "simulated_merged_top3_count": 333,
+        "simulated_merged_top3_rate": 0.30578512396694213,
+        "delta_top1_pp": 0.0,
+        "delta_top3_pp": 0.0,
+        "lexicon_miss_count": 1089,
+        "lexicon_miss_rate": 1.0,
+        "top1_fixes": 0,
+        "top1_regressions": 0,
+        "top3_fixes": 0,
+        "top3_regressions": 0
+      },
+      "runtime_footprint_projection": {
+        "PROJECTED_MEMORY": "UNKNOWN_UNTIL_PILOT",
+        "ESTIMATED_SERIALIZED_ASSET_BYTES_AT_1K_KEYS": "500-750 KB"
+      },
+      "conversational_calibration": {
+        "OPEN_VOCABULARY_DEV_TOP1": 0.17447199265381083,
+        "PRODUCTION_CONVERSATIONAL_FAILURE_RATE": "NOT_ESTABLISHED"
+      },
+      "decision": {
+        "MR_NEXT": "BUILD_LEXICON_PILOT",
+        "IS_LEXICON_GAP_A_MATERIAL_SOURCE": "NOT_YET_ESTABLISHED",
+        "MR_LEXICON_HYPOTHESIS": "PROMISING",
+        "causal_calibration": "Phase 3C's 95.50% GLOBAL_BEAM_PRUNING_COMPONENT supports a different error profile from Gujarati/Punjabi but does not independently establish lexical sparsity as the primary cause. A Marathi lexicon pilot is the experiment that should test that hypothesis."
+      }
+    },
+    "gu-IN": {
+      "source_inventory": {
+        "AUTHORIZED_SOURCE_COUNT": 2,
+        "TOTAL_CANDIDATE_ROWS": 1055335,
+        "UNIQUE_ROMAN_KEYS": 926636,
+        "UNIQUE_NATIVE_TARGETS": 1037114,
+        "MULTI_TARGET_ROMAN_KEYS": 95935,
+        "SINGLETON_KEYS": 823378,
+        "PROVENANCE_CLASSES": [
+          "AK-Freq",
+          "Existing",
+          "IndicCorp",
+          "Samanantar",
+          "Wikidata",
+          "provenance"
+        ]
+      },
+      "phase3c_diagnostic_taxonomy": {
+        "BEAM3_MISSING_COUNT": 868,
+        "GLOBAL_BEAM_PRUNING_PERCENT": 24.193548387096776,
+        "LOCAL_GOLD_TOKEN_LOW_RANK_PERCENT": 75.80645161290323,
+        "GLOBAL_BEAM_PRUNING_COUNT": 210,
+        "LOCAL_GOLD_TOKEN_LOW_RANK_COUNT": 658,
+        "taxonomy_role": "diagnostic taxonomy proportions, not direct causal attribution"
+      },
+      "lexical_failure_coverage": {
+        "TOTAL_EVAL_ROWS": 1000,
+        "RAW_TOP1_CORRECT": 81,
+        "RAW_TOP1_RATE": 0.081,
+        "RAW_TOP3_CORRECT": 132,
+        "RAW_TOP3_RATE": 0.132,
+        "UNIQUE_FAILED_TOP1_ROMAN_KEYS": 919,
+        "UNIQUE_FAILED_TOP3_ROMAN_KEYS": 868,
+        "FAILED_TOP1_WITH_LEXICON_COVERAGE": 2,
+        "FAILED_TOP3_WITH_LEXICON_COVERAGE": 1,
+        "TOP1_FAILURE_COVERAGE_RATE": 0.002176278563656148,
+        "TOP3_FAILURE_COVERAGE_RATE": 0.001152073732718894,
+        "FAILED_TOP1_WITH_GOLD_IN_LEXICON": 0,
+        "FAILED_TOP3_WITH_GOLD_IN_LEXICON": 0,
+        "CURRENT_REPO_LEXICAL_COVERAGE_OF_UNSEEN_DEV": "NEAR_ZERO",
+        "CAUSE": "DEV_KEY_DISJOINTNESS_PLUS_ABSENCE_OF_INDEPENDENT_CURATED_LEXICON",
+        "INTERPRETATION_NOTE": "Near-zero coverage is structurally expected due to train-dev disjointness; do not infer lexical knowledge is irrelevant"
+      },
+      "confidence_classification_feasibility": {
+        "POTENTIAL_HIGH_CONFIDENCE": 13035,
+        "AMBIGUOUS_OR_LOW_CONFIDENCE": 95935,
+        "UNUSABLE_INSUFFICIENT_PROVENANCE": 817666
+      },
+      "simulation": {
+        "simulated_merged_top1_count": 81,
+        "simulated_merged_top1_rate": 0.081,
+        "simulated_merged_top3_count": 131,
+        "simulated_merged_top3_rate": 0.131,
+        "delta_top1_pp": 0.0,
+        "delta_top3_pp": -0.10000000000000009,
+        "lexicon_miss_count": 998,
+        "lexicon_miss_rate": 0.998,
+        "top1_fixes": 0,
+        "top1_regressions": 0,
+        "top3_fixes": 0,
+        "top3_regressions": 1
+      },
+      "runtime_footprint_projection": {
+        "PROJECTED_MEMORY": "UNKNOWN_UNTIL_PILOT",
+        "ESTIMATED_SERIALIZED_ASSET_BYTES_AT_1K_KEYS": "500-750 KB"
+      },
+      "conversational_calibration": {
+        "OPEN_VOCABULARY_DEV_TOP1": 0.081,
+        "PRODUCTION_CONVERSATIONAL_FAILURE_RATE": "NOT_ESTABLISHED"
+      },
+      "decision": {
+        "GU_NEXT": "DIFFERENT_INTERVENTION",
+        "interpretation": "Targeted conditional-generation/data diagnosis first—not automatic model architecture replacement."
+      }
+    },
+    "pa-IN": {
+      "source_inventory": {
+        "AUTHORIZED_SOURCE_COUNT": 2,
+        "TOTAL_CANDIDATE_ROWS": 462943,
+        "UNIQUE_ROMAN_KEYS": 393075,
+        "UNIQUE_NATIVE_TARGETS": 446671,
+        "MULTI_TARGET_ROMAN_KEYS": 49310,
+        "SINGLETON_KEYS": 339435,
+        "PROVENANCE_CLASSES": [
+          "Existing",
+          "IndicCorp",
+          "Samanantar",
+          "Wikidata",
+          "provenance"
+        ]
+      },
+      "phase3c_diagnostic_taxonomy": {
+        "BEAM3_MISSING_COUNT": 901,
+        "GLOBAL_BEAM_PRUNING_PERCENT": 17.758046614872363,
+        "LOCAL_GOLD_TOKEN_LOW_RANK_PERCENT": 82.24195338512763,
+        "GLOBAL_BEAM_PRUNING_COUNT": 160,
+        "LOCAL_GOLD_TOKEN_LOW_RANK_COUNT": 741,
+        "taxonomy_role": "diagnostic taxonomy proportions, not direct causal attribution"
+      },
+      "lexical_failure_coverage": {
+        "TOTAL_EVAL_ROWS": 1000,
+        "RAW_TOP1_CORRECT": 35,
+        "RAW_TOP1_RATE": 0.035,
+        "RAW_TOP3_CORRECT": 99,
+        "RAW_TOP3_RATE": 0.099,
+        "UNIQUE_FAILED_TOP1_ROMAN_KEYS": 965,
+        "UNIQUE_FAILED_TOP3_ROMAN_KEYS": 901,
+        "FAILED_TOP1_WITH_LEXICON_COVERAGE": 0,
+        "FAILED_TOP3_WITH_LEXICON_COVERAGE": 0,
+        "TOP1_FAILURE_COVERAGE_RATE": 0.0,
+        "TOP3_FAILURE_COVERAGE_RATE": 0.0,
+        "FAILED_TOP1_WITH_GOLD_IN_LEXICON": 0,
+        "FAILED_TOP3_WITH_GOLD_IN_LEXICON": 0,
+        "CURRENT_REPO_LEXICAL_COVERAGE_OF_UNSEEN_DEV": "NEAR_ZERO",
+        "CAUSE": "DEV_KEY_DISJOINTNESS_PLUS_ABSENCE_OF_INDEPENDENT_CURATED_LEXICON",
+        "INTERPRETATION_NOTE": "Near-zero coverage is structurally expected due to train-dev disjointness; do not infer lexical knowledge is irrelevant"
+      },
+      "confidence_classification_feasibility": {
+        "POTENTIAL_HIGH_CONFIDENCE": 4330,
+        "AMBIGUOUS_OR_LOW_CONFIDENCE": 49310,
+        "UNUSABLE_INSUFFICIENT_PROVENANCE": 339435
+      },
+      "simulation": {
+        "simulated_merged_top1_count": 34,
+        "simulated_merged_top1_rate": 0.034,
+        "simulated_merged_top3_count": 99,
+        "simulated_merged_top3_rate": 0.099,
+        "delta_top1_pp": -0.10000000000000009,
+        "delta_top3_pp": 0.0,
+        "lexicon_miss_count": 999,
+        "lexicon_miss_rate": 0.999,
+        "top1_fixes": 0,
+        "top1_regressions": 1,
+        "top3_fixes": 0,
+        "top3_regressions": 0
+      },
+      "runtime_footprint_projection": {
+        "PROJECTED_MEMORY": "UNKNOWN_UNTIL_PILOT",
+        "ESTIMATED_SERIALIZED_ASSET_BYTES_AT_1K_KEYS": "500-750 KB"
+      },
+      "conversational_calibration": {
+        "OPEN_VOCABULARY_DEV_TOP1": 0.035,
+        "PRODUCTION_CONVERSATIONAL_FAILURE_RATE": "NOT_ESTABLISHED"
+      },
+      "decision": {
+        "PA_NEXT": "DIFFERENT_INTERVENTION",
+        "interpretation": "Targeted conditional-generation/data diagnosis first—not automatic model architecture replacement."
+      }
+    }
+  }
+}

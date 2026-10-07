@@ -1,0 +1,620 @@
+{
+  "frozen_neural_runtime": {
+    "beam_alpha": 0.5,
+    "decoder_blocks": 4,
+    "word_boundary": "INT8_KV_CPU_BEAM3_TOP3",
+    "encoder_blocks": 4,
+    "active_typing": "INT8_KV_CPU_GREEDY_TOP1",
+    "model_params": 7487616
+  },
+  "common_word_sanity": {
+    "common_word_sanity_merged_top1": "11/13",
+    "words": [
+      {
+        "neural_hit": false,
+        "lexicon_targets": [
+          "मैं",
+          "मेन",
+          "मैन"
+        ],
+        "merged_hit": false,
+        "merged_insert_top3": [
+          "मैन",
+          "मैं",
+          "एमएन"
+        ],
+        "roman": "main",
+        "final_top1_pin": "मैन",
+        "final_top1_insert": "मैन",
+        "neural_top3": [
+          "मैन",
+          "एमएन",
+          "एमआइएन"
+        ],
+        "merged_pin_top3": [
+          "मैन",
+          "मैं",
+          "एमएन"
+        ],
+        "lexicon_status": "LEXICON_AMBIGUOUS",
+        "target": "मैं"
+      },
+      {
+        "neural_hit": true,
+        "lexicon_targets": ["मेरा"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "मेरा",
+          "नेरा",
+          "एमरीएमएमएमएमएममम"
+        ],
+        "roman": "mera",
+        "final_top1_pin": "मेरा",
+        "final_top1_insert": "मेरा",
+        "neural_top3": [
+          "मेरा",
+          "नेरा",
+          "एमरीएमएमएमएमएममम"
+        ],
+        "merged_pin_top3": [
+          "मेरा",
+          "नेरा",
+          "एमरीएमएमएमएमएममम"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "मेरा"
+      },
+      {
+        "neural_hit": true,
+        "lexicon_targets": ["तुम"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "तुम",
+          "अटीएम",
+          "अतुम"
+        ],
+        "roman": "tum",
+        "final_top1_pin": "तुम",
+        "final_top1_insert": "तुम",
+        "neural_top3": [
+          "तुम",
+          "अटीएम",
+          "अतुम"
+        ],
+        "merged_pin_top3": [
+          "तुम",
+          "अटीएम",
+          "अतुम"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "तुम"
+      },
+      {
+        "neural_hit": true,
+        "lexicon_targets": [
+          "कैसे",
+          "कैस"
+        ],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "कैसे",
+          "अकिसे",
+          "खैस"
+        ],
+        "roman": "kaise",
+        "final_top1_pin": "कैसे",
+        "final_top1_insert": "कैसे",
+        "neural_top3": [
+          "कैसे",
+          "अकिसे",
+          "खैस"
+        ],
+        "merged_pin_top3": [
+          "कैसे",
+          "अकिसे",
+          "खैस"
+        ],
+        "lexicon_status": "LEXICON_AMBIGUOUS",
+        "target": "कैसे"
+      },
+      {
+        "neural_hit": true,
+        "lexicon_targets": ["क्या"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "क्या",
+          "अक्या",
+          "ख्या"
+        ],
+        "roman": "kya",
+        "final_top1_pin": "क्या",
+        "final_top1_insert": "क्या",
+        "neural_top3": [
+          "क्या",
+          "अक्या",
+          "ख्या"
+        ],
+        "merged_pin_top3": [
+          "क्या",
+          "अक्या",
+          "ख्या"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "क्या"
+      },
+      {
+        "neural_hit": false,
+        "lexicon_targets": ["घर"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "ज़ार",
+          "घर",
+          "गर"
+        ],
+        "roman": "ghar",
+        "final_top1_pin": "घर",
+        "final_top1_insert": "ज़ार",
+        "neural_top3": [
+          "ज़ार",
+          "गर",
+          "जर"
+        ],
+        "merged_pin_top3": [
+          "घर",
+          "ज़ार",
+          "गर"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "घर"
+      },
+      {
+        "neural_hit": true,
+        "lexicon_targets": ["आज"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "आज",
+          "अज",
+          "आजी"
+        ],
+        "roman": "aaj",
+        "final_top1_pin": "आज",
+        "final_top1_insert": "आज",
+        "neural_top3": [
+          "आज",
+          "अज",
+          "आजी"
+        ],
+        "merged_pin_top3": [
+          "आज",
+          "अज",
+          "आजी"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "आज"
+      },
+      {
+        "neural_hit": false,
+        "lexicon_targets": [
+          "भारत",
+          "भरत"
+        ],
+        "merged_hit": false,
+        "merged_insert_top3": [
+          "भात",
+          "भारत",
+          "भर"
+        ],
+        "roman": "bharat",
+        "final_top1_pin": "भात",
+        "final_top1_insert": "भात",
+        "neural_top3": [
+          "भात",
+          "भर",
+          "बरत"
+        ],
+        "merged_pin_top3": [
+          "भात",
+          "भारत",
+          "भर"
+        ],
+        "lexicon_status": "LEXICON_AMBIGUOUS",
+        "target": "भारत"
+      },
+      {
+        "neural_hit": false,
+        "lexicon_targets": ["नमस्ते"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "नास्ते",
+          "नमस्ते",
+          "नामास्टे"
+        ],
+        "roman": "namaste",
+        "final_top1_pin": "नमस्ते",
+        "final_top1_insert": "नास्ते",
+        "neural_top3": [
+          "नास्ते",
+          "नामास्टे",
+          "नामास्ते"
+        ],
+        "merged_pin_top3": [
+          "नमस्ते",
+          "नास्ते",
+          "नामास्टे"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "नमस्ते"
+      },
+      {
+        "neural_hit": false,
+        "lexicon_targets": ["प्यार"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "प्यार",
+          "पयार",
+          "पयर"
+        ],
+        "roman": "pyar",
+        "final_top1_pin": "प्यार",
+        "final_top1_insert": "प्यार",
+        "neural_top3": [
+          "पयार",
+          "प्यार",
+          "पयर"
+        ],
+        "merged_pin_top3": [
+          "प्यार",
+          "पयार",
+          "पयर"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "प्यार"
+      },
+      {
+        "neural_hit": true,
+        "lexicon_targets": ["बहुत"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "बहुत",
+          "भौत",
+          "बहूत"
+        ],
+        "roman": "bahut",
+        "final_top1_pin": "बहुत",
+        "final_top1_insert": "बहुत",
+        "neural_top3": [
+          "बहुत",
+          "भौत",
+          "बहूत"
+        ],
+        "merged_pin_top3": [
+          "बहुत",
+          "भौत",
+          "बहूत"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "बहुत"
+      },
+      {
+        "neural_hit": false,
+        "lexicon_targets": ["अच्छा"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "अचा",
+          "अच्छा",
+          "एचीए"
+        ],
+        "roman": "accha",
+        "final_top1_pin": "अच्छा",
+        "final_top1_insert": "अचा",
+        "neural_top3": [
+          "अचा",
+          "एचीए",
+          "एकीए"
+        ],
+        "merged_pin_top3": [
+          "अच्छा",
+          "अचा",
+          "एचीए"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "अच्छा"
+      },
+      {
+        "neural_hit": false,
+        "lexicon_targets": ["धन्यवाद"],
+        "merged_hit": true,
+        "merged_insert_top3": [
+          "धान्यावाद",
+          "धन्यवाद",
+          "धन्यावाद"
+        ],
+        "roman": "dhanyawad",
+        "final_top1_pin": "धन्यवाद",
+        "final_top1_insert": "धान्यावाद",
+        "neural_top3": [
+          "धान्यावाद",
+          "धन्यावाद",
+          "धन"
+        ],
+        "merged_pin_top3": [
+          "धन्यवाद",
+          "धान्यावाद",
+          "धन्यावाद"
+        ],
+        "lexicon_status": "LEXICON_UNIQUE_HIGH_CONFIDENCE",
+        "target": "धन्यवाद"
+      }
+    ],
+    "common_word_sanity_neural_top1": "6/13"
+  },
+  "model_training_authority": "KOTLIN_JVM_GRADLE",
+  "terminal_recommendation": "NEXT = ADOPT_LOCAL_LEXICON_LAYER",
+  "report_name": "PHASE_3F_B_LOCAL_LEXICON_VALIDATION_REPORT",
+  "nothing_phone_3_physical_telemetry": {
+    "api_level": 37,
+    "device_model": "A024",
+    "process_pss_delta_kb": 5982,
+    "lexicon_load_time_ms": 108.34,
+    "lookup_p95_us": 1.35,
+    "android_version": 17,
+    "physical_confirmed": true,
+    "lookup_p99_us": 1.61,
+    "lookup_p50_us": 0.73,
+    "physical_p95_ceiling_us": 500,
+    "serialized_asset_bytes": 613456,
+    "physical_p95_gate_status": "PASS",
+    "java_heap_delta_bytes_after_load": 8011776,
+    "hardware": "qcom (Snapdragon 8s Gen 4)"
+  },
+  "safety_governance": {
+    "lexicon_miss_top3_delta_pp": 0,
+    "raw_roman_source_of_truth": true,
+    "lexicon_miss_raw_neural_parity_status": "PASS",
+    "malformed_candidate_filter_count": 0,
+    "lexicon_miss_top1_delta_pp": 0,
+    "lexicon_miss_raw_hygiene_ordering_changes": 0,
+    "ambiguous_top1_preservation_status": "RAW_TOP1_PRESERVED_UNCONDITIONALLY",
+    "candidate_hygiene": "OFF"
+  },
+  "population_evaluations": {
+    "HIGH_CONFIDENCE": {
+      "pin_top3_delta_pp": 48.714652956298195,
+      "pin_cer": 0,
+      "pin_top3_matches": 778,
+      "pin_cer_delta": -0.3029162746942615,
+      "insert_cer_delta": -0.052053935402947615,
+      "row_count": 778,
+      "insert_cer": 0.2508623392913139,
+      "neural_top3_rate": 0.512853470437018,
+      "pin_top1_matches": 778,
+      "raw_neural_top1_rate": 0.36632390745501286,
+      "pin_top3_rate": 1,
+      "insert_top3_matches": 778,
+      "insert_top1_rate": 0.512853470437018,
+      "insert_top1_delta_pp": 14.652956298200515,
+      "insert_top1_matches": 399,
+      "unique_keys": 778,
+      "pin_top1_delta_pp": 63.36760925449872,
+      "neural_top1_rate": 0.36632390745501286,
+      "neural_top1_matches": 285,
+      "insert_top3_delta_pp": 48.714652956298195,
+      "raw_neural_top1_matches": 285,
+      "neural_cer": 0.3029162746942615,
+      "pin_top1_rate": 1,
+      "insert_top3_rate": 1,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 399
+    },
+    "FULL_DEV_V2": {
+      "pin_top3_delta_pp": 0,
+      "pin_cer": 0.23310594755915584,
+      "pin_top3_matches": 439,
+      "pin_cer_delta": 0,
+      "insert_cer_delta": 0,
+      "row_count": 1207,
+      "insert_cer": 0.23310594755915584,
+      "neural_top3_rate": 0.3637116818558409,
+      "pin_top1_matches": 264,
+      "raw_neural_top1_rate": 0.2187241093620547,
+      "pin_top3_rate": 0.3637116818558409,
+      "insert_top3_matches": 439,
+      "insert_top1_rate": 0.2187241093620547,
+      "insert_top1_delta_pp": 0,
+      "insert_top1_matches": 264,
+      "unique_keys": 1000,
+      "pin_top1_delta_pp": 0,
+      "neural_top1_rate": 0.2187241093620547,
+      "neural_top1_matches": 264,
+      "insert_top3_delta_pp": 0,
+      "raw_neural_top1_matches": 264,
+      "neural_cer": 0.23310594755915584,
+      "pin_top1_rate": 0.2187241093620547,
+      "insert_top3_rate": 0.3637116818558409,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 439
+    },
+    "AMBIGUOUS": {
+      "pin_top3_delta_pp": 50.4302925989673,
+      "pin_cer": 0.33875788774493526,
+      "pin_top3_matches": 499,
+      "pin_cer_delta": 0,
+      "insert_cer_delta": 0,
+      "row_count": 581,
+      "insert_cer": 0.33875788774493526,
+      "neural_top3_rate": 0.35456110154905335,
+      "pin_top1_matches": 134,
+      "raw_neural_top1_rate": 0.2306368330464716,
+      "pin_top3_rate": 0.8588640275387264,
+      "insert_top3_matches": 499,
+      "insert_top1_rate": 0.2306368330464716,
+      "insert_top1_delta_pp": 0,
+      "insert_top1_matches": 134,
+      "unique_keys": 479,
+      "pin_top1_delta_pp": 0,
+      "neural_top1_rate": 0.2306368330464716,
+      "neural_top1_matches": 134,
+      "insert_top3_delta_pp": 50.4302925989673,
+      "raw_neural_top1_matches": 134,
+      "neural_cer": 0.33875788774493526,
+      "pin_top1_rate": 0.2306368330464716,
+      "insert_top3_rate": 0.8588640275387264,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 206
+    },
+    "INDEPENDENT_QA_ALL": {
+      "pin_top3_delta_pp": 39,
+      "pin_cer": 0.1721132897603486,
+      "pin_top3_matches": 96,
+      "pin_cer_delta": -0.09586056644880173,
+      "insert_cer_delta": -0.02832244008714596,
+      "row_count": 100,
+      "insert_cer": 0.23965141612200436,
+      "neural_top3_rate": 0.57,
+      "pin_top1_matches": 66,
+      "raw_neural_top1_rate": 0.42,
+      "pin_top3_rate": 0.96,
+      "insert_top3_matches": 96,
+      "insert_top1_rate": 0.52,
+      "insert_top1_delta_pp": 10.000000000000004,
+      "insert_top1_matches": 52,
+      "unique_keys": 100,
+      "pin_top1_delta_pp": 24.000000000000004,
+      "neural_top1_rate": 0.42,
+      "neural_top1_matches": 42,
+      "insert_top3_delta_pp": 39,
+      "raw_neural_top1_matches": 42,
+      "neural_cer": 0.2679738562091503,
+      "pin_top1_rate": 0.66,
+      "insert_top3_rate": 0.96,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 57
+    },
+    "DEV_MISS": {
+      "pin_top3_delta_pp": 0,
+      "pin_cer": 0.23310594755915584,
+      "pin_top3_matches": 439,
+      "pin_cer_delta": 0,
+      "insert_cer_delta": 0,
+      "row_count": 1207,
+      "insert_cer": 0.23310594755915584,
+      "neural_top3_rate": 0.3637116818558409,
+      "pin_top1_matches": 264,
+      "raw_neural_top1_rate": 0.2187241093620547,
+      "pin_top3_rate": 0.3637116818558409,
+      "insert_top3_matches": 439,
+      "insert_top1_rate": 0.2187241093620547,
+      "insert_top1_delta_pp": 0,
+      "insert_top1_matches": 264,
+      "unique_keys": 1000,
+      "pin_top1_delta_pp": 0,
+      "neural_top1_rate": 0.2187241093620547,
+      "neural_top1_matches": 264,
+      "insert_top3_delta_pp": 0,
+      "raw_neural_top1_matches": 264,
+      "neural_cer": 0.23310594755915584,
+      "pin_top1_rate": 0.2187241093620547,
+      "insert_top3_rate": 0.3637116818558409,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 439
+    },
+    "INDEPENDENT_QA_HIGH_CONFIDENCE": {
+      "pin_top3_delta_pp": 28.000000000000004,
+      "pin_cer": 0,
+      "pin_top3_matches": 50,
+      "pin_cer_delta": -0.23529411764705882,
+      "insert_cer_delta": -0.06951871657754011,
+      "row_count": 50,
+      "insert_cer": 0.1657754010695187,
+      "neural_top3_rate": 0.72,
+      "pin_top1_matches": 50,
+      "raw_neural_top1_rate": 0.52,
+      "pin_top3_rate": 1,
+      "insert_top3_matches": 50,
+      "insert_top1_rate": 0.72,
+      "insert_top1_delta_pp": 19.999999999999996,
+      "insert_top1_matches": 36,
+      "unique_keys": 50,
+      "pin_top1_delta_pp": 48,
+      "neural_top1_rate": 0.52,
+      "neural_top1_matches": 26,
+      "insert_top3_delta_pp": 28.000000000000004,
+      "raw_neural_top1_matches": 26,
+      "neural_cer": 0.23529411764705882,
+      "pin_top1_rate": 1,
+      "insert_top3_rate": 1,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 36
+    },
+    "SANITY_SET": {
+      "pin_top3_delta_pp": 46.15384615384615,
+      "pin_cer": 0.03773584905660377,
+      "pin_top3_matches": 13,
+      "pin_cer_delta": -0.169811320754717,
+      "insert_cer_delta": -0.018867924528301883,
+      "row_count": 13,
+      "insert_cer": 0.18867924528301888,
+      "neural_top3_rate": 0.5384615384615384,
+      "pin_top1_matches": 11,
+      "raw_neural_top1_rate": 0.46153846153846156,
+      "pin_top3_rate": 1,
+      "insert_top3_matches": 13,
+      "insert_top1_rate": 0.5384615384615384,
+      "insert_top1_delta_pp": 7.692307692307687,
+      "insert_top1_matches": 7,
+      "unique_keys": 13,
+      "pin_top1_delta_pp": 38.46153846153846,
+      "neural_top1_rate": 0.46153846153846156,
+      "neural_top1_matches": 6,
+      "insert_top3_delta_pp": 46.15384615384615,
+      "raw_neural_top1_matches": 6,
+      "neural_cer": 0.20754716981132076,
+      "pin_top1_rate": 0.8461538461538461,
+      "insert_top3_rate": 1,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 7
+    },
+    "INDEPENDENT_QA_AMBIGUOUS": {
+      "pin_top3_delta_pp": 50,
+      "pin_cer": 0.29044117647058826,
+      "pin_top3_matches": 46,
+      "pin_cer_delta": 0,
+      "insert_cer_delta": 0,
+      "row_count": 50,
+      "insert_cer": 0.29044117647058826,
+      "neural_top3_rate": 0.42,
+      "pin_top1_matches": 16,
+      "raw_neural_top1_rate": 0.32,
+      "pin_top3_rate": 0.92,
+      "insert_top3_matches": 46,
+      "insert_top1_rate": 0.32,
+      "insert_top1_delta_pp": 0,
+      "insert_top1_matches": 16,
+      "unique_keys": 50,
+      "pin_top1_delta_pp": 0,
+      "neural_top1_rate": 0.32,
+      "neural_top1_matches": 16,
+      "insert_top3_delta_pp": 50,
+      "raw_neural_top1_matches": 16,
+      "neural_cer": 0.29044117647058826,
+      "pin_top1_rate": 0.32,
+      "insert_top3_rate": 0.92,
+      "candidate_hygiene_ordering_changes_count": 0,
+      "neural_top3_matches": 21
+    }
+  },
+  "lexicon_authority": {
+    "lookup_p95_ms": 1.01E-4,
+    "lexicon_entry_count": 1257,
+    "high_confidence_keys_before_reclassification": 1157,
+    "target_p95_ms_ceiling": 0.5,
+    "reclassified_to_ambiguous_count": 379,
+    "serialized_asset_bytes": 613456,
+    "resident_memory_bytes": 402240,
+    "lookup_p99_ms": 1.01E-4,
+    "lookup_p50_ms": 1.0E-4,
+    "ambiguous_key_count": 479,
+    "unique_roman_keys": 1257,
+    "high_confidence_keys_after_reclassification": 778
+  }
+}

@@ -13,16 +13,27 @@ enum class KeyShape {
 
 @Serializable
 enum class LayoutPresetId(val displayName: String, val description: String) {
-    AERIS_DEFAULT("Aeris", "Warm calm surface, compact airy keys, restrained sage accent")
+    AERIS_DEFAULT("Aeris", "Warm calm surface, compact airy keys, restrained sage accent"),
+    HINDI_TRANSLITERATION("Hindi Transliteration", "Type Hindi naturally using English letters"),
+    HINDI_DEFAULT("Hindi (InScript)", "Official Indian National Standard InScript keyboard layout for Hindi Devanagari"),
+    HINDI_INSCRIPT("Hindi (InScript)", "Official Indian National Standard InScript keyboard layout for Hindi Devanagari"),
+    HINDI_ENHANCED_INSCRIPT("Enhanced InScript", "Standard Indian layout"),
+    HINDI_KRUTIDEV_UNICODE("KrutiDev Familiar", "Familiar legacy key positions, Unicode output"),
+    HINDI_REMINGTON("Remington", "Traditional Hindi typing layout"),
+    HINDI_PHONETIC("Hindi Phonetic (ITRANS)", "Audited ITRANS transliteration mapping Latin phonetic keystrokes to Devanagari"),
+    HINDI_PHONETIC_ITRANS("Hindi Phonetic (ITRANS)", "Audited ITRANS transliteration mapping Latin phonetic keystrokes to Devanagari"),
+    HINDI_AERIS("Aeris", "Optimized for modern touch typing"),
+    HINDI_COMPACT("Compact", "Dense one-hand friendly layout"),
+    HINDI_12KEY("12-Key", "Compact multi-tap / predictive layout")
 }
 
 @Serializable
 data class KeyGeometry(
-    val keyHeightDp: Float = 37.0f,
-    val horizontalGapDp: Float = 5.0f,
-    val verticalGapDp: Float = 5.0f,
-    val outerHorizontalPaddingDp: Float = 10.0f,
-    val outerVerticalPaddingDp: Float = 6.0f,
-    val cornerRadiusDp: Float = 6.0f,
+    val keyHeightDp: Float = 53.67f,
+    val horizontalGapDp: Float = 6.0f,
+    val verticalGapDp: Float = 9.0f,
+    val outerHorizontalPaddingDp: Float = 2.0f,
+    val outerVerticalPaddingDp: Float = 0.0f,
+    val cornerRadiusDp: Float = 9.0f,
     val keyShape: KeyShape = KeyShape.SOFT_RECT
 )

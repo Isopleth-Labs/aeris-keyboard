@@ -40,10 +40,13 @@ object LayoutCompiler {
                 )
 
                 // 2. Exact Visual Bounds: inset by horizontal & vertical gaps (soft compact keycaps)
+                val isFirstRow = row.rowIndex == 0
+                val isLastRow = row.rowIndex == resolvedLayer.rows.size - 1
+
                 val visLeft = fullLeft + (hGap / 2f)
-                val visTop = fullTop + (vGap / 2f)
+                val visTop = if (isFirstRow) fullTop else fullTop + (vGap / 2f)
                 val visRight = fullRight - (hGap / 2f)
-                val visBottom = fullBottom - (vGap / 2f)
+                val visBottom = if (isLastRow) fullBottom else fullBottom - (vGap / 2f)
 
                 val visualBounds = AerisRect(
                     left = visLeft,

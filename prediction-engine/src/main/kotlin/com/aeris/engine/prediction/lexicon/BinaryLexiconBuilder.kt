@@ -1,22 +1,22 @@
 package com.aeris.engine.prediction.lexicon
 
-class BinaryLexiconBuilder {
+class BinaryLexiconBuilder(val version: Short = 2) {
 
     private class BuilderNode(val char: Char) {
         var isTerminal: Boolean = false
         var frequency: Int = 0
+        var wordId: Int = 0
         val children = mutableMapOf<Char, BuilderNode>()
     }
 
     private val rootChildren = mutableMapOf<Char, BuilderNode>()
 
-    fun insert(word: String, frequency: Int) {
+    fun insert(word: String, frequency: Int, wordId: Int = 0) {
         if (word.isEmpty()) return
-        val lower = word.lowercase()
         var currentMap = rootChildren
         var currentNode: BuilderNode? = null
 
-        for (ch in lower) {
+        for (ch in word) {
             val node = currentMap.getOrPut(ch) { BuilderNode(ch) }
             currentNode = node
             currentMap = node.children
@@ -25,19 +25,20 @@ class BinaryLexiconBuilder {
         currentNode?.let {
             it.isTerminal = true
             it.frequency = frequency.coerceIn(0, 255)
+            it.wordId = wordId
         }
     }
 
     fun build(): ByteArray {
-        val buffer = ResizableBuffer(32768)
+        val buffer = ResizableBuffer(65536)
 
-        // 1. Write Header
+        // 1. Write Header (14 bytes total)
         buffer.writeByte('A'.code)
         buffer.writeByte('E'.code)
         buffer.writeByte('R'.code)
         buffer.writeByte('L'.code)
 
-        buffer.writeShort(1) // Version 1
+        buffer.writeShort(version.toInt()) // Version 1 or 2
         buffer.writeInt(countEntries(rootChildren)) // Entry count
 
         // Placeholder for root offset (at pos 10)
@@ -70,11 +71,16 @@ class BinaryLexiconBuilder {
             if (hasChildren) flags = flags or PackedBinaryLexicon.FLAG_HAS_CHILDREN
             if (hasSibling) flags = flags or PackedBinaryLexicon.FLAG_HAS_SIBLING
 
-            buffer.writeByte(node.char.code)
+            if (version == 1.toShort()) {
+                buffer.writeByte(node.char.code and 0xFF)
+            } else {
+                buffer.writeShort(node.char.code)
+            }
             buffer.writeByte(flags)
 
             if (node.isTerminal) {
                 buffer.writeByte(node.frequency)
+                buffer.writeInt(node.wordId)
             }
             if (hasChildren) {
                 buffer.writeInt(0) // Child offset placeholder
@@ -90,8 +96,11 @@ class BinaryLexiconBuilder {
             val hasChildren = node.children.isNotEmpty()
             val hasSibling = i < nodes.size - 1
 
-            var pointerPos = nodeOffset + 2
-            if (node.isTerminal) pointerPos += 1
+            var pointerPos = if (version == 1.toShort()) nodeOffset + 2 else nodeOffset + 3
+            if (node.isTerminal) {
+                pointerPos += 1 // frequency
+                pointerPos += 4 // wordId
+            }
 
             if (hasChildren) {
                 val childOffsetPos = pointerPos

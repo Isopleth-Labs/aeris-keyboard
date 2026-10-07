@@ -1,0 +1,157 @@
+{
+  "clean_tap_safety": {
+    "n_clean": 120,
+    "clean_baseline_top1": 94,
+    "clean_spatial_top1": 94,
+    "clean_top1_delta_pp": 0.0,
+    "clean_baseline_top3": 106,
+    "clean_spatial_top3": 106,
+    "clean_top3_delta_pp": 0.0,
+    "false_spatial_correction_rate": 0.0,
+    "primary_key_preservation_rate": 100.0,
+    "status": "PASS"
+  },
+  "noisy_touch_quality": {
+    "n_noisy": 410,
+    "baseline_oracle_pct": 61.951219512195124,
+    "spatial_oracle_pct": 74.39024390243902,
+    "oracle_delta_pp": 12.439024390243901,
+    "baseline_top3_pct": 59.756097560975604,
+    "spatial_top3_pct": 69.7560975609756,
+    "top3_delta_pp": 10.0,
+    "baseline_top1_pct": 51.707317073170735,
+    "spatial_top1_pct": 54.146341463414636,
+    "top1_delta_pp": 2.439024390243901,
+    "spatial_source_recall_pct": 32.19512195121951,
+    "spatial_source_unique_recall_pct": 12.439024390243903,
+    "unique_hits_per_1000_spatial_cands": 162.42038216560508,
+    "per_condition": {
+      "NEAR_KEY_BOUNDARY_TAPS": {
+        "n": 60,
+        "base_oracle": 54,
+        "spat_oracle": 54,
+        "base_t3": 54,
+        "spat_t3": 54,
+        "base_t1": 49,
+        "spat_t1": 49
+      },
+      "HORIZONTAL_NEIGHBOR_ERRORS": {
+        "n": 55,
+        "base_oracle": 44,
+        "spat_oracle": 44,
+        "base_t3": 41,
+        "spat_t3": 43,
+        "base_t1": 32,
+        "spat_t1": 33
+      },
+      "VERTICAL_ROW_BOUNDARY_ERRORS": {
+        "n": 55,
+        "base_oracle": 40,
+        "spat_oracle": 40,
+        "base_t3": 38,
+        "spat_t3": 40,
+        "base_t1": 30,
+        "spat_t1": 33
+      },
+      "STAGGERED_ROW_ERRORS": {
+        "n": 55,
+        "base_oracle": 16,
+        "spat_oracle": 38,
+        "base_t3": 15,
+        "spat_t3": 30,
+        "base_t1": 15,
+        "spat_t1": 16
+      },
+      "EDGE_KEY_TAPS": {
+        "n": 45,
+        "base_oracle": 40,
+        "spat_oracle": 40,
+        "base_t3": 39,
+        "spat_t3": 39,
+        "base_t1": 35,
+        "spat_t1": 35
+      },
+      "SYSTEMATIC_BIAS": {
+        "n": 50,
+        "base_oracle": 47,
+        "spat_oracle": 47,
+        "base_t3": 47,
+        "spat_t3": 47,
+        "base_t1": 43,
+        "spat_t1": 43
+      },
+      "TWO_ERROR_WORDS": {
+        "n": 50,
+        "base_oracle": 10,
+        "spat_oracle": 33,
+        "base_t3": 9,
+        "spat_t3": 24,
+        "base_t1": 7,
+        "spat_t1": 10
+      },
+      "MULTI_ERROR_WORDS": {
+        "n": 40,
+        "base_oracle": 3,
+        "spat_oracle": 9,
+        "base_t3": 2,
+        "spat_t3": 9,
+        "base_t1": 1,
+        "spat_t1": 3
+      }
+    }
+  },
+  "textual_typo_non_interference": {
+    "n_typos": 20,
+    "spatial_disabled_top3": 11,
+    "spatial_enabled_top3": 11,
+    "delta_pp": 0.0,
+    "status": "PASS"
+  },
+  "bounding_and_volume": {
+    "spatial_hypotheses_per_token": {
+      "p50": 2,
+      "p95": 6,
+      "p99": 6,
+      "max": 6
+    },
+    "candidate_lattice_total_candidates": {
+      "p50": 7,
+      "p95": 13,
+      "p99": 20,
+      "max": 28
+    }
+  },
+  "host_latencies_ms": {
+    "provider_per_touch": {
+      "p50": 0.021599999551350873,
+      "p95": 0.03099999836801241,
+      "p99": 0.03435000204869235,
+      "max": 0.03843333494539062
+    },
+    "hypothesis_generator_per_token": {
+      "p50": 0.01990000600926578,
+      "p95": 0.029400005587376654,
+      "p99": 0.033500007702969015,
+      "max": 0.05160000000614673
+    },
+    "full_decoder_per_token": {
+      "p50": 0.17049998859874904,
+      "p95": 0.23589999182149768,
+      "p99": 0.2595999976620078,
+      "max": 0.42579999717418104
+    }
+  },
+  "final_status_block": {
+    "HI_TOUCH_LIKELIHOOD_PROVIDER_STATUS": "PASS",
+    "HI_SPATIAL_HYPOTHESIS_GENERATOR_STATUS": "PASS",
+    "HI_CLEAN_TOUCH_SAFETY_STATUS": "PASS",
+    "HI_TOUCH_ERROR_ORACLE_RECALL": "74.39%",
+    "HI_TOUCH_ERROR_TOP1": "54.15%",
+    "HI_TOUCH_ERROR_TOP3": "69.76%",
+    "HI_SPATIAL_SOURCE_UNIQUE_RECALL": "12.44%",
+    "HI_TEXTUAL_TYPO_NON_INTERFERENCE_STATUS": "PASS",
+    "HI_SPATIAL_HOST_LATENCY_STATUS": "PASS",
+    "HI_SPATIAL_PHYSICAL_DEVICE_STATUS": "NOT_VALIDATED",
+    "HI_STEP5_SPATIAL_TOUCH_STATUS": "PASS"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "phase": "PHASE_4C_2_FIRST_RUN_ONBOARDING_AND_IME_SETUP",
+  "timestamp": "2026-09-23T14:05:00+05:30",
+  "status": "PASS",
+  "frozen_status_tokens": {
+    "FIRST_RUN_ONBOARDING_STATUS": "COMPLETE",
+    "IME_ENABLE_FLOW_STATUS": "COMPLETE",
+    "IME_SELECT_FLOW_STATUS": "COMPLETE",
+    "ONBOARDING_SYSTEM_STATE_REFRESH_STATUS": "PASS",
+    "PHASE_4C_2_STATUS": "CLOSED",
+    "PHASE_4C_NEXT": "BACKSPACE_HOLD_REPEAT"
+  },
+  "frozen_invariants": {
+    "LANGUAGE_SCOPE_V1": [
+      "en-US",
+      "hi-IN",
+      "mr-IN",
+      "gu-IN",
+      "pa-IN"
+    ],
+    "PRODUCTION_DEFAULT_ENABLED_LANGUAGES": [
+      "en-US",
+      "hi-IN"
+    ],
+    "AUTHORITATIVE_SETUP_STATE_SOURCE": "Android_System_State (InputMethodManager & Settings.Secure)",
+    "PRESENTATION_ROUTING_RULE": "if (!hasSeenWelcome) -> onboarding else -> settings/home",
+    "PRIVACY_INVARIANTS": {
+      "INTERNET_PERMISSION": "ABSENT",
+      "ACCESS_NETWORK_STATE_PERMISSION": "ABSENT",
+      "ACCOUNT_PERMISSION": "ABSENT",
+      "ANALYTICS": "ABSENT",
+      "MICROPHONE_PERMISSION": "ABSENT",
+      "CONTACTS_PERMISSION": "ABSENT"
+    }
+  },
+  "architectural_contracts": {
+    "presentation_vs_system_state_decoupling": {
+      "presentation_flags": "hasSeenWelcome (Boolean), hasCompletedInitialSetup (Boolean)",
+      "storage": "App-private SharedPreferences (aeris_onboarding_prefs), zero database/Room",
+      "start_using_aeris_action": "Sets hasSeenWelcome=true, hasCompletedInitialSetup=true",
+      "skip_to_settings_action": "Sets hasSeenWelcome=true, hasCompletedInitialSetup=false, navigates Home",
+      "recovery_behavior": "Home always derives status & recovery from live Android system state. Disabling Aeris after completion displays recovery without wiping preferences."
+    },
+    "exact_ime_identity": {
+      "package_name": "com.aeris.keyboard",
+      "service_class_name": "com.aeris.ime.service.AerisInputMethodService",
+      "matching_mechanism": "Exact ComponentName unflattening & package/class comparison (zero substring matching, robust to null/malformed strings)"
+    },
+    "system_actions": {
+      "enable_aeris": "Intent(Settings.ACTION_INPUT_METHOD_SETTINGS) with FLAG_ACTIVITY_NEW_TASK",
+      "select_aeris": "InputMethodManager.showInputMethodPicker() with safe fallback to system settings",
+      "lifecycle_observation": "Activity ON_RESUME via LifecycleEventObserver triggers automatic state refresh"
+    },
+    "interactive_typing_test": {
+      "condition": "TextField enabled exclusively when setupState == AERIS_ENABLED_AND_SELECTED",
+      "disabled_state": "Displays explanatory placeholder 'Select Aeris to test typing here' with lock icon"
+    },
+    "home_recovery_surface": {
+      "states_handled": [
+        "AERIS_NOT_ENABLED",
+        "AERIS_ENABLED_NOT_SELECTED",
+        "AERIS_ENABLED_AND_SELECTED",
+        "PREVIOUSLY_COMPLETED_BUT_LATER_DISABLED"
+      ],
+      "affordances": "Direct action buttons (Enable / Switch) + permanent Setup Wizard re-run button"
+    }
+  },
+  "automated_tests": {
+    "ImeSetupTrackerTest": {
+      "total_tests": 15,
+      "passed_tests": 15,
+      "failed_tests": 0,
+      "test_cases": [
+        "testFirstLaunchWithAerisDisabled",
+        "testAerisEnabledNotSelected",
+        "testAerisEnabledAndSelected",
+        "testReturnFromSettingsRefresh",
+        "testPickerCancellation",
+        "testSkipFlowDoesNotForceOnboardingOnSubsequentLaunch",
+        "testCompletedFlowSetsBothFlags",
+        "testOnboardingProcessRecreation",
+        "testCompletedOnboardingFollowedByAerisBeingDisabled",
+        "testLanguageSelectionReuseOfRuntimeConfigStore",
+        "testLastEnabledLanguageProtection",
+        "testPhase4c1DefaultsPreserved",
+        "testSelectedBeforeFirstLaunch",
+        "testExactComponentNameMatching",
+        "testMalformedOrNullDefaultInputMethod"
+      ]
+    },
+    "regression_suites": {
+      "FourLanguageCycleAndPickerTest": "PASS",
+      "EditorSpecificLayoutPrecedenceTest": "PASS",
+      "RuntimeKeyboardConfigPersistenceTest": "PASS",
+      "CandidateScriptIsolationHostContractTest": "PASS"
+    },
+    "manifest_audit": {
+      "INTERNET_PERMISSION": "ABSENT",
+      "ACCESS_NETWORK_STATE": "ABSENT"
+    }
+  },
+  "physical_device_verification": {
+    "device_model": "Nothing Phone (3) (A024)",
+    "android_version": 17,
+    "transport": "TLS ADB",
+    "discovered_adb_port": 5037,
+    "suite": "com.aeris.app.ImeProductionE2ETest",
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "duration_seconds": 4.453,
+    "state12_smoke": {
+      "status": "PASS",
+      "coverage": [
+        "AndroidImeSystemManager component identity verified on physical hardware",
+        "Settings.ACTION_INPUT_METHOD_SETTINGS intent verified",
+        "SharedPreferencesOnboardingPreferences verified on device filesystem",
+        "ImeSetupTracker clean presentation routing verified",
+        "Skip flow flag transition verified",
+        "Start Using Aeris completion flow verified"
+      ]
+    }
+  }
+}

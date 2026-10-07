@@ -1,0 +1,68 @@
+{
+  "suite": "com.aeris.app.ImeProductionE2ETest",
+  "device": {
+    "model": "A024",
+    "market_name": "Nothing Phone (3)",
+    "android_version": "15 (API 35)",
+    "transport": "TLS ADB"
+  },
+  "status": "PASS",
+  "total_tests": 8,
+  "passed_tests": 8,
+  "failed_tests": 0,
+  "duration_seconds": 2.426,
+  "states": {
+    "IME_PRODUCTION_BACKEND_ASSERTION": {
+      "status": "PASS",
+      "duration_ms": 279,
+      "backend_runtime": "ONNX_INT8_KV_CPU",
+      "backend_class": "com.aeris.runtime.transliteration.OnnxKVCacheInferenceBackend"
+    },
+    "IME_ROMAN_SOURCE_STATE": {
+      "status": "PASS",
+      "duration_ms": 151,
+      "raw_latin_buffer": "namaste"
+    },
+    "IME_NATIVE_COMPOSING_STATE": {
+      "status": "PASS",
+      "duration_ms": 158,
+      "native_composing_script": "Devanagari",
+      "sample_candidate": "\u0928\u092e\u0938\u094d\u0924\u0947"
+    },
+    "IME_CANDIDATE_SELECTION": {
+      "status": "PASS",
+      "duration_ms": 540,
+      "committed_text": "\u0928\u092e\u0938\u094d\u0924\u0947",
+      "composing_cleared": true
+    },
+    "IME_EDITING_SEMANTICS": {
+      "status": "PASS",
+      "duration_ms": 158,
+      "backspace_stack_unwind": "kar -> ka -> k -> empty",
+      "desync_count": 0
+    },
+    "IME_LANGUAGE_SWITCH": {
+      "status": "PASS",
+      "duration_ms": 670,
+      "switches": [
+        "hi-IN -> mr-IN (Marathi)",
+        "mr-IN -> gu-IN (Gujarati)",
+        "gu-IN -> hi-IN (Hindi)"
+      ],
+      "max_resident_models_honored": true
+    },
+    "IME_SECURE_FIELD_SUPPRESSION": {
+      "status": "PASS",
+      "duration_ms": 235,
+      "numeric_policy_reason": "SUPPRESSED_BY_EDITOR_MODE",
+      "password_policy_reason": "SUPPRESSED_BY_EDITOR_MODE",
+      "phone_policy_reason": "SUPPRESSED_BY_EDITOR_MODE"
+    },
+    "IME_RAW_ROMAN_FALLBACK": {
+      "status": "PASS",
+      "duration_ms": 235,
+      "transliteration_disabled_committed": "hello",
+      "verbatim_latin": true
+    }
+  }
+}

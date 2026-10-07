@@ -1,0 +1,114 @@
+{
+  "auditName": "LEAKAGE_RECONCILIATION_AUDIT",
+  "auditDate": "2026-09-04T15:44:16Z",
+  "purpose": "Reconcile 310 total quarantined training overlaps vs 304 evaluation-leakage rows reported by curated 50K derivation pipeline",
+  "mathematicalReconciliation": {
+    "perBenchmarkAuditSum": 310,
+    "matchesInFinalEval": 255,
+    "matchesInRealworldEval": 55,
+    "intersectionDualMatches": 6,
+    "uniqueQuarantinedRows": 304,
+    "equation": "255 (FINAL_EVAL) + 55 (REALWORLD_EVAL) - 6 (DUAL_MATCH_INTERSECTION) = 304 UNIQUE_QUARANTINED_ROWS",
+    "reconciled": true
+  },
+  "exactDifferences": [
+    {
+      "romanForm": "jinki",
+      "nativeForm": "जिनकी",
+      "source": "Dakshina",
+      "hinTrainRowIndex": 15323,
+      "whichEarlierFilterRemovedIt": "Set-union evaluation leakage quarantine (deduplicated across benchmarks)",
+      "filterStage": "Stage 4: Evaluation Quarantine (Set Union Deduplication)",
+      "pairIdentifier": "jinki\tजिनकी",
+      "pairHash": "c760d08d597bbc49",
+      "presentInFinalEval": true,
+      "presentInRealworldEval": true,
+      "reconciliationDetail": "Present in both AERIS_FINAL_ROMAN_HINDI_EVAL and AERIS_REALWORLD_ROMAN_HINDI_EVAL. Counted twice in the per-benchmark match sum (255 + 55 = 310), but represents exactly 1 unique training row."
+    },
+    {
+      "romanForm": "chhodna",
+      "nativeForm": "छोड़ना",
+      "source": "Dakshina",
+      "hinTrainRowIndex": 19344,
+      "whichEarlierFilterRemovedIt": "Set-union evaluation leakage quarantine (deduplicated across benchmarks)",
+      "filterStage": "Stage 4: Evaluation Quarantine (Set Union Deduplication)",
+      "pairIdentifier": "chhodna\tछोड़ना",
+      "pairHash": "f96fe54dafcb17cf",
+      "presentInFinalEval": true,
+      "presentInRealworldEval": true,
+      "reconciliationDetail": "Present in both AERIS_FINAL_ROMAN_HINDI_EVAL and AERIS_REALWORLD_ROMAN_HINDI_EVAL. Counted twice in the per-benchmark match sum (255 + 55 = 310), but represents exactly 1 unique training row."
+    },
+    {
+      "romanForm": "jinhe",
+      "nativeForm": "जिन्हें",
+      "source": "Existing",
+      "hinTrainRowIndex": 98003,
+      "whichEarlierFilterRemovedIt": "Set-union evaluation leakage quarantine (deduplicated across benchmarks)",
+      "filterStage": "Stage 4: Evaluation Quarantine (Set Union Deduplication)",
+      "pairIdentifier": "jinhe\tजिन्हें",
+      "pairHash": "3f8ccd90ddd8001c",
+      "presentInFinalEval": true,
+      "presentInRealworldEval": true,
+      "reconciliationDetail": "Present in both AERIS_FINAL_ROMAN_HINDI_EVAL and AERIS_REALWORLD_ROMAN_HINDI_EVAL. Counted twice in the per-benchmark match sum (255 + 55 = 310), but represents exactly 1 unique training row."
+    },
+    {
+      "romanForm": "kinhe",
+      "nativeForm": "किन्हें",
+      "source": "Existing",
+      "hinTrainRowIndex": 102431,
+      "whichEarlierFilterRemovedIt": "Set-union evaluation leakage quarantine (deduplicated across benchmarks)",
+      "filterStage": "Stage 4: Evaluation Quarantine (Set Union Deduplication)",
+      "pairIdentifier": "kinhe\tकिन्हें",
+      "pairHash": "602cdc57c615cfaf",
+      "presentInFinalEval": true,
+      "presentInRealworldEval": true,
+      "reconciliationDetail": "Present in both AERIS_FINAL_ROMAN_HINDI_EVAL and AERIS_REALWORLD_ROMAN_HINDI_EVAL. Counted twice in the per-benchmark match sum (255 + 55 = 310), but represents exactly 1 unique training row."
+    },
+    {
+      "romanForm": "rahoge",
+      "nativeForm": "रहोगे",
+      "source": "Existing",
+      "hinTrainRowIndex": 125692,
+      "whichEarlierFilterRemovedIt": "Set-union evaluation leakage quarantine (deduplicated across benchmarks)",
+      "filterStage": "Stage 4: Evaluation Quarantine (Set Union Deduplication)",
+      "pairIdentifier": "rahoge\tरहोगे",
+      "pairHash": "fb91c8094ad735b8",
+      "presentInFinalEval": true,
+      "presentInRealworldEval": true,
+      "reconciliationDetail": "Present in both AERIS_FINAL_ROMAN_HINDI_EVAL and AERIS_REALWORLD_ROMAN_HINDI_EVAL. Counted twice in the per-benchmark match sum (255 + 55 = 310), but represents exactly 1 unique training row."
+    },
+    {
+      "romanForm": "kinke",
+      "nativeForm": "किनके",
+      "source": "IndicCorp",
+      "hinTrainRowIndex": 755091,
+      "whichEarlierFilterRemovedIt": "Set-union evaluation leakage quarantine (deduplicated across benchmarks)",
+      "filterStage": "Stage 4: Evaluation Quarantine (Set Union Deduplication)",
+      "pairIdentifier": "kinke\tकिनके",
+      "pairHash": "fa5119faa75f6f8a",
+      "presentInFinalEval": true,
+      "presentInRealworldEval": true,
+      "reconciliationDetail": "Present in both AERIS_FINAL_ROMAN_HINDI_EVAL and AERIS_REALWORLD_ROMAN_HINDI_EVAL. Counted twice in the per-benchmark match sum (255 + 55 = 310), but represents exactly 1 unique training row."
+    }
+  ],
+  "cleanPoolVerification": {
+    "rawSourcePairs": 1299155,
+    "quarantinedUniqueRows": 304,
+    "cleanTrainingPool": 1298851,
+    "derivedCandidatesLeakage": 0,
+    "status": "PASS_CLEAN_TRAINING_POOL_VERIFIED"
+  },
+  "curatedPackLeakageAudit": {
+    "packFile": "aeris_hindi_curated_50k.tsv",
+    "totalEntries": 52000,
+    "evalMatchingPairs": 134,
+    "sourcesOfMatchingPairs": {
+      "AERIS_CURATED_V1": 134
+    },
+    "trainingDataLeakageInPack": 0,
+    "canonicalV1PreservedInPack": 134,
+    "explanation": "All 134 pairs in the 50K pack that match evaluation sets originate STRICTLY from AERIS_CURATED_V1 (the 547 canonical baseline entries preserved by design). Zero pairs originated from the training data or other derived candidate sources. This curated memorization is completely isolated and tracked via CURATED_V1_SEEN and CURATED_50K_SEEN evaluation partitions.",
+    "verdict": "PASS_ZERO_TRAINING_LEAKAGE"
+  },
+  "overallVerdict": "PASS"
+}

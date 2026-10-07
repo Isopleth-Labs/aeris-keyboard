@@ -1,0 +1,35 @@
+{
+  "presetId": "hindi_krutidev_unicode",
+  "displayName": "KrutiDev Familiar",
+  "languageTag": "hi-IN",
+  "scriptTag": "Deva",
+  "mappingProvenance": "LEGACY_BEHAVIOR_RECONSTRUCTION",
+  "mobileAdaptationProvenance": "PLATFORM_ADAPTATION",
+  "resolverProvenance": "AERIS_EXTENSION",
+  "licenseStatus": "UNKNOWN_REQUIRES_REVIEW",
+  "fontRedistributed": false,
+  "redistributionPolicy": "Aeris does NOT redistribute legacy Kruti Dev font binaries. Aeris maps keystroke muscle memory to canonical Unicode Devanagari output.",
+  "authoritativeSources": [
+    {
+      "authority": "STATE_GOVERNMENT_PORTAL",
+      "title": "Himachal Pradesh Government eCabinet Kruti Dev 010 to Unicode Converter",
+      "uri": "https://ecabinet.hp.gov.in/KtoU.html",
+      "scriptUri": "https://ecabinet.hp.gov.in/Scripts/fontConverter.min.js",
+      "scriptSha256": "617aabeb784ac375e058242b18e94d5233f5903e771a8409f2b40d484d5d0848",
+      "htmlSha256": "7d2263ca7c877b479327048475fcecad11318613cd3bcee9c70608af9bfc01c7",
+      "retrievedDate": "2026-09-03"
+    },
+    {
+      "authority": "JUDICIAL_EXAM_BODY",
+      "title": "High Court of Judicature at Patna Computer Proficiency Typing Examination Technical Specification",
+      "uri": "https://patnahighcourt.gov.in",
+      "notes": "Specifies Kruti Dev 010 legacy typewriter font alongside Mangal (Remington Gail layout) for official typing tests."
+    }
+  ],
+  "traceabilityArtifact": {
+    "path": "mapping/krutidev_traceability.json",
+    "keyCount": 90,
+    "statefulSequenceCount": 12,
+    "sha256": "58a3a61e8b2a10bf0ec6c96ed39cbf8439b87f6209afa416fb4eb73c4f271cc2"
+  }
+}

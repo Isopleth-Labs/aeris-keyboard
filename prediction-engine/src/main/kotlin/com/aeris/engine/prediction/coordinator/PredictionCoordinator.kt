@@ -1,12 +1,10 @@
 package com.aeris.engine.prediction.coordinator
 
-import com.aeris.core.model.prediction.PredictionCandidate
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.core.model.prediction.PredictionResult
 import com.aeris.core.model.prediction.SuggestionState
 import com.aeris.engine.prediction.PredictionEngine
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,6 +12,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+
+import com.aeris.core.model.touch.TouchEvidence
+import java.util.concurrent.ConcurrentHashMap
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PredictionCoordinator(
@@ -24,26 +25,73 @@ class PredictionCoordinator(
     val suggestionState: StateFlow<SuggestionState> = _suggestionState.asStateFlow()
 
     private val requestFlow = MutableSharedFlow<PredictionRequest>(extraBufferCapacity = 1)
+    private val provisionalEvidenceMap = ConcurrentHashMap<Int, TouchEvidence>()
+    private val provisionalEvidenceFlow = MutableSharedFlow<Pair<Int, TouchEvidence?>>(extraBufferCapacity = 16)
 
+    @Volatile
     private var currentSessionGeneration: Long = 0L
+
+    @Volatile
     private var currentCompositionRevision: Long = 0L
+
+    @Volatile
     private var latestDispatchedSequence: Long = 0L
 
     init {
+        // Level 1 Stale Protection: coroutine cancellation / collectLatest
         coroutineScope.launch {
             requestFlow.collectLatest { request ->
                 val result = predictionEngine.predict(request)
                 processPredictionResult(result)
             }
         }
+        // Asynchronous consumption of provisional DOWN evidence without blocking ContactFeedbackEngine
+        coroutineScope.launch {
+            provisionalEvidenceFlow.collect { (pointerId, evidence) ->
+                onProvisionalEvidenceDispatched(pointerId, evidence)
+            }
+        }
+    }
+
+    /**
+     * Dispatches provisional TouchEvidence on ACTION_DOWN asynchronously.
+     * Non-blocking O(1) buffer emit.
+     */
+    fun onProvisionalTouchEvidence(evidence: TouchEvidence) {
+        provisionalEvidenceMap[evidence.pointerId] = evidence
+        provisionalEvidenceFlow.tryEmit(evidence.pointerId to evidence)
+    }
+
+    /**
+     * Retracts provisional evidence on cancel, swipe, or long-press.
+     */
+    fun retractProvisionalEvidence(pointerId: Int) {
+        provisionalEvidenceMap.remove(pointerId)
+        provisionalEvidenceFlow.tryEmit(pointerId to null)
+    }
+
+    /**
+     * Replaces provisional evidence (e.g. drift or alternative resolution).
+     */
+    fun replaceProvisionalEvidence(pointerId: Int, newEvidence: TouchEvidence) {
+        provisionalEvidenceMap[pointerId] = newEvidence
+        provisionalEvidenceFlow.tryEmit(pointerId to newEvidence)
+    }
+
+    fun getProvisionalEvidence(pointerId: Int): TouchEvidence? = provisionalEvidenceMap[pointerId]
+
+    private fun onProvisionalEvidenceDispatched(pointerId: Int, evidence: TouchEvidence?) {
+        // Asynchronously process provisional spatial evidence without blocking tactile feedback
     }
 
     fun submitRequest(request: PredictionRequest) {
-        currentSessionGeneration = request.sessionGeneration
-        currentCompositionRevision = request.compositionRevision
-        latestDispatchedSequence = request.requestSequence
+        synchronized(this) {
+            currentSessionGeneration = request.sessionGeneration
+            currentCompositionRevision = request.compositionRevision
+            latestDispatchedSequence = request.requestSequence
+        }
 
-        if (request.isSensitiveContext) {
+        if (!request.policy.predictionsAllowed) {
             _suggestionState.value = SuggestionState.Idle
             return
         }
@@ -52,19 +100,24 @@ class PredictionCoordinator(
     }
 
     fun reset() {
-        currentSessionGeneration = 0L
-        currentCompositionRevision = 0L
-        latestDispatchedSequence = 0L
+        synchronized(this) {
+            currentSessionGeneration = 0L
+            currentCompositionRevision = 0L
+            latestDispatchedSequence = 0L
+        }
+        provisionalEvidenceMap.clear()
         _suggestionState.value = SuggestionState.Idle
     }
 
     private fun processPredictionResult(result: PredictionResult) {
-        // Freshness Guard: Discard stale results from previous sessions/revisions
-        if (result.sessionGeneration != currentSessionGeneration ||
-            result.compositionRevision != currentCompositionRevision ||
-            result.requestSequence < latestDispatchedSequence
-        ) {
-            return
+        // Level 2 Stale Protection: Exact generation, revision & sequence validation immediately before publishing
+        synchronized(this) {
+            if (result.sessionGeneration != currentSessionGeneration ||
+                result.compositionRevision != currentCompositionRevision ||
+                result.requestSequence < latestDispatchedSequence
+            ) {
+                return
+            }
         }
 
         val hasCandidates = result.candidates.isNotEmpty()

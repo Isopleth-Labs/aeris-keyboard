@@ -1,5 +1,6 @@
 package com.aeris.engine.prediction.personal
 
+import com.aeris.core.model.prediction.PredictionPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -9,9 +10,9 @@ class PersonalVocabularyStoreTest {
     @Test
     fun testLearnAndRetrievePersonalWords() {
         val store = InMemoryPersonalVocabularyStore()
-        store.learnWord("Antigravity", isSensitiveContext = false)
-        store.learnWord("Antigravity", isSensitiveContext = false)
-        store.learnWord("Android", isSensitiveContext = false)
+        store.learnWord("Antigravity", PredictionPolicy.Default)
+        store.learnWord("Antigravity", PredictionPolicy.Default)
+        store.learnWord("Android", PredictionPolicy.Default)
 
         val results = store.findCandidates("anti", limit = 3)
         assertTrue(results.isNotEmpty())
@@ -21,7 +22,7 @@ class PersonalVocabularyStoreTest {
     @Test
     fun testSensitiveContextDoesNotLearn() {
         val store = InMemoryPersonalVocabularyStore()
-        store.learnWord("SecretPassword123", isSensitiveContext = true)
+        store.learnWord("SecretPassword123", PredictionPolicy.Suppressed)
 
         val results = store.findCandidates("Secret", limit = 3)
         assertTrue(results.isEmpty())
@@ -30,9 +31,9 @@ class PersonalVocabularyStoreTest {
     @Test
     fun testPrivacyFiltersRejectUrlsEmailsAndOtps() {
         val store = InMemoryPersonalVocabularyStore()
-        store.learnWord("https://example.com/login", isSensitiveContext = false)
-        store.learnWord("user@test.org", isSensitiveContext = false)
-        store.learnWord("849204", isSensitiveContext = false) // OTP code
+        store.learnWord("https://example.com/login", PredictionPolicy.Default)
+        store.learnWord("user@test.org", PredictionPolicy.Default)
+        store.learnWord("849204", PredictionPolicy.Default) // OTP code
 
         assertTrue(store.findCandidates("http", limit = 3).isEmpty())
         assertTrue(store.findCandidates("user@", limit = 3).isEmpty())

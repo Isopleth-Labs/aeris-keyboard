@@ -72,4 +72,29 @@ class TouchTargetEngineTest {
         assertNotNull(result)
         assertEquals("k_b", result?.key?.id?.value)
     }
+
+    @Test
+    fun testVoronoiBoundaryResolutionBetweenAdjacentKeys() {
+        // Gap near boundary: x = 490 (slightly closer to A at 250 than B at 750)
+        val resultA = engine.hitTest(
+            physicalX = 490f,
+            physicalY = 100f,
+            surfaceWidth = 1000f,
+            surfaceHeight = 400f,
+            layout = testLayout
+        )
+        assertNotNull(resultA)
+        assertEquals("k_a", resultA?.key?.id?.value)
+
+        // Gap near boundary: x = 510 (slightly closer to B at 750 than A at 250)
+        val resultB = engine.hitTest(
+            physicalX = 510f,
+            physicalY = 100f,
+            surfaceWidth = 1000f,
+            surfaceHeight = 400f,
+            layout = testLayout
+        )
+        assertNotNull(resultB)
+        assertEquals("k_b", resultB?.key?.id?.value)
+    }
 }

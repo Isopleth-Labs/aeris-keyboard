@@ -136,3 +136,23 @@
 | **VERSION** | Phase 7 / Phase 8 |
 | **DEPRECATED_VALUES** | - **`SENTENCE_WER = 40.24%`** |
 | **WHY_DEPRECATED** | Methodological error: computing $(1 - \text{Top1 Word Accuracy})$ yields Word Top-1 Error Rate, not Word Error Rate (WER). Standard WER requires token sequence Levenshtein edit distance accounting for insertions, deletions, and substitutions. Metric formally renamed in Phase 7. |
+
+---
+
+### 10. `TOUCH_AND_LATENCY_METRIC_FRAMEWORK` (Clock Origin Disambiguation)
+
+**RULE:** Never compare metrics with different clock origins as if equivalent.
+
+| Metric Stage | Clock Origin | Measuring Instrument | Canonical Nothing Phone 3 P95 | Interpretation / Boundary |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Handler CPU Duration** | Callback entry (`System.nanoTime()`) | JVM `System.nanoTime()` delta | **$< 0.10\text{ ms}$** (DOWN)<br>**$< 0.15\text{ ms}$** (UP) | Measures internal CPU work in `InputSessionController`. Does NOT represent perceived glass latency. |
+| **2. Event-Time $\to$ Handler** | Hardware `MotionEvent.getEventTimeNanos()` | Delta to callback entry | **$4.6\text{–}5.1\text{ ms}$** | Android OS input dispatch & Choreographer queuing queue delay. |
+| **3. Event-Time $\to$ Haptic Request** | Hardware `MotionEvent.getEventTimeNanos()` | Delta to `Vibrator.vibrate()` call | **$5.4\text{–}6.0\text{ ms}$** | Hardware event arrival until vibrator IPC syscall is initiated. |
+| **4. Physical Actuator Onset** | Physical thumb glass contact | Piezo accelerometer / external sensor | **UNKNOWN** | Actuator physical rise-time delay (requires physical lab rig). |
+| **5. Contact-Overlay Draw CPU** | Surface `onDraw()` start | Android Canvas recording time | **$\sim 0.05\text{ ms}$** ($P_{95}$) | Canvas draw cost. Crushed from $2.14\text{ms}$ via `KeyboardBaseBitmapCache`. |
+| **6. Render Callback $\to$ Frame Present** | Frame draw request | Display subsystem / SurfaceFlinger | **$8.3\text{ ms}$** (120Hz VSYNC frame horizon) | Android presentation pipeline to OLED panel emission. |
+| **7. Physical Visible-Pixel Onset** | Physical thumb glass contact | High-speed 960 FPS camera capture | **BLOCKED_NO_HIGH_SPEED_CAMERA** | True photon emission time on glass display. |
+| **8. $\text{UP} \to \text{InputConnection}$** | `MotionEvent.ACTION_UP` timestamp | Delta to `commitText()` call | **$\le 1.1\text{ ms}$** | Editor commit dispatch latency, isolated from contact ack. |
+| **9. $\text{DOWN} \to \text{Editor Mutation}$** | `MotionEvent.ACTION_DOWN` timestamp | Delta to text change | **$112\text{–}116\text{ ms}$** ($P_{95}$) | Total human dwell ($76\text{–}112\text{ms}$) + UP processing ($1\text{ms}$). |
+| **10. Perceived Human Feel** | Human typing session on device | Physical human typist evaluation | **PHYSICAL_USER_AUTHORITY** | Qualitative verdict: flow, calmness, fatigue, sticking, catching. |
+

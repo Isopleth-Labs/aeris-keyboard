@@ -10,5 +10,5 @@ data class PredictionCandidate(
     val source: String,
     val score: Int,
     val languageTag: String = "en",
-    val replacementSpanLength: Int = 0
+    val script: String = ""
 )

@@ -22,15 +22,24 @@ class SparseBigramModelTest {
     fun testTwoWordContextTransitions() {
         val model = SparseBigramModel.createDefaultEnglishModel()
 
+        // "how are" -> last token "are" -> bigram next word "you"
         val results = model.predictNextWords("how are", limit = 2)
         assertTrue(results.isNotEmpty())
         assertEquals("you", results[0].displayText)
     }
 
     @Test
-    fun testUnknownWordReturnsEmpty() {
+    fun testUnknownWordWithoutBackoffReturnsEmpty() {
         val model = SparseBigramModel.createDefaultEnglishModel()
-        val results = model.predictNextWords("pseudorandom", limit = 3)
+        val results = model.predictNextWords("pseudorandom", limit = 3, allowBackoff = false)
         assertTrue(results.isEmpty())
+    }
+
+    @Test
+    fun testUnknownWordWithBackoffReturnsUnigrams() {
+        val model = SparseBigramModel.createDefaultEnglishModel()
+        val results = model.predictNextWords("pseudorandom", limit = 3, allowBackoff = true)
+        assertTrue(results.isNotEmpty())
+        assertEquals("unigram_backoff", results[0].source)
     }
 }

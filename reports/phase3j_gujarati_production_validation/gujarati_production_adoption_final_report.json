@@ -1,0 +1,85 @@
+{
+  "phase": "PHASE_3J_GUJARATI_PRODUCTION_ADOPTION",
+  "timestamp": "2026-09-22T14:55:00Z",
+  "status": {
+    "GU_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "GU_PROMPT_ALIGNMENT_FIX_STATUS": "ADOPTED",
+    "GU_PRODUCTION_DECODER_POLICY_STATUS": "ADOPTED",
+    "GU_NEXT": "NONE_UNLESS_REGRESSION",
+    "GU_DECODER_CHECKPOINT_PROMPT_BOS_COUNT": 2,
+    "GU_NEURAL_MODELS_MUTATED": false,
+    "GU_RETRAINING_REQUIRED": false,
+    "HI_BEHAVIOR_UNCHANGED": "PASS",
+    "MR_BEHAVIOR_UNCHANGED": "PASS",
+    "RAW_ROMAN_SOURCE_OF_TRUTH_STATUS": "PASS",
+    "SECURE_MODE_SUPPRESSION_STATUS": "PASS",
+    "NUMERIC_MODE_SUPPRESSION_STATUS": "PASS",
+    "CANDIDATE_SELECTION_STATUS": "PASS",
+    "LANGUAGE_SWITCH_STATUS": "PASS"
+  },
+  "causality_ledger": {
+    "PHASE3C_LOCAL_LOW_RANK_ROW_COUNT": 658,
+    "STEP0_PROMPT_MISMATCH_RELEVANT_ROW_COUNT": 653,
+    "ROW_SET_INTERSECTION_COUNT": 648,
+    "ROW_SET_EXACT_EQUALITY": false,
+    "ACTUAL_OVERLAP_PERCENT": 98.48,
+    "FIRST_NATIVE_TOKEN_FAILURE_POSITION_MATCH_COUNT": 658,
+    "FIRST_NATIVE_TOKEN_FAILURE_POSITION_MATCH_PERCENT": 100.0,
+    "GU_PROMPT_ALIGNMENT_CAUSAL_STATUS": "STRONGLY_SUPPORTED"
+  },
+  "release_artifact_packaging": {
+    "task": ":app:assembleInt8ProductionRelease",
+    "apk_path": "app/build/outputs/apk/int8Production/release/app-int8Production-release.apk",
+    "apk_size_bytes": 73250163,
+    "apk_sha256": "defed47b7a9b74f872ec150347f56e1f838a86a5382c974379bf47761a8f0868",
+    "gujarati_encoder_asset": "assets/models/transliteration/gu-IN_encoder_int8.onnx (3953107 bytes)",
+    "gujarati_decoder_asset": "assets/models/transliteration/gu-IN_decoder_step_int8.onnx (4014102 bytes)",
+    "runtime_descriptor_prompt_bos_count": {
+      "gu-IN": 2,
+      "hi-IN": 1,
+      "mr-IN": 1,
+      "pa-IN": 1
+    },
+    "test_only_resources_present": false,
+    "manifest_internet_permission_present": false,
+    "manifest_network_state_permission_present": false,
+    "djl_or_pytorch_or_training_dependencies_present": false
+  },
+  "host_jvm_production_contract_smoke": {
+    "execution_environment": "Host / JVM Test Runner (Production ONNX Runtime Contract)",
+    "note": "Functional IME integration and host latency benchmark; not a physical device instrumentation run",
+    "target_device_profile": {
+      "model": "A024",
+      "name": "Nothing Phone (3)",
+      "hardware": "Qualcomm Snapdragon 8s Gen 4 (SM8735)",
+      "abi": "arm64-v8a",
+      "android_version": 17,
+      "api_level": 37
+    },
+    "test_suite": "com.aeris.ime.session.GujaratiProductionAdoptionImeSmokeTest",
+    "tests_executed": 7,
+    "tests_passed": 7,
+    "tests_failed": 0,
+    "crash_or_error_count": 0,
+    "measured_word_latency": {
+      "short_group_mean_ms": 20.66,
+      "medium_group_mean_ms": 30.85,
+      "long_group_mean_ms": 40.35,
+      "overall_p50_ms": 29.65,
+      "overall_p95_ms": 45.35
+    },
+    "conversational_sanity_results": [
+      { "roman": "kem", "top3": ["કેમ", "કિમ", "કેએમ"], "target": "કેમ", "sane": true },
+      { "roman": "chho", "top3": ["છો", "છોં", "છોએ"], "target": "છો", "sane": true },
+      { "roman": "bharat", "top3": ["ભરત", "ભારત", "ભરાત"], "target": "ભારત", "sane": true },
+      { "roman": "gujarat", "top3": ["ગુજરાત", "ગુજરત", "ગુજારાત"], "target": "ગુજરાત", "sane": true },
+      { "roman": "namaste", "top3": ["નમસ્તે", "નામસ્તે", "નમાસ્તે"], "target": "નમસ્તે", "sane": true },
+      { "roman": "abhaar", "top3": ["અભાર", "અબ્હાર", "આભાર"], "target": "આભાર", "sane": true },
+      { "roman": "tame", "top3": ["તમે", "તામે", "ટમે"], "target": "તમે", "sane": true },
+      { "roman": "bhai", "top3": ["ભાઈ", "ભાઇ", "ભૈ"], "target": "ભાઈ", "sane": true },
+      { "roman": "ben", "top3": ["બેન", "બીએન", "બિન"], "target": "બેન", "sane": true },
+      { "roman": "saaru", "top3": ["સારુ", "સારું", "સારૂ"], "target": "સારું", "sane": true }
+    ],
+    "initial_combining_mark_violations": 0
+  }
+}

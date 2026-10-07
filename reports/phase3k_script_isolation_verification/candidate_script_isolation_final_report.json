@@ -1,0 +1,60 @@
+{
+  "phase": "phase3k_script_isolation_verification",
+  "timestamp": "2026-09-22T20:16:30+05:30",
+  "device": {
+    "model": "Nothing Phone (3) (A024)",
+    "soc": "Qualcomm Snapdragon 8s Gen 4 (SM8735)",
+    "android_version": "Android 17 (API 37)",
+    "abi": "arm64-v8a",
+    "physical_device_confirmed": true
+  },
+  "candidate_script_investigation": {
+    "query": "hi-IN / namaste candidate #2 trailing vowel sign",
+    "reported_appearance": "U+0A47 GURMUKHI VOWEL SIGN EE vs U+0947 DEVANAGARI VOWEL SIGN E",
+    "raw_runtime_candidate_string": "नामास्टे",
+    "raw_runtime_candidate_code_points": [
+      "U+0928 (DEVANAGARI LETTER NA)",
+      "U+093E (DEVANAGARI VOWEL SIGN AA)",
+      "U+092E (DEVANAGARI LETTER MA)",
+      "U+093E (DEVANAGARI VOWEL SIGN AA)",
+      "U+0938 (DEVANAGARI LETTER SA)",
+      "U+094D (DEVANAGARI SIGN VIRAMA)",
+      "U+091F (DEVANAGARI LETTER TTA)",
+      "U+0947 (DEVANAGARI VOWEL SIGN E)"
+    ],
+    "contains_u0947_devanagari_vowel_sign_e": true,
+    "contains_u0a47_gurmukhi_vowel_sign_ee": false,
+    "diagnosis": "REPORT_TRANSCRIPTION_ERROR",
+    "details": "The raw runtime candidate produced on physical Nothing Phone (3) hardware and in shipping JSON report records strictly contains U+0947 (DEVANAGARI VOWEL SIGN E). Gurmukhi U+0A47 was entirely absent from the model execution output and was solely introduced as an isolated markdown summary transcription typo in the chat message summary. DevanagariRuntimeTokenizer vocabulary contains zero Gurmukhi tokens."
+  },
+  "production_script_isolation_invariants": {
+    "tokenizer_vocabulary_script_purity": {
+      "DevanagariRuntimeTokenizer": "PASS (0 Gurmukhi, 0 Gujarati characters)",
+      "GujaratiRuntimeTokenizer": "PASS (0 Devanagari, 0 Gurmukhi characters)",
+      "GurmukhiRuntimeTokenizer": "PASS (0 Devanagari, 0 Gujarati characters)"
+    },
+    "multilingual_switch_cycle": {
+      "step_1_hi_IN": "PASS (namaste -> Devanagari only)",
+      "step_2_gu_IN": "PASS (kem -> Gujarati only)",
+      "step_3_pa_IN": "PASS (sat -> Gurmukhi only)",
+      "step_4_mr_IN": "PASS (namaskar -> Devanagari only)",
+      "step_5_pa_IN": "PASS (punjab -> Gurmukhi only)",
+      "step_6_hi_IN": "PASS (namaste -> Devanagari only, U+0947 confirmed)"
+    },
+    "probe_suite_candidates_evaluated": 93,
+    "probe_suite_contamination_count": 0,
+    "cross_script_contamination_status": "NONE"
+  },
+  "terminal_freeze": {
+    "HI_MIXED_SCRIPT_EVENT": "REPORT_TRANSCRIPTION_ERROR",
+    "V1_CANDIDATE_SCRIPT_ISOLATION_STATUS": "PASS",
+    "HI_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "MR_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "GU_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "PA_LANGUAGE_STATUS": "PRODUCTION_READY",
+    "ALL_V1_LANGUAGE_ENGINES_STATUS": "PRODUCTION_READY",
+    "LANGUAGE_SCOPE_V1": "hi-IN,mr-IN,gu-IN,pa-IN",
+    "NEW_LANGUAGES_PRE_LAUNCH": "NO",
+    "LANGUAGE_MODEL_EXPERIMENTS": "CLOSED_UNLESS_REGRESSION"
+  }
+}

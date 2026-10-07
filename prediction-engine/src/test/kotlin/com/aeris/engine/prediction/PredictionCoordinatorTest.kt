@@ -2,8 +2,10 @@ package com.aeris.engine.prediction
 
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.core.model.prediction.PredictionResult
+import com.aeris.engine.prediction.autocorrect.AutocorrectCandidate
 import com.aeris.engine.prediction.coordinator.PredictionCoordinator
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -38,6 +40,9 @@ class PredictionCoordinatorTest {
                 )
             )
         }
+
+        override fun evaluateWordCommit(token: String, policy: PredictionPolicy): AutocorrectCandidate? = null
+        override fun learnWord(word: String, policy: PredictionPolicy) {}
     }
 
     @Test
@@ -91,12 +96,149 @@ class PredictionCoordinatorTest {
                 compositionRevision = 1L,
                 requestSequence = 1L,
                 composingPrefix = "secret",
-                isSensitiveContext = true
+                policy = PredictionPolicy.Suppressed
             )
         )
 
         testScope.advanceUntilIdle()
         assertFalse(coordinator.suggestionState.value.isVisible)
         assertTrue(coordinator.suggestionState.value.candidates.isEmpty())
+    }
+
+    @Test
+    fun testLanguageSwitchDropsOldEnglishResultWhenSwitchingToHindi() = runTest {
+        val testDispatcher = StandardTestDispatcher(testScheduler)
+        val testScope = TestScope(testDispatcher)
+        val engine = DelayedTestEngine(delayMs = 40)
+        val coordinator = PredictionCoordinator(engine, testScope)
+
+        // 1. English request in flight (generation 1)
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 1L,
+                compositionRevision = 1L,
+                requestSequence = 1L,
+                composingPrefix = "hel",
+                policy = PredictionPolicy(true, true, true, "en-US")
+            )
+        )
+
+        testScope.advanceTimeBy(10) // English request is still processing
+
+        // 2. User switches language to Hindi: reset + generation increment to 2
+        coordinator.reset()
+        val hindiPolicy = PredictionPolicy(true, false, false, "hi-IN")
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 2L,
+                compositionRevision = 1L,
+                requestSequence = 2L,
+                composingPrefix = "भा",
+                policy = hindiPolicy
+            )
+        )
+
+        testScope.advanceUntilIdle()
+
+        val state = coordinator.suggestionState.value
+        assertTrue(state.isVisible)
+        assertEquals(2L, state.sessionGeneration)
+        assertEquals("match_भा", state.candidates[0].displayText)
+        // Late English result (generation 1) was completely dropped
+        assertFalse(state.candidates.any { it.displayText.contains("hel") })
+    }
+
+    @Test
+    fun testLanguageSwitchDropsOldHindiResultWhenSwitchingToEnglish() = runTest {
+        val testDispatcher = StandardTestDispatcher(testScheduler)
+        val testScope = TestScope(testDispatcher)
+        val engine = DelayedTestEngine(delayMs = 40)
+        val coordinator = PredictionCoordinator(engine, testScope)
+
+        // 1. Hindi request in flight (generation 2)
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 2L,
+                compositionRevision = 1L,
+                requestSequence = 1L,
+                composingPrefix = "भार",
+                policy = PredictionPolicy(true, false, false, "hi-IN")
+            )
+        )
+
+        testScope.advanceTimeBy(10) // Hindi request is processing
+
+        // 2. User switches language back to English: reset + generation increment to 3
+        coordinator.reset()
+        val enPolicy = PredictionPolicy(true, true, true, "en-US")
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 3L,
+                compositionRevision = 1L,
+                requestSequence = 2L,
+                composingPrefix = "tha",
+                policy = enPolicy
+            )
+        )
+
+        testScope.advanceUntilIdle()
+
+        val state = coordinator.suggestionState.value
+        assertTrue(state.isVisible)
+        assertEquals(3L, state.sessionGeneration)
+        assertEquals("match_tha", state.candidates[0].displayText)
+        // Late Hindi result (generation 2) was completely dropped
+        assertFalse(state.candidates.any { it.displayText.contains("भार") })
+    }
+
+    @Test
+    fun testRapidHindiTypingRevisionFreshness() = runTest {
+        val testDispatcher = StandardTestDispatcher(testScheduler)
+        val testScope = TestScope(testDispatcher)
+        val engine = DelayedTestEngine(delayMs = 30)
+        val coordinator = PredictionCoordinator(engine, testScope)
+        val hindiPolicy = PredictionPolicy(true, false, false, "hi-IN")
+
+        // 1. Type "भ" (rev 1)
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 1L,
+                compositionRevision = 1L,
+                requestSequence = 1L,
+                composingPrefix = "भ",
+                policy = hindiPolicy
+            )
+        )
+        testScope.advanceTimeBy(5)
+
+        // 2. Rapidly type "भा" (rev 2)
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 1L,
+                compositionRevision = 2L,
+                requestSequence = 2L,
+                composingPrefix = "भा",
+                policy = hindiPolicy
+            )
+        )
+        testScope.advanceTimeBy(5)
+
+        // 3. Rapidly type "भार" (rev 3)
+        coordinator.submitRequest(
+            PredictionRequest(
+                sessionGeneration = 1L,
+                compositionRevision = 3L,
+                requestSequence = 3L,
+                composingPrefix = "भार",
+                policy = hindiPolicy
+            )
+        )
+
+        testScope.advanceUntilIdle()
+
+        val state = coordinator.suggestionState.value
+        assertTrue(state.isVisible)
+        assertEquals(3L, state.compositionRevision)
+        assertEquals("match_भार", state.candidates[0].displayText)
     }
 }

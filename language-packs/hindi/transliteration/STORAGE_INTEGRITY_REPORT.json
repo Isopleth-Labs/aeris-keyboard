@@ -1,0 +1,55 @@
+{
+    "verifiedAt": "2026-09-06T14:45:13.717490900Z",
+    "overallStatus": "PASS",
+    "datasets": {
+        "HARDCASE_TRAIN": {
+            "datasetClass": "HARDCASE_TRAIN",
+            "canonicalRowCount": 320,
+            "parquetRowCount": 320,
+            "arrowRowCount": 320,
+            "canonicalParquetIdentityVerified": true,
+            "parquetArrowIdentityVerified": true,
+            "pairIdContinuityVerified": true,
+            "provenanceContinuityVerified": true,
+            "nfcNormalizationVerified": true,
+            "romanNormalizationVerified": true,
+            "tokenizerHashVerified": true,
+            "fullScanCompleted": true,
+            "sampleVerifiedCount": 320,
+            "errors": []
+        },
+        "COLLOQUIAL": {
+            "datasetClass": "COLLOQUIAL",
+            "canonicalRowCount": 25000,
+            "parquetRowCount": 25000,
+            "arrowRowCount": 25000,
+            "canonicalParquetIdentityVerified": true,
+            "parquetArrowIdentityVerified": true,
+            "pairIdContinuityVerified": true,
+            "provenanceContinuityVerified": true,
+            "nfcNormalizationVerified": true,
+            "romanNormalizationVerified": true,
+            "tokenizerHashVerified": true,
+            "fullScanCompleted": true,
+            "sampleVerifiedCount": 25000,
+            "errors": []
+        },
+        "GENERAL": {
+            "datasetClass": "GENERAL",
+            "canonicalRowCount": 1274197,
+            "parquetRowCount": 1274197,
+            "arrowRowCount": 1274197,
+            "canonicalParquetIdentityVerified": true,
+            "parquetArrowIdentityVerified": true,
+            "pairIdContinuityVerified": true,
+            "provenanceContinuityVerified": true,
+            "nfcNormalizationVerified": true,
+            "romanNormalizationVerified": true,
+            "tokenizerHashVerified": true,
+            "fullScanCompleted": false,
+            "sampleVerifiedCount": 1274197,
+            "errors": []
+        }
+    },
+    "totalRecordsVerified": 1299517
+}

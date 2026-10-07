@@ -1,0 +1,83 @@
+{
+  "diagnostic_name": "PUNJABI_DECODER_PROMPT_ALIGNMENT_DIAGNOSTIC",
+  "generated_at": "2026-09-22T15:25:00Z",
+  "model_evaluated": "transliteration-runtime-android/src/main/assets/models/transliteration/pa-IN_encoder.onnx, pa-IN_decoder_step.onnx (FP32 Canonical)",
+  "dataset": "language-packs/punjabi/transliteration/v2/PUNJABI_DEV_V2.tsv",
+  "total_evaluation_rows": 1000,
+  "status": {
+    "PA_PROMPT_ALIGNMENT_HYPOTHESIS_STATUS": "SUPPORTED",
+    "PA_NEXT": "VALIDATE_DOUBLE_BOS_ON_SHIPPING_INT8",
+    "PA_NEURAL_MODELS_MUTATED": false,
+    "PA_RETRAINING_REQUIRED": false
+  },
+  "root_cause_verification": {
+    "tokenizer_encoded_target_structure": "[BOS, c0, c1, ..., EOS] (CanonicalPunjabiTokenizer.encodeTarget prepends BOS_TOKEN_ID=1)",
+    "historical_format_batch_direct_input": "[BOS, BOS, c0, c1, ...] (prepended unconditional BOS_TOKEN_ID)",
+    "historical_format_batch_direct_labels": "[BOS, c0, c1, ...]",
+    "step_0_trained_behavior": "Input [BOS] learned to predict BOS (logit ~12.03)",
+    "step_1_trained_behavior": "Input [BOS, BOS] learned to predict c0 (first native character)"
+  },
+  "first_native_token_gold_rank_distribution": {
+    "single_bos": {
+      "rank_1": 55,
+      "rank_2": 93,
+      "rank_3": 111,
+      "top3_total": 259,
+      "top3_percent": 25.9,
+      "rank_gt_3": 741,
+      "rank_gt_3_percent": 74.1
+    },
+    "double_bos_aligned": {
+      "rank_1": 940,
+      "rank_2": 33,
+      "rank_3": 6,
+      "top3_total": 979,
+      "top3_percent": 97.9,
+      "rank_gt_3": 21,
+      "rank_gt_3_percent": 2.1
+    }
+  },
+  "metrics_comparison": {
+    "single_bos": {
+      "greedy_top1_pct": 1.10,
+      "greedy_top1_count": 11,
+      "greedy_cer_pct": 37.87,
+      "greedy_invalid_combining_count": 627,
+      "beam3_alpha05_top1_pct": 3.10,
+      "beam3_alpha05_top1_count": 31,
+      "beam3_alpha05_top3_pct": 8.80,
+      "beam3_alpha05_top3_count": 88,
+      "beam3_alpha05_cer_pct": 32.86,
+      "beam3_alpha05_invalid_combining_count": 668
+    },
+    "double_bos_aligned": {
+      "greedy_top1_pct": 41.00,
+      "greedy_top1_count": 410,
+      "greedy_cer_pct": 14.60,
+      "greedy_invalid_combining_count": 0,
+      "beam3_alpha05_top1_pct": 42.60,
+      "beam3_alpha05_top1_count": 426,
+      "beam3_alpha05_top3_pct": 67.20,
+      "beam3_alpha05_top3_count": 672,
+      "beam3_alpha05_cer_pct": 13.91,
+      "beam3_alpha05_invalid_combining_count": 0
+    },
+    "deltas": {
+      "greedy_top1_gain_pp": 39.90,
+      "greedy_cer_reduction_pp": 23.27,
+      "beam3_top1_gain_pp": 39.50,
+      "beam3_top3_gain_pp": 58.40,
+      "beam3_cer_reduction_pp": 18.95,
+      "combining_mark_pollution_eliminated": "100% (668 -> 0)"
+    }
+  },
+  "phase3c_causality_audit": {
+    "phase3c_local_low_rank_row_count": 741,
+    "single_bos_step0_gt3_row_count": 741,
+    "row_set_intersection_count": 741,
+    "row_set_exact_equality": true,
+    "first_native_token_failure_position_match_count": 741,
+    "first_native_token_failure_position_match_percent": 100.0,
+    "conclusion": "Phase 3C LOCAL_GOLD_TOKEN_LOW_RANK failure (741 rows, 82.24% of misses) was 100% an artifact of decoder prompt misalignment. Feeding double-BOS aligned accounts for all 741 rows and restores first-native-character conditional generation."
+  }
+}

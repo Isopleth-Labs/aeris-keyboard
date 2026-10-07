@@ -1,0 +1,201 @@
+id	domain	roman	devanagari
+GREETINGS_CHAT_001	GREETINGS_CHAT	aap kaise hain	आप कैसे हैं
+GREETINGS_CHAT_002	GREETINGS_CHAT	sab theek hai	सब ठीक है
+GREETINGS_CHAT_003	GREETINGS_CHAT	kya haal hai	क्या हाल है
+GREETINGS_CHAT_004	GREETINGS_CHAT	bahut accha laga	बहुत अच्छा लगा
+GREETINGS_CHAT_005	GREETINGS_CHAT	kal milte hain	कल मिलते हैं
+GREETINGS_CHAT_006	GREETINGS_CHAT	shubh prabhat	शुभ प्रभात
+GREETINGS_CHAT_007	GREETINGS_CHAT	bahut dhanyavaad	बहुत धन्यवाद
+GREETINGS_CHAT_008	GREETINGS_CHAT	phir milenge	फिर मिलेंगे
+GREETINGS_CHAT_009	GREETINGS_CHAT	namaste bhai kaise ho	नमस्ते भाई कैसे हो
+GREETINGS_CHAT_010	GREETINGS_CHAT	aaj ka din shubh ho	आज का दिन शुभ हो
+GREETINGS_CHAT_011	GREETINGS_CHAT	koi baat nahi	कोई बात नहीं
+GREETINGS_CHAT_012	GREETINGS_CHAT	sab log acche hain	सब लोग अच्छे हैं
+GREETINGS_CHAT_013	GREETINGS_CHAT	aapse milkar khushi hui	आपसे मिलकर खुशी हुई
+GREETINGS_CHAT_014	GREETINGS_CHAT	alvida phir milte hain	अलविदा फिर मिलते हैं
+GREETINGS_CHAT_015	GREETINGS_CHAT	accha theek hai	अच्छा ठीक है
+GREETINGS_CHAT_016	GREETINGS_CHAT	kya chal raha hai	क्या चल रहा है
+GREETINGS_CHAT_017	GREETINGS_CHAT	subah ki namaste	सुबह की नमस्ते
+GREETINGS_CHAT_018	GREETINGS_CHAT	tum kahan the	तुम कहाँ थे
+GREETINGS_CHAT_019	GREETINGS_CHAT	sab badhiya hai	सब बढ़िया है
+GREETINGS_CHAT_020	GREETINGS_CHAT	batao kya baat hai	बताओ क्या बात है
+GREETINGS_CHAT_021	GREETINGS_CHAT	kripya baithiye	कृपया बैठिए
+GREETINGS_CHAT_022	GREETINGS_CHAT	main theek hu	मैं ठीक हूँ
+GREETINGS_CHAT_023	GREETINGS_CHAT	aaj bahut thand hai	आज बहुत ठंड है
+GREETINGS_CHAT_024	GREETINGS_CHAT	mausam kaisa hai	मौसम कैसा है
+GREETINGS_CHAT_025	GREETINGS_CHAT	chalo chalte hain	चलो चलते हैं
+WORK_OFFICE_001	WORK_OFFICE	aaj ka meeting cancel ho gaya	आज का meeting cancel हो गया
+WORK_OFFICE_002	WORK_OFFICE	mera project report ready hai	मेरा project report ready है
+WORK_OFFICE_003	WORK_OFFICE	please link email pe send karo	please link email पे send करो
+WORK_OFFICE_004	WORK_OFFICE	status update share kar dijiye	status update share कर दीजिए
+WORK_OFFICE_005	WORK_OFFICE	client call kitne baje hai	client call कितने बजे है
+WORK_OFFICE_006	WORK_OFFICE	naya code branch merge karo	नया code branch merge करो
+WORK_OFFICE_007	WORK_OFFICE	bug fix karke deploy karo	bug fix करके deploy करो
+WORK_OFFICE_008	WORK_OFFICE	office time pe pahuncho	office time पे पहुँचो
+WORK_OFFICE_009	WORK_OFFICE	team meeting kab start hogi	team meeting कब start होगी
+WORK_OFFICE_010	WORK_OFFICE	manager ne approve kar diya	manager ने approve कर दिया
+WORK_OFFICE_011	WORK_OFFICE	task pending mat rakho	task pending मत रखो
+WORK_OFFICE_012	WORK_OFFICE	email check kar lijiye	email check कर लीजिए
+WORK_OFFICE_013	WORK_OFFICE	aaj ka target complete ho gaya	आज का target complete हो गया
+WORK_OFFICE_014	WORK_OFFICE	presentation download kar lo	presentation download कर लो
+WORK_OFFICE_015	WORK_OFFICE	document review kar dena	document review कर देना
+WORK_OFFICE_016	WORK_OFFICE	aaj work from home hai	आज work from home है
+WORK_OFFICE_017	WORK_OFFICE	file server pe save karo	file server पे save करो
+WORK_OFFICE_018	WORK_OFFICE	data verify karna zaroori hai	data verify करना जरूरी है
+WORK_OFFICE_019	WORK_OFFICE	naya task create karo	नया task create करो
+WORK_OFFICE_020	WORK_OFFICE	urgent message send karo	urgent message send करो
+WORK_OFFICE_021	WORK_OFFICE	feedback form fill karo	feedback form fill करो
+WORK_OFFICE_022	WORK_OFFICE	profile settings update karo	profile settings update करो
+WORK_OFFICE_023	WORK_OFFICE	system restart kar lijiye	system restart कर लीजिए
+WORK_OFFICE_024	WORK_OFFICE	log file verify karo	log file verify करो
+WORK_OFFICE_025	WORK_OFFICE	review comment check karo	review comment check करो
+SHOPPING_COMMERCE_001	SHOPPING_COMMERCE	iska kitna price hai	इसका कितना price है
+SHOPPING_COMMERCE_002	SHOPPING_COMMERCE	bill send kar dena	bill send कर देना
+SHOPPING_COMMERCE_003	SHOPPING_COMMERCE	online payment kar do	online payment कर दो
+SHOPPING_COMMERCE_004	SHOPPING_COMMERCE	naya samaan kab aayega	नया सामान कब आएगा
+SHOPPING_COMMERCE_005	SHOPPING_COMMERCE	kitna discount milega	कितना discount मिलेगा
+SHOPPING_COMMERCE_006	SHOPPING_COMMERCE	order confirm ho gaya	order confirm हो गया
+SHOPPING_COMMERCE_007	SHOPPING_COMMERCE	dukaan kab khulegi	दुकान कब खुलेगी
+SHOPPING_COMMERCE_008	SHOPPING_COMMERCE	paise transfer kar diye	पैसे transfer कर दिए
+SHOPPING_COMMERCE_009	SHOPPING_COMMERCE	receipt download kar lo	receipt download कर लो
+SHOPPING_COMMERCE_010	SHOPPING_COMMERCE	ye item bahut costly hai	ये item बहुत costly है
+SHOPPING_COMMERCE_011	SHOPPING_COMMERCE	delivery time kya hai	delivery time क्या है
+SHOPPING_COMMERCE_012	SHOPPING_COMMERCE	shopping list check karo	shopping list check करो
+SHOPPING_COMMERCE_013	SHOPPING_COMMERCE	naya rate card dekho	नया rate card देखो
+SHOPPING_COMMERCE_014	SHOPPING_COMMERCE	bazar se sabzi lao	बाजार से सब्जी लाओ
+SHOPPING_COMMERCE_015	SHOPPING_COMMERCE	kitna kharch aayega	कितना खर्च आएगा
+SHOPPING_COMMERCE_016	SHOPPING_COMMERCE	payment pending hai	payment pending है
+SHOPPING_COMMERCE_017	SHOPPING_COMMERCE	cash payment karenge	cash payment करेंगे
+SHOPPING_COMMERCE_018	SHOPPING_COMMERCE	card se pay karo	card से pay करो
+SHOPPING_COMMERCE_019	SHOPPING_COMMERCE	order dispatch ho gaya	order dispatch हो गया
+SHOPPING_COMMERCE_020	SHOPPING_COMMERCE	return policy kya hai	return policy क्या है
+SHOPPING_COMMERCE_021	SHOPPING_COMMERCE	fresh phool khareedo	ताजा फूल खरीदो
+SHOPPING_COMMERCE_022	SHOPPING_COMMERCE	doodh kitne ka hai	दूध कितने का है
+SHOPPING_COMMERCE_023	SHOPPING_COMMERCE	account balance check karo	account balance check करो
+SHOPPING_COMMERCE_024	SHOPPING_COMMERCE	offer kab tak hai	offer कब तक है
+SHOPPING_COMMERCE_025	SHOPPING_COMMERCE	naya store open hua hai	नया store open हुआ है
+TRAVEL_TRANSPORT_001	TRAVEL_TRANSPORT	school bus late hai	school bus late है
+TRAVEL_TRANSPORT_002	TRAVEL_TRANSPORT	hum log train se jaayenge	हम लोग train से जाएंगे
+TRAVEL_TRANSPORT_003	TRAVEL_TRANSPORT	flight ka time kya hai	flight का time क्या है
+TRAVEL_TRANSPORT_004	TRAVEL_TRANSPORT	the main road band hai	the main road बंद है
+TRAVEL_TRANSPORT_005	TRAVEL_TRANSPORT	station kitni door hai	station कितनी दूर है
+TRAVEL_TRANSPORT_006	TRAVEL_TRANSPORT	ticket book ho gayi	ticket book हो गई
+TRAVEL_TRANSPORT_007	TRAVEL_TRANSPORT	traffic bahut zyaada hai	traffic बहुत ज्यादा है
+TRAVEL_TRANSPORT_008	TRAVEL_TRANSPORT	car drive dhyan se karo	car drive ध्यान से करो
+TRAVEL_TRANSPORT_009	TRAVEL_TRANSPORT	metro station paas mein hai	metro station पास में है
+TRAVEL_TRANSPORT_010	TRAVEL_TRANSPORT	flight delay ho gayi hai	flight delay हो गई है
+TRAVEL_TRANSPORT_011	TRAVEL_TRANSPORT	bus stand pe wait karo	bus stand पे wait करो
+TRAVEL_TRANSPORT_012	TRAVEL_TRANSPORT	hotel booking confirm hai	hotel booking confirm है
+TRAVEL_TRANSPORT_013	TRAVEL_TRANSPORT	route map check kar lo	route map check कर लो
+TRAVEL_TRANSPORT_014	TRAVEL_TRANSPORT	petrol pump kahan hai	petrol pump कहाँ है
+TRAVEL_TRANSPORT_015	TRAVEL_TRANSPORT	hum shaam ko nikalenge	हम शाम को निकलेंगे
+TRAVEL_TRANSPORT_016	TRAVEL_TRANSPORT	safhar kaisa raha	सफर कैसा रहा
+TRAVEL_TRANSPORT_017	TRAVEL_TRANSPORT	gaadi platform pe aa gayi	गाड़ी platform पे आ गई
+TRAVEL_TRANSPORT_018	TRAVEL_TRANSPORT	airport time pe pahunchna	airport time पे पहुंचना
+TRAVEL_TRANSPORT_019	TRAVEL_TRANSPORT	local bus mil gayi	local bus मिल गई
+TRAVEL_TRANSPORT_020	TRAVEL_TRANSPORT	seat number kya hai	seat number क्या है
+TRAVEL_TRANSPORT_021	TRAVEL_TRANSPORT	highway pe speed kam rakho	highway पे speed कम रखो
+TRAVEL_TRANSPORT_022	TRAVEL_TRANSPORT	cab book kar do	cab book कर दो
+TRAVEL_TRANSPORT_023	TRAVEL_TRANSPORT	kal subah flight hai	कल सुबह flight है
+TRAVEL_TRANSPORT_024	TRAVEL_TRANSPORT	destination kitni door hai	destination कितनी दूर है
+TRAVEL_TRANSPORT_025	TRAVEL_TRANSPORT	station par milte hain	station पर मिलते हैं
+FAMILY_HOME_001	FAMILY_HOME	main ghar ja raha hu	मैं घर जा रहा हूँ
+FAMILY_HOME_002	FAMILY_HOME	khana tayyar hai	खाना तैयार है
+FAMILY_HOME_003	FAMILY_HOME	aaj shaam ko aao	आज शाम को आओ
+FAMILY_HOME_004	FAMILY_HOME	papa office se kab aayenge	पापा office से कब आएंगे
+FAMILY_HOME_005	FAMILY_HOME	chaye peete hain	चाय पीते हैं
+FAMILY_HOME_006	FAMILY_HOME	ghar par sab theek hain	घर पर सब ठीक हैं
+FAMILY_HOME_007	FAMILY_HOME	bache school gaye the	बच्चे school गए थे
+FAMILY_HOME_008	FAMILY_HOME	mummy khana bana rahi hain	मम्मी खाना बना रही हैं
+FAMILY_HOME_009	FAMILY_HOME	kamre ki safai karo	कमरे की सफाई करो
+FAMILY_HOME_010	FAMILY_HOME	pani garam kar do	पानी गर्म कर दो
+FAMILY_HOME_011	FAMILY_HOME	raat ko jaldi sona	रात को जल्दी सोना
+FAMILY_HOME_012	FAMILY_HOME	bhai se baat hui	भाई से बात हुई
+FAMILY_HOME_013	FAMILY_HOME	dadi ji ki tabiyat theek hai	दादी जी की तबीयत ठीक है
+FAMILY_HOME_014	FAMILY_HOME	subah yoga karenge	सुबह yoga करेंगे
+FAMILY_HOME_015	FAMILY_HOME	khana bahut swadisht hai	खाना बहुत स्वादिष्ट है
+FAMILY_HOME_016	FAMILY_HOME	door lock kar dena	door lock कर देना
+FAMILY_HOME_017	FAMILY_HOME	light band kar do	light बंद कर दो
+FAMILY_HOME_018	FAMILY_HOME	sab log saath baitho	सब लोग साथ बैठो
+FAMILY_HOME_019	FAMILY_HOME	aaj chhutti hai	आज छुट्टी है
+FAMILY_HOME_020	FAMILY_HOME	aaj dhoop nikli hai	आज धूप निकली है
+FAMILY_HOME_021	FAMILY_HOME	kapde dho liye	कपड़े धो लिए
+FAMILY_HOME_022	FAMILY_HOME	naya parda lagao	नया पर्दा लगाओ
+FAMILY_HOME_023	FAMILY_HOME	bade buzurgon ka aashirvaad	बड़े बुजुर्गों का आशीर्वाद
+FAMILY_HOME_024	FAMILY_HOME	parivaar ke saath samay bitao	परिवार के साथ समय बिताओ
+FAMILY_HOME_025	FAMILY_HOME	ghar wapas aa jao	घर वापस आ जाओ
+TECHNOLOGY_001	TECHNOLOGY	naya app download karo	नया app download करो
+TECHNOLOGY_002	TECHNOLOGY	phone ka screen clean hai	phone का screen clean है
+TECHNOLOGY_003	TECHNOLOGY	password reset kar lo	password reset कर लो
+TECHNOLOGY_004	TECHNOLOGY	server down chal raha hai	server down चल रहा है
+TECHNOLOGY_005	TECHNOLOGY	wifi connect nahi ho raha	wifi connect नहीं हो रहा
+TECHNOLOGY_006	TECHNOLOGY	battery charge kar lo	battery charge कर लो
+TECHNOLOGY_007	TECHNOLOGY	keyboard settings open karo	keyboard settings open करो
+TECHNOLOGY_008	TECHNOLOGY	update install ho gaya	update install हो गया
+TECHNOLOGY_009	TECHNOLOGY	mobile network weak hai	mobile network weak है
+TECHNOLOGY_010	TECHNOLOGY	audio message send karo	audio message send करो
+TECHNOLOGY_011	TECHNOLOGY	video call karein kya	video call करें क्या
+TECHNOLOGY_012	TECHNOLOGY	file upload ho gayi	file upload हो गई
+TECHNOLOGY_013	TECHNOLOGY	link pe click mat karo	link पे click मत करो
+TECHNOLOGY_014	TECHNOLOGY	cloud backup complete hai	cloud backup complete है
+TECHNOLOGY_015	TECHNOLOGY	display brightness badhao	display brightness बढ़ाओ
+TECHNOLOGY_016	TECHNOLOGY	notification band kar do	notification बंद कर दो
+TECHNOLOGY_017	TECHNOLOGY	camera resolution accha hai	camera resolution अच्छा है
+TECHNOLOGY_018	TECHNOLOGY	device restart ho raha hai	device restart हो रहा है
+TECHNOLOGY_019	TECHNOLOGY	login fail ho gaya	login fail हो गया
+TECHNOLOGY_020	TECHNOLOGY	cache clear kar do	cache clear कर दो
+TECHNOLOGY_021	TECHNOLOGY	software license verify karo	software license verify करो
+TECHNOLOGY_022	TECHNOLOGY	memory free karo	memory free करो
+TECHNOLOGY_023	TECHNOLOGY	bluetooth on karo	bluetooth on करो
+TECHNOLOGY_024	TECHNOLOGY	security check pass hua	security check pass हुआ
+TECHNOLOGY_025	TECHNOLOGY	browser refresh karo	browser refresh करो
+NAMES_PLACES_001	NAMES_PLACES	amit sharma delhi mein rehte hain	अमित शर्मा दिल्ली में रहते हैं
+NAMES_PLACES_002	NAMES_PLACES	mumbai mein bahut baarish ho rahi hai	मुंबई में बहुत बारिश हो रही है
+NAMES_PLACES_003	NAMES_PLACES	priya kal lucknow jaayegi	प्रिया कल लखनऊ जाएगी
+NAMES_PLACES_004	NAMES_PLACES	rahul ko call karo	राहुल को call करो
+NAMES_PLACES_005	NAMES_PLACES	bharat ek mahan desh hai	भारत एक महान देश है
+NAMES_PLACES_006	NAMES_PLACES	kolkata ki mithai famous hai	कोलकाता की मिठाई famous है
+NAMES_PLACES_007	NAMES_PLACES	jaipur ko pink city kehte hain	जयपुर को pink city कहते हैं
+NAMES_PLACES_008	NAMES_PLACES	neha ne exam top kiya	नेहा ने exam top किया
+NAMES_PLACES_009	NAMES_PLACES	vikram bahut mehnati hai	विक्रम बहुत मेहनती है
+NAMES_PLACES_010	NAMES_PLACES	patna bihar ki rajdhani hai	पटना बिहार की राजधानी है
+NAMES_PLACES_011	NAMES_PLACES	anita ji se baat karo	अनिता जी से बात करो
+NAMES_PLACES_012	NAMES_PLACES	varanasi mein ganga aarti	वाराणसी में गंगा आरती
+NAMES_PLACES_013	NAMES_PLACES	suresh babu ghar par hain	सुरेश बाबू घर पर हैं
+NAMES_PLACES_014	NAMES_PLACES	chennai mein meeting hai	चेन्नई में meeting है
+NAMES_PLACES_015	NAMES_PLACES	punjab ke khet sundar hain	पंजाब के खेत सुंदर हैं
+NAMES_PLACES_016	NAMES_PLACES	rohit ne match jeeta	रोहित ने match जीता
+NAMES_PLACES_017	NAMES_PLACES	pooja kal aayegi	पूजा कल आएगी
+NAMES_PLACES_018	NAMES_PLACES	bhopal bahut sundar shahar hai	भोपाल बहुत सुंदर शहर है
+NAMES_PLACES_019	NAMES_PLACES	ajay ka naya ghar hai	अजय का नया घर है
+NAMES_PLACES_020	NAMES_PLACES	kanpur industrial city hai	कानपुर industrial city है
+NAMES_PLACES_021	NAMES_PLACES	kavita gana ga rahi hai	कविता गाना गा रही है
+NAMES_PLACES_022	NAMES_PLACES	dehradun ghumne chalte hain	देहरादून घूमने चलते हैं
+NAMES_PLACES_023	NAMES_PLACES	deepak ne job join ki	दीपक ने job join की
+NAMES_PLACES_024	NAMES_PLACES	agra ka taj mahal	आगरा का ताज महल
+NAMES_PLACES_025	NAMES_PLACES	indore sabse clean shahar hai	इंदौर सबसे clean शहर है
+HINGLISH_CODE_SWITCH_001	HINGLISH_CODE_SWITCH	this is very urgent	this is very urgent
+HINGLISH_CODE_SWITCH_002	HINGLISH_CODE_SWITCH	the main road band hai	the main road बंद है
+HINGLISH_CODE_SWITCH_003	HINGLISH_CODE_SWITCH	say hi to everyone	say hi to everyone
+HINGLISH_CODE_SWITCH_004	HINGLISH_CODE_SWITCH	school bus late chal rahi hai	school bus late चल रही है
+HINGLISH_CODE_SWITCH_005	HINGLISH_CODE_SWITCH	is baat par dhyan do	इस बात पर ध्यान दो
+HINGLISH_CODE_SWITCH_006	HINGLISH_CODE_SWITCH	ye hi sahi tarika hai	यह ही सही तरीका है
+HINGLISH_CODE_SWITCH_007	HINGLISH_CODE_SWITCH	bus aa gayi jaldi baitho	बस आ गई जल्दी बैठो
+HINGLISH_CODE_SWITCH_008	HINGLISH_CODE_SWITCH	main ghar ja raha hu	मैं घर जा रहा हूँ
+HINGLISH_CODE_SWITCH_009	HINGLISH_CODE_SWITCH	call me when you are free	call me when you are free
+HINGLISH_CODE_SWITCH_010	HINGLISH_CODE_SWITCH	please help me with this	please help me with this
+HINGLISH_CODE_SWITCH_011	HINGLISH_CODE_SWITCH	tell me what is the problem	tell me what is the problem
+HINGLISH_CODE_SWITCH_012	HINGLISH_CODE_SWITCH	we have to go to office	we have to go to office
+HINGLISH_CODE_SWITCH_013	HINGLISH_CODE_SWITCH	switch on the light	switch on the light
+HINGLISH_CODE_SWITCH_014	HINGLISH_CODE_SWITCH	who is that person	who is that person
+HINGLISH_CODE_SWITCH_015	HINGLISH_CODE_SWITCH	it is ready now	it is ready now
+HINGLISH_CODE_SWITCH_016	HINGLISH_CODE_SWITCH	there is no problem at all	there is no problem at all
+HINGLISH_CODE_SWITCH_017	HINGLISH_CODE_SWITCH	city bus stand pe wait karo	city bus stand पे wait करो
+HINGLISH_CODE_SWITCH_018	HINGLISH_CODE_SWITCH	ye wali bus kahan jaayegi	ये वाली बस कहाँ जाएगी
+HINGLISH_CODE_SWITCH_019	HINGLISH_CODE_SWITCH	unka call aaya tha	उनका call आया था
+HINGLISH_CODE_SWITCH_020	HINGLISH_CODE_SWITCH	meeting online attend karo	meeting online attend करो
+HINGLISH_CODE_SWITCH_021	HINGLISH_CODE_SWITCH	project review done hai	project review done है
+HINGLISH_CODE_SWITCH_022	HINGLISH_CODE_SWITCH	link verify kar lo please	link verify कर लो please
+HINGLISH_CODE_SWITCH_023	HINGLISH_CODE_SWITCH	test report check kar li	test report check कर ली
+HINGLISH_CODE_SWITCH_024	HINGLISH_CODE_SWITCH	super cool feature hai ye	super cool feature है ये
+HINGLISH_CODE_SWITCH_025	HINGLISH_CODE_SWITCH	happy birthday mere dost	happy birthday मेरे दोस्त

@@ -26,6 +26,7 @@ fun KeyboardAndFeelScreen(
     modifier: Modifier = Modifier
 ) {
     val currentConfig by RuntimeKeyboardConfigStore.config.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     AerisSubScreenScaffold(
         title = "Keyboard & Feel",
@@ -79,6 +80,18 @@ fun KeyboardAndFeelScreen(
                 supportingText = "Show dedicated comma key on bottom row",
                 checked = currentConfig.showCommaKey,
                 onCheckedChange = { RuntimeKeyboardConfigStore.setShowCommaKey(it) }
+            )
+
+            HorizontalDivider(
+                color = AerisThemeRef.colors.outlineSubtle,
+                thickness = 0.5.dp
+            )
+
+            AerisToggleRow(
+                title = "Emoji key",
+                supportingText = "Show dedicated emoji key on bottom row",
+                checked = currentConfig.showEmojiKey,
+                onCheckedChange = { RuntimeKeyboardConfigStore.setShowEmojiKey(it) }
             )
 
             HorizontalDivider(
@@ -181,10 +194,48 @@ fun KeyboardAndFeelScreen(
             )
 
             AerisToggleRow(
+                title = "Sound on keypress",
+                supportingText = "Play the system keyboard click when typing",
+                checked = currentConfig.soundOnKeypress,
+                onCheckedChange = { RuntimeKeyboardConfigStore.setSoundOnKeypress(it) }
+            )
+
+            HorizontalDivider(
+                color = AerisThemeRef.colors.outlineSubtle,
+                thickness = 0.5.dp
+            )
+
+            AerisToggleRow(
                 title = "Key popup on press",
                 supportingText = "Show magnified character bubble on touch (suppressed in passwords)",
                 checked = currentConfig.keyPopupOnPress,
                 onCheckedChange = { RuntimeKeyboardConfigStore.setKeyPopupOnPress(it) }
+            )
+
+            HorizontalDivider(
+                color = AerisThemeRef.colors.outlineSubtle,
+                thickness = 0.5.dp
+            )
+
+            AerisSettingRow(
+                title = "Contact Response (F2.15R5)",
+                supportingText = when (currentConfig.coreVisualMode) {
+                    com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> "Candidate 2"
+                    com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3 -> "Candidate 3"
+                    else -> "Candidate 0"
+                },
+                onClick = {
+                    val nextMode = when (currentConfig.coreVisualMode) {
+                        com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2
+                        com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3
+                        else -> com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+                    }
+                    RuntimeKeyboardConfigStore.setCoreVisualMode(nextMode)
+                    context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                        setPackage(context.packageName)
+                        putExtra("mode", nextMode.name)
+                    })
+                }
             )
 
             AerisSliderRow(

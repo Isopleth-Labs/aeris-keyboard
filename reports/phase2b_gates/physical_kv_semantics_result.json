@@ -1,0 +1,10 @@
+{
+  "test": "com.aeris.runtime.transliteration.PhysicalKvCacheSemanticsTest",
+  "device": "Nothing Phone (3) A024 (Qualcomm SM8735, Android 17 / API 37, arm64-v8a)",
+  "comparison": "ORT_INT8_FULL_CPU vs ORT_INT8_KV_CPU across 12 canonical fixtures x 4 languages",
+  "CANONICAL_12_MATCH_PERCENT": 100.0,
+  "GREEDY_TOKEN_SEQUENCE_MATCH_PERCENT": 100.0,
+  "BEAM3_TOP1_MATCH_PERCENT": 100.0,
+  "BEAM3_TOP3_SET_MATCH_PERCENT": 100.0,
+  "INT8_KV_PHYSICAL_SEMANTICS_STATUS": "PASS"
+}

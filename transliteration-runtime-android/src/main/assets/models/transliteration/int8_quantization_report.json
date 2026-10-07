@@ -1,0 +1,43 @@
+{
+  "quantization_summary": {
+    "hi-IN": {
+      "fp32_bytes": 30140960,
+      "int8_bytes": 8044697,
+      "encoder_int8_bytes": 3953106,
+      "decoder_int8_bytes": 4014101,
+      "reduction_percent": 73.30975191234785
+    },
+    "mr-IN": {
+      "fp32_bytes": 30140960,
+      "int8_bytes": 8044697,
+      "encoder_int8_bytes": 3953106,
+      "decoder_int8_bytes": 4014101,
+      "reduction_percent": 73.30975191234785
+    },
+    "gu-IN": {
+      "fp32_bytes": 30140960,
+      "int8_bytes": 8044699,
+      "encoder_int8_bytes": 3953107,
+      "decoder_int8_bytes": 4014102,
+      "reduction_percent": 73.30974527685913
+    },
+    "pa-IN": {
+      "fp32_bytes": 30140960,
+      "int8_bytes": 8044699,
+      "encoder_int8_bytes": 3953107,
+      "decoder_int8_bytes": 4014102,
+      "reduction_percent": 73.30974527685913
+    }
+  },
+  "dev_quality_evaluation": {
+    "dataset": "AERIS_DEV_ROMAN_HINDI.tsv",
+    "examples": 519,
+    "fp32_top1": 38.53564547206166,
+    "int8_top1": 38.15028901734104,
+    "top1_delta": 0.38535645472062185,
+    "fp32_cer": 0.35680950360627917,
+    "int8_cer": 0.3585065761561307,
+    "cer_delta": 0.0016970725498515193,
+    "agreement_percent": 90.94412331406551
+  }
+}

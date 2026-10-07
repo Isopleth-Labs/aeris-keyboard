@@ -12,7 +12,29 @@ junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 
+arrow = "18.1.0"
+parquet = "1.14.4"
+hadoop = "3.4.1"
+
+djl = "0.36.0"
+pytorch-native = "2.7.1"
+pytorch-jni = "2.7.1-0.36.0"
+onnxruntime = "1.30.0"
+
 [libraries]
+# DJL Core + PyTorch Engine
+djl-api = { group = "ai.djl", name = "api", version.ref = "djl" }
+djl-pytorch-engine = { group = "ai.djl.pytorch", name = "pytorch-engine", version.ref = "djl" }
+djl-pytorch-jni = { group = "ai.djl.pytorch", name = "pytorch-jni", version.ref = "pytorch-jni" }
+djl-pytorch-native-cpu = { group = "ai.djl.pytorch", name = "pytorch-native-cpu", version.ref = "pytorch-native" }
+djl-pytorch-native-cu128 = { group = "ai.djl.pytorch", name = "pytorch-native-cu128", version.ref = "pytorch-native" }
+
+# Apache Arrow / Parquet / Hadoop
+arrow-vector = { group = "org.apache.arrow", name = "arrow-vector", version.ref = "arrow" }
+arrow-memory-netty = { group = "org.apache.arrow", name = "arrow-memory-netty", version.ref = "arrow" }
+parquet-avro = { group = "org.apache.parquet", name = "parquet-avro", version.ref = "parquet" }
+hadoop-common = { group = "org.apache.hadoop", name = "hadoop-common", version.ref = "hadoop" }
+hadoop-mapreduce-client-core = { group = "org.apache.hadoop", name = "hadoop-mapreduce-client-core", version.ref = "hadoop" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
@@ -33,8 +55,11 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version = "1.6.2" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version = "2.8.7" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+onnxruntime-android = { group = "com.microsoft.onnxruntime", name = "onnxruntime-android", version.ref = "onnxruntime" }
+onnxruntime-jvm = { group = "com.microsoft.onnxruntime", name = "onnxruntime", version.ref = "onnxruntime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

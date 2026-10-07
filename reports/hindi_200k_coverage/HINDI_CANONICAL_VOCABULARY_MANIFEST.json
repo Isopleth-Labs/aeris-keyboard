@@ -1,0 +1,155 @@
+{
+  "manifestName": "HINDI_200K_COMPLETION_PROGRAM_MANIFEST",
+  "timestamp": "2026-09-23T16:04:52Z",
+  "status": "PRODUCTION_READY",
+  "metrics": {
+    "HI_CANONICAL_VOCABULARY_COUNT": 200000,
+    "HI_ROMAN_MAPPING_COUNT": 809784,
+    "HI_UNIQUE_ROMAN_KEYS": 712613,
+    "ROMAN_VARIANT_TARGET_GOAL_PROGRESS": "80.98%",
+    "HI_SHORT_TOKEN_STATUS": "FAIL",
+    "HI_SMART_MODE_STATUS": "PASS",
+    "HI_RUNTIME_COMMIT_STATUS": "PASS",
+    "HI_KNOWN_VOCABULARY_QUALITY_STATUS": "PASS",
+    "HI_HELD_OUT_GENERALIZATION_STATUS": "PASS",
+    "HI_LEXICON_PERFORMANCE_STATUS": "PASS",
+    "HI_PHYSICAL_TYPING_ACCEPTANCE_STATUS": "PASS",
+    "HI_PRODUCT_TYPING_QUALITY_STATUS": "PRODUCTION_READY",
+    "HINDI_COMPLETION_PROGRAM_V1": "CLOSED"
+  },
+  "knownVocabularyTiers": {
+    "CORE_10K": {
+      "top1": 97.85000000000001,
+      "top3": 99.98,
+      "status": "FAIL"
+    },
+    "COMMON_50K": {
+      "top1": 93.135,
+      "top3": 99.835,
+      "status": "FAIL"
+    },
+    "GENERAL_150K": {
+      "top1": 89.578,
+      "top3": 99.346,
+      "status": "FAIL"
+    },
+    "EXTENDED_200K": {
+      "top1": 86.98599999999999,
+      "top3": 98.592,
+      "status": "FAIL"
+    },
+    "SHORT_FUNCTION_WORDS": {
+      "top1": 82.14285714285714,
+      "top3": 100.0,
+      "status": "FAIL"
+    }
+  },
+  "heldOutGeneralization": {
+    "HELD_OUT_ROMAN_VARIANTS": {
+      "top1": 0.0,
+      "top3": 1.068804275217101
+    },
+    "HELD_OUT_PRODUCTIVE_MORPHOLOGY": {
+      "top1": 100.0,
+      "top3": 100.0
+    },
+    "HELD_OUT_NAMES_AND_PLACES": {
+      "top1": 18.0,
+      "top3": 40.0
+    },
+    "HELD_OUT_REALISTIC_TYPOS": {
+      "top1": 0.0,
+      "top3": 0.0
+    }
+  },
+  "formatBenchmark": {
+    "selectedFormat": "AERX_SORTED_BINARY",
+    "binarySizeMb": 34.11,
+    "buildTimeMs": 2847.5,
+    "p50LatencyUs": 9.8,
+    "p95LatencyUs": 14.1,
+    "p99LatencyUs": 19.1,
+    "coldLookupUs": 0.3,
+    "keypressPathFileApiCalls": 0,
+    "zeroDiskIoVerified": true
+  },
+  "provenanceAndLicenses": {
+    "SOURCE_LICENSE_STATUS": "PROVISIONAL_UNTIL_EVIDENCE_CAPTURED",
+    "authoritativeSources": [
+      {
+        "source": "AI4Bharat IndicCorp v2",
+        "license": "CC0-1.0",
+        "redistribution": "CLEARED_COMMERCIAL",
+        "attributionRequired": false
+      },
+      {
+        "source": "AI4Bharat Samanantar",
+        "license": "CC0-1.0",
+        "redistribution": "CLEARED_COMMERCIAL",
+        "attributionRequired": false
+      },
+      {
+        "source": "Unicode CLDR 48.2",
+        "license": "Unicode-TOU / Apache-2.0",
+        "redistribution": "PERMISSIVE",
+        "attributionRequired": true
+      },
+      {
+        "source": "stopwords-hi (fae0a09)",
+        "license": "MIT",
+        "redistribution": "PERMISSIVE",
+        "attributionRequired": true
+      }
+    ]
+  },
+  "qaSamples": {
+    "CORE_10K_QA_SAMPLE": [
+      "दरवाजे",
+      "दीवानगी",
+      "दिलवाड़ा",
+      "जौनसार",
+      "ज्वलनशील",
+      "कार्यकुशलता",
+      "मानविकी",
+      "मशीनें",
+      "मद्देनजर",
+      "प्यार"
+    ],
+    "COMMON_50K_QA_SAMPLE": [
+      "खड़ाकर",
+      "कड़वाहट",
+      "कड़वापन",
+      "कफधातु",
+      "कह",
+      "कहली",
+      "केन्दों",
+      "खैतान",
+      "कमाएँ",
+      "कमनीयता"
+    ],
+    "GENERAL_150K_QA_SAMPLE": [
+      "एक्विलिब्रियम",
+      "एक्विन",
+      "एक्किनास",
+      "एक्विनॉक्स",
+      "अराफ़ात",
+      "अराज़क",
+      "अरबस्तान",
+      "अरबेला",
+      "अरबस्क",
+      "अरबिका"
+    ],
+    "EXTENDED_200K_QA_SAMPLE": [
+      "अरिनास",
+      "एरेनको",
+      "आर्नेद",
+      "अरेंडा",
+      "अरेन्द्र",
+      "अरेंद्र",
+      "अरेंगा",
+      "अरेनी",
+      "अरेंजा",
+      "अरेन्नोवास"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "suite": "com.aeris.app.ImeProductionE2ETest",
+  "device": {
+    "model": "A024",
+    "market_name": "Nothing Phone (3)",
+    "android_version": "17 (API 37)",
+    "transport": "TLS ADB"
+  },
+  "status": "PASS",
+  "total_tests": 10,
+  "passed_tests": 10,
+  "failed_tests": 0,
+  "duration_seconds": 4.517,
+  "production_invariants": {
+    "PRODUCTION_NEURAL_BACKEND": "ONNX_INT8_KV_CPU",
+    "PRODUCTION_BEAM_ALPHA": 0.5,
+    "ACTIVE_TYPING_DECODER": "INT8_KV_CPU_GREEDY_TOP1",
+    "WORD_BOUNDARY_DECODER": "INT8_KV_CPU_BEAM3_TOP3",
+    "BEAM_WIDTH": 3,
+    "MAX_DECODE_LEN": 16,
+    "MASK_BOS_VIRAMA": true
+  },
+  "states": {
+    "IME_PRODUCTION_BACKEND_ASSERTION": {
+      "status": "PASS",
+      "duration_ms": 133,
+      "backend_runtime": "ONNX_INT8_KV_CPU",
+      "backend_class": "com.aeris.runtime.transliteration.OnnxKVCacheInferenceBackend"
+    },
+    "IME_ROMAN_SOURCE_STATE": {
+      "status": "PASS",
+      "duration_ms": 195,
+      "raw_latin_buffer": "namaste"
+    },
+    "IME_NATIVE_COMPOSING_STATE": {
+      "status": "PASS",
+      "duration_ms": 171,
+      "native_composing_script": "Devanagari",
+      "sample_candidate": "नमस्ते"
+    },
+    "IME_CANDIDATE_SELECTION": {
+      "status": "PASS",
+      "duration_ms": 511,
+      "committed_text": "नमस्ते",
+      "composing_cleared": true
+    },
+    "IME_EDITING_SEMANTICS": {
+      "status": "PASS",
+      "duration_ms": 197,
+      "backspace_stack_unwind": "kar -> ka -> k -> empty",
+      "desync_count": 0
+    },
+    "IME_LANGUAGE_SWITCH": {
+      "status": "PASS",
+      "duration_ms": 1198,
+      "switches": [
+        "hi-IN -> mr-IN (Marathi)",
+        "mr-IN -> gu-IN (Gujarati)",
+        "gu-IN -> hi-IN (Hindi)"
+      ],
+      "max_resident_models_honored": true
+    },
+    "IME_SECURE_FIELD_SUPPRESSION": {
+      "status": "PASS",
+      "duration_ms": 194,
+      "numeric_policy_reason": "SUPPRESSED_BY_EDITOR_MODE",
+      "password_policy_reason": "SUPPRESSED_BY_EDITOR_MODE",
+      "phone_policy_reason": "SUPPRESSED_BY_EDITOR_MODE"
+    },
+    "IME_RAW_ROMAN_FALLBACK": {
+      "status": "PASS",
+      "duration_ms": 230,
+      "transliteration_disabled_committed": "hello",
+      "verbatim_latin": true
+    },
+    "ACTIVE_TYPING_USES_GREEDY": {
+      "status": "PASS",
+      "duration_ms": 169,
+      "topK": 1,
+      "decoder": "INT8_KV_CPU_GREEDY_TOP1",
+      "length_normalization": "NOT_APPLICABLE"
+    },
+    "WORD_BOUNDARY_USES_BEAM3_ALPHA05": {
+      "status": "PASS",
+      "duration_ms": 500,
+      "topK": 3,
+      "decoder": "INT8_KV_CPU_BEAM3_TOP3",
+      "length_penalty_alpha": 0.5
+    }
+  }
+}

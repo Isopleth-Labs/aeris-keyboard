@@ -1,0 +1,2201 @@
+roman	expected_deva	context	ambiguity_class
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH
+card	कार्ड	aadhar dikhao	DEVA_CARD
+card	card	credit swipe karo	LATIN_CARD
+gate	गेट	darwaza band hai	DEVA_GATE
+gate	gate	exam ki taiyari	LATIN_GATE
+pass	पास	mere kuchh nahi	POSTPOSITION_PAAS
+pass	pass	exam me ho gaya	LATIN_PASS
+fail	फेल	woh student ho gaya	DEVA_FAIL
+fail	fail	system hardware ho gaya	LATIN_FAIL
+board	बोर्ड	shiksha ka exam	DEVA_BOARD
+board	board	white par likho	LATIN_BOARD
+main	मैं	ghar ja raha hoon	PRONOUN_MAIN
+main	main	yeh road band hai	LATIN_MAIN
+ki	कि	usne kaha tha	CONJUNCTION_KI
+ki	की	us ladki pustak	POSTPOSITION_KI
+is	इस	ghar mein kaun hai	DEMONSTRATIVE_IS
+is	is	this problem very tough	LATIN_IS
+bus	बस	ek minute ruko	PARTICLE_BUS
+bus	bus	school late aa rahi	LATIN_BUS
+party	पार्टी	kal humari hogi	DEVA_PARTY
+party	party	political leader ke saath	LATIN_PARTY
+bank	बैंक	paise nivalne jana hai	DEVA_BANK
+bank	bank	river ke kinare baithe	LATIN_BANK
+post	पोस्ट	naya update karo	DEVA_POST
+post	post	speed se parcel bhejo	LATIN_POST
+bill	बिल	bijli ka jama karo	DEVA_BILL
+bill	bill	parliament mein pass hua	LATIN_BILL
+case	केस	court mein chal raha	DEVA_CASE
+case	case	upper aur lower letters	LATIN_CASE
+court	कोर्ट	tareekh pe tareekh	DEVA_COURT
+court	court	badminton me khelte hain	LATIN_COURT
+train	ट्रेन	samay par aayegi	DEVA_TRAIN
+train	train	model ko karna hai	LATIN_TRAIN
+match	मैच	cricket ka dekhna hai	DEVA_MATCH
+match	match	string pattern nahi hua	LATIN_MATCH

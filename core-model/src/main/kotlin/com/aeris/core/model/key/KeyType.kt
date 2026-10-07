@@ -13,7 +13,8 @@ enum class KeyType {
     ALT_SYMBOL_SWITCH, // Switch between Symbols 1 and Symbols 2 (=< vs ?123)
     LANGUAGE_SWITCH,
     ACTION_EMOJI,
-    ACTION_HIDE_KEYBOARD
+    ACTION_HIDE_KEYBOARD,
+    SPACER
 }
 
 object KeyCodes {

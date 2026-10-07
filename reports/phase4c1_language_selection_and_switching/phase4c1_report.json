@@ -1,0 +1,149 @@
+{
+  "phase": "PHASE_4C_1_FOUR_LANGUAGE_USER_FACING_SELECTION_AND_SWITCHING",
+  "timestamp": "2026-09-22T22:55:00+05:30",
+  "status": "PASS",
+  "frozen_status_tokens": {
+    "V1_LANGUAGE_SETTINGS_STATUS": "COMPLETE",
+    "V1_LANGUAGE_CYCLE_STATUS": "COMPLETE",
+    "V1_LANGUAGE_PICKER_STATUS": "COMPLETE",
+    "MULTILINGUAL_SWITCH_ISOLATION_STATUS": "PASS",
+    "PHASE_4C_1_STATUS": "CLOSED",
+    "PHASE_4C_NEXT": "FIRST_RUN_ONBOARDING"
+  },
+  "frozen_invariants": {
+    "LANGUAGE_SCOPE_V1": [
+      "en-US",
+      "hi-IN",
+      "mr-IN",
+      "gu-IN",
+      "pa-IN"
+    ],
+    "PRODUCTION_DEFAULT_ENABLED_LANGUAGES": [
+      "en-US",
+      "hi-IN"
+    ],
+    "CANONICAL_LANGUAGE_STATE": "currentLanguageTag",
+    "DECODER_PROMPT_BOS_POLICY": {
+      "hi-IN": 1,
+      "mr-IN": 1,
+      "gu-IN": 2,
+      "pa-IN": 2
+    },
+    "BEAM_POLICY": {
+      "beamWidth": 3,
+      "lengthPenaltyAlpha": 0.5,
+      "maxSteps": 16,
+      "maskBosVirama": true
+    },
+    "EDITOR_PRECEDENCE": "EDITOR_LAYOUT_MODE > LANGUAGE_BINDING > USER_LAYOUT_PREFERENCE",
+    "MODEL_RESIDENCY_POLICY": "SINGLE_RESIDENT_LAZY_LOADING",
+    "MODEL_PRE_WARMING": "DISABLED_IN_PHASE_4C_1"
+  },
+  "architectural_contracts": {
+    "canonical_state_architecture": {
+      "canonical_field": "RuntimeKeyboardConfigStore.currentLanguageTag",
+      "synchronization": "Atomic coupling with presetId: Hindi selects activeHindiPresetId, other languages select AERIS_DEFAULT",
+      "dependency_direction": "Clean core-model: SupportedLanguage defined in core-model with neutral tags/flags; transliteration-runtime types isolated to IME engine"
+    },
+    "deterministic_enabled_ordering": {
+      "storage": "Deterministic List<String> of BCP-47 language tags",
+      "minimum_languages_enforced": 1,
+      "fallback_policy": "If active language is disabled, atomically falls back to enabledLanguageTags.first()",
+      "last_language_disable_rejection": true
+    },
+    "atomic_state_transition": {
+      "steps": [
+        "Check ALPHA keyboard layout mode (suppress in PHONE, NUMBER, NUMERIC_PASSWORD)",
+        "Flush/commit active composing text exactly once (zero double-finalization)",
+        "Cancel in-flight transliteration inference coroutine job",
+        "Increment session generation and composition revision tokens",
+        "Clear transliteration and prediction candidate lists",
+        "Update canonical currentLanguageTag and notify observers",
+        "Update prediction coordinator language",
+        "Rebuild and rebind layout with target language tag and enabled tags"
+      ]
+    },
+    "globe_and_picker_architecture": {
+      "interaction": "Short tap triggers cycleNextLanguage(); long press triggers variant popup picker",
+      "stable_identifiers": "Popup variants carry BCP-47 language tags (e.g. 'hi-IN', 'pa-IN')",
+      "presentation_isolation": "Display labels ('EN', 'हि', 'म', 'ગુ', 'ਪੰ') are visual only; selecting picker entry switches language directly without inserting label characters",
+      "visual_indicator": "Active language is visually badged on globe key and marked with Sage dot in picker popup"
+    }
+  },
+  "automated_regression_suite": {
+    "FourLanguageCycleAndPickerTest": {
+      "suite": "com.aeris.ime.session.FourLanguageCycleAndPickerTest",
+      "test_cases_count": 10,
+      "passed": 10,
+      "failures": 0,
+      "scenarios_covered": [
+        "testFullFiveLanguageCycle",
+        "testDisabledLanguageSkipping",
+        "testLastLanguageDisableRejected",
+        "testDeterministicFallbackWhenActiveDisabled",
+        "testDirectPickerSelectionByStableTag",
+        "testActiveCompositionFlushedOnSwitch",
+        "testRapidRepeatedSwitching",
+        "testPhoneAndNumberLayoutSuppression",
+        "testNumericPasswordSuppression",
+        "testPersistedStateReload"
+      ]
+    },
+    "RuntimeKeyboardConfigPersistenceTest": {
+      "suite": "com.aeris.core.model.config.RuntimeKeyboardConfigPersistenceTest",
+      "status": "PASS",
+      "scenarios_covered": [
+        "testSerializationAndDeserialization",
+        "testDefaultConfigValues",
+        "testDisabledLanguageFallbackPersistence",
+        "testLastLanguageCannotBeDisabled"
+      ]
+    },
+    "CandidateScriptIsolationHostContractTest": {
+      "suite": "com.aeris.runtime.transliteration.CandidateScriptIsolationHostContractTest",
+      "status": "PASS",
+      "scenarios_covered": [
+        "Hindi script isolation",
+        "Marathi script isolation",
+        "Gujarati script isolation",
+        "Punjabi script isolation",
+        "Zero cross-script candidate leakage"
+      ]
+    },
+    "EditorSpecificLayoutPrecedenceTest": {
+      "suite": "com.aeris.ime.session.EditorSpecificLayoutPrecedenceTest",
+      "status": "PASS"
+    }
+  },
+  "physical_device_verification": {
+    "device_model": "Nothing Phone (3) (A024)",
+    "android_version": 17,
+    "transport": "TLS ADB",
+    "discovered_adb_port": 5800,
+    "test_suite": "com.aeris.app.ImeProductionE2ETest",
+    "total_tests": 11,
+    "passed_tests": 11,
+    "failed_tests": 0,
+    "duration_seconds": 4.668,
+    "tested_states": [
+      "state1_IME_PRODUCTION_BACKEND_ASSERTION: PASS",
+      "state2_IME_ROMAN_SOURCE_STATE: PASS",
+      "state3_IME_NATIVE_COMPOSING_STATE: PASS",
+      "state4_IME_CANDIDATE_SELECTION: PASS",
+      "state5_IME_EDITING_SEMANTICS: PASS",
+      "state6_IME_LANGUAGE_SWITCH: PASS",
+      "state7_IME_SECURE_FIELD_SUPPRESSION: PASS",
+      "state8_IME_RAW_ROMAN_FALLBACK: PASS",
+      "state9_ACTIVE_TYPING_USES_GREEDY: PASS",
+      "state10_WORD_BOUNDARY_USES_BEAM3_ALPHA05: PASS",
+      "state11_MULTILINGUAL_SWITCH_PHYSICAL_SMOKE: PASS"
+    ],
+    "state11_details": {
+      "cycle_flow": "English (US) -> हिन्दी -> मराठी -> ગુજરાતી -> ਪੰਜਾਬੀ -> English (US)",
+      "direct_picker_jumps": "हिन्दी -> ਪੰਜਾਬੀ -> ગુજરાતી",
+      "active_composition_flushing": "Atomic commit without duplicate finalization",
+      "keypad_suppression": "Confirmed cycleNextLanguage and switchToLanguage are suppressed on numeric/phone editors",
+      "recreation_check": "Zero full InputMethodService recreation caused solely by language switch"
+    }
+  }
+}

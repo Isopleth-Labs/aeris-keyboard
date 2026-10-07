@@ -23,6 +23,19 @@
 | 11 | [Development Roadmap](./11-development-roadmap.md)                                | Development phases, milestones, and dependencies           | ✅ Complete  |
 | 12 | [Feature Ticket Backlog](./12-feature-ticket-backlog.md)                          | Prioritized feature tickets for implementation             | ✅ Complete  |
 | 13 | [Custom Layout System](./13-custom-layout-system-specification.md)                | Layout categories, editor, presets, per-language binding    | ✅ Complete  |
+| 14 | [Gboard Functional Parity Audit](./14-gboard-functional-parity-audit.md)          | Gboard physical benchmarks and parity metrics              | ✅ Complete  |
+| 15 | [Aeris Live Feature Verification](./15-aeris-live-feature-verification.md)        | IME on-device interactive feature matrix                   | ✅ Complete  |
+| 16 | [Gesture Engine Verification](./16-gesture-engine-verification.md)                | Space glide and backspace delete gestures                  | ✅ Complete  |
+| 17 | [Gboard Gesture Baseline](./17-gboard-gesture-physical-baseline.md)               | Physical gesture comparison against Gboard                 | ✅ Complete  |
+| 18 | [Aeris vs Gboard Verification](./18-aeris-vs-gboard-gesture-verification.md)       | Head-to-head gesture comparison audit                      | ✅ Complete  |
+| 19 | [English Prediction Core Verification](./19-english-prediction-core-verification.md) | Phase 2A prediction, autocorrect & undo verification      | ✅ Complete  |
+| 20 | [English Prediction Quality Gate](./20-english-prediction-quality-gate.md)         | Phase 2A.1 quality gate audit, OOV & production readiness  | ✅ Complete  |
+| 21 | [Hindi Prediction Core Verification](./21-hindi-prediction-core-verification.md)     | Phase 2B.1 Indic script core, InScript layout & benchmarks | ✅ Complete  |
+| 22 | [Editor Layout Precedence Verification](./22-editor-layout-precedence-verification.md) | Invariant enforcement: Editor layout mode precedence       | ✅ Complete  |
+| 23 | [Hindi Keyboard UX & Mapping Audit](./23-hindi-keyboard-ux-audit.md)               | Enhanced InScript mapping traceability, Unicode test suite | ✅ Complete  |
+| 24 | [Language Source Policy & Provenance](./24-language-source-policy-and-provenance-framework.md) | Authoritative source hierarchy, SPDX license & provenance | ✅ Complete  |
+| 25 | [Hindi InScript Source Audit & Freeze](./25-hindi-enhanced-inscript-source-audit.md) | Authoritative BIS IS 16350 audit, mapping traceability & freeze | ✅ Complete  |
+| 26 | [Hindi Prediction Core Report](./26-hindi-prediction-core.md)                       | Phase 2B.1b prediction core, quality gate & provenance verification | ✅ Complete  |
 
 ---
 

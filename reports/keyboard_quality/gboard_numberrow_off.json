@@ -1,0 +1,111 @@
+{
+  "keyboard": "Gboard",
+  "mode": "NUMBER_ROW_OFF",
+  "device": "Nothing Phone 3 (A024)",
+  "screen_resolution_px": {
+    "width": 1260,
+    "height": 2800
+  },
+  "density_dpi": 480,
+  "scale_px_per_dp": 3.0,
+  "geometry_px": {
+    "KEY_CELL_WIDTH": 125,
+    "KEY_VISUAL_WIDTH": 107,
+    "KEY_TOUCH_WIDTH": 125,
+    "HORIZONTAL_PITCH": 125,
+    "KEY_CELL_HEIGHT": 177,
+    "KEY_VISUAL_HEIGHT": 141,
+    "KEY_TOUCH_HEIGHT": 177,
+    "VERTICAL_PITCH": 177,
+    "VISUAL_GAP_X": 18,
+    "VISUAL_GAP_Y": 36,
+    "SIDE_PADDING": 15,
+    "ROW_CENTER_Y": {
+      "toolbar": 1855,
+      "row_1_qwerty": 2018,
+      "row_2_asdf": 2194,
+      "row_3_zxcv": 2371,
+      "row_4_bottom": 2549
+    },
+    "ROW_STAGGER_X": {
+      "row_1": 0,
+      "row_2": 62,
+      "row_3": 0,
+      "row_4": 0
+    },
+    "TOP_RAIL_HEIGHT": 132,
+    "NUMBER_ROW_HEIGHT": 0,
+    "BOTTOM_ROW_HEIGHT": 142,
+    "TOTAL_IME_HEIGHT": 887,
+    "SYSTEM_BOTTOM_INSET": 114,
+    "SPACEBAR": {
+      "x_start": 450,
+      "x_end": 931,
+      "visual_width": 482,
+      "touch_width": 500,
+      "center_x": 690,
+      "center_y": 2549
+    },
+    "SHIFT": {
+      "x_start": 15,
+      "x_end": 170,
+      "visual_width": 156,
+      "center_x": 92
+    },
+    "BACKSPACE": {
+      "x_start": 1089,
+      "x_end": 1244,
+      "visual_width": 156,
+      "center_x": 1166
+    },
+    "ENTER": {
+      "x_start": 1075,
+      "x_end": 1244,
+      "visual_width": 170,
+      "center_x": 1159
+    },
+    "SYMBOL_KEY": {
+      "x_start": 15,
+      "x_end": 183,
+      "visual_width": 169,
+      "center_x": 99
+    },
+    "COMMA_KEY": {
+      "x_start": 202,
+      "x_end": 307,
+      "visual_width": 106,
+      "center_x": 254
+    },
+    "EMOJI_KEY": {
+      "x_start": 326,
+      "x_end": 431,
+      "visual_width": 106,
+      "center_x": 378
+    },
+    "PERIOD_KEY": {
+      "x_start": 950,
+      "x_end": 1056,
+      "visual_width": 107,
+      "center_x": 1003
+    }
+  },
+  "geometry_dp": {
+    "KEY_CELL_WIDTH": 41.67,
+    "KEY_VISUAL_WIDTH": 35.67,
+    "KEY_TOUCH_WIDTH": 41.67,
+    "HORIZONTAL_PITCH": 41.67,
+    "KEY_CELL_HEIGHT": 59.0,
+    "KEY_VISUAL_HEIGHT": 47.0,
+    "KEY_TOUCH_HEIGHT": 59.0,
+    "VERTICAL_PITCH": 59.0,
+    "VISUAL_GAP_X": 6.0,
+    "VISUAL_GAP_Y": 12.0,
+    "SIDE_PADDING": 5.0,
+    "TOP_RAIL_HEIGHT": 44.0,
+    "NUMBER_ROW_HEIGHT": 0.0,
+    "BOTTOM_ROW_HEIGHT": 47.33,
+    "TOTAL_IME_HEIGHT": 295.67,
+    "SYSTEM_BOTTOM_INSET": 38.0,
+    "SPACEBAR_WIDTH": 160.67
+  }
+}

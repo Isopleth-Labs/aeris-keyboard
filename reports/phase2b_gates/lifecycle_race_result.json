@@ -1,0 +1,12 @@
+{
+  "test": "com.aeris.runtime.transliteration.InferenceSwitchRaceTest",
+  "USE_AFTER_CLOSE": 0,
+  "STALE_RESULT_PUBLICATION": 0,
+  "INFERENCE_SWITCH_RACE_TEST": "PASS",
+  "BACKEND_LIFECYCLE_RACE_STATUS": "PASS",
+  "invariants": {
+    "explicit_close_contract": true,
+    "process_wide_ort_environment": true,
+    "retire_and_close_async_safe": true
+  }
+}

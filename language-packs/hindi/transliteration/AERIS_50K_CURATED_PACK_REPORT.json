@@ -1,0 +1,62 @@
+{
+  "reportName": "AERIS_50K_CURATED_PACK_SELECTION_FUNNEL",
+  "reportDate": "2026-09-04T16:26:22Z",
+  "packFile": "aeris_hindi_curated_50k.tsv",
+  "packFileSha256": "0403ac8c9d8ef1f9b283c3599f89c89e12864ceacfa0159430f97cd4a61fe98a",
+  "uniquenessAccounting": {
+    "rowCount": 52000,
+    "uniqueRomanNativePairs": 52000,
+    "uniqueRomanForms": 50070,
+    "uniqueNativeForms": 35888,
+    "duplicateExactRomanNativeMappings": 0,
+    "selectedCandidateCount": 51460,
+    "selectedVsV1ExactOverlap": 0,
+    "selectedVsV1RomanOverlap": 23,
+    "v1UniquePairCount": 540,
+    "finalUniqueMappingCount": 52000,
+    "uniquenessInvariantVerified": true
+  },
+  "exactArithmeticReconciliation": {
+    "rawSourcePairs": 1299155,
+    "minusShortRoman": 30,
+    "minusNonDevanagari": 0,
+    "minusEvaluationQuarantine": 304,
+    "equalsValidStreamRows": 1298821,
+    "minusDuplicateStreamRows": 11,
+    "equalsUniqueCandidatePool": 1298810,
+    "minusRankedButNotSelected": 1247350,
+    "equalsSelectedFromCandidates": 51460,
+    "plusCanonicalV1UniquePreserved": 540,
+    "equalsFinalAcceptedMappings": 52000,
+    "arithmeticBalance": 0,
+    "reconciled": true
+  },
+  "nativeQualityGovernance": {
+    "rejectedNonstandardMappingsCount": 1,
+    "rejectedEntries": [
+      "dudh -> दुध (REJECT_NONSTANDARD_NATIVE)"
+    ],
+    "promotedValidCandidates": [
+      "pujaarinon -> पुजारिनों (GENERATED_VALIDATED)"
+    ]
+  },
+  "packDistributions": {
+    "qualityTiers": {
+      "VERIFIED_CORE": 23523,
+      "VERIFIED_GENERAL": 10725,
+      "CONTEXT_SENSITIVE": 6433,
+      "GENERATED_VALIDATED": 11319
+    },
+    "sources": {
+      "AERIS_CURATED_V1": 540,
+      "Existing": 17751,
+      "Dakshina": 24542,
+      "Existing,Samanantar": 1,
+      "AK-Freq": 9157,
+      "Existing,IndicCorp": 1,
+      "Samanantar": 6,
+      "IndicCorp,Samanantar": 2
+    }
+  },
+  "auditVerdict": "PASS"
+}

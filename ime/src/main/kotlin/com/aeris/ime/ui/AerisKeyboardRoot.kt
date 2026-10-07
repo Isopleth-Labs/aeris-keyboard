@@ -57,6 +57,7 @@ fun AerisKeyboardRoot(
             colors = colors,
             metrics = renderState.suggestionMetrics,
             suggestionState = renderState.suggestionState,
+            isTypingActive = renderState.suggestionState.composingPrefix.isNotEmpty() || renderState.suggestionState.candidates.isNotEmpty(),
             onCandidateClick = { candidate ->
                 sessionController.onSuggestionCandidateClicked(candidate)
             },

@@ -1,0 +1,4 @@
+{
+    "cmake.sourceDirectory": "./training/spike/jni-build",
+    "java.configuration.updateBuildConfiguration": "interactive"
+}

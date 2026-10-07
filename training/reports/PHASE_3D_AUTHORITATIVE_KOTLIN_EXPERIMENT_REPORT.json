@@ -1,0 +1,223 @@
+{
+    "generatedAt": "2026-09-19T14:35:52.179813700Z",
+    "dataLedger": {
+        "backgroundTrainRows": 1272060,
+        "backgroundUniqueRomanKeys": 1047930,
+        "repairRows": 626,
+        "repairUniqueRomanKeys": 609,
+        "expectedRepairExposuresPerRow": 7.4281150159744405,
+        "treatmentRepairRowsPerBatch": 31,
+        "treatmentBackgroundRowsPerBatch": 225,
+        "controlBackgroundRowsPerBatch": 256
+    },
+    "controlMetrics": {
+        "dev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 248,
+            "top1Rate": 0.20546810273405136,
+            "top3Matches": 397,
+            "top3Rate": 0.32891466445733225,
+            "cer": 0.2439778298870177
+        },
+        "commonWordSanity": {
+            "totalRows": 13,
+            "uniqueKeys": 13,
+            "top1Matches": 5,
+            "top1Rate": 0.38461538461538464,
+            "top3Matches": 7,
+            "top3Rate": 0.5384615384615384,
+            "cer": 0.20754716981132076
+        },
+        "repairedKeys": {
+            "totalRows": 626,
+            "uniqueKeys": 609,
+            "top1Matches": 190,
+            "top1Rate": 0.3035143769968051,
+            "top3Matches": 278,
+            "top3Rate": 0.4440894568690096,
+            "cer": 0.33542565712043937
+        },
+        "nonRepairedDev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 248,
+            "top1Rate": 0.20546810273405136,
+            "top3Matches": 397,
+            "top3Rate": 0.32891466445733225,
+            "cer": 0.2439778298870177
+        },
+        "holdout": {
+            "totalRows": 1000,
+            "uniqueKeys": 1000,
+            "top1Matches": 259,
+            "top1Rate": 0.259,
+            "top3Matches": 399,
+            "top3Rate": 0.399,
+            "cer": 0.22899505766062603
+        }
+    },
+    "treatmentMetrics": {
+        "dev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 260,
+            "top1Rate": 0.21541010770505387,
+            "top3Matches": 436,
+            "top3Rate": 0.3612261806130903,
+            "cer": 0.23214666382434448
+        },
+        "commonWordSanity": {
+            "totalRows": 13,
+            "uniqueKeys": 13,
+            "top1Matches": 4,
+            "top1Rate": 0.3076923076923077,
+            "top3Matches": 6,
+            "top3Rate": 0.46153846153846156,
+            "cer": 0.22641509433962265
+        },
+        "repairedKeys": {
+            "totalRows": 626,
+            "uniqueKeys": 609,
+            "top1Matches": 220,
+            "top1Rate": 0.3514376996805112,
+            "top3Matches": 353,
+            "top3Rate": 0.5638977635782748,
+            "cer": 0.28089446841898785
+        },
+        "nonRepairedDev": {
+            "totalRows": 1207,
+            "uniqueKeys": 1000,
+            "top1Matches": 260,
+            "top1Rate": 0.21541010770505387,
+            "top3Matches": 436,
+            "top3Rate": 0.3612261806130903,
+            "cer": 0.23214666382434448
+        },
+        "holdout": {
+            "totalRows": 1000,
+            "uniqueKeys": 1000,
+            "top1Matches": 263,
+            "top1Rate": 0.263,
+            "top3Matches": 439,
+            "top3Rate": 0.439,
+            "cer": 0.20871879356228615
+        }
+    },
+    "deltas": {
+        "controlDevTop1": 0.20546810273405136,
+        "treatmentDevTop1": 0.21541010770505387,
+        "deltaDevTop1Pp": 0.9942004971002505,
+        "controlDevTop3": 0.32891466445733225,
+        "treatmentDevTop3": 0.3612261806130903,
+        "deltaDevTop3Pp": 3.231151615575806,
+        "controlDevCer": 0.2439778298870177,
+        "treatmentDevCer": 0.23214666382434448,
+        "deltaDevCer": -0.011831166062673204,
+        "controlCommonWordTop1": 0.38461538461538464,
+        "treatmentCommonWordTop1": 0.3076923076923077,
+        "commonWordTop1DeltaPp": -7.6923076923076925,
+        "repairedKeyExactDeltaPp": 4.792332268370608,
+        "nonRepairedDevDeltaPp": 0.9942004971002505,
+        "holdoutDeltaPp": 0.40000000000000036
+    },
+    "probeWords": [
+        {
+            "roman": "main",
+            "gold": "मैं",
+            "controlTop1": "मिन",
+            "controlTop3": [
+                "मिन",
+                "मैन",
+                "मियाईन"
+            ],
+            "treatmentTop1": "मैन",
+            "treatmentTop3": [
+                "मैन",
+                "मिन",
+                "मेन"
+            ]
+        },
+        {
+            "roman": "bharat",
+            "gold": "भारत",
+            "controlTop1": "भारत",
+            "controlTop3": [
+                "भारत",
+                "भरे",
+                "भर्य"
+            ],
+            "treatmentTop1": "भारत",
+            "treatmentTop3": [
+                "भारत",
+                "भर",
+                "भरे"
+            ]
+        },
+        {
+            "roman": "namaste",
+            "gold": "नमस्ते",
+            "controlTop1": "नामस्ते",
+            "controlTop3": [
+                "नामस्ते",
+                "मस्ते",
+                "नास्ते"
+            ],
+            "treatmentTop1": "नामस्ते",
+            "treatmentTop3": [
+                "नामस्ते",
+                "मस्ते",
+                "नमास्ते"
+            ]
+        },
+        {
+            "roman": "pyar",
+            "gold": "प्यार",
+            "controlTop1": "पयार",
+            "controlTop3": [
+                "पयार",
+                "प्यार",
+                "पयर"
+            ],
+            "treatmentTop1": "प्यार",
+            "treatmentTop3": [
+                "प्यार",
+                "पयार",
+                "अप्यार"
+            ]
+        },
+        {
+            "roman": "accha",
+            "gold": "अच्छा",
+            "controlTop1": "अचा",
+            "controlTop3": [
+                "अचा",
+                "एचीए",
+                "एकीए"
+            ],
+            "treatmentTop1": "अचा",
+            "treatmentTop3": [
+                "अचा",
+                "अच्छा",
+                "एचा"
+            ]
+        },
+        {
+            "roman": "dhanyawad",
+            "gold": "धन्यवाद",
+            "controlTop1": "धान्यवाद",
+            "controlTop3": [
+                "धान्यवाद",
+                "धान्यावाद",
+                "धन्यावाद"
+            ],
+            "treatmentTop1": "धन्यावाद",
+            "treatmentTop3": [
+                "धन्यावाद",
+                "धान्यावाद",
+                "धान्यवाद"
+            ]
+        }
+    ],
+    "terminalRecommendation": "NEXT = EXPAND_DATA_REPAIR"
+}

@@ -1,0 +1,33 @@
+{
+  "PUNJABI_TRANSFER_BENEFIT_VS_SCRATCH": "NOT_MEASURED",
+  "MARATHI_DIAGNOSIS": {
+    "DIAGNOSTIC_EVIDENCE": {
+      "RANKING_RECOVERABLE_PERCENT": 16.07538802660754,
+      "TEACHER_FORCED_NEXT_TOKEN_ACCURACY": 0.8117724990559737,
+      "MEAN_NLL": 0.7369951374924286,
+      "UNSEEN_DEV_KEY_FRACTION": 1.0
+    },
+    "PRIMARY_BOTTLENECK": "GENERATION_FAILURE_AND_LEXICAL_SPARSITY",
+    "EVIDENCE_INTERPRETATION": "Marathi shares Devanagari script with Hindi, resulting in decent teacher-forced token accuracy, but struggles with unseen Roman spelling conventions and dialect-specific loanwords."
+  },
+  "GUJARATI_DIAGNOSIS": {
+    "DIAGNOSTIC_EVIDENCE": {
+      "RANKING_RECOVERABLE_PERCENT": 5.639913232104121,
+      "TEACHER_FORCED_NEXT_TOKEN_ACCURACY": 0.773797503640152,
+      "MEAN_NLL": 0.9707520264128963,
+      "UNSEEN_DEV_KEY_FRACTION": 1.0
+    },
+    "PRIMARY_BOTTLENECK": "SCRIPT_SPECIFIC_DECODER_WEAKNESS_AND_TRANSFER_DISTANCE",
+    "EVIDENCE_INTERPRETATION": "Gujarati has distinct script glyphs from Devanagari; the decoder exhibits higher NLL and earlier autoregressive divergence steps."
+  },
+  "PUNJABI_DIAGNOSIS": {
+    "DIAGNOSTIC_EVIDENCE": {
+      "RANKING_RECOVERABLE_PERCENT": 6.921487603305786,
+      "TEACHER_FORCED_NEXT_TOKEN_ACCURACY": 0.7406342327607033,
+      "MEAN_NLL": 0.9788064122068015,
+      "UNSEEN_DEV_KEY_FRACTION": 1.0
+    },
+    "PRIMARY_BOTTLENECK": "DATA_DISTRIBUTION_WEAKNESS_AND_SMALL_TARGET_VOCABULARY",
+    "EVIDENCE_INTERPRETATION": "Gurmukhi script mapping has significant Roman digraph ambiguity (e.g. aspirated consonants) and small training corpus size."
+  }
+}
