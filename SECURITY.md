@@ -44,7 +44,7 @@ Aeris enforces strict architectural boundaries to guarantee that user data canno
 
 We take the security and privacy of Aeris Keyboard seriously. If you identify a security vulnerability, please report it privately:
 
-- **Primary Reporting Method**: Open a [Private Security Advisory](https://github.com/amitkumar-bit/aeris-keyboard/security/advisories/new) on GitHub.
+- **Primary Reporting Method**: Open a [Private Security Advisory](https://github.com/Isopleth-Labs/aeris-keyboard/security/advisories/new) on GitHub.
 - **Alternative Contact**: Email the maintainer at `amitkumar.bit@gmail.com` with the subject line `[SECURITY] Aeris Vulnerability Report`.
 
 ### Vulnerability Report Details

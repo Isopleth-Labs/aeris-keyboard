@@ -8,7 +8,7 @@ This document defines the exact step-by-step procedure required to configure Goo
 
 - Active **Google Play Developer Account** ($25 one-time registration).
 - Package Name confirmed: `com.aeris.keyboard`.
-- Public Privacy Policy URL hosted (e.g. `https://github.com/amitkumar-bit/aeris-keyboard/blob/main/PRIVACY.md` or dedicated site).
+- Public Privacy Policy URL hosted (e.g. `https://github.com/Isopleth-Labs/aeris-keyboard/blob/main/PRIVACY.md` or dedicated site).
 
 ---
 
@@ -64,7 +64,7 @@ To enable automated deployments via Fastlane Supply and GitHub Actions:
 
 ### Option A: Workload Identity Federation (Recommended — Zero Long-Lived Keys)
 1. In Google Cloud Console, enable **Google Play Android Developer API**.
-2. Configure **Workload Identity Pool** and provider linked to `github.com/amitkumar-bit/aeris-keyboard`.
+2. Configure **Workload Identity Pool** and provider linked to `github.com/Isopleth-Labs/aeris-keyboard`.
 3. Create a dedicated Service Account: `aeris-play-deployer@<project-id>.iam.gserviceaccount.com`.
 4. Grant the Service Account the `Workload Identity User` role.
 5. In Google Play Console under **Users and permissions**, invite the Service Account with permissions:

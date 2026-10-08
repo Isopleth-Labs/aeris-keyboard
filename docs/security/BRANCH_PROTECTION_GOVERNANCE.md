@@ -1,6 +1,6 @@
 # Aeris Repository Branch Protection Governance & Policy
 
-**Repository:** `amitkumar-bit/aeris-keyboard`  
+**Repository:** `Isopleth-Labs/aeris-keyboard` (formerly `amitkumar-bit/aeris-keyboard`)  
 **Current Visibility:** `PRIVATE`  
 **Current Account Plan:** `GitHub Free`  
 **Authority:** Technical & Release Engineering Policy  

@@ -53,7 +53,7 @@ distribution/output/
   "minSdkVersion": 26,
   "targetSdkVersion": 35,
   "internetPermission": false,
-  "privacyPolicyUrl": "https://github.com/amitkumar-bit/aeris-keyboard/blob/main/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/Isopleth-Labs/aeris-keyboard/blob/main/PRIVACY.md",
   "license": "Apache-2.0"
 }
 ```

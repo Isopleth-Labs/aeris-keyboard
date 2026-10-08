@@ -29,10 +29,10 @@ def generate_package(version_name="0.1.0", version_code=1):
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
         "internetPermission": False,
-        "privacyPolicyUrl": "https://github.com/amitkumar-bit/aeris-keyboard/blob/main/PRIVACY.md",
-        "supportUrl": "https://github.com/amitkumar-bit/aeris-keyboard/issues",
+        "privacyPolicyUrl": "https://github.com/Isopleth-Labs/aeris-keyboard/blob/main/PRIVACY.md",
+        "supportUrl": "https://github.com/Isopleth-Labs/aeris-keyboard/issues",
         "license": "Apache-2.0",
-        "repository": "https://github.com/amitkumar-bit/aeris-keyboard",
+        "repository": "https://github.com/Isopleth-Labs/aeris-keyboard",
         "contactEmail": "amitkumar.bit@gmail.com",
         "supportedStores": [
             "Google Play Store",
