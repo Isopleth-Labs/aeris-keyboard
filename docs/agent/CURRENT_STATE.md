@@ -1,7 +1,7 @@
 # Aeris Project Continuity — Current State
 
 **Authoritative Source:** Repository Ground Truth  
-**Last Updated:** 2026-10-05  
+**Last Updated:** 2026-10-08  
 **Evaluation Standard:** Real Human Thumb Typing & Real IME Production Surface on Physical Hardware  
 **Program:** F2.15 — ZERO-FABRICATION FLAGSHIP EXPERIENCE CLOSURE  
 **Baseline Git SHA:** `b8c05b9d1e5d2fdafd2af8390d021d86cdaea19e`  
@@ -12,6 +12,7 @@
 
 - **Current Active Phase:** **Program F2.15R5 — Contact-Overlay Draw Cost Optimization & Blind 3-Candidate Testing**
 - **Phase Status:** **DRAW CPU REDUCED TO <=0.05MS (TARGET <=0.5MS CRUSHED) — ZERO FULL-SURFACE INVALIDATIONS ON CONTACT VERIFIED — CANDIDATES 0, 2, 3 READY FOR BLIND USER EVALUATION**
+- **Repository Ownership & Lifecycle Posture:** **OWNERSHIP TRANSFERRED TO `Isopleth-Labs/aeris-keyboard` — REPOSITORY PRIVATE — PUBLICATION STATUS: `HOLD_UNTIL_LAUNCH_READY`** (Refer to authoritative gates in [LAUNCH_READINESS_GATES.md](../release/LAUNCH_READINESS_GATES.md)).
 - **Critical Authority Overrides:**
   - `HI_BASE_B_USER_RESULT = FAIL_NOT_FLAGSHIP`
   - `HI_CONTACT_RESPONSE_FEEL = FAIL_USER_OBSERVED`
@@ -59,6 +60,21 @@
 ## 2. Active Quality Gates (F2.15 Operational 100 Standards)
 
 ```ini
+# Authoritative Release & Publication Posture
+PRODUCT_STATUS              = ACTIVE_DEVELOPMENT
+REPOSITORY_VISIBILITY        = PRIVATE
+PUBLICATION_STATUS          = HOLD_UNTIL_LAUNCH_READY
+
+PLAY_INTERNAL               = NOT_READY
+PLAY_CLOSED_TEST            = NOT_READY
+PLAY_PRODUCTION             = BLOCKED
+
+GITHUB_PUBLIC_RELEASE       = BLOCKED
+MAIN_BRANCH_PROTECTION      = BLOCKED_BY_PRIVATE_FREE_PLAN
+
+MIGRATION_STATUS            = COMPLETE
+PRODUCT_LAUNCH_STATUS       = NOT_READY
+
 # Operational 100 Criteria (No Subjective Percentage Scores)
 OPERATIONAL_100_STATUS                  = IN_PROGRESS
 ZERO_KNOWN_CRITICAL_ARCHITECTURE_DEFECTS= FAIL_IN_PROGRESS (31 Global scalar state fields audited)
