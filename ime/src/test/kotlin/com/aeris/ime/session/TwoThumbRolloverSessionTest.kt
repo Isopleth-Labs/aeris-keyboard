@@ -258,6 +258,35 @@ class TwoThumbRolloverSessionTest {
     }
 
     @Test
+    fun symbolSwitchCannotDiscardAnAcceptedLetter() {
+        down("a", 0)
+        down("b", 1); up(1)
+        down("key_symbol_switch", 1); up(1)
+        up(0)
+        assertEquals("ab", output())
+        assertTrue(controller.renderState.value.layerType.isSymbols)
+    }
+
+    @Test
+    fun cancelEarlierThumbStillDeliversQueuedLetterBeforeSymbols() {
+        down("a", 0)
+        down("b", 1); up(1)
+        down("key_symbol_switch", 1); up(1)
+        controller.onTouchCancel(0)
+        assertEquals("b", output())
+        assertTrue(controller.renderState.value.layerType.isSymbols)
+    }
+
+    @Test
+    fun letterAcceptedWhileSymbolSwitchWaitsKeepsItsOriginalKey() {
+        down("a", 0)
+        down("key_symbol_switch", 1); up(1)
+        down("c", 1); up(1)
+        up(0)
+        assertEquals("ac", output())
+    }
+
+    @Test
     fun queuedSpacesUsePhysicalReleaseTimesAndPreserveEarlierLetter() {
         down("a", 0)
         down("key_space", 1)

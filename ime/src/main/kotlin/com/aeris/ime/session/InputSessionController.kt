@@ -212,6 +212,7 @@ class InputSessionController(
     private data class ReleasedTap(
         val sequence: Long,
         val action: GestureAction,
+        val acceptedKey: CompiledKey?,
         val observation: TouchObservation?,
         val timeline: TouchTimelineEvent,
         val previousUp: Long,
@@ -1432,13 +1433,18 @@ class InputSessionController(
                 motionEventDownTimeNs = track.downHardwareNs, callbackEntryNs = track.downCallbackNs,
                 motionEventUpTimeNs = hwUp, upCallbackEntryNs = cbUp, deliveryMode = track.delivery
             )
-            val tap = ReleasedTap(track.sequence, action, obs, timeline, lastTapUpNs, repeated, transferredToSwipe)
+            // Switching layers invalidates active gestures. It must not overtake a pending edit.
+            val ordered = when (pointerKey?.type) {
+                KeyType.CHARACTER, KeyType.SPACE, KeyType.SYMBOL_SWITCH, KeyType.ALT_SYMBOL_SWITCH -> true
+                KeyType.BACKSPACE -> !repeated && !transferredToSwipe && !_renderState.value.editorContext.layoutMode.isKeypad
+                else -> false
+            }
+            val defer = ordered && (waitingTaps.isNotEmpty() || hasEarlierTap(track.sequence))
+            val acceptedKey = if (defer && pointerKey?.id == releasedId) pointerKey else null
+            val tap = ReleasedTap(track.sequence, action, acceptedKey, obs, timeline, lastTapUpNs, repeated, transferredToSwipe)
             lastTapUpNs = tUp
-            val ordered = pointerKey?.type == KeyType.CHARACTER || pointerKey?.type == KeyType.SPACE ||
-                (pointerKey?.type == KeyType.BACKSPACE && !repeated && !transferredToSwipe &&
-                    !_renderState.value.editorContext.layoutMode.isKeypad)
             track.reset()
-            if (ordered && hasEarlierTap(tap.sequence)) waitingTaps.add(tap) else dispatchTap(tap)
+            if (defer) waitingTaps.add(tap) else dispatchTap(tap)
         } else {
             track.reset()
             latestTouchObservation = obs
@@ -1479,7 +1485,7 @@ class InputSessionController(
         inputConnectionMutationNs = 0L
         val handleNs = System.nanoTime()
         try {
-            handleGestureAction(tap.action, tap.repeated, tap.transferred)
+            handleGestureAction(tap.action, tap.repeated, tap.transferred, tap.acceptedKey)
         } finally {
             dispatchTimeline = null
         }
@@ -1560,7 +1566,8 @@ class InputSessionController(
     internal fun handleGestureAction(
         action: GestureAction,
         backspaceRepeated: Boolean = false,
-        backspaceTransferredToSwipe: Boolean = false
+        backspaceTransferredToSwipe: Boolean = false,
+        acceptedKey: CompiledKey? = null
     ) {
         val config = RuntimeKeyboardConfigStore.config.value
 
@@ -1584,7 +1591,7 @@ class InputSessionController(
 
         when (action) {
             is GestureAction.TapKey -> {
-                val key = _renderState.value.layout.allKeys.firstOrNull { it.id == action.keyId }
+                val key = acceptedKey ?: _renderState.value.layout.allKeys.firstOrNull { it.id == action.keyId }
                 if (key != null) {
                     if (key.type == KeyType.BACKSPACE) {
                         // Quick tap deletion occurs on release only if:
@@ -1598,7 +1605,7 @@ class InputSessionController(
                 }
             }
             is GestureAction.DoubleTapKey -> {
-                val key = _renderState.value.layout.allKeys.firstOrNull { it.id == action.keyId }
+                val key = acceptedKey ?: _renderState.value.layout.allKeys.firstOrNull { it.id == action.keyId }
                 if (key != null) {
                     if (key.type == KeyType.SHIFT) {
                         AerisHaptics.performHaptic(hostView, HapticFeedbackType.CAPS_LOCK, config.hapticIntensity, config.vibrateOnKeypress)

@@ -2,7 +2,7 @@
 
 ## 2026-12-21 | PR 29 review and regression work
 
-The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 409 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The separate Hindi ranker parity gate remains open. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.
+The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 412 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The separate Hindi ranker parity gate remains open. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.
 
 ## 2026-12-21 | English recovery preview, physical typing gate FAILED
 
