@@ -2,7 +2,7 @@
 
 ## 2026-12-21 | Private GitHub integration
 
-[PR #28](https://github.com/Isopleth-Labs/aeris-keyboard/pull/28) merged at `18829b9` after CI and CodeRabbit passed. The Gujarati long-vowel alias addresses a reproduced INT8 candidate ranking difference. The original sanity test remains intact. The integrated six-module regression run passed 391 tests, including 8 Gujarati smoke tests. The separate Hindi ranker parity check remains open. See the [publication review](../security/PUBLICATION_REVIEW.md). Owner decision is to keep the repository private. The private plan currently rejects server-side branch protection.
+[PR #28](https://github.com/Isopleth-Labs/aeris-keyboard/pull/28) merged at `18829b9` after CI and CodeRabbit passed. The Gujarati long-vowel alias addresses a reproduced INT8 candidate ranking difference. The original sanity test remains intact. The integrated six-module regression run passed 391 tests, including 7 Gujarati smoke tests and one independent long-vowel regression. The separate Hindi ranker parity check remains open. See the [publication review](../security/PUBLICATION_REVIEW.md). Owner decision is to keep the repository private. The private plan currently rejects server-side branch protection.
 
 ## 2026-12-21 | English recovery preview, physical typing gate FAILED
 
