@@ -1,9 +1,9 @@
 # Aeris Keyboard — Launch Readiness Gates & Lifecycle Authority
 
 **Repository:** `Isopleth-Labs/aeris-keyboard`  
-**Current Visibility:** `PRIVATE`  
+**Current Visibility:** `PUBLIC`
 **Authority:** Technical Architecture & Release Engineering  
-**Last Updated:** 2026-10-08  
+**Last Updated:** 2026-12-21
 
 ---
 
@@ -11,28 +11,28 @@
 
 ```ini
 PRODUCT_STATUS              = ACTIVE_DEVELOPMENT
-REPOSITORY_VISIBILITY        = PRIVATE
-PUBLICATION_STATUS          = HOLD_UNTIL_LAUNCH_READY
+REPOSITORY_VISIBILITY        = PUBLIC
+PRODUCT_RELEASE_STATUS      = HOLD_UNTIL_LAUNCH_READY
 
 PLAY_INTERNAL               = NOT_READY
 PLAY_CLOSED_TEST            = NOT_READY
 PLAY_PRODUCTION             = BLOCKED
 
 GITHUB_PUBLIC_RELEASE       = BLOCKED
-MAIN_BRANCH_PROTECTION      = BLOCKED_BY_PRIVATE_FREE_PLAN
+MAIN_BRANCH_PROTECTION      = ACTIVE_RULESET_30127582
 
 MIGRATION_STATUS            = COMPLETE
 PRODUCT_LAUNCH_STATUS       = NOT_READY
 ```
 
-The repository ownership migration to `Isopleth-Labs` is complete, clean, and backed by encrypted local disaster-recovery archives. However, **Aeris is not yet launch-ready**. Making the repository public or deploying to Google Play production at this stage is strictly premature and prohibited.
+The repository ownership migration to `Isopleth-Labs` is complete, clean, and backed by encrypted local disaster-recovery archives. However, **Aeris is not yet launch-ready**. Source visibility was authorized separately. Release artifacts and Google Play production remain blocked. See the [publication audit](../security/PUBLICATION_REVIEW.md) for outstanding issues.
 
 ---
 
 ## 2. Authoritative Project Lifecycle
 
 ```text
-PRIVATE DEVELOPMENT
+PUBLIC DEVELOPMENT WITH PROTECTED MAIN
         ↓
 FLAGSHIP EXPERIENCE CLOSURE
         ↓
@@ -44,9 +44,7 @@ CLOSED / BETA TEST (Track 2)
         ↓
 FINAL SECURITY + LICENSE AUDIT
         ↓
-PUBLIC GITHUB REPOSITORY
-        ↓
-PLATFORM BRANCH PROTECTION ON main
+MAINTAINER RELEASE SIGN-OFF
         ↓
 PLAY STORE PRODUCTION LAUNCH
 ```
@@ -123,7 +121,7 @@ All 10 gates must achieve `CLOSED_PASS` before any public release or production 
 ### Gate 10: Release Candidate Freeze
 - [ ] One frozen Release Candidate build (`v0.1.0-rc1`) built and verified end-to-end.
 - [ ] Complete smoke test on physical test devices running Android 14/15/17.
-- [ ] Full sign-off by repository maintainer before flipping repository visibility to public.
+- [ ] Full sign-off by repository maintainer before publishing release artifacts.
 
 ---
 

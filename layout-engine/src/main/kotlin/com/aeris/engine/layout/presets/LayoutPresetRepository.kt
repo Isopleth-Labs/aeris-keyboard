@@ -18,7 +18,7 @@ object LayoutPresetRepository {
         presetId: LayoutPresetId = LayoutPresetId.AERIS_DEFAULT,
         options: LayoutOptions = LayoutOptions()
     ): LayoutDefinition {
-        val geometry = getGeometry(presetId)
+        val geometry = getGeometry(presetId, options.geometryProfile)
         val layers = when (presetId) {
             LayoutPresetId.HINDI_DEFAULT,
             LayoutPresetId.HINDI_INSCRIPT,
@@ -52,16 +52,42 @@ object LayoutPresetRepository {
         )
     }
 
-    fun getGeometry(presetId: LayoutPresetId = LayoutPresetId.AERIS_DEFAULT): KeyGeometry {
-        return KeyGeometry(
-            keyHeightDp = 44.67f,
-            horizontalGapDp = 6.0f,
-            verticalGapDp = 9.0f,
-            outerHorizontalPaddingDp = 2.0f,
-            outerVerticalPaddingDp = 0.0f,
-            cornerRadiusDp = 9.0f,
-            keyShape = KeyShape.SOFT_RECT
-        )
+    fun getGeometry(
+        presetId: LayoutPresetId = LayoutPresetId.AERIS_DEFAULT,
+        profile: com.aeris.core.model.layout.GeometryProfile = com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE
+    ): KeyGeometry {
+        return when (profile) {
+            com.aeris.core.model.layout.GeometryProfile.G0_CURRENT -> KeyGeometry(
+                keyHeightDp = 44.67f,
+                horizontalGapDp = 6.0f,
+                verticalGapDp = 9.0f,
+                outerHorizontalPaddingDp = 1.35f,
+                outerVerticalPaddingDp = 0.0f,
+                cornerRadiusDp = 10.0f,
+                keyShape = KeyShape.SOFT_RECT,
+                profile = com.aeris.core.model.layout.GeometryProfile.G0_CURRENT
+            )
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> KeyGeometry(
+                keyHeightDp = 52.0f,
+                horizontalGapDp = 3.0f,
+                verticalGapDp = 5.5f,
+                outerHorizontalPaddingDp = 1.35f,
+                outerVerticalPaddingDp = 0.0f,
+                cornerRadiusDp = 8.0f,
+                keyShape = KeyShape.SOFT_RECT,
+                profile = com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE
+            )
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> KeyGeometry(
+                keyHeightDp = 52.0f,
+                horizontalGapDp = 3.0f,
+                verticalGapDp = 5.5f,
+                outerHorizontalPaddingDp = 1.35f,
+                outerVerticalPaddingDp = 0.0f,
+                cornerRadiusDp = 8.0f,
+                keyShape = KeyShape.SOFT_RECT,
+                profile = com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE
+            )
+        }
     }
 
     private val LOWER_VARIANTS: Map<Char, List<String>> = mapOf(
@@ -143,22 +169,38 @@ object LayoutPresetRepository {
         }
         val showCommaSlot = options.showCommaKey || options.isEmailContext || options.isUriContext
 
-        // Gboard-calibrated bottom row key weights (normalized to 10.0f row weight)
-        val symWeight = when {
-            hasEmoji && hasGlobe -> 1.35f
-            hasEmoji || hasGlobe -> 1.50f
-            else -> 1.50f
+        // Calibrated bottom row key weights based on geometryProfile
+        val symWeight = when (options.geometryProfile) {
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> if (hasEmoji || hasGlobe) 1.35f else 1.45f
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> if (hasEmoji || hasGlobe) 1.25f else 1.40f
+            com.aeris.core.model.layout.GeometryProfile.G0_CURRENT -> when {
+                hasEmoji && hasGlobe -> 1.35f
+                hasEmoji || hasGlobe -> 1.50f
+                else -> 1.50f
+            }
         }
-        val extraWeight = when {
-            hasEmoji && hasGlobe -> 0.85f
-            hasEmoji || hasGlobe -> 1.00f
-            else -> 1.00f
+        val extraWeight = when (options.geometryProfile) {
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> 1.10f
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> 0.95f
+            com.aeris.core.model.layout.GeometryProfile.G0_CURRENT -> when {
+                hasEmoji && hasGlobe -> 0.85f
+                hasEmoji || hasGlobe -> 1.00f
+                else -> 1.00f
+            }
         }
         val langWeight = extraWeight
         val emojiWeight = extraWeight
         val commaWeight = extraWeight
-        val periodWeight = 1.00f
-        val enterWeight = 1.50f
+        val periodWeight = when (options.geometryProfile) {
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> 1.05f
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> 0.95f
+            com.aeris.core.model.layout.GeometryProfile.G0_CURRENT -> 1.00f
+        }
+        val enterWeight = when (options.geometryProfile) {
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> 1.40f
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> 1.45f
+            com.aeris.core.model.layout.GeometryProfile.G0_CURRENT -> 1.50f
+        }
 
         val fixedWeights = symWeight +
             (if (hasGlobe) langWeight else 0f) +
@@ -182,14 +224,21 @@ object LayoutPresetRepository {
             )
         )
 
-        // 2. Language Switch (🌐)
+        // 2. Language Switch (Quiet Text Tag - eliminates duplicate globe competition)
         if (hasGlobe) {
             val variants = options.enabledLanguageTags.ifEmpty { listOf("en-US", "hi-IN") }
+            val langLabel = when (options.activeLanguageTag) {
+                "hi-IN" -> "HI"
+                "mr-IN" -> "MR"
+                "gu-IN" -> "GU"
+                "pa-IN" -> "PA"
+                else -> "EN"
+            }
             keys.add(
                 KeyDefinition(
                     id = KeyId("key_globe"),
                     type = KeyType.LANGUAGE_SWITCH,
-                    label = "🌐",
+                    label = langLabel,
                     secondaryLabel = options.activeLanguageTag,
                     weight = langWeight,
                     longPressVariants = variants,
@@ -208,7 +257,8 @@ object LayoutPresetRepository {
                     commitText = commaChar,
                     weight = commaWeight,
                     longPressVariants = if (commaChar == ",") listOf(";", ":", "'") else emptyList(),
-                    flickSymbol = if (commaChar == ",") "?" else null
+                    flickSymbol = if (commaChar == ",") "?" else null,
+                    isModifier = true
                 )
             )
         }
@@ -259,7 +309,8 @@ object LayoutPresetRepository {
                     commitText = periodLabel,
                     weight = periodWeight,
                     longPressVariants = if (periodLabel == ".") listOf("!", "?", ",", "-", "@") else listOf(".", "!", "?", "॥"),
-                    flickSymbol = if (periodLabel == ".") "!" else null
+                    flickSymbol = if (periodLabel == ".") "!" else null,
+                    isModifier = true
                 )
             )
         }
@@ -1031,6 +1082,12 @@ object LayoutPresetRepository {
         )
     }
 
+    internal fun fixedKeybedHeight(options: LayoutOptions, rows: Int): Float {
+        val geometry = getGeometry(profile = options.geometryProfile)
+        return geometry.keyHeightDp * rows + geometry.verticalGapDp * (rows - 1) +
+            geometry.outerVerticalPaddingDp * 2
+    }
+
     fun createPhoneLayout(options: LayoutOptions = LayoutOptions(), imeAction: com.aeris.core.model.session.ImeAction = com.aeris.core.model.session.ImeAction.NONE): com.aeris.core.model.layout.CompiledLayout {
         val geometry = getGeometry()
         val rows = listOf(
@@ -1059,7 +1116,7 @@ object LayoutPresetRepository {
                 KeyDefinition(id = KeyId("phone_action"), type = KeyType.ENTER, label = getActionLabel(imeAction), weight = 1.0f, isAction = true)
             )
         )
-        return buildCompiledKeypad("phone_keypad", "Phone Keypad", rows, geometry)
+        return buildCompiledKeypad("phone_keypad", "Phone Keypad", rows, geometry, options)
     }
 
     fun createNumberLayout(
@@ -1116,7 +1173,7 @@ object LayoutPresetRepository {
             isDecimal -> "Decimal"
             else -> "Integer"
         }
-        return buildCompiledKeypad("number_keypad", "Number Keypad ($nameSuffix)", rows, geometry)
+        return buildCompiledKeypad("number_keypad", "Number Keypad ($nameSuffix)", rows, geometry, options)
     }
 
     private fun getActionLabel(action: com.aeris.core.model.session.ImeAction): String {
@@ -1134,7 +1191,8 @@ object LayoutPresetRepository {
         layoutId: String,
         layoutName: String,
         matrix: List<List<KeyDefinition>>,
-        geometry: KeyGeometry
+        geometry: KeyGeometry,
+        options: LayoutOptions
     ): com.aeris.core.model.layout.CompiledLayout {
         val virtualWidth = 1000f
         val virtualHeight = 508f
@@ -1205,9 +1263,11 @@ object LayoutPresetRepository {
 
         return com.aeris.core.model.layout.CompiledLayout(
             id = layoutId,
+            fixedKeypad = true,
             name = layoutName,
             localeTag = "en_US",
             bounds = com.aeris.core.model.geometry.AerisRect(0f, 0f, virtualWidth, virtualHeight),
+            keybedHeightDp = fixedKeybedHeight(options, rowCount),
             rows = compiledRows
         )
     }

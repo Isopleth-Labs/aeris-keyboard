@@ -6,7 +6,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -15,24 +14,28 @@ import com.aeris.app.ui.components.AerisSettingsSection
 import com.aeris.app.ui.components.AerisSubScreenScaffold
 import com.aeris.app.ui.theme.AerisTheme
 
+/**
+ * F2.17.2 — PRODUCTION PRIVACY SCREEN
+ * Factual claims, network isolation disclosure, secure field protections.
+ */
 @Composable
 fun PrivacyAndSecurityScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     AerisSubScreenScaffold(
-        title = "Privacy & Security",
-        subtitle = "Local-only processing, zero telemetry, and secure typing",
+        title = "Privacy",
+        subtitle = "On-device processing and secure typing protections",
         onBackClick = onBackClick,
         modifier = modifier
     ) {
         AerisSettingsSection(
-            title = "Zero-Network Guarantee",
-            description = "Aeris is built with an unbreakable local privacy boundary."
+            title = "Device Boundary",
+            description = "Network isolation and local execution."
         ) {
             AerisSettingRow(
-                title = "No Internet Permission",
-                supportingText = "android.permission.INTERNET is excluded from AndroidManifest.xml. Aeris physically cannot communicate with external servers.",
+                title = "No Internet permission",
+                supportingText = "The shipping keyboard does not request Android INTERNET permission.",
                 icon = Icons.Rounded.Security,
                 enabled = true
             )
@@ -43,8 +46,8 @@ fun PrivacyAndSecurityScreen(
             )
 
             AerisSettingRow(
-                title = "100% On-Device Execution",
-                supportingText = "All layout resolution, haptic synthesis, and touch calculation runs strictly in local CPU process memory.",
+                title = "On-device processing",
+                supportingText = "Processing stays on your device.",
                 icon = Icons.Rounded.Lock,
                 enabled = true
             )
@@ -54,11 +57,11 @@ fun PrivacyAndSecurityScreen(
 
         AerisSettingsSection(
             title = "Secure Field Protections",
-            description = "Defenses active when typing sensitive credentials."
+            description = "Defenses active when entering sensitive credentials."
         ) {
             AerisSettingRow(
-                title = "Password Field Hardening",
-                supportingText = "Learning, clipboard logging, and visual popups are automatically suppressed during password entry.",
+                title = "Password field hardening",
+                supportingText = "Suggestions, clipboard logging, and popups are suppressed during password entry.",
                 enabled = true
             )
 
@@ -68,8 +71,8 @@ fun PrivacyAndSecurityScreen(
             )
 
             AerisSettingRow(
-                title = "RAM-Only Stage 1 Lifecycle",
-                supportingText = "Runtime config is process-local. Safe clean defaults are restored upon application recreation.",
+                title = "Ephemeral memory buffer",
+                supportingText = "Runtime state is stored in active process memory and reset when the process terminates.",
                 enabled = true
             )
         }

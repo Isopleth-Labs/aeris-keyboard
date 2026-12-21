@@ -24,7 +24,10 @@ data class LayoutOptions(
     val numericConfig: NumericConfig = NumericConfig(),
     val imeAction: ImeAction = ImeAction.NONE,
     val activeLanguageTag: String = "en-US",
-    val enabledLanguageTags: List<String> = listOf("en-US", "hi-IN")
+    val enabledLanguageTags: List<String> = listOf("en-US", "hi-IN"),
+    val geometryProfile: GeometryProfile = GeometryProfile.G1_BALANCED_DENSE,
+    val heightPreset: com.aeris.core.model.config.KeyboardHeightPreset =
+        com.aeris.core.model.config.KeyboardHeightPreset.STANDARD
 ) {
     /**
      * Resolves effective number row visibility based on general preference

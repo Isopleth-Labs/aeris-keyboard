@@ -94,7 +94,9 @@ object LayoutCompiler {
             name = "${presetId.displayName} ${resolvedLayer.layerType.name}",
             localeTag = locale,
             bounds = AerisRect(0f, 0f, resolvedLayer.totalWidth, resolvedLayer.totalHeight),
-            rows = compiledRows
+            rows = compiledRows,
+            cornerRadiusDp = geometry.cornerRadiusDp,
+            keybedHeightDp = resolvedLayer.totalHeight / scale
         )
     }
 }

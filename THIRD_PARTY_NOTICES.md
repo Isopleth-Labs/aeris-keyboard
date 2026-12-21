@@ -44,6 +44,11 @@ This document acknowledges third-party software components, datasets, and specif
 
 ## 3. Restricted & Private Assets
 
-### Samanantar Parallel Data (Evaluation Reference)
-- **Status:** **DISTRIBUTION BLOCKED / UNRESOLVED LICENSE**.
-- **Notice:** Contained strictly within private local research sandboxes. Not approved for commercial redistribution or open-source release.
+### Transliteration datasets and derived lexicons
+
+The raw training archives remain outside Git. The repository contains derived lexicons, model exports, calibration data and evaluation examples. Retain the applicable upstream notices independently of the code license. See the [asset audit](docs/security/PUBLICATION_REVIEW.md) for evidence and unresolved scope.
+
+- [AI4Bharat Aksharantar](https://huggingface.co/datasets/ai4bharat/Aksharantar/blob/e418c1fc928d9f5393af33268472cf20c1891be8/README.md), Madhani et al. (2022). Aeris filters, normalizes and groups transliteration pairs. The dataset card specifies [CC BY](https://creativecommons.org/licenses/by/4.0/) for manually collected data and [CC0](https://creativecommons.org/publicdomain/zero/1.0/) for mined packaging. This includes pairs mined from IndicCorp and Samanantar. The latter also occur in the tracked Marathi lexicon. No standalone Samanantar corpus is authorized for publication.
+- [Google Research Dakshina](https://github.com/google-research-datasets/dakshina), Roark et al. (2020), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Hindi and Marathi lexicon entries include filtered, normalized, regrouped and scored data. Preserve attribution, source and license links, the modification notice and applicable ShareAlike terms when distributing adaptations.
+- [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), CC0 for structured data.
+- Stopwords ISO lists with Aeris variants. Retain the [Hindi](docs/licenses/stopwords-hi.txt) and [Marathi](docs/licenses/stopwords-mr.txt) MIT notices.

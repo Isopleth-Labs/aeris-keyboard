@@ -37,14 +37,16 @@ jobs:
       - name: Make Gradle Wrapper Executable
         run: chmod +x gradlew
 
+      # Keep wall-clock prediction benchmarks from competing with IME compilation.
       - name: Run Core Module Unit Tests
         run: |
           ./gradlew :touch-engine:test \
                     :gesture-engine:test \
                     :layout-engine:test \
                     :core-model:test \
+                    :prediction-engine:test \
                     :ime:testBaseAppDebugUnitTest \
-                    --console=plain --no-daemon
+                    --max-workers=1 --console=plain --no-daemon
 
       - name: Verify No Internet Permission in Manifest
         run: |

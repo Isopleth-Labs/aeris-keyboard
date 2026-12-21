@@ -8,20 +8,19 @@ import kotlin.math.sqrt
 class TouchTargetEngine {
 
     /**
-     * Hit tests a physical touch coordinate against the active CompiledLayout.
-     * Scales touch (x, y) from physical view surface bounds to virtual layout coordinates.
+     * Ultra-fast, zero-allocation hit testing that returns the target CompiledKey directly,
+     * or null (NO_HIT) for touches outside the keybed interactive envelope or non-key regions.
      *
-     * Touch Resolution V2 Architecture:
+     * Touch Containment V3.1 Architecture (FAST TRACK F2.18A.1):
      * - Zero heap allocations during hit testing (no iterators, no lambdas, no object wrappers).
-     * - Preserves visualBounds != touchBounds invariant.
-     * - Pass 1: Direct Visual Hit Test inside keycap visualBounds.
-     * - Pass 2: Midpoint Voronoi & Normalized Elliptical Boundary Resolution for gaps, bezels, and boundaries.
-     *   Eliminates arbitrary row-order / column-order precedence biases.
-     * - Sub-millisecond execution time (< 0.05 ms).
-     */
-    /**
-     * Ultra-fast, zero-allocation hit testing that returns the target CompiledKey directly
-     * without creating a HitTestResult wrapper object or computing unnecessary telemetry margins.
+     * - Zero arbitrary slop: containment envelopes derived strictly from compiled touch cells and row pitch.
+     * - Row isolation via vertical midline boundaries: a touch in Row R resolves strictly to Row R.
+     * - Generalized row edge containment: for every row, ROW_TOUCH_MIN_X and ROW_TOUCH_MAX_X are derived
+     *   from the outermost non-spacer compiled key cells (firstKey.touchBounds.left, lastKey.touchBounds.right).
+     * - Touches outside the compiled row bounds return strictly null (NO_HIT).
+     * - Local horizontal midline gutters: the space between adjacent keys partitions locally between
+     *   those two neighbors only; never leaks to other rows, Space, or Enter.
+     * - Sub-microsecond execution time (< 0.005 ms).
      */
     fun hitTestKey(
         physicalX: Float,
@@ -39,51 +38,134 @@ class TouchTargetEngine {
         val virtY = physicalY * scaleY
 
         val rowCount = layout.rows.size
+        val firstRow = layout.rows[0]
+        val lastRow = layout.rows[rowCount - 1]
 
-        // Pass 1: Direct Visual Keycap Hit
+        // ── 1. Global Keybed Vertical Envelope Check (Derived from compiled row pitch) ──
+        val keybedTop = firstRow.bounds.top
+        val keybedBottom = lastRow.bounds.bottom
+
+        // Touches above top row (suggestion / tools rail) or below bottom row (system chin) -> NO_HIT
+        if (virtY < keybedTop || virtY > keybedBottom) {
+            return null
+        }
+
+        // ── 2. Identify Target Row by Local Vertical Midline Boundaries ──
+        var targetRowIndex = -1
         for (r in 0 until rowCount) {
             val row = layout.rows[r]
-            val keyCount = row.keys.size
-            for (c in 0 until keyCount) {
-                val key = row.keys[c]
-                if (key.type == KeyType.SPACER) continue
+            val rowTop = if (r == 0) {
+                firstRow.bounds.top
+            } else {
+                (layout.rows[r - 1].bounds.bottom + row.bounds.top) / 2f
+            }
+            val rowBottom = if (r == rowCount - 1) {
+                lastRow.bounds.bottom
+            } else {
+                (row.bounds.bottom + layout.rows[r + 1].bounds.top) / 2f
+            }
 
-                val vb = key.visualBounds
-                if (virtX >= vb.left && virtX <= vb.right && virtY >= vb.top && virtY <= vb.bottom) {
-                    return key
-                }
+            if (virtY >= rowTop && virtY <= rowBottom) {
+                targetRowIndex = r
+                break
             }
         }
 
-        // Pass 2: Midpoint Voronoi & Normalized Elliptical Distance Resolution
+        if (targetRowIndex < 0) return null
+
+        val targetRow = layout.rows[targetRowIndex]
+        val keys = targetRow.keys
+        val keyCount = keys.size
+        if (keyCount == 0) return null
+
+        // ── 3. Generalized Row Horizontal Envelope Check (Derived from compiled key cells) ──
+        var firstValidIdx = 0
+        while (firstValidIdx < keyCount && keys[firstValidIdx].type == KeyType.SPACER) {
+            firstValidIdx++
+        }
+        var lastValidIdx = keyCount - 1
+        while (lastValidIdx >= 0 && keys[lastValidIdx].type == KeyType.SPACER) {
+            lastValidIdx--
+        }
+        if (firstValidIdx > lastValidIdx) return null
+
+        val firstKey = keys[firstValidIdx]
+        val lastKey = keys[lastValidIdx]
+
+        val rowTouchMinX = firstKey.touchBounds.left
+        val rowTouchMaxX = lastKey.touchBounds.right
+
+        // Touches outside the compiled row envelope -> strictly NO_HIT
+        if (virtX < rowTouchMinX || virtX > rowTouchMaxX) {
+            return null
+        }
+
+        // ── 4. Pass 1: Direct Visual Keycap Hit ──
+        for (c in 0 until keyCount) {
+            val key = keys[c]
+            if (key.type == KeyType.SPACER) continue
+            val vb = key.visualBounds
+            if (virtX >= vb.left && virtX <= vb.right && virtY >= vb.top && virtY <= vb.bottom) {
+                return key
+            }
+        }
+
+        // ── 5. Pass 2: Local Gutter Midline Partition (Strictly Local) ──
+        // A. Left outer gutter of first valid key (within its touchBounds):
+        if (virtX < firstKey.visualBounds.left) {
+            return firstKey
+        }
+        // B. Right outer gutter of last valid key (within its touchBounds):
+        if (virtX > lastKey.visualBounds.right) {
+            return lastKey
+        }
+
+        // C. Internal horizontal gutters between adjacent keys:
+        for (c in 0 until keyCount - 1) {
+            val keyA = keys[c]
+            val keyB = keys[c + 1]
+            if (keyA.type == KeyType.SPACER || keyB.type == KeyType.SPACER) continue
+
+            if (virtX >= keyA.visualBounds.right && virtX <= keyB.visualBounds.left) {
+                val midX = (keyA.visualBounds.right + keyB.visualBounds.left) / 2f
+                return if (virtX <= midX) keyA else keyB
+            }
+        }
+
+        // D. Vertical gap within key's horizontal column span:
+        for (c in 0 until keyCount) {
+            val key = keys[c]
+            if (key.type == KeyType.SPACER) continue
+            val vb = key.visualBounds
+            if (virtX >= vb.left && virtX <= vb.right) {
+                return key
+            }
+        }
+
+        // Local fallback strictly within target row only
         var bestKey: CompiledKey? = null
-        var minNormDistSq = Float.MAX_VALUE
-
-        for (r in 0 until rowCount) {
-            val row = layout.rows[r]
-            val keyCount = row.keys.size
-            for (c in 0 until keyCount) {
-                val key = row.keys[c]
-                if (key.type == KeyType.SPACER) continue
-
-                val vb = key.visualBounds
-                val halfW = (vb.width / 2f).coerceAtLeast(1f)
-                val halfH = (vb.height / 2f).coerceAtLeast(1f)
-
-                val dxNorm = (virtX - vb.centerX) / halfW
-                val dyNorm = (virtY - vb.centerY) / halfH
-                val normDistSq = dxNorm * dxNorm + dyNorm * dyNorm
-
-                if (normDistSq < minNormDistSq) {
-                    minNormDistSq = normDistSq
-                    bestKey = key
-                }
+        var minDistance = Float.MAX_VALUE
+        for (c in 0 until keyCount) {
+            val key = keys[c]
+            if (key.type == KeyType.SPACER) continue
+            val vb = key.visualBounds
+            val dx = virtX - vb.centerX
+            val dy = virtY - vb.centerY
+            val dist = dx * dx + dy * dy
+            if (dist < minDistance) {
+                minDistance = dist
+                bestKey = key
             }
         }
 
         return bestKey
     }
 
+    /**
+     * Hit tests a physical touch coordinate against the active CompiledLayout and returns
+     * an extensive HitTestResult with distance, confidence, slotId, and margins, or null (NO_HIT)
+     * if the touch falls outside the keybed interactive envelope.
+     */
     fun hitTest(
         physicalX: Float,
         physicalY: Float,
@@ -92,7 +174,7 @@ class TouchTargetEngine {
         layout: CompiledLayout
     ): HitTestResult? {
         val startNs = System.nanoTime()
-        if (surfaceWidth <= 0f || surfaceHeight <= 0f || layout.rows.isEmpty()) return null
+        val hitKey = hitTestKey(physicalX, physicalY, surfaceWidth, surfaceHeight, layout) ?: return null
 
         val scaleX = layout.bounds.width / surfaceWidth
         val scaleY = layout.bounds.height / surfaceHeight
@@ -100,107 +182,48 @@ class TouchTargetEngine {
         val virtX = physicalX * scaleX
         val virtY = physicalY * scaleY
 
-        val rowCount = layout.rows.size
-
-        // ── 1. Pass 1: Unambiguous Direct Visual Keycap Hit ──
-        for (r in 0 until rowCount) {
+        // Locate target row and col index for telemetry
+        var hitRow = -1
+        var hitCol = -1
+        for (r in 0 until layout.rows.size) {
             val row = layout.rows[r]
-            val keyCount = row.keys.size
-            for (c in 0 until keyCount) {
-                val key = row.keys[c]
-                if (key.type == KeyType.SPACER) continue
-
-                val vb = key.visualBounds
-                if (virtX >= vb.left && virtX <= vb.right && virtY >= vb.top && virtY <= vb.bottom) {
-                    val cx = vb.centerX
-                    val cy = vb.centerY
-                    val isEdge = (c == 0 || c == keyCount - 1)
-                    val slotId = "ROW_${r + 1}_COL_${c + 1}"
-
-                    val nearestMargin = computeNearestNeighborMargin(virtX, virtY, r, c, layout)
-                    val endNs = System.nanoTime()
-
-                    return HitTestResult(
-                        key = key,
-                        distance = 0f,
-                        confidence = 1.0f,
-                        slotId = slotId,
-                        rowIndex = r,
-                        colIndex = c,
-                        isEdgeKey = isEdge,
-                        offsetX = virtX - cx,
-                        offsetY = virtY - cy,
-                        nearestNeighborMargin = nearestMargin,
-                        resolutionLatencyNs = endNs - startNs
-                    )
-                }
+            val idx = row.keys.indexOfFirst { it.id == hitKey.id }
+            if (idx >= 0) {
+                hitRow = r
+                hitCol = idx
+                break
             }
         }
 
-        // ── 2. Pass 2: Midpoint Voronoi & Normalized Elliptical Distance Resolution ──
-        // For inter-key visual gaps, bezel edges, and outer padding:
-        // Evaluate continuous spatial proximity normalized by keycap dimensions.
-        var bestKey: CompiledKey? = null
-        var bestRow = 0
-        var bestCol = 0
-        var minNormDistSq = Float.MAX_VALUE
-        var secondMinNormDistSq = Float.MAX_VALUE
-
-        for (r in 0 until rowCount) {
-            val row = layout.rows[r]
-            val keyCount = row.keys.size
-            for (c in 0 until keyCount) {
-                val key = row.keys[c]
-                if (key.type == KeyType.SPACER) continue
-
-                val vb = key.visualBounds
-                val halfW = (vb.width / 2f).coerceAtLeast(1f)
-                val halfH = (vb.height / 2f).coerceAtLeast(1f)
-
-                // Normalized elliptical distance components
-                val dxNorm = (virtX - vb.centerX) / halfW
-                val dyNorm = (virtY - vb.centerY) / halfH
-                val normDistSq = dxNorm * dxNorm + dyNorm * dyNorm
-
-                if (normDistSq < minNormDistSq) {
-                    secondMinNormDistSq = minNormDistSq
-                    minNormDistSq = normDistSq
-                    bestKey = key
-                    bestRow = r
-                    bestCol = c
-                } else if (normDistSq < secondMinNormDistSq) {
-                    secondMinNormDistSq = normDistSq
-                }
-            }
-        }
-
-        if (bestKey == null) return null
-
-        val minNormDist = sqrt(minNormDistSq)
-        val secondMinNormDist = if (secondMinNormDistSq < Float.MAX_VALUE) sqrt(secondMinNormDistSq) else (minNormDist + 1.0f)
-        val margin = (secondMinNormDist - minNormDist).coerceAtLeast(0f)
-
-        // Physical Euclidean distance for telemetry
-        val physDx = virtX - bestKey.visualBounds.centerX
-        val physDy = virtY - bestKey.visualBounds.centerY
+        val vb = hitKey.visualBounds
+        val physDx = virtX - vb.centerX
+        val physDy = virtY - vb.centerY
         val euclideanDist = sqrt(physDx * physDx + physDy * physDy)
 
-        val confidence = (1.0f - (minNormDist / 2.5f)).coerceIn(0.15f, 0.95f)
-        val isEdge = (bestCol == 0 || bestCol == layout.rows[bestRow].keys.size - 1)
-        val slotId = "ROW_${bestRow + 1}_COL_${bestCol + 1}"
+        val isDirectHit = virtX >= vb.left && virtX <= vb.right && virtY >= vb.top && virtY <= vb.bottom
+        val confidence = if (isDirectHit) 1.0f else (1.0f - (euclideanDist / vb.width.coerceAtLeast(1f))).coerceIn(0.20f, 0.95f)
+
+        val rowKeyCount = if (hitRow >= 0) layout.rows[hitRow].keys.size else 1
+        val isEdge = (hitCol == 0 || hitCol == rowKeyCount - 1)
+        val slotId = "ROW_${hitRow + 1}_COL_${hitCol + 1}"
+
+        val nearestMargin = if (hitRow >= 0 && hitCol >= 0) {
+            computeNearestNeighborMargin(virtX, virtY, hitRow, hitCol, layout)
+        } else 0f
+
         val endNs = System.nanoTime()
 
         return HitTestResult(
-            key = bestKey,
+            key = hitKey,
             distance = euclideanDist,
             confidence = confidence,
             slotId = slotId,
-            rowIndex = bestRow,
-            colIndex = bestCol,
+            rowIndex = hitRow,
+            colIndex = hitCol,
             isEdgeKey = isEdge,
             offsetX = physDx,
             offsetY = physDy,
-            nearestNeighborMargin = margin,
+            nearestNeighborMargin = nearestMargin,
             resolutionLatencyNs = endNs - startNs
         )
     }

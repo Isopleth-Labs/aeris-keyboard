@@ -1,0 +1,3071 @@
+{
+  "density": 3,
+  "keys": [
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_q",
+      "primary_label": "q",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.06,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 9.975,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 124.53,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 3.325,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 41.51,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 9.975,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 124.53,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 4.725,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 129.78,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 1.575,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 43.26,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 4.725,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 129.78,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 67.253,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 22.417,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 67.253,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_w",
+      "primary_label": "w",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 135.03,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 249.585,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 45.01,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 83.195,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 135.03,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 249.585,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 129.78,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 254.835,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 43.26,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 84.945,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 129.78,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 254.835,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 192.307,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 64.103,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 192.307,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_e",
+      "primary_label": "e",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 260.085,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 374.64,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 86.695,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 124.88,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 260.085,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 374.64,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 254.835,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 379.89,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 84.945,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 126.63,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 254.835,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 379.89,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 317.362,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 105.787,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 317.362,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_r",
+      "primary_label": "r",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.06,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 385.14,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 499.695,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 128.38,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 166.565,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 385.14,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 499.695,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 379.89,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 504.945,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 126.63,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 168.315,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 379.89,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 504.945,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 442.417,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 147.472,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 442.417,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_t",
+      "primary_label": "t",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 510.195,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 624.75,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 170.065,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 208.25,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 510.195,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 624.75,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 504.945,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 630,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 168.315,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 210,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 504.945,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 630,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 567.473,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 189.158,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 567.473,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_y",
+      "primary_label": "y",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 635.25,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 749.805,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 211.75,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 249.935,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 635.25,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 749.805,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 630,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 755.055,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 210,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 251.685,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 630,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 755.055,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 692.527,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 230.842,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 692.527,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_u",
+      "primary_label": "u",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 760.305,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 874.86,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 253.435,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 291.62,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 760.305,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 874.86,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 755.055,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 880.11,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 251.685,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 293.37,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 755.055,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 880.11,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 817.583,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 272.527,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 817.583,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_i",
+      "primary_label": "i",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 885.36,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 999.915,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 295.12,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 333.305,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 885.36,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 999.915,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 880.11,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 1005.165,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 293.37,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 335.055,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 880.11,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 1005.165,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 942.637,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 314.212,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 942.637,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_o",
+      "primary_label": "o",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.05,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 1010.415,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 1124.97,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 336.805,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 374.99,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 1010.415,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 1124.97,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 1005.165,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 1130.22,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 335.055,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 376.74,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 1005.165,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 1130.22,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1067.693,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 355.897,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 1067.693,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 94.95,
+        "area_ratio": 86.97
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_p",
+      "primary_label": "p",
+      "weight": 1,
+      "row_id": "row_0",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 125.06,
+        "height_px": 163.26,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 1135.47,
+          "bottom": 155.008,
+          "width": 114.555,
+          "right": 1250.025,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 378.49,
+          "bottom": 51.669,
+          "width": 38.185,
+          "right": 416.675,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 1135.47,
+          "bottom": 2121.009,
+          "width": 114.555,
+          "right": 1250.025,
+          "height": 155.009
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 0,
+          "left": 1130.22,
+          "bottom": 163.258,
+          "width": 125.055,
+          "right": 1255.275,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 0,
+          "left": 376.74,
+          "bottom": 54.419,
+          "width": 41.685,
+          "right": 418.425,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 1966,
+          "left": 1130.22,
+          "bottom": 2129.258,
+          "width": 125.055,
+          "right": 1255.275,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1192.748,
+          "y": 81.629
+        },
+        "local_dp": {
+          "x": 397.582,
+          "y": 27.21
+        },
+        "screen_px": {
+          "x": 1192.748,
+          "y": 2047.629
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_a",
+      "primary_label": "a",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 70.875,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 185.792,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 23.625,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 61.931,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 70.875,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 185.792,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 65.625,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 191.042,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 21.875,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 63.681,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 65.625,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 191.042,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 128.333,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 42.778,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 128.333,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_s",
+      "primary_label": "s",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 196.292,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 311.208,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 65.431,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 103.736,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 196.292,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 311.208,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 191.042,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 316.458,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 63.681,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 105.486,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 191.042,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 316.458,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 253.75,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 84.583,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 253.75,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_d",
+      "primary_label": "d",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 321.708,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 436.625,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 107.236,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 145.542,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 321.708,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 436.625,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 316.458,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 441.875,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 105.486,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 147.292,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 316.458,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 441.875,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 379.167,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 126.389,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 379.167,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_f",
+      "primary_label": "f",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 447.125,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 562.042,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 149.042,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 187.347,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 447.125,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 562.042,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 441.875,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 567.292,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 147.292,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 189.097,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 441.875,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 567.292,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 504.583,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 168.194,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 504.583,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_g",
+      "primary_label": "g",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 572.542,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 687.458,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 190.847,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 229.153,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 572.542,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 687.458,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 567.292,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 692.708,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 189.097,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 230.903,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 567.292,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 692.708,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 630,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 210,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 630,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_h",
+      "primary_label": "h",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 697.958,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 812.875,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 232.653,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 270.958,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 697.958,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 812.875,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 692.708,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 818.125,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 230.903,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 272.708,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 692.708,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 818.125,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 755.417,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 251.806,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 755.417,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_j",
+      "primary_label": "j",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 823.375,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 938.292,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 274.458,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 312.764,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 823.375,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 938.292,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 818.125,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 943.542,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 272.708,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 314.514,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 818.125,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 943.542,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 880.833,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 293.611,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 880.833,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_k",
+      "primary_label": "k",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 948.792,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 1063.708,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 316.264,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 354.569,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 948.792,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 1063.708,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 943.542,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 1068.958,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 314.514,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 356.319,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 943.542,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 1068.958,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1006.25,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 335.417,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 1006.25,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.63,
+        "height_ratio": 90.92,
+        "area_ratio": 83.31
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_l",
+      "primary_label": "l",
+      "weight": 1,
+      "row_id": "row_1",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.42,
+        "height_px": 181.74,
+        "width_dp": 41.806
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 171.508,
+          "left": 1074.208,
+          "bottom": 336.75,
+          "width": 114.917,
+          "right": 1189.125,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 57.169,
+          "left": 358.069,
+          "bottom": 112.25,
+          "width": 38.306,
+          "right": 396.375,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2137.508,
+          "left": 1074.208,
+          "bottom": 2302.75,
+          "width": 114.917,
+          "right": 1189.125,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 163.258,
+          "left": 1068.958,
+          "bottom": 345,
+          "width": 125.417,
+          "right": 1194.375,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 54.419,
+          "left": 356.319,
+          "bottom": 115,
+          "width": 41.806,
+          "right": 398.125,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2129.258,
+          "left": 1068.958,
+          "bottom": 2311,
+          "width": 125.417,
+          "right": 1194.375,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1131.667,
+          "y": 254.129
+        },
+        "local_dp": {
+          "x": 377.222,
+          "y": 84.71
+        },
+        "screen_px": {
+          "x": 1131.667,
+          "y": 2220.129
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 94.4,
+        "height_ratio": 90.92,
+        "area_ratio": 85.83
+      },
+      "is_action": false,
+      "key_type": "SHIFT",
+      "key_id": "key_shift",
+      "primary_label": "⇧",
+      "weight": 1.5,
+      "row_id": "row_2",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 187.58,
+        "height_px": 181.74,
+        "width_dp": 62.528
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 9.975,
+          "bottom": 518.492,
+          "width": 177.082,
+          "right": 187.057,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 3.325,
+          "bottom": 172.831,
+          "width": 59.027,
+          "right": 62.352,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 9.975,
+          "bottom": 2484.492,
+          "width": 177.082,
+          "right": 187.057,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 4.725,
+          "bottom": 526.742,
+          "width": 187.582,
+          "right": 192.307,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 1.575,
+          "bottom": 175.581,
+          "width": 62.528,
+          "right": 64.103,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 4.725,
+          "bottom": 2492.742,
+          "width": 187.582,
+          "right": 192.307,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 98.516,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 32.839,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 98.516,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_z",
+      "primary_label": "z",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.05,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 197.558,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 312.112,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 65.853,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 104.037,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 197.558,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 312.112,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 192.307,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 317.362,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 64.103,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 105.787,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 192.307,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 317.362,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 254.835,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 84.945,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 254.835,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_x",
+      "primary_label": "x",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.06,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 322.612,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 437.168,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 107.537,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 145.723,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 322.612,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 437.168,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 317.362,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 442.418,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 105.787,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 147.472,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 317.362,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 442.418,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 379.89,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 126.63,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 379.89,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_c",
+      "primary_label": "c",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.05,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 447.667,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 562.223,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 149.222,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 187.408,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 447.667,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 562.223,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 442.418,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 567.472,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 147.472,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 189.158,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 442.418,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 567.472,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 504.945,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 168.315,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 504.945,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_v",
+      "primary_label": "v",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.05,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 572.722,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 687.277,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 190.907,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 229.092,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 572.722,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 687.277,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 567.472,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 692.527,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 189.158,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 230.842,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 567.472,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 692.527,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 630,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 210,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 630,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_b",
+      "primary_label": "b",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.06,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 697.778,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 812.332,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 232.592,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 270.777,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 697.778,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 812.332,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 692.527,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 817.583,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 230.842,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 272.527,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 692.527,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 817.583,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 755.055,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 251.685,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 755.055,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_n",
+      "primary_label": "n",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.05,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 822.833,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 937.387,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 274.277,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 312.462,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 822.833,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 937.387,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 817.583,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 942.638,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 272.527,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 314.212,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 817.583,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 942.638,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 880.11,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 293.37,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 880.11,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.6,
+        "height_ratio": 90.92,
+        "area_ratio": 83.29
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_m",
+      "primary_label": "m",
+      "weight": 1,
+      "row_id": "row_2",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 125.05,
+        "height_px": 181.74,
+        "width_dp": 41.685
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 947.888,
+          "bottom": 518.492,
+          "width": 114.555,
+          "right": 1062.443,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 315.962,
+          "bottom": 172.831,
+          "width": 38.185,
+          "right": 354.147,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 947.888,
+          "bottom": 2484.492,
+          "width": 114.555,
+          "right": 1062.443,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 942.638,
+          "bottom": 526.742,
+          "width": 125.055,
+          "right": 1067.693,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 314.212,
+          "bottom": 175.581,
+          "width": 41.685,
+          "right": 355.897,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 942.638,
+          "bottom": 2492.742,
+          "width": 125.055,
+          "right": 1067.693,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1005.165,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 335.055,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 1005.165,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 94.4,
+        "height_ratio": 90.92,
+        "area_ratio": 85.83
+      },
+      "is_action": false,
+      "key_type": "BACKSPACE",
+      "key_id": "key_backspace",
+      "primary_label": "⌫",
+      "weight": 1.5,
+      "row_id": "row_2",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 60.581,
+        "width_px": 187.58,
+        "height_px": 181.74,
+        "width_dp": 62.527
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 353.25,
+          "left": 1072.943,
+          "bottom": 518.492,
+          "width": 177.083,
+          "right": 1250.025,
+          "height": 165.242
+        },
+        "local_dp": {
+          "top": 117.75,
+          "left": 357.647,
+          "bottom": 172.831,
+          "width": 59.027,
+          "right": 416.675,
+          "height": 55.081
+        },
+        "screen_px": {
+          "top": 2319.25,
+          "left": 1072.943,
+          "bottom": 2484.492,
+          "width": 177.083,
+          "right": 1250.025,
+          "height": 165.242
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 345,
+          "left": 1067.693,
+          "bottom": 526.742,
+          "width": 187.583,
+          "right": 1255.275,
+          "height": 181.742
+        },
+        "local_dp": {
+          "top": 115,
+          "left": 355.897,
+          "bottom": 175.581,
+          "width": 62.527,
+          "right": 418.425,
+          "height": 60.581
+        },
+        "screen_px": {
+          "top": 2311,
+          "left": 1067.693,
+          "bottom": 2492.742,
+          "width": 187.583,
+          "right": 1255.275,
+          "height": 181.742
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1161.484,
+          "y": 435.871
+        },
+        "local_dp": {
+          "x": 387.161,
+          "y": 145.29
+        },
+        "screen_px": {
+          "x": 1161.484,
+          "y": 2401.871
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 93.28,
+        "height_ratio": 94.95,
+        "area_ratio": 88.57
+      },
+      "is_action": false,
+      "key_type": "SYMBOL_SWITCH",
+      "key_id": "key_symbol_switch",
+      "primary_label": "?123",
+      "weight": 1.25,
+      "row_id": "row_3",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 156.32,
+        "height_px": 163.26,
+        "width_dp": 52.106
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 534.992,
+          "left": 9.975,
+          "bottom": 690,
+          "width": 145.819,
+          "right": 155.794,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 178.331,
+          "left": 3.325,
+          "bottom": 230,
+          "width": 48.606,
+          "right": 51.931,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 2500.992,
+          "left": 9.975,
+          "bottom": 2656,
+          "width": 145.819,
+          "right": 155.794,
+          "height": 155.008
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 526.742,
+          "left": 4.725,
+          "bottom": 690,
+          "width": 156.319,
+          "right": 161.044,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 175.581,
+          "left": 1.575,
+          "bottom": 230,
+          "width": 52.106,
+          "right": 53.681,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 2492.742,
+          "left": 4.725,
+          "bottom": 2656,
+          "width": 156.319,
+          "right": 161.044,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 82.884,
+          "y": 608.371
+        },
+        "local_dp": {
+          "x": 27.628,
+          "y": 202.79
+        },
+        "screen_px": {
+          "x": 82.884,
+          "y": 2574.371
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.16,
+        "height_ratio": 94.95,
+        "area_ratio": 86.56
+      },
+      "is_action": false,
+      "key_type": "LANGUAGE_SWITCH",
+      "key_id": "key_globe",
+      "primary_label": "EN",
+      "weight": 0.95,
+      "row_id": "row_3",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 118.8,
+        "height_px": 163.26,
+        "width_dp": 39.601
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 534.992,
+          "left": 166.294,
+          "bottom": 690,
+          "width": 108.302,
+          "right": 274.596,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 178.331,
+          "left": 55.431,
+          "bottom": 230,
+          "width": 36.101,
+          "right": 91.532,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 2500.992,
+          "left": 166.294,
+          "bottom": 2656,
+          "width": 108.302,
+          "right": 274.596,
+          "height": 155.008
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 526.742,
+          "left": 161.044,
+          "bottom": 690,
+          "width": 118.802,
+          "right": 279.846,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 175.581,
+          "left": 53.681,
+          "bottom": 230,
+          "width": 39.601,
+          "right": 93.282,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 2492.742,
+          "left": 161.044,
+          "bottom": 2656,
+          "width": 118.802,
+          "right": 279.846,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 220.445,
+          "y": 608.371
+        },
+        "local_dp": {
+          "x": 73.482,
+          "y": 202.79
+        },
+        "screen_px": {
+          "x": 220.445,
+          "y": 2574.371
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.16,
+        "height_ratio": 94.95,
+        "area_ratio": 86.56
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_comma",
+      "primary_label": ",",
+      "weight": 0.95,
+      "row_id": "row_3",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 118.8,
+        "height_px": 163.26,
+        "width_dp": 39.601
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 534.992,
+          "left": 285.096,
+          "bottom": 690,
+          "width": 108.302,
+          "right": 393.398,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 178.331,
+          "left": 95.032,
+          "bottom": 230,
+          "width": 36.101,
+          "right": 131.133,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 2500.992,
+          "left": 285.096,
+          "bottom": 2656,
+          "width": 108.302,
+          "right": 393.398,
+          "height": 155.008
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 526.742,
+          "left": 279.846,
+          "bottom": 690,
+          "width": 118.802,
+          "right": 398.648,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 175.581,
+          "left": 93.282,
+          "bottom": 230,
+          "width": 39.601,
+          "right": 132.883,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 2492.742,
+          "left": 279.846,
+          "bottom": 2656,
+          "width": 118.802,
+          "right": 398.648,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 339.247,
+          "y": 608.371
+        },
+        "local_dp": {
+          "x": 113.082,
+          "y": 202.79
+        },
+        "screen_px": {
+          "x": 339.247,
+          "y": 2574.371
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 98.11,
+        "height_ratio": 94.95,
+        "area_ratio": 93.16
+      },
+      "is_action": false,
+      "key_type": "SPACE",
+      "key_id": "key_space",
+      "primary_label": "English (US)",
+      "weight": 4.45,
+      "row_id": "row_3",
+      "is_modifier": false,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 556.49,
+        "height_px": 163.26,
+        "width_dp": 185.498
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 534.992,
+          "left": 403.898,
+          "bottom": 690,
+          "width": 545.995,
+          "right": 949.893,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 178.331,
+          "left": 134.633,
+          "bottom": 230,
+          "width": 181.998,
+          "right": 316.631,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 2500.992,
+          "left": 403.898,
+          "bottom": 2656,
+          "width": 545.995,
+          "right": 949.893,
+          "height": 155.008
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 526.742,
+          "left": 398.648,
+          "bottom": 690,
+          "width": 556.495,
+          "right": 955.143,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 175.581,
+          "left": 132.883,
+          "bottom": 230,
+          "width": 185.498,
+          "right": 318.381,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 2492.742,
+          "left": 398.648,
+          "bottom": 2656,
+          "width": 556.495,
+          "right": 955.143,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 676.896,
+          "y": 608.371
+        },
+        "local_dp": {
+          "x": 225.632,
+          "y": 202.79
+        },
+        "screen_px": {
+          "x": 676.896,
+          "y": 2574.371
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 91.16,
+        "height_ratio": 94.95,
+        "area_ratio": 86.56
+      },
+      "is_action": false,
+      "key_type": "CHARACTER",
+      "key_id": "key_period",
+      "primary_label": ".",
+      "weight": 0.95,
+      "row_id": "row_3",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 118.8,
+        "height_px": 163.26,
+        "width_dp": 39.601
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 534.992,
+          "left": 960.393,
+          "bottom": 690,
+          "width": 108.302,
+          "right": 1068.695,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 178.331,
+          "left": 320.131,
+          "bottom": 230,
+          "width": 36.101,
+          "right": 356.232,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 2500.992,
+          "left": 960.393,
+          "bottom": 2656,
+          "width": 108.302,
+          "right": 1068.695,
+          "height": 155.008
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 526.742,
+          "left": 955.143,
+          "bottom": 690,
+          "width": 118.802,
+          "right": 1073.945,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 175.581,
+          "left": 318.381,
+          "bottom": 230,
+          "width": 39.601,
+          "right": 357.982,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 2492.742,
+          "left": 955.143,
+          "bottom": 2656,
+          "width": 118.802,
+          "right": 1073.945,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1014.544,
+          "y": 608.371
+        },
+        "local_dp": {
+          "x": 338.181,
+          "y": 202.79
+        },
+        "screen_px": {
+          "x": 1014.544,
+          "y": 2574.371
+        }
+      }
+    },
+    {
+      "face_to_pitch_ratio_percent": {
+        "width_ratio": 94.21,
+        "height_ratio": 94.95,
+        "area_ratio": 89.45
+      },
+      "is_action": true,
+      "key_type": "ENTER",
+      "key_id": "key_enter",
+      "primary_label": "↵",
+      "weight": 1.45,
+      "row_id": "row_3",
+      "is_modifier": true,
+      "compiled_pitch_cell": {
+        "height_dp": 54.419,
+        "width_px": 181.33,
+        "height_px": 163.26,
+        "width_dp": 60.443
+      },
+      "visual_bounds": {
+        "local_px": {
+          "top": 534.992,
+          "left": 1079.195,
+          "bottom": 690,
+          "width": 170.83,
+          "right": 1250.025,
+          "height": 155.008
+        },
+        "local_dp": {
+          "top": 178.331,
+          "left": 359.732,
+          "bottom": 230,
+          "width": 56.943,
+          "right": 416.675,
+          "height": 51.669
+        },
+        "screen_px": {
+          "top": 2500.992,
+          "left": 1079.195,
+          "bottom": 2656,
+          "width": 170.83,
+          "right": 1250.025,
+          "height": 155.008
+        }
+      },
+      "touch_bounds": {
+        "local_px": {
+          "top": 526.742,
+          "left": 1073.945,
+          "bottom": 690,
+          "width": 181.33,
+          "right": 1255.275,
+          "height": 163.258
+        },
+        "local_dp": {
+          "top": 175.581,
+          "left": 357.982,
+          "bottom": 230,
+          "width": 60.443,
+          "right": 418.425,
+          "height": 54.419
+        },
+        "screen_px": {
+          "top": 2492.742,
+          "left": 1073.945,
+          "bottom": 2656,
+          "width": 181.33,
+          "right": 1255.275,
+          "height": 163.258
+        }
+      },
+      "effective_center": {
+        "local_px": {
+          "x": 1164.61,
+          "y": 608.371
+        },
+        "local_dp": {
+          "x": 388.203,
+          "y": 202.79
+        },
+        "screen_px": {
+          "x": 1164.61,
+          "y": 2574.371
+        }
+      }
+    }
+  ],
+  "actual_ime_window_bounds": {
+    "local_px": {
+      "top": 0,
+      "left": 0,
+      "bottom": 972,
+      "width": 1260,
+      "right": 1260,
+      "height": 972
+    },
+    "local_dp": {
+      "top": 0,
+      "left": 0,
+      "bottom": 324,
+      "width": 420,
+      "right": 420,
+      "height": 324
+    },
+    "screen_px": {
+      "top": 1828,
+      "left": 0,
+      "bottom": 2800,
+      "width": 1260,
+      "right": 1260,
+      "height": 972
+    }
+  },
+  "display_width_px": 1260,
+  "candidate_rail_bounds": {
+    "local_px": {
+      "top": 6,
+      "left": 0,
+      "bottom": 138,
+      "width": 1260,
+      "right": 1260,
+      "height": 132
+    },
+    "local_dp": {
+      "top": 2,
+      "left": 0,
+      "bottom": 46,
+      "width": 420,
+      "right": 420,
+      "height": 44
+    },
+    "screen_px": {
+      "top": 1834,
+      "left": 0,
+      "bottom": 1966,
+      "width": 1260,
+      "right": 1260,
+      "height": 132
+    }
+  },
+  "system_safe_inset_bounds": {
+    "local_px": {
+      "top": 828,
+      "left": 0,
+      "bottom": 972,
+      "width": 1260,
+      "right": 1260,
+      "height": 144
+    },
+    "local_dp": {
+      "top": 276,
+      "left": 0,
+      "bottom": 324,
+      "width": 420,
+      "right": 420,
+      "height": 48
+    },
+    "screen_px": {
+      "top": 2656,
+      "left": 0,
+      "bottom": 2800,
+      "width": 1260,
+      "right": 1260,
+      "height": 144
+    }
+  },
+  "active_language": "en-US",
+  "resolved_layout_id": "aeris_default_alpha_lower_en-US",
+  "effective_touch_ownership": {
+    "z1_row1_left_margin_hit": "NO_HIT",
+    "comma_space_boundary_px": 279.85,
+    "space_period_boundary_dp": 132.883,
+    "period_enter_boundary_px": 955.14,
+    "comma_space_boundary_dp": 93.282,
+    "space_period_boundary_px": 398.65,
+    "z0_below_keybed_hit": "NO_HIT",
+    "period_enter_boundary_dp": 318.381,
+    "z0_above_keybed_hit": "NO_HIT",
+    "globe_comma_boundary_dp": 53.681,
+    "z1_row1_right_margin_hit": "NO_HIT",
+    "globe_comma_boundary_px": 161.04
+  },
+  "keybed_origin": {
+    "local_px": {
+      "x": 0,
+      "y": 138
+    },
+    "local_dp": {
+      "x": 0,
+      "y": 46
+    },
+    "screen_px": {
+      "x": 0,
+      "y": 1966
+    }
+  },
+  "display_width_dp": 420,
+  "font_scale": 1,
+  "editor_mode": "TEXT",
+  "display_height_dp": 933.3333,
+  "keybed_interactive_bounds": {
+    "local_px": {
+      "top": 0,
+      "left": 0,
+      "bottom": 690,
+      "width": 1260,
+      "right": 1260,
+      "height": 690
+    },
+    "local_dp": {
+      "top": 0,
+      "left": 0,
+      "bottom": 230,
+      "width": 420,
+      "right": 420,
+      "height": 230
+    },
+    "screen_px": {
+      "top": 1966,
+      "left": 0,
+      "bottom": 2656,
+      "width": 1260,
+      "right": 1260,
+      "height": 690
+    }
+  },
+  "total_key_count": 34,
+  "active_geometry_profile": "G1_BALANCED_DENSE",
+  "display_height_px": 2800
+}

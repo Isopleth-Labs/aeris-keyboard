@@ -13,20 +13,20 @@ object AerisThemeTokens {
     // --- 1. SAGE (Default Aeris Light) ---
     val SAGE = KeyboardColors(
         keyboardBackground = 0xFFF5F3EE,
-        keyBedSurface = 0xFFF0EEE8,
-        keySurface = 0xFFFBFAF7,
-        specialKeySurface = 0xFFECEAE4,
-        keyPressedSurface = 0xFFE1E0D9,
-        actionKeySurface = 0xFF91A17D,
-        actionKeyPressed = 0xFF82916F,
-        labelColor = 0xFF252622,
-        secondaryLabelColor = 0xFF6C6D68,
+        keyBedSurface = 0xFFEFECE5,
+        keySurface = 0xFFFCFBF8,
+        specialKeySurface = 0xFFEAE7DF,
+        keyPressedSurface = 0xFFDFDCD3,
+        actionKeySurface = 0xFF748C70,
+        actionKeyPressed = 0xFF63785F,
+        labelColor = 0xFF222421,
+        secondaryLabelColor = 0xFF666863,
         textAccent = 0xFFFFFFFF,
         suggestionSurface = 0xFFF5F3EE,
-        suggestionPill = 0xFFECEAE4,
-        suggestionText = 0xFF252622,
-        dividerColor = 0xFFDEDDD7,
-        keyBorderColor = 0x16000000
+        suggestionPill = 0xFFEAE7DF,
+        suggestionText = 0xFF222421,
+        dividerColor = 0xFFDFDCD3,
+        keyBorderColor = 0x00000000
     )
 
     // --- 2. PEACH ---
@@ -45,7 +45,7 @@ object AerisThemeTokens {
         suggestionPill = 0xFFF2E4DC,
         suggestionText = 0xFF302824,
         dividerColor = 0xFFEFE0D7,
-        keyBorderColor = 0x16000000
+        keyBorderColor = 0x00000000
     )
 
     // --- 3. MIST BLUE ---
@@ -64,7 +64,7 @@ object AerisThemeTokens {
         suggestionPill = 0xFFE1E7EC,
         suggestionText = 0xFF252B30,
         dividerColor = 0xFFDFE6EC,
-        keyBorderColor = 0x16000000
+        keyBorderColor = 0x00000000
     )
 
     // --- 4. LAVENDER ---
@@ -83,43 +83,53 @@ object AerisThemeTokens {
         suggestionPill = 0xFFEAE2EB,
         suggestionText = 0xFF2D282E,
         dividerColor = 0xFFE7DEE9,
-        keyBorderColor = 0x16000000
+        keyBorderColor = 0x00000000
     )
 
-    // --- Production Geometry & Typography Tokens (Section 3 Visual System) ---
-    const val KEY_CORNER_RADIUS_DP: Float = 10.0f
+    // --- Production Geometry & Typography Tokens (F2.16.1 Flagship Matrix) ---
+    const val KEY_CORNER_RADIUS_DP: Float = 8.5f
+    const val KEY_CORNER_RADIUS_G0_DP: Float = 10.0f
+    const val KEY_CORNER_RADIUS_G1_DP: Float = 8.5f
+    const val KEY_CORNER_RADIUS_G2_DP: Float = 7.0f
+
     const val BED_CORNER_RADIUS_DP: Float = 12.0f
-    const val LETTER_TEXT_SIZE_SP: Float = 21.0f
+    const val LETTER_TEXT_SIZE_SP: Float = 23f
+    const val LETTER_TEXT_SIZE_G0_SP: Float = 20.5f
+    const val LETTER_TEXT_SIZE_G1_SP: Float = 20.8f
+    const val LETTER_TEXT_SIZE_G2_SP: Float = 21.2f
+
     const val LETTER_TEXT_WEIGHT_NAME: String = "sans-serif"
-    const val LETTER_TEXT_WEIGHT_VALUE: Int = 450
+    const val LETTER_TEXT_WEIGHT_VALUE: Int = 430
     const val ICON_STROKE_WEIGHT_DP: Float = 1.65f
-    const val ROW_GAP_DP: Float = 9.0f
-    const val COLUMN_GAP_DP: Float = 6.0f
-    const val SIDE_PADDING_DP: Float = 5.0f
+    const val ROW_GAP_DP: Float = 8.0f
+    const val COLUMN_GAP_DP: Float = 4.67f
+    const val SIDE_PADDING_DP: Float = 1.35f
     const val SUGGESTION_RAIL_HEIGHT_DP: Float = 44.0f
     const val BOTTOM_ROW_HEIGHT_DP: Float = 47.0f
-    const val SYSTEM_BOTTOM_INSET_DP: Float = 60.0f
+    const val SYSTEM_REQUIRED_INSET_DP: Float = 32.0f
+    const val AERIS_EXTRA_OPTICAL_CLEARANCE_DP: Float = 12f
+    const val SYSTEM_BOTTOM_INSET_DP: Float = 48.0f // SYSTEM_REQUIRED_INSET_DP + AERIS_EXTRA_OPTICAL_CLEARANCE_DP
     const val TOOLBAR_TO_KEYBOARD_GAP_DP: Float = 8.0f
     const val KEYBOARD_HEIGHT_NUMBER_ROW_ON_DP: Float = 258.0f
     const val KEYBOARD_HEIGHT_NUMBER_ROW_OFF_DP: Float = 224.0f
 
-    // --- 5. DARK (Pixel Charcoal Tonal — Refined Production Contrast) ---
+    // --- 5. DARK (Pixel Charcoal Tonal — Subtle Surface Hierarchy) ---
     val DARK = KeyboardColors(
         keyboardBackground = 0xFF181A18,
-        keyBedSurface = 0xFF1E201E,
-        keySurface = 0xFF323532,
-        specialKeySurface = 0xFF272A27,
-        keyPressedSurface = 0xFF454945,
+        keyBedSurface = 0xFF181A18,
+        keySurface = 0xFF2A2D2A,
+        specialKeySurface = 0xFF202320,
+        keyPressedSurface = 0xFF383C38,
         actionKeySurface = 0xFF52684E,
         actionKeyPressed = 0xFF42553E,
-        labelColor = 0xFFF2F4EE,
-        secondaryLabelColor = 0xFFABAFAB,
-        textAccent = 0xFFF2F4EE,
+        labelColor = 0xFFF0F2EB,
+        secondaryLabelColor = 0xFFA8ACA7,
+        textAccent = 0xFFF0F2EB,
         suggestionSurface = 0xFF181A18,
-        suggestionPill = 0xFF272A27,
-        suggestionText = 0xFFF2F4EE,
-        dividerColor = 0xFF2A2D2A,
-        keyBorderColor = 0x0DFFFFFF
+        suggestionPill = 0xFF202320,
+        suggestionText = 0xFFF0F2EB,
+        dividerColor = 0xFF272A27,
+        keyBorderColor = 0x00000000
     )
 
     fun resolveTheme(

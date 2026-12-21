@@ -46,6 +46,23 @@ class PredictionCoordinatorTest {
     }
 
     @Test
+    fun sameTurnRolloverPublishesTheNewestRevision() = runTest {
+        val scope = TestScope(StandardTestDispatcher(testScheduler))
+        val coordinator = PredictionCoordinator(DelayedTestEngine(), scope)
+        scope.advanceUntilIdle()
+        // Two completed taps drain synchronously when the oldest thumb lifts.
+        for (i in 1L..2L) {
+            coordinator.submitRequest(PredictionRequest(
+                sessionGeneration = 1L, compositionRevision = i, requestSequence = i,
+                composingPrefix = if (i == 1L) "a" else "ab"
+            ))
+        }
+        scope.advanceUntilIdle()
+        assertEquals(2L, coordinator.suggestionState.value.compositionRevision)
+        assertEquals("match_ab", coordinator.suggestionState.value.candidates.single().displayText)
+    }
+
+    @Test
     fun testFreshnessDropsStaleResults() = runTest {
         val testDispatcher = StandardTestDispatcher(testScheduler)
         val testScope = TestScope(testDispatcher)

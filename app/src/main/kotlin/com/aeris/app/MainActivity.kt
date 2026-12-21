@@ -32,6 +32,7 @@ import com.aeris.app.ui.screens.GlideAndGesturesScreen
 import com.aeris.app.ui.screens.HandwritingScreen
 import com.aeris.app.ui.screens.HindiPresetsScreen
 import com.aeris.app.ui.screens.HomeScreen
+import com.aeris.app.ui.screens.IconAuditScreen
 import com.aeris.app.ui.screens.KeyboardAndFeelScreen
 import com.aeris.app.ui.screens.LanguagesAndLayoutsScreen
 import com.aeris.app.ui.screens.OnboardingScreen
@@ -41,6 +42,15 @@ import com.aeris.app.ui.screens.CompetitiveTranscriptionHarnessScreen
 import com.aeris.app.ui.screens.HumanTouchCalibrationScreen
 import com.aeris.app.ui.screens.TestInputHarnessScreen
 import com.aeris.app.ui.screens.VoiceTypingScreen
+import com.aeris.app.ui.screens.TypingScreen
+import com.aeris.app.ui.screens.LayoutScreen
+import com.aeris.app.ui.screens.SoundAndHapticsScreen
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import com.aeris.app.ui.theme.AerisTheme
 import com.aeris.core.model.config.RuntimeKeyboardConfigStore
 
@@ -96,7 +106,23 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { _ ->
                     NavHost(
                         navController = navController,
-                        startDestination = startDest
+                        startDestination = startDest,
+                        enterTransition = {
+                            fadeIn(animationSpec = tween(160, easing = FastOutSlowInEasing)) +
+                                slideInHorizontally(animationSpec = tween(160, easing = FastOutSlowInEasing), initialOffsetX = { 36 })
+                        },
+                        exitTransition = {
+                            fadeOut(animationSpec = tween(140, easing = FastOutSlowInEasing)) +
+                                slideOutHorizontally(animationSpec = tween(140, easing = FastOutSlowInEasing), targetOffsetX = { -36 })
+                        },
+                        popEnterTransition = {
+                            fadeIn(animationSpec = tween(160, easing = FastOutSlowInEasing)) +
+                                slideInHorizontally(animationSpec = tween(160, easing = FastOutSlowInEasing), initialOffsetX = { -36 })
+                        },
+                        popExitTransition = {
+                            fadeOut(animationSpec = tween(140, easing = FastOutSlowInEasing)) +
+                                slideOutHorizontally(animationSpec = tween(140, easing = FastOutSlowInEasing), targetOffsetX = { 36 })
+                        }
                     ) {
                         composable("onboarding") {
                             OnboardingScreen(
@@ -130,8 +156,23 @@ class MainActivity : ComponentActivity() {
                                 onBackClick = { navController.popBackStack() }
                             )
                         }
+                        composable("settings/typing") {
+                            TypingScreen(
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
+                        composable("settings/layout") {
+                            LayoutScreen(
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
+                        composable("settings/sound-haptics") {
+                            SoundAndHapticsScreen(
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
                         composable("settings/keyboard-feel") {
-                            KeyboardAndFeelScreen(
+                            SoundAndHapticsScreen(
                                 onBackClick = { navController.popBackStack() }
                             )
                         }
@@ -141,7 +182,7 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable("settings/corrections") {
-                            CorrectionsAndSuggestionsScreen(
+                            TypingScreen(
                                 onBackClick = { navController.popBackStack() }
                             )
                         }
@@ -196,21 +237,42 @@ class MainActivity : ComponentActivity() {
                                 onBackClick = { navController.popBackStack() }
                             )
                         }
+                        composable("settings/icon-audit") {
+                            if (com.aeris.app.BuildConfig.DEBUG) {
+                                IconAuditScreen(
+                                    onBackClick = { navController.popBackStack() }
+                                )
+                            } else {
+                                androidx.compose.runtime.LaunchedEffect(Unit) { navController.popBackStack() }
+                            }
+                        }
                         composable("settings/test-harness") {
-                            TestInputHarnessScreen(
-                                onBackClick = { navController.popBackStack() },
-                                onNavigate = { route -> navController.navigate(route) }
-                            )
+                            if (com.aeris.app.BuildConfig.DEBUG) {
+                                TestInputHarnessScreen(
+                                    onBackClick = { navController.popBackStack() },
+                                    onNavigate = { route -> navController.navigate(route) }
+                                )
+                            } else {
+                                androidx.compose.runtime.LaunchedEffect(Unit) { navController.popBackStack() }
+                            }
                         }
                         composable("settings/touch-calibration") {
-                            HumanTouchCalibrationScreen(
-                                onBackClick = { navController.popBackStack() }
-                            )
+                            if (com.aeris.app.BuildConfig.DEBUG) {
+                                HumanTouchCalibrationScreen(
+                                    onBackClick = { navController.popBackStack() }
+                                )
+                            } else {
+                                androidx.compose.runtime.LaunchedEffect(Unit) { navController.popBackStack() }
+                            }
                         }
                         composable("settings/competitive-benchmark") {
-                            CompetitiveTranscriptionHarnessScreen(
-                                onBackClick = { navController.popBackStack() }
-                            )
+                            if (com.aeris.app.BuildConfig.DEBUG) {
+                                CompetitiveTranscriptionHarnessScreen(
+                                    onBackClick = { navController.popBackStack() }
+                                )
+                            } else {
+                                androidx.compose.runtime.LaunchedEffect(Unit) { navController.popBackStack() }
+                            }
                         }
                     }
                 }

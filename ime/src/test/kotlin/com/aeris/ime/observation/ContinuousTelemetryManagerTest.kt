@@ -33,6 +33,34 @@ class ContinuousTelemetryManagerTest {
     }
 
     @Test
+    fun newEditorDoesNotInheritContactSamples() {
+        val metrics = ContinuousTelemetryManager
+        fun callbackP95() = JSONObject(metrics.generateFullTelemetryJson())
+            .getJSONObject("CURRENT_SESSION_SUMMARY")
+            .getJSONObject("PRESS_LATENCY_METRICS")
+            .getDouble("input_to_frame_callback_p95_ms")
+        metrics.resetSessionCounters()
+        val token = metrics.sessionToken
+        val draws = com.aeris.ime.ui.ContactVisualHotState.contactDrawCpuSamplesNs
+        metrics.recordFrameCallback(8_000_000L, 5_000_000L)
+        metrics.recordVisualHapticPhase(3_000_000L, 8_000_000L, 5_000_000L)
+        draws.offer(100L)
+        assertTrue(metrics.sessionEventToFirstRenderCallbackNs.size > 0)
+        assertTrue(metrics.countHapticEarly.get() > 0L)
+        assertEquals(8.0, callbackP95(), 0.001)
+
+        metrics.resetSessionCounters()
+
+        assertFalse(token === metrics.sessionToken)
+        assertEquals(0, metrics.sessionEventToFirstRenderCallbackNs.size)
+        assertEquals(0, metrics.sessionEventToHapticRequestNs.size)
+        assertEquals(0, metrics.sessionHapticToRenderCallbackSkewNs.size)
+        assertEquals(0L, metrics.countHapticEarly.get())
+        assertEquals(0, draws.size)
+        assertEquals(0.0, callbackP95(), 0.001)
+    }
+
+    @Test
     fun testPrivacyContract_ZeroTextPersisted() {
         val testKey = CompiledKey(
             id = KeyId("key_sensitive_a"),

@@ -14,6 +14,10 @@ import com.aeris.core.model.prediction.PredictionCandidate
 import com.aeris.core.model.session.EditorLayoutMode
 import com.aeris.core.model.transliteration.TransliterationLanguage
 import com.aeris.core.model.transliteration.TransliterationMode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,7 +27,10 @@ import org.junit.Before
 import org.junit.Test
 import java.lang.reflect.Proxy
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HindiTransliterationTypingTest {
+    // Consume settings changes before the next editor event, as on the IME main thread.
+    private val controllerScope = CoroutineScope(UnconfinedTestDispatcher())
 
     private lateinit var controller: InputSessionController
     private var composingText = ""
@@ -145,13 +152,14 @@ class HindiTransliterationTypingTest {
 
         committedBuffer.clear()
         composingText = ""
-        controller = InputSessionController()
+        controller = InputSessionController(coroutineScope = controllerScope)
         controller.startSession({ createTestInputConnection() }, createEditorInfo())
         assertEquals(LayoutPresetId.HINDI_TRANSLITERATION, controller.renderState.value.presetId)
     }
 
     @After
     fun tearDown() {
+        controllerScope.cancel()
         controller.finishSession()
         RuntimeKeyboardConfigStore.resetToDefaults()
     }
