@@ -70,7 +70,7 @@ A dedicated 120-tap block evaluates outer boundary forgiveness:
 
 ## 3. Controlled Trial Sheet Schema (Data Dictionary)
 
-The live logging engine exports trial data directly to CSV format (`human_target_tap_benchmark_*.csv`). The exact 18-column schema is specified below:
+The manager exports private JSON. The optional 18-column CSV below is an analysis worksheet. Derive the block from the operator log, use the canvas-local target and DOWN coordinates from the same run and leave unavailable values blank. The manager records contact duration only. Prompt presentation and reaction time are unmeasured.
 
 | # | Column Name | Type | Example Value | Description |
 | :---: | :--- | :--- | :--- | :--- |
@@ -82,8 +82,8 @@ The live logging engine exports trial data directly to CSV format (`human_target
 | **6** | `target_row` | Integer | `3` | Row index of prompted key ($0 \dots 3$) |
 | **7** | `target_center_x_px` | Float | `297.26` | Theoretical center X of target key in physical pixels |
 | **8** | `target_center_y_px` | Float | `2580.00` | Theoretical center Y of target key in physical pixels |
-| **9** | `down_x_px` | Float | `385.12` | Observed touch DOWN coordinate X on physical display |
-| **10** | `down_y_px` | Float | `2578.40` | Observed touch DOWN coordinate Y on physical display |
+| **9** | `down_x_px` | Float | `385.12` | Observed touch DOWN coordinate X on the keybed canvas |
+| **10** | `down_y_px` | Float | `2578.40` | Observed touch DOWN coordinate Y on the keybed canvas |
 | **11** | `contact_major_px` | Float | `38.40` | Major axis of contact ellipse from touchscreen digitizer |
 | **12** | `contact_minor_px` | Float | `31.20` | Minor axis of contact ellipse from touchscreen digitizer |
 | **13** | `pressure` | Float | `0.48` | Normalized touch pressure ($0.0 \dots 1.0$) |
@@ -91,27 +91,27 @@ The live logging engine exports trial data directly to CSV format (`human_target
 | **15** | `is_correct` | Boolean | `true` | `resolved_key_id == target_key_id` |
 | **16** | `is_neighbor_error` | Boolean | `false` | Tap hit an adjacent key instead of prompted target |
 | **17** | `is_no_hit` | Boolean | `false` | Tap fell in dead zone, chin, empty rail, or margin inset |
-| **18** | `latency_ms` | Long | `320` | Duration from prompt presentation to participant touch DOWN |
+| **18** | `duration_ms` | Long | `320` | Contact duration from DOWN to UP, from JSON `durationMs` |
 
 ---
 
 ## 4. Blank Controlled Trial Sheet (Template)
 
-Below is an authentic sample of the controlled trial sheet ready for live participant entry:
+Historical placeholders illustrate the worksheet. Use positions and IDs from the compiled layout for the actual run.
 
 ```csv
-candidate_id,trial_id,block_id,target_key_id,target_label,target_row,target_center_x_px,target_center_y_px,down_x_px,down_y_px,contact_major_px,contact_minor_px,pressure,resolved_key_id,is_correct,is_neighbor_error,is_no_hit,latency_ms
-PROFILE_X,1,1,key_comma,",",3,297.26,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_X,2,1,key_space,"English (US)",3,634.90,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_X,3,1,key_period,".",3,972.55,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_X,4,1,key_globe,"🌐",3,178.46,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_X,5,1,key_enter,"⏎",3,1169.34,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
+candidate_id,trial_id,block_id,target_key_id,target_label,target_row,target_center_x_px,target_center_y_px,down_x_px,down_y_px,contact_major_px,contact_minor_px,pressure,resolved_key_id,is_correct,is_neighbor_error,is_no_hit,duration_ms
+PROFILE_X,1,1,key_comma,",",3,297.26,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_X,2,1,key_space,"English (US)",3,634.90,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_X,3,1,key_period,".",3,972.55,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_X,4,1,key_globe,"🌐",3,178.46,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_X,5,1,key_enter,"⏎",3,1169.34,2580.00,[AWAITING_TRIAL],,,,,,,,,
 ...
-PROFILE_Y,101,2,key_comma,",",3,344.15,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_Y,102,2,key_space,"English (US)",3,663.04,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_Y,103,2,key_period,".",3,978.80,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_Y,104,2,key_globe,"🌐",3,183.58,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
-PROFILE_Y,105,2,key_enter,"⏎",3,1170.80,2580.00,[AWAITING_TRIAL],,,,[AWAITING_TRIAL],,,
+PROFILE_Y,101,2,key_comma,",",3,344.15,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_Y,102,2,key_space,"English (US)",3,663.04,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_Y,103,2,key_period,".",3,978.80,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_Y,104,2,key_globe,"🌐",3,183.58,2580.00,[AWAITING_TRIAL],,,,,,,,,
+PROFILE_Y,105,2,key_enter,"⏎",3,1170.80,2580.00,[AWAITING_TRIAL],,,,,,,,,
 ```
 
 *(Note: In accordance with Section C of F2.18A.3, no physical trial entries are fabricated. Live trial data is populated exclusively when a human participant interacts with the physical Nothing Phone 3 handset.)*

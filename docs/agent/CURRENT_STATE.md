@@ -2,7 +2,7 @@
 
 ## 2026-12-21 | PR 29 review and regression work
 
-The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 419 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The follow-up review of c805faf reproduced five defects and identified an APK preservation gap in the instructions. The separate Hindi ranker parity gate remains open. Wider runtime fixture and ONNX checks also failed. The full device and model sweeps were interrupted by a Windows restart. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.
+The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 424 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The follow-up review of c805faf reproduced five defects and identified an APK preservation gap in the instructions. Review summary regressions also cover selection changes during rollover, double-space after cursor movement and the layer used to interpret queued Hindi letters. The separate Hindi ranker parity gate remains open. Wider runtime fixture and ONNX checks also failed. The full device and model sweeps were interrupted by a Windows restart. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.
 
 ## 2026-12-21 | English recovery preview, physical typing gate FAILED
 
@@ -94,7 +94,7 @@ The second Standard G1 felt better. The owner still reports slower two-thumb typ
   - `HI_APPLE_FLUID_FEEL = FAIL_USER_OBSERVED`
   - `HI_VISUAL_PREMIUM = FAIL_USER_OBSERVED`
   - `HI_FLAGSHIP_TYPING = NOT_CLOSED`
-- **Repository Ownership & Lifecycle Posture:** **OWNERSHIP TRANSFERRED TO `Isopleth-Labs/aeris-keyboard` — REPOSITORY PRIVATE — PUBLICATION STATUS: `HOLD_UNTIL_LAUNCH_READY`** (Refer to authoritative gates in [LAUNCH_READINESS_GATES.md](../release/LAUNCH_READINESS_GATES.md)).
+- **Repository Ownership & Lifecycle Posture:** **OWNERSHIP TRANSFERRED TO `Isopleth-Labs/aeris-keyboard` — REPOSITORY PUBLIC — PRODUCT RELEASE STATUS: `HOLD_UNTIL_LAUNCH_READY`** (Refer to authoritative gates in [LAUNCH_READINESS_GATES.md](../release/LAUNCH_READINESS_GATES.md)).
 - **Critical Architectural & Empirical Invariants:**
   - `PHYSICAL_OWNERSHIP_VS_DECODER_EVIDENCE`: Physical key ownership (`TouchTargetEngine`) is deterministic and local (stable DOWN, row midline, NO_HIT outside keybed). Decoder spatial evidence (`TouchLikelihoodProvider`) is continuous across all plausible nearby 2D candidates (not restricted by row bounds).
   - `FOUR_SEMANTIC_ZONES_FRAMEWORK`:
@@ -151,15 +151,15 @@ The second Standard G1 felt better. The owner still reports slower two-thumb typ
 ```ini
 # Authoritative Release & Publication Posture
 PRODUCT_STATUS              = ACTIVE_DEVELOPMENT
-REPOSITORY_VISIBILITY        = PRIVATE
-PUBLICATION_STATUS          = HOLD_UNTIL_LAUNCH_READY
+REPOSITORY_VISIBILITY        = PUBLIC
+PRODUCT_RELEASE_STATUS      = HOLD_UNTIL_LAUNCH_READY
 
 PLAY_INTERNAL               = NOT_READY
 PLAY_CLOSED_TEST            = NOT_READY
 PLAY_PRODUCTION             = BLOCKED
 
 GITHUB_PUBLIC_RELEASE       = BLOCKED
-MAIN_BRANCH_PROTECTION      = BLOCKED_BY_PRIVATE_FREE_PLAN
+MAIN_BRANCH_PROTECTION      = ACTIVE_RULESET_30127582
 
 MIGRATION_STATUS            = COMPLETE
 PRODUCT_LAUNCH_STATUS       = NOT_READY

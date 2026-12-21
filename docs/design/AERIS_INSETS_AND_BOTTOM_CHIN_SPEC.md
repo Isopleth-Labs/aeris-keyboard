@@ -24,11 +24,11 @@ The keyboard root surface is strictly partitioned into two non-overlapping verti
 │  - TouchTargetEngine active area                        │
 │  - All key visualBounds and touchBounds                 │
 │                                                         │
-├─────────────────────────────────────────────────────────┤ y = 2620 px (Device bottom - chin)
+├─────────────────────────────────────────────────────────┤ y = 2668 px (Device bottom - chin)
 │                                                         │
 │                   SYSTEM_SAFE_AREA                      │
 │                                                         │
-│  - Height: safeBottom + 28dp (60dp total on A024)       │
+│  - Height: safeBottom + 12dp (44dp in example)          │
 │  - Background: Solid keyboardBedColor continuous fill    │
 │  - Keys: ZERO keys, 0 touch targets, 0 interactive UI   │
 │  - External affordances (Nav pill, Voice, Globe) rest    │
@@ -49,33 +49,18 @@ The keyboard root surface is strictly partitioned into two non-overlapping verti
 In [AerisKeyboardRoot.kt](../../ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardRoot.kt):
 
 ```kotlin
-// 1. Resolve raw WindowInsets
-val insets = WindowInsets
-val navBottom = insets.navigationBars.asPaddingValues().calculateBottomPadding()
-val gestureBottom = insets.mandatorySystemGestures.asPaddingValues().calculateBottomPadding()
-val tappableBottom = insets.tappableElement.asPaddingValues().calculateBottomPadding()
-
-// 2. Compute safe bottom floor
-val safeBottom = maxOf(navBottom, gestureBottom, tappableBottom)
-
-// 3. Compute total chin with ergonomic breathing margin
-val bottomChinDp = if (safeBottom > 0.dp) {
-    safeBottom + 28.dp // On Nothing Phone 3 (A024): 32dp + 28dp = 60dp (180px)
-} else {
-    16.dp // Fallback floating chin for fully immersive or gesture-hidden displays
-}
+val navBarsBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+val mandatoryGesturesBottom = WindowInsets.mandatorySystemGestures.asPaddingValues().calculateBottomPadding()
+val tappableBottom = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
+val systemRequiredInsetDp = max(max(navBarsBottom, mandatoryGesturesBottom), tappableBottom)
+val bottomChinDp = systemRequiredInsetDp + AerisThemeTokens.AERIS_EXTRA_OPTICAL_CLEARANCE_DP.dp
 ```
 
-### Empirical Physical Verification (Nothing Phone 3 `A024`)
-- Display: $1260 \times 2800$ px @ 480 dpi (`density = 3.0`).
-- `safeBottom`: 32 dp (96 px).
-- `bottomChinDp`: 60 dp (180 px).
-- `SYSTEM_SAFE_AREA`: $y \in [2620, 2800]$ px.
-- Keyboard bottom keys (`?123`, `Space`, `Enter`): $y \in [2428, 2572]$ px.
-- **Clearance to nearest overlay (Voice overlay at $y=2688$)**: **116 px (38.7 dp)**.
-- **Clearance to IME switcher ($y=2720$)**: **150 px (50.0 dp)**.
-- **Clearance to Nav pill ($y=2750$)**: **178 px (59.3 dp)**.
-- **Bottom Overlap Pixel Count**: **0 px (100% collision free)**.
+The [optical clearance token](../../ime/src/main/kotlin/com/aeris/ime/theme/AerisThemeTokens.kt) adds 12 dp even when the maximum inset is zero.
+
+### Worked A024 example using historical insets
+
+At 1260 × 2800 px and density 3, a maximum inset of 32 dp yields a 44 dp chin (132 px). The system area spans y = 2668 up to the bottom of the display. Relative to that boundary, the historical voice overlay at y = 2688, switcher at y = 2720 and pill at y = 2750 start 20, 52 and 82 px lower respectively. These are calculated offsets. Re-export the actual insets, overlay positions and key bounds together before reporting clearance from a key or verifying overlap on a device.
 
 ---
 

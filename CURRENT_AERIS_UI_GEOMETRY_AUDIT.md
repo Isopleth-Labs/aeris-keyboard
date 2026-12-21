@@ -76,7 +76,7 @@ Crucial architectural invariant: **Do NOT treat visual key size, touch target si
 |                                                              |
 |   Visual Gutter X = 18 px (6.0 dp), Gutter Y = 30 px (10 dp) |
 +--------------------------------------------------------------+
-| Touch Target: 125.0 px x 162.0 px (Dynamic Zero Dead Zone)   |
+| Historical pitch 125 x 162 px, inactive margins possible      |
 +--------------------------------------------------------------+
 ```
 
@@ -127,7 +127,7 @@ When the user observes `HI_KEY_SIZE_FEEL = TOO_SMALL_USER_OBSERVED`, the underly
 
 ## 4. Audit Summary & Architectural Verdict
 
-1. **Physical pitch and touch targets are structurally sound** ($125 \times 162\text{ px}$, $41.7 \times 54.0\text{ dp}$ with zero dead zone mapping).
+1. **Historical pitch cannot establish touch coverage.** At density 3 the 125 px horizontal pitch corresponds to 41.7 dp. Current compiled touch bounds leave inactive margins. Measure actual edge rejections before drawing conclusions about missed taps.
 2. **The "too small" user perception is an OPTICAL TARGET FAILURE**:
    - Keys look small because of $18\text{px} \times 30\text{px}$ visual gutters (69.8% area occupancy).
    - Glyphs are 18–22% smaller than Gboard with thin weight 450.

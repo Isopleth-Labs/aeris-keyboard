@@ -2,7 +2,7 @@
 
 The original 36 inline threads are listed in GitHub order. Four bodies were empty in both the connector and REST response. Those entries describe what could be checked independently at the anchor. Their descriptions are not quotations. No physical acceptance or new training is inferred.
 
-The six CI tasks passed 419 tests locally. BaseApp debug passed another 15 app tests and assembled. The wider input-engine suite still reports the [separate Hindi parity discrepancy](../../reports/keyboard_quality/a024-delivery-spatial/hindi-parity.md). The security and rail probes used a disposable emulator, a separate synthetic editor and character counts only.
+The six CI tasks passed 424 tests locally. BaseApp debug passed another 15 app tests and assembled. The wider input-engine suite still reports the [separate Hindi parity discrepancy](../../reports/keyboard_quality/a024-delivery-spatial/hindi-parity.md). The security and rail probes used a disposable emulator, a separate synthetic editor and character counts only.
 
 | Thread | Finding and verification |
 | --- | --- |
@@ -59,3 +59,15 @@ The two focused test classes reproduced five failures on c805faf. All seven adde
 | [40](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533585) | Tool insertion after composition counted the displayed span twice. The test now matches the actual UTF-16 cursor at the end of the committed word and emoji. |
 | [41](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533599) | A queued symbol switch dropped a later held C, producing only a. Waiting for overlapping edit contacts preserves ac. Alternate symbols and pointer cancellation have dedicated regressions. |
 | [42](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533620) | Releasing B before A with one-shot Shift produced AB. Dispatch retains the owned key ID and permits a case-only transition. Both release orders now produce Ab. |
+
+## Additional review summary checks on 7efcee2
+
+Five focused cases covered delayed edits and cursor callbacks. Four reproduced defects and the expected editor echo was a passing control.
+
+- A selection change let a deferred Backspace remove the z in xyz. A cursor jump inserted ab after xy. A changed selection now cancels waiting edits and their blocking contacts. A normal editor echo still yields xab.
+- Moving the caret between two spaces 100 ms apart replaced x with a period. The shortcut now disarms on an external selection change.
+- A letter accepted before a queued symbol switch was interpreted literally after the switch. The accepted layer now travels with the tap. The Hindi regression retains ka in composition while the visible layer switches to symbols. Physical ownership and model weights are unchanged.
+- The study JSON measures contact duration. The worksheet now uses that interval and omits unsupported reaction time. The audit distinguishes pitch from touch coverage, and the chin example uses the 12 dp optical clearance in AerisKeyboardRoot.
+- The handoff marks geometry propagation and emoji Backspace as implemented. The visibility documents distinguish the public repository and protected main from blocked product release and open redistribution concerns.
+
+The input-engine debug and release runs on 7efcee2 each passed 192 of 194 tests with one skip and the existing Hindi parity failure. Runtime model checks separately failed on initial readiness, the Hindi fixture and ONNX beam top-1 parity. The security and rail emulator probes predate the queue follow-ups. No physical approval was inferred.

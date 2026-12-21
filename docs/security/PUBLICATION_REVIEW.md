@@ -1,6 +1,6 @@
-# Private repository review · 21 December 2026
+# Repository visibility review · 21 December 2026
 
-The owner chose to keep this repository private. This record preserves evidence for a future review. It does not grant public distribution rights. No Play release or model replacement is involved.
+The original review covered a private repository. The owner later authorized public visibility. On 21 December 2026 GitHub reported public access and active protection on main. The audit below documents remaining risks. It does not grant public distribution rights. No Play release or model replacement is involved.
 
 ## Repository and CI
 
@@ -8,7 +8,7 @@ The initial inventory covered the 18 remote branches and one tag advertised by G
 
 The two Gitleaks results in the initial history were the same tokenizer version in the Kotlin compiler and provenance metadata. The version is public metadata. The checked Actions logs also had no Gitleaks findings. The initial Actions inventory returned no stored artifacts. These are bounded checks. Neither a text scan nor a repository setting guarantees that screenshots and binary files contain no private material.
 
-Publication remains blocked by personal addresses in historical commit metadata and contact files. Changing a tip commit cannot redact older objects. Keep private contact information, raw data, original screenshots, device captures and scan output out of review reports. Before any future visibility change, recheck all refs, PR discussions, media, caches, artifacts and retained logs. [GitHub visibility guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) explains how Actions history becomes visible.
+Historical commit metadata and contact files contain addresses that are now publicly visible. Changing a tip commit cannot redact older objects. Keep private contact information, raw data, original screenshots, device captures and scan output out of review reports. Before any future visibility change, recheck all refs, PR discussions, media, caches, artifacts and retained logs. [GitHub visibility guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) explains how Actions history becomes visible.
 
 ## Data and model evidence
 
@@ -23,7 +23,7 @@ Publication remains blocked by personal addresses in historical commit metadata 
 
 All 1,065 Marathi pairs matched the local construction table whose digest matched the [production manifest](../../reports/phase3i_marathi_production_adoption/MARATHI_PRODUCTION_LEXICON_V1_MANIFEST.json). All 49 Samanantar-tagged pairs matched mined pairs in the pinned Marathi training file. The [upstream card](https://huggingface.co/datasets/ai4bharat/Aksharantar#licensing-information) distinguishes mined packaging from rights to underlying text. Treat the 80 AK-Freq records conservatively as requiring attribution despite the local table's MIT label. An isolated occurrence of a source name inside a packed word index cannot establish provenance.
 
-The Marathi and Hindi lexicons respectively carry 731 and 77 Dakshina provenance tags. Preserve the [third-party terms and notices](../../THIRD_PARTY_NOTICES.md) for adaptations. The [Dakshina dataset](https://github.com/google-research-datasets/dakshina#license) carries CC BY-SA 4.0 terms. Before public distribution resolve the applicable ShareAlike scope for mixed lexicons, pin the remaining source revisions and link each exported checkpoint to its actual training mixture and teacher. IndicXlit software licensing alone cannot clear every checkpoint, evaluation record or table. No frozen model, weight or decoder parameter was edited.
+The Marathi and Hindi lexicons respectively carry 731 and 77 Dakshina provenance tags. Preserve the [third-party terms and notices](../../THIRD_PARTY_NOTICES.md) for adaptations. The [Dakshina dataset](https://github.com/google-research-datasets/dakshina#license) carries CC BY-SA 4.0 terms. Before any further distribution resolve the applicable ShareAlike scope for mixed lexicons, pin the remaining source revisions and link each exported checkpoint to its actual training mixture and teacher. IndicXlit software licensing alone cannot clear every checkpoint, evaluation record or table. No frozen model, weight or decoder parameter was edited.
 
 ## Reproducing the Gujarati CI discrepancy
 

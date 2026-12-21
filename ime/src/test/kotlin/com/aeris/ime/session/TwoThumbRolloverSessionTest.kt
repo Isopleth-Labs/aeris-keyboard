@@ -405,6 +405,83 @@ class TwoThumbRolloverSessionTest {
         assertEquals(output().length, cursor.getInt(controller))
     }
 
+    @Test
+    fun movingCursorBetweenSpacesDisarmsPeriodReplacement() {
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 0
+            initialSelEnd = 0
+        })
+        down("x", 0); up(0)
+        down("key_space", 0); releaseAt(0, 1000)
+        controller.onUpdateSelection(2, 2, 1, 1)
+        // The fake connection models just the text before the new caret.
+        committedBuffer.setLength(1)
+        down("key_space", 0); releaseAt(0, 1100)
+        assertEquals("x ", output())
+    }
+
+    @Test
+    fun externalSelectionDiscardsWaitingDeleteAndItsBlocker() {
+        committedBuffer.append("xyz")
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 3
+            initialSelEnd = 3
+        })
+        down("a", 0)
+        down("key_backspace", 1); up(1)
+        controller.onUpdateSelection(3, 3, 0, 2)
+        controller.onTouchCancel(0)
+        assertEquals("xyz", output())
+        down("k", 0); up(0)
+        assertEquals("xyzk", output())
+    }
+
+    @Test
+    fun externalCursorJumpCancelsQueuedLetters() {
+        committedBuffer.append("xy")
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 2
+            initialSelEnd = 2
+        })
+        down("a", 0)
+        down("b", 1); up(1)
+        controller.onUpdateSelection(2, 2, 1, 1)
+        up(0)
+        assertEquals("xy", output())
+    }
+
+    @Test
+    fun editorEchoPreservesWaitingLetters() {
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 0
+            initialSelEnd = 0
+        })
+        down("x", 0); up(0)
+        down("a", 0)
+        down("b", 1); up(1)
+        controller.onUpdateSelection(0, 0, 1, 1)
+        up(0)
+        assertEquals("xab", output())
+    }
+
+    @Test
+    fun queuedAlphabeticLetterKeepsTransliterationAfterSwitch() {
+        controller.switchToLanguage("hi-IN")
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+        })
+        down("k", 0)
+        down("key_symbol_switch", 1); up(1)
+        down("a", 1); up(1)
+        up(0)
+        assertTrue(controller.renderState.value.layerType.isSymbols)
+        assertEquals("ka", controller.rawLatinInput)
+    }
+
     private fun output() = committedBuffer.toString() + composingText
 
     @Test

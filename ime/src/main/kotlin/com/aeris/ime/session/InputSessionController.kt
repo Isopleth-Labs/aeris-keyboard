@@ -213,6 +213,7 @@ class InputSessionController(
         val sequence: Long,
         val action: GestureAction,
         val acceptedKey: CompiledKey?,
+        val acceptedLayer: LayerType,
         val observation: TouchObservation?,
         val timeline: TouchTimelineEvent,
         val previousUp: Long,
@@ -878,6 +879,15 @@ class InputSessionController(
             return
         }
 
+        // A queued edit and its blocking contact belong to the previous selection.
+        // Preserve expected editor echoes and duplicate notifications during fast typing.
+        val moved = oldSelStart != newSelStart || oldSelEnd != newSelEnd
+        val firstCursorSync = expectedCursorPosition < 0 && oldSelStart < 0 && newSelStart == newSelEnd
+        if (moved && !firstCursorSync) {
+            lastSpaceTimestamp = 0L
+            if (waitingTaps.isNotEmpty()) onTouchCancel()
+        }
+
         if (newSelStart != newSelEnd) {
             // Non-empty selection range active -> external selection -> finalize composing session
             expectedCursorPosition = newSelEnd
@@ -1446,7 +1456,10 @@ class InputSessionController(
             val defer = ordered && (waitingTaps.isNotEmpty() || hasEarlierTap(track.sequence) ||
                 switchWouldCancelContact(pointerKey?.type))
             val acceptedKey = if (defer && pointerKey?.id == releasedId) pointerKey else null
-            val tap = ReleasedTap(track.sequence, action, acceptedKey, obs, timeline, lastTapUpNs, repeated, transferredToSwipe)
+            val tap = ReleasedTap(
+                track.sequence, action, acceptedKey, _renderState.value.layerType,
+                obs, timeline, lastTapUpNs, repeated, transferredToSwipe
+            )
             lastTapUpNs = tUp
             track.reset()
             if (defer) waitingTaps.add(tap) else dispatchTap(tap)
@@ -1510,7 +1523,7 @@ class InputSessionController(
                     it.type == KeyType.CHARACTER && it.primaryLabel.equals(accepted.primaryLabel, ignoreCase = true)
                 } ?: accepted
             } else accepted
-            handleGestureAction(tap.action, tap.repeated, tap.transferred, key)
+            handleGestureAction(tap.action, tap.repeated, tap.transferred, key, tap.acceptedLayer)
         } finally {
             dispatchTimeline = null
         }
@@ -1592,7 +1605,8 @@ class InputSessionController(
         action: GestureAction,
         backspaceRepeated: Boolean = false,
         backspaceTransferredToSwipe: Boolean = false,
-        acceptedKey: CompiledKey? = null
+        acceptedKey: CompiledKey? = null,
+        acceptedLayer: LayerType = _renderState.value.layerType
     ) {
         val config = RuntimeKeyboardConfigStore.config.value
 
@@ -1625,7 +1639,7 @@ class InputSessionController(
                             executeCanonicalBackspace()
                         }
                     } else {
-                        handleKeyAction(key)
+                        handleKeyAction(key, acceptedLayer)
                     }
                 }
             }
@@ -1639,7 +1653,7 @@ class InputSessionController(
                         if (!backspaceRepeated && !backspaceTransferredToSwipe) executeCanonicalBackspace()
                     } else {
                         // Both contacts already received their own DOWN impulse.
-                        handleKeyAction(key)
+                        handleKeyAction(key, acceptedLayer)
                     }
                 }
             }
@@ -1940,7 +1954,10 @@ class InputSessionController(
         recomputeShiftState()
     }
 
-    fun handleKeyAction(key: CompiledKey) = runInternalEdit {
+    fun handleKeyAction(key: CompiledKey) = handleKeyAction(key, _renderState.value.layerType)
+
+    // A queued switch can change the visible layer after a tap was accepted.
+    private fun handleKeyAction(key: CompiledKey, acceptedLayer: LayerType) = runInternalEdit {
         val t0 = System.nanoTime()
         val isBackspace = key.type == KeyType.BACKSPACE
         val isCharacter = key.type == KeyType.CHARACTER
@@ -1970,8 +1987,7 @@ class InputSessionController(
                         transliterationEngine.setMode(config.transliterationMode, targetLang)
                     }
 
-                    val currentLayer = _renderState.value.layerType
-                    val isSymbolLayer = currentLayer.isSymbols
+                    val isSymbolLayer = acceptedLayer.isSymbols
 
                     // In symbol layers, type literal characters
                     if (isSymbolLayer) {
@@ -2058,8 +2074,7 @@ class InputSessionController(
                 // Uses setComposingText() API instead of delete-and-recommit hacks.
                 if (activePresetId == LayoutPresetId.HINDI_PHONETIC_ITRANS ||
                     activePresetId == LayoutPresetId.HINDI_PHONETIC) {
-                    val currentLayer = _renderState.value.layerType
-                    val isSymbolLayer = currentLayer.isSymbols
+                    val isSymbolLayer = acceptedLayer.isSymbols
 
                     // In symbol layers, type literal characters (no ITRANS resolution)
                     if (isSymbolLayer) {
@@ -2094,7 +2109,7 @@ class InputSessionController(
                     val char = rawText.firstOrNull() ?: return@runInternalEdit
                     val token = ItransInputToken(
                         character = char,
-                        sourceLayer = currentLayer,
+                        sourceLayer = acceptedLayer,
                         shiftState = shiftState,
                         isLiteral = false
                     )
@@ -2185,7 +2200,7 @@ class InputSessionController(
                 val text = IndicGlyphMetadata.classify(rawText).canonicalCommitText
 
                 // 1. Auto-switch after apostrophe (e.g. typing "'" in symbol mode returns to letters)
-                if (text == "'" && _renderState.value.layerType.isSymbols && config.autoSwitchAfterApostrophes) {
+                if (text == "'" && acceptedLayer.isSymbols && config.autoSwitchAfterApostrophes) {
                     if (expectedCursorPosition >= 0) expectedCursorPosition += text.length
                     commitTextViaAdapter(text)
                     val req = compositionSession.onCharacterTyped(text, latestTouchObservation)

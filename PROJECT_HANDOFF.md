@@ -225,7 +225,7 @@ Execute in this strict order to keep workspace integrity and respect the F2.18A/
    - If bottom-row misses occur, finalize bottom-row width reallocation from Spacebar before locking geometry.
 3. **Execute F2.18B (Keybed Visual Reset + Restrained Instant Contact Ack):**
    - On the approved F2.18A geometry, apply the neutral bed / tonal keycap visual polish and switch default contact acknowledgement from `VISUAL_OFF` to a calibrated `0ms` instant subtle luminance delta (`ContactVisualHotState` / `CONTACT_ACK_V2` or `V3`, zero white flash, zero animation/scale).
-4. **Fix Remaining Verified Touch/Runtime Bugs:**
-   - Fix `InputSessionController.kt` `getGeometry(effectivePreset, options.geometryProfile)` propagation in `startSession()` / `updateLayoutForCurrentState()` and `InKeyboardToolsPanel.kt` `onBackspace` wiring for `InKeyboardEmojiPanel`.
+4. **Maintain runtime correctness and investigate frame delivery**
+   - Geometry profile propagation and canonical emoji Backspace are wired. See [PR 29 evidence](docs/agent/PR29_REVIEW.md).
    - Preserve the two-thumb regression suite during future input changes.
    - Evaluate isolating `AerisInputMethodService` (`android:process=":ime"` or SharedPreferences IPC considerations) / pre-warming Tools panel to close the F2.17.5 120Hz `P95` MainThread frame-delivery gap.
