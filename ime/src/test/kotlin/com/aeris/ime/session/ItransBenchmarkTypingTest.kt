@@ -14,6 +14,10 @@ import com.aeris.core.model.session.EditorLayoutMode
 import com.aeris.core.model.session.LayerType
 import com.aeris.core.model.session.ShiftState
 import org.junit.After
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -21,7 +25,10 @@ import org.junit.Before
 import org.junit.Test
 import java.lang.reflect.Proxy
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ItransBenchmarkTypingTest {
+    private val dispatcher = UnconfinedTestDispatcher()
+    private val sessionScope = CoroutineScope(dispatcher)
 
     private lateinit var controller: InputSessionController
 
@@ -118,13 +125,15 @@ class ItransBenchmarkTypingTest {
         committedBuffer.clear()
         composingText = ""
         RuntimeKeyboardConfigStore.setActiveHindiPreset(LayoutPresetId.HINDI_PHONETIC_ITRANS)
-        controller = InputSessionController(context = null)
+        controller = InputSessionController(context = null, coroutineScope = sessionScope, mainDispatcher = dispatcher)
         controller.startSession({ createTestInputConnection() }, createEditorInfo())
         controller.handleKeyAction(globeKey) // Switch to Hindi (Phonetic ITRANS)
     }
 
     @After
     fun tearDown() {
+        controller.finishSession()
+        sessionScope.cancel()
         RuntimeKeyboardConfigStore.resetToDefaults()
     }
 

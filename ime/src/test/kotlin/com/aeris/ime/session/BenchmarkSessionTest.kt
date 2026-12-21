@@ -43,6 +43,10 @@ class BenchmarkSessionTest {
             controller.onTouchUp(20f, 10f)
             val report = JSONObject(controller.stopHumanBenchmark()!!.readText())
             assertEquals(2, report.getInt("totalTaps"))
+            val records = report.getJSONArray("records")
+            assertEquals(1, records.getJSONObject(1).getInt("tapIndex"))
+            assertEquals(records.getJSONObject(0).getString("targetKeyId"), records.getJSONObject(1).getString("targetKeyId"))
+            assertFalse(report.getBoolean("complete"))
             assertTrue(report.getJSONArray("records").getJSONObject(1).getBoolean("isNoHit"))
             controller.startSession({ null }, EditorInfo().apply {
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
@@ -52,6 +56,22 @@ class BenchmarkSessionTest {
             controller.finishSession()
             scope.cancel()
         }
+    }
+
+    @Test
+    fun studyAcceptsOnlyCompletedSingleContactBlocks() {
+        val manager = HumanTargetTapBenchmarkManager(directory.root, "fixture", TouchTargetEngine())
+        val layout = LayoutRuntime.getLayout(LayoutPresetId.AERIS_DEFAULT, LayerType.ALPHA_LOWER)
+        val mode = BenchmarkMode.EXTERIOR_EDGE_120
+        val profile = GeometryProfile.G1_BALANCED_DENSE
+        assertTrue(manager.startBenchmark(mode, layout, profile))
+        repeat(120) {
+            manager.recordTap(20f, -5f, 100L, 20f, 20f, 160L, 1f, 1000f, 600f, layout, null)
+        }
+        assertFalse(manager.isBenchmarkActive.value)
+        val report = JSONObject(directory.root.listFiles()!!.single().readText())
+        assertTrue(report.getBoolean("complete"))
+        assertEquals(120, report.getInt("totalTaps"))
     }
 
     @Test

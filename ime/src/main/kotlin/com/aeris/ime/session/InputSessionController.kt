@@ -93,6 +93,7 @@ import kotlinx.coroutines.launch
  */
 class PointerSessionTrack {
     var sequence = 0L
+    var studyPrompt: HumanTargetTapBenchmarkManager.Prompt? = null
     var observation: TouchObservation? = null
     var downNs = 0L
     var resolvedNs = 0L
@@ -117,6 +118,7 @@ class PointerSessionTrack {
     var downTouchMinorPx: Float = 0f
 
     fun reset() {
+        studyPrompt = null
         observation = null
         hapticNs = 0L
         pointerId = -1
@@ -236,6 +238,35 @@ class InputSessionController(
     private var lastSpaceTimestamp: Long = 0L
     private var expectedCursorPosition: Int = -1
     private var internalEditBatchDepth: Int = 0
+
+    // Only cursor offsets, bounded to recent unacknowledged edits in this session.
+    private val pendingCursors = IntArray(16)
+    private var cursorCount = 0
+
+    private fun rememberCursorChange(from: Int, to: Int) {
+        if (from < 0 || to < 0 || from == to) return
+        if (cursorCount == 0 || pendingCursors[cursorCount - 1] != from) {
+            pendingCursors[0] = from
+            cursorCount = 1
+        }
+        if (cursorCount == pendingCursors.size) {
+            pendingCursors.copyInto(pendingCursors, 0, 1, cursorCount)
+            cursorCount--
+        }
+        pendingCursors[cursorCount++] = to
+    }
+
+    private fun consumeEarlierEcho(from: Int, to: Int): Boolean {
+        // Match the transition, not just an old destination. A user can move back to it.
+        if (cursorCount < 2 || pendingCursors[0] != from || from == to) return false
+        for (index in 1 until cursorCount) {
+            if (pendingCursors[index] != to) continue
+            pendingCursors.copyInto(pendingCursors, 0, index, cursorCount)
+            cursorCount -= index
+            return true
+        }
+        return false
+    }
     private val editLock = Any()
 
     // F2.12B Hardware Delivery Authority & Timing State (Monotonic Nanoseconds)
@@ -543,11 +574,13 @@ class InputSessionController(
 
     private inline fun <T> runInternalEdit(block: () -> T): T {
         synchronized(editLock) {
+            val before = expectedCursorPosition
             internalEditBatchDepth++
             try {
                 return block()
             } finally {
                 internalEditBatchDepth--
+                if (internalEditBatchDepth == 0) rememberCursorChange(before, expectedCursorPosition)
             }
         }
     }
@@ -750,6 +783,7 @@ class InputSessionController(
         lastSpaceTimestamp = 0L
         expectedCursorPosition = editorInfo?.initialSelStart ?: -1
         internalEditBatchDepth = 0
+        cursorCount = 0
         cancelBackspaceRepeat(clearHoldState = true)
         hasRepeatedDuringCurrentHold = false
         hasTransferredToSwipeDelete = false
@@ -800,6 +834,7 @@ class InputSessionController(
         lastSpaceTimestamp = 0L
         expectedCursorPosition = -1
         internalEditBatchDepth = 0
+        cursorCount = 0
         compositionSession.resetComposingState()
         predictionCoordinator.reset()
         gestureEngine.onCancel()
@@ -874,10 +909,14 @@ class InputSessionController(
             return
         }
 
-        // Expected callback from Aeris edit -> synchronize only, do not reset!
-        if (expectedCursorPosition >= 0 && newSelStart == expectedCursorPosition && newSelStart == newSelEnd) {
-            return
+        if (newSelStart == newSelEnd) {
+            if (expectedCursorPosition >= 0 && newSelStart == expectedCursorPosition) {
+                cursorCount = 0
+                return
+            }
+            if (oldSelStart == oldSelEnd && consumeEarlierEcho(oldSelStart, newSelStart)) return
         }
+        cursorCount = 0
 
         // A queued edit and its blocking contact belong to the previous selection.
         // Preserve expected editor echoes and duplicate notifications during fast typing.
@@ -1059,6 +1098,10 @@ class InputSessionController(
         if (pointerId !in pointerTracks.indices) return
         val track = getPointerTrack(pointerId)
         if (track.isActive) onTouchCancel(pointerId)
+        track.studyPrompt = benchmarkManager?.prompt
+        if (track.studyPrompt != null && pointerTracks.any { it.isActive && it.studyPrompt != null }) {
+            benchmarkManager?.markOverlap()
+        }
         track.sequence = ++contactSequence
         track.pointerId = pointerId
         track.isActive = true
@@ -1325,7 +1368,8 @@ class InputSessionController(
                 track.downX, track.downY, track.downTimeMs, x, y, System.currentTimeMillis(),
                 track.downDensity, track.downWidth, track.downHeight, _renderState.value.layout, null,
                 screenX = track.downScreenX, screenY = track.downScreenY, pressure = track.downPressure,
-                touchMajorPx = track.downTouchMajorPx, touchMinorPx = track.downTouchMinorPx
+                touchMajorPx = track.downTouchMajorPx, touchMinorPx = track.downTouchMinorPx,
+                downPrompt = track.studyPrompt
             )
             updateBenchmarkRenderState()
         }
@@ -1389,7 +1433,8 @@ class InputSessionController(
 
         predictionCoordinator.retractProvisionalEvidence(pointerId)
 
-        val isBenchmark = benchmarkManager?.isBenchmarkActive?.value == true
+        // A contact started during capture must never type into the editor after STOP.
+        val isBenchmark = track.studyPrompt != null || benchmarkManager?.isBenchmarkActive?.value == true
         if (isBenchmark) {
             val surfW = track.downWidth
             val surfH = track.downHeight
@@ -1417,7 +1462,8 @@ class InputSessionController(
                 screenY = track.downScreenY,
                 pressure = track.downPressure,
                 touchMajorPx = track.downTouchMajorPx,
-                touchMinorPx = track.downTouchMinorPx
+                touchMinorPx = track.downTouchMinorPx,
+                downPrompt = track.studyPrompt
             )
             updateBenchmarkRenderState()
             track.reset()

@@ -482,6 +482,67 @@ class TwoThumbRolloverSessionTest {
         assertEquals("ka", controller.rawLatinInput)
     }
 
+    @Test
+    fun delayedEditorEchoKeepsEarlierAndWaitingLetters() {
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 0
+            initialSelEnd = 0
+        })
+        down("x", 0); up(0)
+        down("y", 0); up(0)
+        down("a", 0)
+        down("b", 1); up(1)
+        controller.onUpdateSelection(0, 0, 1, 1)
+        controller.onUpdateSelection(1, 1, 2, 2)
+        up(0)
+        assertEquals("xyab", output())
+    }
+
+    @Test
+    fun coalescedEchoDoesNotMaskARealMoveToAnOldPosition() {
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 0
+            initialSelEnd = 0
+        })
+        down("x", 0); up(0)
+        down("y", 0); up(0)
+        controller.onUpdateSelection(0, 0, 2, 2)
+        down("a", 0)
+        down("b", 1); up(1)
+        controller.onUpdateSelection(2, 2, 1, 1)
+        up(0)
+        assertEquals("xy", output())
+    }
+
+    @Test
+    fun stoppingStudyBeforeReleaseDoesNotInsertThePromptedKey() {
+        val directory = java.nio.file.Files.createTempDirectory("aeris-study-stop").toFile()
+        try {
+            controller.finishSession()
+            controller.stopObservingSettings()
+            val study = HumanTargetTapBenchmarkManager(
+                directory, "fixture", com.aeris.engine.touch.TouchTargetEngine()
+            )
+            controller = InputSessionController(
+                coroutineScope = sessionScope, mainDispatcher = dispatcher, studyManager = study
+            )
+            controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+                inputType = InputType.TYPE_CLASS_TEXT
+            })
+            assertTrue(controller.startExteriorEdgeBenchmark())
+            down("q", 0)
+            controller.stopHumanBenchmark()
+            up(0)
+            assertEquals("", output())
+            down("a", 0); up(0)
+            assertEquals("a", output())
+        } finally {
+            directory.delete()
+        }
+    }
+
     private fun output() = committedBuffer.toString() + composingText
 
     @Test

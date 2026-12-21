@@ -96,6 +96,7 @@ data class HumanBenchmarkDataset(
     val timestamp: String,
     val deviceModel: String,
     val totalTaps: Int,
+    val complete: Boolean,
     val candidateId: String = "",
     val benchmarkMode: String = "",
     val slowTapCount: Int = 0,
@@ -122,6 +123,15 @@ class HumanTargetTapBenchmarkManager(
     private var targetSequence: List<String> = generateTargetSequence(BenchmarkMode.STANDARD_300)
     private val records = mutableListOf<HumanBenchmarkTapRecord>()
     private var currentIndex = 0
+    private var runNumber = 0L
+    private var overlap = false
+    data class Prompt(val run: Long, val index: Int, val key: KeyId, val label: String)
+    var prompt: Prompt? = null
+        private set
+
+    internal fun markOverlap() {
+        overlap = true
+    }
 
     private val _isBenchmarkActive = MutableStateFlow(false)
     val isBenchmarkActive: StateFlow<Boolean> = _isBenchmarkActive.asStateFlow()
@@ -152,6 +162,8 @@ class HumanTargetTapBenchmarkManager(
             GeometryProfile.G2_ERGO_DENSE -> "PROFILE_Y"
             GeometryProfile.G0_CURRENT -> "PROFILE_BASE"
         }
+        runNumber++
+        overlap = false
         records.clear()
         currentIndex = 0
         _isBenchmarkActive.value = true
@@ -161,6 +173,7 @@ class HumanTargetTapBenchmarkManager(
 
     fun stopBenchmark(): File? {
         if (!_isBenchmarkActive.value && !exportPending) return null
+        prompt = null
         runLayout = null
         _isBenchmarkActive.value = false
         _currentTargetKeyId.value = null
@@ -198,6 +211,7 @@ class HumanTargetTapBenchmarkManager(
                 else -> keyStr.removePrefix("key_").uppercase()
             }
 
+            prompt = Prompt(runNumber, currentIndex, KeyId(keyIdStr), _targetLabel.value)
             val pace = when (currentMode) {
                 BenchmarkMode.CENTER_CALIBRATION_240 -> {
                     val keyIdx = currentIndex / 20
@@ -244,7 +258,8 @@ class HumanTargetTapBenchmarkManager(
         screenY: Float = 0f,
         pressure: Float = 0f,
         touchMajorPx: Float = 0f,
-        touchMinorPx: Float = 0f
+        touchMinorPx: Float = 0f,
+        downPrompt: Prompt? = prompt
     ) {
         if (!_isBenchmarkActive.value || currentIndex >= targetSequence.size) return
 
@@ -252,7 +267,8 @@ class HumanTargetTapBenchmarkManager(
             stopBenchmark()
             return
         }
-        val targetKeyId = _currentTargetKeyId.value ?: return
+        if (downPrompt == null || downPrompt.run != runNumber) return
+        val targetKeyId = downPrompt.key
         val targetKey = layout.allKeys.firstOrNull { it.id == targetKeyId } ?: return
 
         val scaleX = surfaceWidth / layout.bounds.width.coerceAtLeast(1f)
@@ -309,8 +325,8 @@ class HumanTargetTapBenchmarkManager(
             "CALIBRATION"
         } else {
             when {
-                currentIndex < 100 -> "SLOW"
-                currentIndex < 200 -> "NORMAL"
+                downPrompt.index < 100 -> "SLOW"
+                downPrompt.index < 200 -> "NORMAL"
                 else -> "FAST"
             }
         }
@@ -350,11 +366,11 @@ class HumanTargetTapBenchmarkManager(
         val isNoHit = downHit == null
 
         val record = HumanBenchmarkTapRecord(
-            tapIndex = currentIndex + 1,
-            speedPace = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) "CALIBRATION" else if (currentMode == BenchmarkMode.BLIND_BOTTOM_ROW_200) "BOTTOM_ROW" else if (currentMode == BenchmarkMode.EXTERIOR_EDGE_120) "EXTERIOR_EDGE" else if (currentIndex < 100) "SLOW" else if (currentIndex < 200) "NORMAL" else "FAST",
+            tapIndex = downPrompt.index + 1,
+            speedPace = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) "CALIBRATION" else if (currentMode == BenchmarkMode.BLIND_BOTTOM_ROW_200) "BOTTOM_ROW" else if (currentMode == BenchmarkMode.EXTERIOR_EDGE_120) "EXTERIOR_EDGE" else if (downPrompt.index < 100) "SLOW" else if (downPrompt.index < 200) "NORMAL" else "FAST",
             targetSlot = "ROW_${targetRow + 1}_COL_${targetCol + 1}",
             targetKeyId = targetKey.id.value,
-            targetLabel = _targetLabel.value,
+            targetLabel = downPrompt.label,
             targetRow = targetRow,
             targetCol = targetCol,
             targetCenterX = targetCenterX,
@@ -413,6 +429,12 @@ class HumanTargetTapBenchmarkManager(
         )
 
         records.add(record)
+        // Keep overlapping contacts attached to their original prompt for diagnosis.
+        // Only the first release can advance it. Such a block is invalid for analysis.
+        if (downPrompt.index != currentIndex) {
+            overlap = true
+            return
+        }
         currentIndex++
 
         if (records.size % 20 == 0 && currentIndex < targetSequence.size) {
@@ -471,6 +493,7 @@ class HumanTargetTapBenchmarkManager(
             timestamp = sdf.format(Date()),
             deviceModel = deviceModel,
             totalTaps = total,
+            complete = !overlap && currentIndex == targetSequence.size && total == currentIndex,
             candidateId = candidateId,
             benchmarkMode = currentMode.name,
             slowTapCount = slowRecords.size,

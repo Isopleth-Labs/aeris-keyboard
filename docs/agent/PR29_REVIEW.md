@@ -2,7 +2,7 @@
 
 The original 36 inline threads are listed in GitHub order. Four bodies were empty in both the connector and REST response. Those entries describe what could be checked independently at the anchor. Their descriptions are not quotations. No physical acceptance or new training is inferred.
 
-The six CI tasks passed 424 tests locally. BaseApp debug passed another 15 app tests and assembled. The wider input-engine suite still reports the [separate Hindi parity discrepancy](../../reports/keyboard_quality/a024-delivery-spatial/hindi-parity.md). The security and rail probes used a disposable emulator, a separate synthetic editor and character counts only.
+The six CI tasks passed 428 tests locally. BaseApp debug passed another 15 app tests and assembled. The wider input-engine suite still reports the [separate Hindi parity discrepancy](../../reports/keyboard_quality/a024-delivery-spatial/hindi-parity.md). The security and rail probes used a disposable emulator, a separate synthetic editor and character counts only.
 
 | Thread | Finding and verification |
 | --- | --- |
@@ -71,3 +71,17 @@ Five focused cases covered delayed edits and cursor callbacks. Four reproduced d
 - The handoff marks geometry propagation and emoji Backspace as implemented. The visibility documents distinguish the public repository and protected main from blocked product release and open redistribution concerns.
 
 The input-engine debug and release runs on 7efcee2 each passed 192 of 194 tests with one skip and the existing Hindi parity failure. Runtime model checks separately failed on initial readiness, the Hindi fixture and ONNX beam top-1 parity. The security and rail emulator probes predate the queue follow-ups. No physical approval was inferred.
+
+## Follow-up review of b7eef84
+
+| Discussion | Evidence |
+| --- | --- |
+| [43](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5004381408) | After xy, the delayed 0 to 1 callback discarded the held A and released B. The regression now produces xyab. Keep a bounded history of recent cursor offsets only, consume acknowledged transitions and clear on session changes. A real move back to 1 after a combined acknowledgment still cancels the queued edit. |
+| [44](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5004381427) | Checked both geometry calls and the canonical emoji deletion callback. Removed the duplicate open defect entries from the handoff. |
+| [45](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5004381437) | Moved the isolated build requirement ahead of all handoff commands. The original verified APK was hashed separately from the PR build. |
+
+The review summary also prompted an overlapping study check. A second contact that began under prompt 1 was assigned to prompt 2. A held Q could also leak into the editor if capture stopped before release. The pointer now carries the original prompt and run identity. Both contacts remain available for diagnosis. Overlap, early exit and partial checkpoints cannot qualify as a complete block. The single-contact edge run exports 120 records and a completion flag. See the [verification steps](../../reports/keyboard_quality/HUMAN_AB_TEST_READINESS.md).
+
+Genuine external selection changes still discard queued edits and the blocking contact to prevent deletion or insertion at a new selection. There is no separate cancellation notification. Selection callbacks carry offsets and no edit identifier, so an identical user transition and delayed editor callback cannot always be distinguished.
+
+Two same-head CI attempts failed different prediction p99 assertions. Use one Gradle worker to isolate these tests from concurrent IME compilation. Test inputs, counts and limits are unchanged. Two host fixtures now serialize settings collection with language toggles and cancel their own scopes at teardown. The training suite passed 88 tests with local fixtures. No generated model reports or private training assets were staged.

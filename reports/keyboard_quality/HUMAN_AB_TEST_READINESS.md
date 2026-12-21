@@ -155,6 +155,12 @@ adb exec-out run-as com.aeris.keyboard cat files/aeris_blind_bottom_row_PROFILE_
 
 ---
 
+### Accepting a finished run
+
+1. Archive any earlier file locally before starting. Use one contact per prompt. Confirm the expected profile, study mode and run time before analysis.
+2. On completion, parse the new JSON and require `complete == true`, the intended `candidateId` and `benchmarkMode`, and exactly 200 bottom-row or 120 edge records. Check that `totalTaps` matches the array length and `tapIndex` runs from 1 through the expected count. Reject partial files, earlier checkpoints and blocks with overlapping contacts. A stopped study alone does not prove an export succeeded.
+3. If storage fails, restore space and send STOP again before restarting the IME. The manager blocks a new run while it retains an unsaved export in memory. After successful automatic export a further STOP may return no path. If the file cannot be verified, repeat the block.
+
 ## 6. Pre-flight
 
 Verify the active layout and insets from the debug export. Maintain a separate record per profile. The historical block proposal above requires operator scheduling. The runtime generates 200 bottom-row or 120 edge prompts per invocation. Record only local synthetic trials and aggregate counts. Physical quality remains unapproved.

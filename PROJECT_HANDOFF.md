@@ -1,6 +1,6 @@
 # Aeris Keyboard — Project Handoff (`PROJECT_HANDOFF.md`)
 
-**Repository:** `Isopleth-Labs/aeris-keyboard` (Private; `HEAD` at `c62654b`, plus extensive uncommitted F2.16–F2.18A working-tree changes)  
+The repository [Isopleth-Labs/aeris-keyboard](https://github.com/Isopleth-Labs/aeris-keyboard) is public with protected main. The original handoff describes the c62654b checkout. Use [current state](docs/agent/CURRENT_STATE.md) and [next task](docs/agent/NEXT_TASK.md) for current decisions.
 **Target Handoff Audience:** Codex / Engineering continuation agent  
 **Verification Notice:** All architectural, module, feature, and bug statements below are grounded in **direct inspection of actual source files, build scripts, manifests, and continuity/audit documents on disk**. **No Gradle builds, unit tests, instrumented tests, or ADB device runs were executed during this handoff step**; test pass counts and device metrics cited from repo reports are explicitly marked as **reported in repo docs, not re-verified in this session**.
 
@@ -20,7 +20,7 @@ Build **Aeris Keyboard** (`com.aeris.keyboard`), a privacy-first, air-gapped And
 - **Primary Physical Reference Device:** Nothing Phone 3 (`A024`, Snapdragon 8s Gen 4, Android 17 / API 37, `1260 x 2800` px, `480 dpi` / `3.0 px/dp`, `420 x 933.33 dp`, 120Hz OLED).
 
 ### Tech Stack
-- **Languages & Tooling:** Kotlin `2.1.10`, Java Toolchain `21`, Android Gradle Plugin `8.8.0`, Gradle `8.14.5` (`gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`).
+- **Languages & Tooling:** Kotlin `2.1.10`, Java Toolchain `21`, Android Gradle Plugin `8.8.0`, Gradle `8.14.8` (`gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`).
 - **UI & Rendering:**
   - Keyboard Surface: Single unified Android `Canvas` inside Jetpack Compose (`ime/.../ui/AerisKeyboardSurface.kt`, `KeyboardBaseBitmapCache`, `ContactVisualHotState`).
   - IME Host, Tools & Companion Settings App: Jetpack Compose (BOM `2025.02.00`), Material 3 (`1.3.1`), Navigation Compose (`2.8.7`).
@@ -108,53 +108,50 @@ Build **Aeris Keyboard** (`com.aeris.keyboard`), a privacy-first, air-gapped And
   - `GlideAndGesturesScreen.kt` (still marks Spacebar cursor control, Swipe delete, and Character diacritics as `"Planned in Milestone 2"` / disabled even though `GestureEngine.kt` already implements them).
   - `DictionaryScreen.kt` (not checked in depth here — verify before modifying).
 - **Additional Indic Language Packs:** `language-packs/` contains template/skeleton manifests for `bengali`, `kannada`, `malayalam`, `tamil`, `telugu`, but `LanguageDefinitions.kt` and `transliteration-runtime-android` only ship `en-US`, `hi-IN`, `mr-IN`, `gu-IN`, `pa-IN`.
-- **F2.18B Keybed Visual Reset & Minimal Contact Acknowledgement:** Currently frozen/pending F2.18A human approval (default `coreVisualMode = CoreVisualMode.VISUAL_OFF` leaves key presses visually unacknowledged).
+- **Physical acceptance remains open.** The default is now `CONTACT_ACK_V2`.
 - **Google Play / Public Release Gates:** 10 launch gates in `docs/release/LAUNCH_READINESS_GATES.md` are unchecked; release keystore/signing is still using debug signing in `app/build.gradle.kts` (`signingConfig = signingConfigs.getByName("debug")`).
 
 ---
 
 ## 4. Current Bugs, Code Risks & Where Work Stopped
 
-### Where We Stopped
-Per `docs/agent/CURRENT_STATE.md` and `docs/agent/NEXT_TASK.md`, development is **halted at the Human Physical Evaluation Gate for Fast Track F2.18A (Physical Keybed Reset)** on Nothing Phone 3 (`A024`):
-- **Goal of current pause:** User physical testing of `app-baseApp-debug.apk` on `A024` comparing **Candidate A (`G1_BALANCED_DENSE` / "Profile X")** vs **Candidate B (`G2_ERGO_DENSE` / "Profile Y")** for:
+### Physical typing remains unapproved
+
+The second Standard G1 revision felt better, but later fast two-thumb typing was still slow and missed input. The earlier comparison plan follows for context.
+
+- **Earlier comparison goal** User physical testing of `app-baseApp-debug.apk` on `A024` comparing **Candidate A (`G1_BALANCED_DENSE` / "Profile X")** vs **Candidate B (`G2_ERGO_DENSE` / "Profile Y")** for:
   1. `NO_HIT` containment (blank Row 1 margins, suggestion rail, bottom chin).
   2. Edge tap false-reject rate on `Q`, `P`, `A`, `L`.
   3. Bottom-row ergonomics (whether Comma/Period/Language need width reallocated from Spacebar).
   4. Target confidence with larger key faces (+13.5% face area).
 
-### Active Bugs & Architectural Defects Verified in Code / Repo Reports
-1. **Uncommitted `gradle/wrapper/gradle-wrapper.properties` corruption (Observed in code):**
-   - Line 8 currently contains stray text `w3333333333333333333333333333333333333333333333333333333333333333333`, which may break Gradle wrapper invocations until cleaned up.
+### Checked behavior and outstanding risks
+
+1. **Wrapper verified.** The historical stray line is absent in the reviewed tree.
 2. **Two-thumb ordering fixed for ordinary taps.**
    - Released characters, Space and quick Backspace wait for earlier eligible contacts in DOWN order. Each pointer clears feedback on release. Gesture takeover, repeat and cancellation have separate paths.
    - [TwoThumbRolloverSessionTest](ime/src/test/kotlin/com/aeris/ime/session/TwoThumbRolloverSessionTest.kt) exercises reversed releases, cancellation, slot reuse and queued Space timing. Physical comfort remains unapproved.
 3. **120Hz Long-Tail MainThread Frame Contention (`FAIL_NOT_CLOSED` in `F2.17.5` report):**
    - `ime/src/main/AndroidManifest.xml` does not isolate `AerisInputMethodService` in `android:process=":ime"`. Perfetto trace analysis (`FAST_TRACK_F2_17_5_FRAME_MEASUREMENT_AND_STALL_CLOSURE.md`) showed `MainActivity` Compose `OutlinedTextField` recompositions contend on the same MainThread (`PID 25046`), causing `InputMethod` `P95 = 24.44–25.34 ms` (13.33% >8.33ms miss rate), plus a first-open Tools `LazyVerticalGrid` measure/JIT stall (`69.91 ms`). *(Note: report metrics not re-measured in this session.)*
-4. **Numb Visual Feedback under `VISUAL_OFF`:**
-   - `RuntimeKeyboardConfig.coreVisualMode` defaults to `CoreVisualMode.VISUAL_OFF` (to prevent the `#E1E0D9` white flash bug). While `ContactVisualHotState` + `CONTACT_ACK_V2/V3` exist behind toggles, default typing gives zero visual key-press feedback (`HI_PIXEL_CALM`, `HI_APPLE_FLUID_FEEL`, `HI_VISUAL_PREMIUM = FAIL_USER_OBSERVED`).
-5. **Minor Code Discrepancies / Bugs Observed Directly in Source:**
-   - `InKeyboardToolsPanel.kt:261`: Passes empty `onBackspace = {}` to `InKeyboardEmojiPanel`, so the emoji panel's backspace button does nothing.
-   - `InputSessionController.kt:757 & 899`: `startSession()` and `updateLayoutForCurrentState()` call `LayoutPresetRepository.getGeometry(effectivePreset)` without passing `options.geometryProfile` (defaults to `G1_BALANCED_DENSE` instead of preserving `G0`/`G2` until config collector emits).
+4. **Runtime defaults and wiring**
+   - Application startup restores settings. Geometry compilation receives the selected profile, and emoji deletion uses the canonical Backspace action.
    - `LayoutOptions.kt` defaults (`showNumberRow = false`, `showEmojiKey = false`, `showLanguageSwitchKey = true`) differ from `RuntimeKeyboardConfig` defaults (`showNumberRow = true`, `showEmojiKey = true`, `showLanguageSwitchKey = false`).
-   - `AerisInputMethodService.kt:211-215 & 298-300` persists `RuntimeKeyboardConfig` to `SharedPreferences("aeris_runtime_config")`, contradicting stale docstrings in `RuntimeKeyboardConfigStore.kt` saying Stage 1 config is RAM-only.
-   - **Dirty Working Tree:** Dozens of modified/untracked `.kt`, `.md`, `.csv`, `.json`, and `.png` files sit uncommitted on top of `c62654b`.
 
 ---
 
 ## 5. Build, Run & Test Steps
 
-> **Warning:** None of the commands below were executed in this handoff step. Also check/fix line 8 of `gradle/wrapper/gradle-wrapper.properties` before running `./gradlew`.
+> Before running any test or assembly, preserve the original verified APK and work in an isolated build copy at the intended commit. The debug output path is reused on every assembly.
 
 ### Prerequisites (`docs/BUILD.md`, `gradle.properties`, `local.properties`)
-- **JDK 21** (`gradle.properties` sets `org.gradle.java.home=C:/Program Files/Android/Android Studio/jbr`; CI uses Temurin JDK 21; `org.gradle.jvmargs=-Xmx2048m`).
+- Use JDK 21. CI uses Temurin.
 - **Android SDK:** `compileSdk = 35`, `minSdk = 26`, `targetSdk = 35`, `arm64-v8a`. Set `ANDROID_HOME` or `local.properties` (`sdk.dir=...`).
 
 ### Unit Tests (CI-Verified Command Set in `.github/workflows/ci.yml`)
 ```powershell
-.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest --console=plain --no-daemon
+.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest --max-workers=1 --console=plain --no-daemon
 ```
-*(Other modules with tests not in that CI one-liner: `:app:testBaseAppDebugUnitTest`, `:input-engine:test`, `:prediction-engine:test`, `:language-pack-tools:test`, `:training-tools:test`, `:transliteration-model-core:test`, `:transliteration-runtime-android:testBaseAppDebugUnitTest` — **unverified in this session**).*
+*(Other modules with tests not in that CI one-liner: `:app:testBaseAppDebugUnitTest`, `:input-engine:test`, `:language-pack-tools:test`, `:training-tools:test`, `:transliteration-model-core:test`, `:transliteration-runtime-android:testBaseAppDebugUnitTest` — **unverified in this session**).*
 
 ### Build APKs / Bundles (`docs/BUILD.md`, `app/build.gradle.kts`)
 ```powershell
@@ -214,17 +211,9 @@ Grounded in `AGENTS.md`, `docs/agent/ARCHITECTURE_CONTRACTS.md`, and `docs/agent
 
 ## 7. Recommended Next Task
 
-Execute in this strict order to keep workspace integrity and respect the F2.18A/F2.18B continuity sequence:
-
-1. **Workspace Hygiene & Baseline Verification (First Action for Codex):**
-   - Inspect `git diff gradle/wrapper/gradle-wrapper.properties` and remove the stray `w333...` line 8 corruption (without discarding valid work).
-   - Run the CI test & build commands (`:touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest` and `:app:assembleBaseAppDebug`) to verify the actual current working tree compiles and passes all unit tests cleanly.
-   - Consider committing or stashing/checkpointing the verified F2.16–F2.18A working tree changes cleanly once green.
-2. **Complete F2.18A Human Physical Gate (Requires User on `A024`):**
-   - Obtain user physical verdict comparing `G1_BALANCED_DENSE` vs `G2_ERGO_DENSE` on Nothing Phone 3 (containment `NO_HIT`, `Q`/`P`/`A`/`L` edge false-rejects, bottom-row Comma/Period/Language comfort).
-   - If bottom-row misses occur, finalize bottom-row width reallocation from Spacebar before locking geometry.
-3. **Execute F2.18B (Keybed Visual Reset + Restrained Instant Contact Ack):**
-   - On the approved F2.18A geometry, apply the neutral bed / tonal keycap visual polish and switch default contact acknowledgement from `VISUAL_OFF` to a calibrated `0ms` instant subtle luminance delta (`ContactVisualHotState` / `CONTACT_ACK_V2` or `V3`, zero white flash, zero animation/scale).
+1. Preserve the verified APK and existing working tree. Run the baseline commands in Section 5 only in an isolated copy of the exact PR head.
+2. Follow [NEXT_TASK](docs/agent/NEXT_TASK.md) for the current review and physical gates. Keep G1 Standard, Light haptics and CONTACT_ACK_V2 fixed.
+3. Preserve editor-specific layouts, frozen models and DOWN ownership.
 4. **Maintain runtime correctness and investigate frame delivery**
    - Geometry profile propagation and canonical emoji Backspace are wired. See [PR 29 evidence](docs/agent/PR29_REVIEW.md).
    - Preserve the two-thumb regression suite during future input changes.

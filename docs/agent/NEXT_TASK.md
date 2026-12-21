@@ -7,7 +7,7 @@ Check [PR 29](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29) against i
 Run the commands below only in an isolated build copy at the exact PR head. Preserve the verified APK in the original checkout before testing.
 
 ```powershell
-.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest :app:assembleBaseAppDebug :app:testBaseAppDebugUnitTest --console=plain --no-daemon
+.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest :app:assembleBaseAppDebug :app:testBaseAppDebugUnitTest --max-workers=1 --console=plain --no-daemon
 ```
 
 ## 2026-12-21 | Reconnect A024 and validate English recovery, physical gate FAILED
