@@ -10,6 +10,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.After
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Test
 import java.lang.reflect.Proxy
 
@@ -24,6 +28,15 @@ import java.lang.reflect.Proxy
 @OptIn(ExperimentalCoroutinesApi::class)
 class TwoThumbRolloverSessionTest {
 
+    private val dispatcher = StandardTestDispatcher()
+    private val sessionScope = CoroutineScope(dispatcher)
+
+    @After
+    fun tearDown() {
+        controller.finishSession()
+        sessionScope.cancel()
+    }
+
     private val committedBuffer = StringBuilder()
     private var composingText = ""
     private lateinit var controller: InputSessionController
@@ -35,7 +48,7 @@ class TwoThumbRolloverSessionTest {
         committedBuffer.clear()
         composingText = ""
 
-        controller = InputSessionController(context = null, keySoundPlayer = null)
+        controller = InputSessionController(context = null, coroutineScope = sessionScope, mainDispatcher = dispatcher)
         val testIc = createTestInputConnection()
         val info = EditorInfo().apply {
             inputType = InputType.TYPE_CLASS_TEXT
@@ -209,7 +222,8 @@ class TwoThumbRolloverSessionTest {
         )
 
         val textAfterB = committedBuffer.toString() + composingText
-        assertEquals("b", textAfterB)
+        assertEquals("Second tap must wait for the first contact", "", textAfterB)
+        assertFalse(controller.getPointerTrack(1).isActive)
 
         // P1 releases A SECOND
         controller.onTouchUp(
@@ -221,7 +235,286 @@ class TwoThumbRolloverSessionTest {
         )
 
         val finalText = committedBuffer.toString() + composingText
-        assertEquals("ba", finalText)
+        assertEquals("ab", finalText)
+    }
+
+    private fun down(label: String, slot: Int) {
+        val layout = controller.renderState.value.layout
+        val key = layout.allKeys.first { it.id.value == label || it.primaryLabel.equals(label, true) }
+        controller.onTouchDown(
+            key.touchBounds.centerX, key.touchBounds.centerY, layout.bounds.width, layout.bounds.height,
+            pointerId = slot, motionEventDownTimeNs = 1_000_000L * (10 + slot)
+        )
+    }
+
+    private fun up(slot: Int) {
+        val track = controller.getPointerTrack(slot)
+        controller.onTouchUp(track.downX, track.downY, pointerId = slot)
+    }
+
+    private fun output() = committedBuffer.toString() + composingText
+
+    @Test
+    fun shortWordBetweenSpacesIsNotADoubleSpace() {
+        down("a", 0); up(0)
+        down("key_space", 0); up(0)
+        down("t", 0); up(0)
+        down("o", 0); up(0)
+        Thread.sleep(65) // inside the shortcut window, after its debounce
+        down("key_space", 0); up(0)
+        assertEquals("a to ", output())
+    }
+
+    @Test
+    fun spaceBeforeLetterKeepsItsPlaceWhenLetterLiftsFirst() {
+        down("a", 0); up(0)
+        down("key_space", 0)
+        down("b", 1); up(1)
+        up(0)
+        assertEquals("a b", output())
+    }
+
+    @Test
+    fun quickDeleteActsAtItsDownPositionInBothDirections() {
+        down("q", 0); up(0)
+        down("p", 0)
+        down("key_backspace", 1); up(1)
+        up(0)
+        assertEquals("q", output())
+        down("key_backspace", 0)
+        down("z", 1); up(1)
+        up(0)
+        assertEquals("z", output())
+    }
+
+    @Test
+    fun pendingSpaceStopsBlockingOnGlideOrCancel() {
+        down("key_space", 0)
+        down("a", 1); up(1)
+        assertEquals("", output())
+        val space = controller.getPointerTrack(0)
+        controller.onTouchMove(space.downX + 50f, space.downY, pointerId = 0)
+        assertEquals("a", output())
+        up(0)
+        down("key_space", 0)
+        down("b", 1); up(1)
+        controller.onTouchCancel(0)
+        assertEquals("ab", output())
+    }
+
+    @Test
+    fun repeatReleasesTheQueueWithoutAnExtraDeleteOnLift() {
+        down("a", 0); up(0)
+        down("key_backspace", 0)
+        down("b", 1); up(1)
+        assertEquals("a", output())
+        dispatcher.scheduler.advanceTimeBy(BackspaceRepeatConstants.INITIAL_REPEAT_DELAY_MS + 1)
+        assertEquals("b", output())
+        up(0)
+        assertEquals("b", output())
+    }
+
+    @Test
+    fun adjacentLetterCanSuggestHelloWithoutMovingThePhysicalKey() {
+        for (ch in "hell") {
+            down(ch.toString(), 0)
+            up(0)
+        }
+        val layout = controller.renderState.value.layout
+        val p = layout.allKeys.first { it.primaryLabel.equals("p", true) }
+        val o = layout.allKeys.first { it.primaryLabel.equals("o", true) }
+        val x = p.visualBounds.centerX * 0.55f + o.visualBounds.centerX * 0.45f
+        controller.onTouchDown(x, p.visualBounds.centerY, layout.bounds.width, layout.bounds.height)
+        val track = controller.getPointerTrack(0)
+        assertEquals(p.id, track.downKey?.id)
+        val evidence = track.observation!!.evidence
+        assertEquals(p.id, evidence.primaryKey.id)
+        assertTrue(evidence.candidateKeys.any { it.key.id == o.id })
+        up(0)
+        assertEquals("hellp", output())
+        val request = controller.compositionSession.getCurrentPredictionRequest()
+        assertEquals(5, request.touchSequence.size)
+        val result = kotlinx.coroutines.runBlocking { controller.predictionEngine.predict(request) }
+        assertTrue(result.candidates.any { it.source == "spatial_touch" && it.commitText == "hello" })
+        down("key_space", 0); up(0)
+        assertEquals("hellp ", output())
+    }
+
+    @Test
+    fun aNearTieRetainsTheOtherLetterAsAnAlternative() {
+        for (ch in "tim") {
+            down(ch.toString(), 0)
+            up(0)
+        }
+        val layout = controller.renderState.value.layout
+        val w = layout.allKeys.first { it.primaryLabel.equals("w", true) }
+        val e = layout.allKeys.first { it.primaryLabel.equals("e", true) }
+        val x = (w.visualBounds.centerX + e.visualBounds.centerX) / 2f - 0.005f
+        controller.onTouchDown(x, w.visualBounds.centerY, layout.bounds.width, layout.bounds.height)
+        val track = controller.getPointerTrack(0)
+        assertEquals(w.id, track.downKey?.id)
+        assertTrue(track.observation!!.evidence.candidateKeys.any { it.key.id == e.id && it.spatialCost < 0.01f })
+        up(0)
+        val request = controller.compositionSession.getCurrentPredictionRequest()
+        val result = kotlinx.coroutines.runBlocking { controller.predictionEngine.predict(request) }
+        assertTrue(result.candidates.any { it.commitText == "time" && it.source == "spatial_touch" })
+        assertEquals("timw", output())
+    }
+
+    @Test
+    fun missingRepeatedLetterIsAnOfferAndRequiresAcceptance() {
+        for (ch in "helo") {
+            down(ch.toString(), 0)
+            up(0)
+        }
+        val request = controller.compositionSession.getCurrentPredictionRequest()
+        val result = kotlinx.coroutines.runBlocking { controller.predictionEngine.predict(request) }
+        assertEquals("helo", output())
+        val suggestion = result.candidates.first { it.commitText == "hello" }
+        controller.onSuggestionCandidateClicked(suggestion)
+        assertEquals("hello ", output())
+    }
+
+    @Test
+    fun repeatedLetterOffersStayBoundedToAlignedUnknownEnglishTokens() {
+        val examples = mapOf(
+            "helo" to "hello", "bok" to "book", "ned" to "need", "fel" to "feel",
+            "slep" to "sleep", "wek" to "week", "realy" to "really", "swet" to "sweet"
+        )
+        for ((literal, target) in examples) {
+            for (ch in literal) {
+                down(ch.toString(), 0)
+                up(0)
+            }
+            val request = controller.compositionSession.getCurrentPredictionRequest()
+            fun offers(r: com.aeris.core.model.prediction.PredictionRequest) = kotlinx.coroutines.runBlocking {
+                controller.predictionEngine.predict(r).candidates.filter { it.source == "repeated_letter" }
+            }
+            assertTrue(literal, offers(request).any { it.commitText == target })
+            assertTrue(offers(request.copy(policy = request.policy.copy(correctionsAllowed = false))).isEmpty())
+            assertTrue(offers(request.copy(policy = request.policy.copy(predictionsAllowed = false))).isEmpty())
+            assertTrue(offers(request.copy(touchSequence = request.touchSequence.drop(1))).isEmpty())
+            assertTrue(offers(request.copy(touchSequence = request.touchSequence.reversed())).isEmpty())
+            down("key_space", 0)
+            up(0)
+        }
+        assertEquals(examples.keys.joinToString(" ", postfix = " "), output())
+    }
+
+    @Test
+    fun knownEnglishWordsDoNotTriggerRepeatedLetterRecovery() {
+        // Each has a dictionary neighbour with a doubled letter (been, meet, Moore).
+        for (word in listOf("ben", "met", "more")) {
+            for (ch in word) {
+                down(ch.toString(), 0)
+                up(0)
+            }
+            val request = controller.compositionSession.getCurrentPredictionRequest()
+            val result = kotlinx.coroutines.runBlocking { controller.predictionEngine.predict(request) }
+            assertFalse(word, result.candidates.any { it.source == "repeated_letter" })
+            down("key_space", 0)
+            up(0)
+        }
+        assertEquals("ben met more ", output())
+    }
+
+    @Test
+    fun evidenceAndTimingStayWithEachContact() {
+        down("a", 0)
+        down("b", 1)
+        val first = controller.getPointerTrack(0)
+        val second = controller.getPointerTrack(1)
+        assertEquals(10_000_000L, first.downHardwareNs)
+        assertEquals(0, first.observation!!.evidence.pointerId)
+        assertEquals(1, second.observation!!.evidence.pointerId)
+        assertEquals(0L, first.hapticNs) // no host view, hence no haptic request
+        up(0)
+        assertEquals(0, controller.latestTouchObservation!!.evidence.pointerId)
+        assertEquals(11_000_000L, second.downHardwareNs)
+        up(1)
+        assertEquals(1, controller.latestTouchObservation!!.evidence.pointerId)
+        assertEquals("ab", output())
+    }
+
+    @Test
+    fun releasedSlotCanBeReusedBeforeFirstThumbLifts() {
+        down("a", 0)
+        repeat(2) { down("b", 1); up(1) }
+        assertEquals("", output())
+        up(0)
+        assertEquals("abb", output())
+    }
+
+    @Test
+    fun individualCancelUnblocksOnlyCompletedTaps() {
+        down("a", 0)
+        down("b", 1)
+        up(1)
+        controller.onTouchCancel(0)
+        up(0)
+        assertEquals("b", output())
+    }
+
+    @Test
+    fun globalCancelAndSessionChangeDiscardWaitingTaps() {
+        down("a", 0)
+        down("b", 1)
+        up(1)
+        controller.onTouchCancel()
+        up(0)
+        down("c", 0)
+        down("d", 1)
+        up(1)
+        controller.finishSession()
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT })
+        up(0)
+        down("e", 0)
+        up(0)
+        assertEquals("e", output())
+    }
+
+    @Test
+    fun shiftAndTwoOverlappingLettersKeepTheSecondContact() {
+        down("key_shift", 0)
+        up(0)
+        down("a", 0)
+        down("b", 1)
+        up(0)
+        up(1)
+        assertEquals("Ab", output())
+    }
+
+    @Test
+    fun spaceGlideDoesNotInsertSpaceOrStealLetter() {
+        down("key_space", 1)
+        val track = controller.getPointerTrack(1)
+        controller.onTouchMove(track.downX + 50f, track.downY, pointerId = 1)
+        down("a", 0)
+        up(0)
+        up(1)
+        assertEquals("a", output())
+    }
+
+    @Test
+    fun longPressResolvesVariantBeforeWaitingTap() {
+        down("a", 0)
+        val first = controller.getPointerTrack(0)
+        val variant = first.downKey!!.longPressVariants.first()
+        down("b", 1)
+        up(1)
+        controller.onTimeTick(first.downTimeMs + 1500L, 0)
+        up(0)
+        assertEquals(variant + "b", output())
+    }
+
+    @Test
+    fun secondThumbDoesNotStopADeleteHold() {
+        down("key_backspace", 0)
+        down("b", 1)
+        up(1)
+        dispatcher.scheduler.advanceTimeBy(650L)
+        assertTrue(controller.hasRepeatedDuringCurrentHold)
+        up(0)
     }
 
     @Test

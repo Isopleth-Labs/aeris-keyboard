@@ -6,6 +6,7 @@ import com.aeris.core.model.prediction.SuggestionState
 import com.aeris.engine.prediction.PredictionEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +25,12 @@ class PredictionCoordinator(
     private val _suggestionState = MutableStateFlow(SuggestionState.Idle)
     val suggestionState: StateFlow<SuggestionState> = _suggestionState.asStateFlow()
 
-    private val requestFlow = MutableSharedFlow<PredictionRequest>(extraBufferCapacity = 1)
+    // Draining two thumb releases can enqueue two revisions in one turn.
+    // The newer request invalidates the older one even before collection.
+    private val requestFlow = MutableSharedFlow<PredictionRequest>(
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
     private val provisionalEvidenceMap = ConcurrentHashMap<Int, TouchEvidence>()
     private val provisionalEvidenceFlow = MutableSharedFlow<Pair<Int, TouchEvidence?>>(extraBufferCapacity = 16)
 

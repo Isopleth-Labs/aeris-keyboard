@@ -48,7 +48,6 @@ fun TestInputHarnessScreen(
     onNavigate: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    var normalText by remember { mutableStateOf("") }
     var passwordText by remember { mutableStateOf("") }
     var emailText by remember { mutableStateOf("") }
     var urlText by remember { mutableStateOf("") }
@@ -107,157 +106,7 @@ fun TestInputHarnessScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Human Target-Tap Benchmark Control
-            val context = androidx.compose.ui.platform.LocalContext.current
-            androidx.compose.material3.Card(
-                shape = shape,
-                colors = androidx.compose.material3.CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "Real Production Keyboard Calibration",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = colors.primary
-                    )
-                    Text(
-                        text = "Focus '1. Normal Text' below to open the real IME, then start the 250-target human tap test directly on the real dark keyboard surface.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant
-                    )
-                    androidx.compose.foundation.layout.Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        androidx.compose.material3.Button(
-                            onClick = {
-                                val intent = android.content.Intent("com.aeris.keyboard.action.START_HUMAN_BENCHMARK")
-                                context.sendBroadcast(intent)
-                            }
-                        ) {
-                            Text("Start Real IME Test")
-                        }
-                        androidx.compose.material3.OutlinedButton(
-                            onClick = {
-                                val intent = android.content.Intent("com.aeris.keyboard.action.STOP_HUMAN_BENCHMARK")
-                                context.sendBroadcast(intent)
-                            }
-                        ) {
-                            Text("Stop & Save")
-                        }
-                    }
-                    if (onNavigate != null) {
-                        androidx.compose.material3.Button(
-                            onClick = { onNavigate("settings/competitive-benchmark") },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("Open Competitive Typing Benchmark")
-                        }
-                    }
-                }
-            }
-
-            // F2.15R4 Physical Candidate Selection Card
-            val currentConfig by com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.collectAsState()
-            androidx.compose.material3.Card(
-                shape = shape,
-                colors = androidx.compose.material3.CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "F2.15R5 Candidate Selection (Blind Testing)",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = colors.primary
-                    )
-                    Text(
-                        text = "Active: ${when (currentConfig.coreVisualMode) {
-                            com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> "Candidate 2"
-                            com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3 -> "Candidate 3"
-                            else -> "Candidate 0"
-                        }}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant
-                    )
-                    val context = androidx.compose.ui.platform.LocalContext.current
-                    androidx.compose.foundation.layout.Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        androidx.compose.material3.Button(
-                            modifier = Modifier.weight(1f),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
-                            onClick = {
-                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF)
-                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
-                                    setPackage(context.packageName)
-                                    putExtra("mode", "VISUAL_OFF")
-                                })
-                            },
-                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF)
-                                androidx.compose.material3.ButtonDefaults.buttonColors()
-                            else
-                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
-                        ) {
-                            Text("Candidate 0", maxLines = 1)
-                        }
-                        androidx.compose.material3.Button(
-                            modifier = Modifier.weight(1f),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
-                            onClick = {
-                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2)
-                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
-                                    setPackage(context.packageName)
-                                    putExtra("mode", "CONTACT_ACK_V2")
-                                })
-                            },
-                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2)
-                                androidx.compose.material3.ButtonDefaults.buttonColors()
-                            else
-                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
-                        ) {
-                            Text("Candidate 2", maxLines = 1)
-                        }
-                        androidx.compose.material3.Button(
-                            modifier = Modifier.weight(1f),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
-                            onClick = {
-                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3)
-                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
-                                    setPackage(context.packageName)
-                                    putExtra("mode", "CONTACT_ACK_V3")
-                                })
-                            },
-                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3)
-                                androidx.compose.material3.ButtonDefaults.buttonColors()
-                            else
-                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
-                        ) {
-                            Text("Candidate 3", maxLines = 1)
-                        }
-                    }
-                }
-            }
-
-            // 1. Normal Text
-            OutlinedTextField(
-                value = normalText,
-                onValueChange = { normalText = it },
-                label = { Text("1. Normal Text") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Default),
-                shape = shape,
-                colors = tfColors,
-                modifier = Modifier.fillMaxWidth()
-            )
+            NormalTextProbe(shape, tfColors)
 
             // 2. Password Field
             OutlinedTextField(
@@ -437,7 +286,153 @@ fun TestInputHarnessScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // ── Internal Developer & Benchmark Controls ──
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val currentConfig by com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.collectAsState()
+
+            androidx.compose.material3.Card(
+                shape = shape,
+                colors = androidx.compose.material3.CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "Developer & Benchmark Controls",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colors.primary
+                    )
+
+                    Text(
+                        text = "Real Production Keyboard Calibration (250-target test):",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant
+                    )
+
+                    androidx.compose.foundation.layout.Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        androidx.compose.material3.Button(
+                            onClick = {
+                                val intent = android.content.Intent("com.aeris.keyboard.action.START_HUMAN_BENCHMARK")
+                                context.sendBroadcast(intent)
+                            }
+                        ) {
+                            Text("Start Real IME Test")
+                        }
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = {
+                                val intent = android.content.Intent("com.aeris.keyboard.action.STOP_HUMAN_BENCHMARK")
+                                context.sendBroadcast(intent)
+                            }
+                        ) {
+                            Text("Stop & Save")
+                        }
+                    }
+
+                    if (onNavigate != null) {
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = { onNavigate("settings/competitive-benchmark") },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Open Competitive Typing Benchmark")
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = "Visual Contact Ack Mode: ${when (currentConfig.coreVisualMode) {
+                            com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> "Candidate 2"
+                            com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3 -> "Candidate 3"
+                            else -> "Candidate 0 (Off)"
+                        }}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant
+                    )
+
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        androidx.compose.material3.Button(
+                            modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                            onClick = {
+                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF)
+                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                                    setPackage(context.packageName)
+                                    putExtra("mode", "VISUAL_OFF")
+                                })
+                            },
+                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF)
+                                androidx.compose.material3.ButtonDefaults.buttonColors()
+                            else
+                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                        ) {
+                            Text("Cand 0", maxLines = 1)
+                        }
+                        androidx.compose.material3.Button(
+                            modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                            onClick = {
+                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2)
+                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                                    setPackage(context.packageName)
+                                    putExtra("mode", "CONTACT_ACK_V2")
+                                })
+                            },
+                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2)
+                                androidx.compose.material3.ButtonDefaults.buttonColors()
+                            else
+                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                        ) {
+                            Text("Cand 2", maxLines = 1)
+                        }
+                        androidx.compose.material3.Button(
+                            modifier = Modifier.weight(1f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp),
+                            onClick = {
+                                com.aeris.core.model.config.RuntimeKeyboardConfigStore.setCoreVisualMode(com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3)
+                                context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
+                                    setPackage(context.packageName)
+                                    putExtra("mode", "CONTACT_ACK_V3")
+                                })
+                            },
+                            colors = if (currentConfig.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3)
+                                androidx.compose.material3.ButtonDefaults.buttonColors()
+                            else
+                                androidx.compose.material3.ButtonDefaults.outlinedButtonColors()
+                        ) {
+                            Text("Cand 3", maxLines = 1)
+                        }
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(60.dp))
         }
     }
+}
+
+// The harness and IME share a main thread. Keep edits local so each synthetic
+// tap does not recompose the unrelated editor fields and diagnostic controls.
+@Composable
+private fun NormalTextProbe(shape: RoundedCornerShape, tfColors: androidx.compose.material3.TextFieldColors) {
+    var normalText by remember { mutableStateOf("") }
+    OutlinedTextField(
+        value = normalText,
+        onValueChange = { normalText = it },
+        label = { Text("1. Normal Text") },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Default),
+        shape = shape,
+        colors = tfColors,
+        modifier = Modifier.fillMaxWidth()
+    )
 }

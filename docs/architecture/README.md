@@ -2,6 +2,10 @@
 
 This directory provides the index of authoritative architectural specifications and design decisions for Aeris Keyboard.
 
+## Fast two-thumb typing
+
+The [input contracts](../agent/ARCHITECTURE_CONTRACTS.md#invariant-12-contact-response-vs-semantic-commit-isolation) cover pointer feedback, ordered edits and spatial candidates. The [A024 comparison](../../reports/keyboard_quality/a024-delivery-spatial/README.md) separates physical contact, app rendering, display presentation and external editor output. See [current state](../agent/CURRENT_STATE.md) for the physical verdict and [next task](../agent/NEXT_TASK.md) for the outstanding checks.
+
 ---
 
 ## Architectural Source of Truth

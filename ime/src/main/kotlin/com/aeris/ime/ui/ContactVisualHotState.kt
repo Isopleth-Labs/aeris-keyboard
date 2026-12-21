@@ -2,7 +2,7 @@ package com.aeris.ime.ui
 
 import android.graphics.Rect
 import com.aeris.core.model.geometry.AerisRect
-import java.util.concurrent.ConcurrentLinkedQueue
+import com.aeris.ime.observation.PrimitiveLongRingBuffer
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -57,7 +57,7 @@ object ContactVisualHotState {
     }
 
     // Contact draw CPU execution latency queue (nanoseconds)
-    val contactDrawCpuSamplesNs = ConcurrentLinkedQueue<Long>()
+    val contactDrawCpuSamplesNs = PrimitiveLongRingBuffer()
 
     /**
      * Called synchronously on ACTION_DOWN / ACTION_POINTER_DOWN.
@@ -73,6 +73,7 @@ object ContactVisualHotState {
     ): Rect? {
         if (pointerId !in 0 until MAX_POINTERS || keyIndex < 0) return null
 
+        if (pressedPointerSlots[pointerId] == -1) activePointerCount++
         pressedPointerSlots[pointerId] = keyIndex
         val rect = dirtyRects[pointerId]
 
@@ -87,7 +88,6 @@ object ContactVisualHotState {
         rect.right = (cx + halfW).toInt() + 2
         rect.bottom = (cy + halfH).toInt() + 2
 
-        activePointerCount++
         return rect
     }
 
@@ -122,9 +122,7 @@ object ContactVisualHotState {
      * Records draw pass CPU duration in nanoseconds.
      */
     fun recordDrawCpu(cpuNs: Long) {
-        if (contactDrawCpuSamplesNs.size < 2000) {
-            contactDrawCpuSamplesNs.offer(cpuNs)
-        }
+        contactDrawCpuSamplesNs.offer(cpuNs)
     }
 
     fun reset() {

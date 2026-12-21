@@ -17,7 +17,14 @@ import com.aeris.engine.layout.presets.LayoutPresetRepository
  */
 object LayoutRuntime {
 
-    private val layoutCache = mutableMapOf<String, CompiledLayout>()
+    private data class LayoutKey(
+        val preset: LayoutPresetId,
+        val layer: LayerType,
+        val locale: String,
+        val options: LayoutOptions
+    )
+
+    private val layoutCache = java.util.concurrent.ConcurrentHashMap<LayoutKey, CompiledLayout>()
 
     fun getLayout(
         presetId: LayoutPresetId,
@@ -25,32 +32,29 @@ object LayoutRuntime {
         locale: String = "en_US",
         options: LayoutOptions = LayoutOptions()
     ): CompiledLayout {
-        if (options.layoutMode == EditorLayoutMode.PHONE) {
-            val phoneCacheKey = "phone_${options.imeAction.name}"
-            return layoutCache.getOrPut(phoneCacheKey) {
-                LayoutPresetRepository.createPhoneLayout(options, options.imeAction)
-            }
-        }
-
-        if (options.layoutMode == EditorLayoutMode.NUMBER) {
-            val numCacheKey = "num_${options.numericConfig.isSigned}_${options.numericConfig.isDecimal}_${options.numericConfig.decimalSeparator}_${options.imeAction.name}"
-            return layoutCache.getOrPut(numCacheKey) {
-                LayoutPresetRepository.createNumberLayout(options, options.numericConfig, options.imeAction)
-            }
-        }
-
         val effectiveLocale = if (locale != "en_US") locale else options.activeLanguageTag
-        val cacheKey = "${presetId.name}_${layerType.name}_${effectiveLocale}_${options.enabledLanguageTags.joinToString(",")}_${options.effectiveShowNumberRow}_${options.showLanguageSwitchKey}_${options.showCommaKey}_${options.showPeriodKey}_${options.isEmailContext}_${options.isUriContext}_${options.isPasswordContext}_${options.imeAction.name}"
+        // Include the complete value object so newly added flags cannot alias old layouts.
+        val snapshot = options.copy(enabledLanguageTags = options.enabledLanguageTags.toList())
+        val cacheKey = LayoutKey(presetId, layerType, effectiveLocale, snapshot)
         layoutCache[cacheKey]?.let { return it }
+        if (snapshot.layoutMode.isKeypad) {
+            return layoutCache.getOrPut(cacheKey) {
+                if (snapshot.layoutMode == EditorLayoutMode.PHONE) {
+                    LayoutPresetRepository.createPhoneLayout(snapshot, snapshot.imeAction)
+                } else {
+                    LayoutPresetRepository.createNumberLayout(snapshot, snapshot.numericConfig, snapshot.imeAction)
+                }
+            }
+        }
 
         return try {
-            val definition = LayoutPresetRepository.getPreset(presetId, options)
+            val definition = LayoutPresetRepository.getPreset(presetId, snapshot)
 
             // Stage 1: Validation
             val validated = LayoutValidator.validate(definition).getOrThrow()
 
             // Stage 2: Resolution (Geometry & Weight distribution)
-            val resolvedLayers = LayoutResolver.resolve(validated)
+            val resolvedLayers = LayoutResolver.resolve(validated, snapshot.heightPreset)
             val targetLayer = resolvedLayers[layerType]
                 ?: throw IllegalStateException("Layer $layerType not found in resolved layers")
 

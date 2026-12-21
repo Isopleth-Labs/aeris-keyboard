@@ -7,6 +7,7 @@ import com.aeris.core.model.session.EditorLayoutMode
 import com.aeris.core.model.session.ImeAction
 import com.aeris.core.model.session.InputClass
 import com.aeris.core.model.session.InputVariation
+import com.aeris.core.model.config.RuntimeKeyboardConfigStore
 import com.aeris.core.model.session.NumericConfig
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -110,10 +111,11 @@ object EditorContextParser {
                 variation != InputVariation.URI &&
                 variation != InputVariation.FILTER
 
+        val autoCapSetting = RuntimeKeyboardConfigStore.config.value.autoCapitalization
         val capitalizationFlags = if (isAllowedForCapitalization) {
             val capChars = (inputType and InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS) != 0
-            val capWords = (inputType and InputType.TYPE_TEXT_FLAG_CAP_WORDS) != 0
-            val capSentences = (inputType and InputType.TYPE_TEXT_FLAG_CAP_SENTENCES) != 0
+            val capWords = autoCapSetting && (inputType and InputType.TYPE_TEXT_FLAG_CAP_WORDS) != 0
+            val capSentences = autoCapSetting && (inputType and InputType.TYPE_TEXT_FLAG_CAP_SENTENCES) != 0
             com.aeris.core.model.session.CapitalizationFlags(
                 capCharacters = capChars,
                 capWords = capWords,

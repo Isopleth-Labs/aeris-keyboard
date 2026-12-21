@@ -21,7 +21,9 @@ import kotlin.math.hypot
 
 enum class BenchmarkMode {
     STANDARD_300,
-    CENTER_CALIBRATION_240
+    CENTER_CALIBRATION_240,
+    BLIND_BOTTOM_ROW_200,
+    EXTERIOR_EDGE_120
 }
 
 @Serializable
@@ -78,7 +80,15 @@ data class HumanBenchmarkTapRecord(
     val visualKeyCenterX: Float = 0f,
     val visualKeyCenterY: Float = 0f,
     val touchKeyCenterX: Float = 0f,
-    val touchKeyCenterY: Float = 0f
+    val touchKeyCenterY: Float = 0f,
+    // F2.18A.2 Raw Event Data Fields
+    val candidateId: String = "",
+    val isNoHit: Boolean = false,
+    val insideVisualBounds: Boolean = false,
+    val insideTouchBounds: Boolean = false,
+    val contactMajorPx: Float = 0f,
+    val contactMinorPx: Float = 0f,
+    val pressure: Float = 0f
 )
 
 @Serializable
@@ -87,6 +97,8 @@ data class HumanBenchmarkDataset(
     val timestamp: String,
     val deviceModel: String,
     val totalTaps: Int,
+    val candidateId: String = "",
+    val benchmarkMode: String = "",
     val slowTapCount: Int = 0,
     val normalTapCount: Int = 0,
     val fastTapCount: Int = 0,
@@ -136,6 +148,14 @@ class HumanTargetTapBenchmarkManager(
         startBenchmark(BenchmarkMode.CENTER_CALIBRATION_240)
     }
 
+    fun startBlindBottomRow() {
+        startBenchmark(BenchmarkMode.BLIND_BOTTOM_ROW_200)
+    }
+
+    fun startExteriorEdge() {
+        startBenchmark(BenchmarkMode.EXTERIOR_EDGE_120)
+    }
+
     fun stopBenchmark(): File? {
         _isBenchmarkActive.value = false
         _currentTargetKeyId.value = null
@@ -147,24 +167,45 @@ class HumanTargetTapBenchmarkManager(
     private fun updateTarget() {
         if (currentIndex < targetSequence.size) {
             val keyStr = targetSequence[currentIndex]
-            val keyIdStr = if (keyStr.startsWith("key_")) keyStr else "key_$keyStr"
+            val keyIdStr = when (keyStr) {
+                "globe" -> "key_globe"
+                "comma" -> "key_comma"
+                "period" -> "key_period"
+                "space" -> "key_space"
+                "enter" -> "key_enter"
+                else -> if (keyStr.startsWith("key_")) keyStr else "key_$keyStr"
+            }
             _currentTargetKeyId.value = KeyId(keyIdStr)
             _targetLabel.value = when (keyStr) {
                 "space" -> "SPACE"
                 "enter" -> "ENTER"
                 "backspace" -> "BACKSPACE"
+                "globe" -> "LANGUAGE"
+                "comma" -> "COMMA (,)"
+                "period" -> "PERIOD (.)"
                 else -> keyStr.removePrefix("key_").uppercase()
             }
 
-            val pace = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) {
-                val keyIdx = currentIndex / 20
-                val tapInKey = (currentIndex % 20) + 1
-                "CALIBRATION [${_targetLabel.value}] — Tap $tapInKey/20"
-            } else {
-                when {
-                    currentIndex < 100 -> "Slow (Deliberate) [${currentIndex + 1}/100]"
-                    currentIndex < 200 -> "Normal (Flow) [${currentIndex - 99}/100]"
-                    else -> "Fast (Rapid) [${currentIndex - 199}/100]"
+            val pace = when (currentMode) {
+                BenchmarkMode.CENTER_CALIBRATION_240 -> {
+                    val keyIdx = currentIndex / 20
+                    val tapInKey = (currentIndex % 20) + 1
+                    "CALIBRATION [${_targetLabel.value}] — Tap $tapInKey/20"
+                }
+                BenchmarkMode.BLIND_BOTTOM_ROW_200 -> {
+                    val tapCount = currentIndex + 1
+                    "BOTTOM-ROW STUDY [${_targetLabel.value}] — $tapCount/200"
+                }
+                BenchmarkMode.EXTERIOR_EDGE_120 -> {
+                    val tapCount = currentIndex + 1
+                    "EDGE STUDY [${_targetLabel.value}] — $tapCount/120"
+                }
+                else -> {
+                    when {
+                        currentIndex < 100 -> "Slow (Deliberate) [${currentIndex + 1}/100]"
+                        currentIndex < 200 -> "Normal (Flow) [${currentIndex - 99}/100]"
+                        else -> "Fast (Rapid) [${currentIndex - 199}/100]"
+                    }
                 }
             }
             _progressText.value = "$pace — Total ${currentIndex + 1}/${targetSequence.size}"
@@ -188,7 +229,10 @@ class HumanTargetTapBenchmarkManager(
         currentProductionKey: CompiledKey?,
         latestObservation: com.aeris.core.model.touch.TouchObservation? = null,
         screenX: Float = 0f,
-        screenY: Float = 0f
+        screenY: Float = 0f,
+        pressure: Float = 0f,
+        touchMajorPx: Float = 0f,
+        touchMinorPx: Float = 0f
     ) {
         if (!_isBenchmarkActive.value || currentIndex >= targetSequence.size) return
 
@@ -295,12 +339,21 @@ class HumanTargetTapBenchmarkManager(
             "resolved=${downHit?.key?.id?.value ?: "NONE"}"
         )
 
+        val isInsideVisual = targetKey.visualBounds.contains(downX / scaleX, downY / scaleY)
+        val isInsideTouch = targetKey.touchBounds.contains(downX / scaleX, downY / scaleY)
+        val candidateId = when (com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.value.geometryProfile) {
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> "PROFILE_X"
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> "PROFILE_Y"
+            else -> "PROFILE_BASE"
+        }
+        val isNoHit = downHit == null
+
         val record = HumanBenchmarkTapRecord(
             tapIndex = currentIndex + 1,
-            speedPace = pace,
+            speedPace = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) "CALIBRATION" else if (currentMode == BenchmarkMode.BLIND_BOTTOM_ROW_200) "BOTTOM_ROW" else if (currentMode == BenchmarkMode.EXTERIOR_EDGE_120) "EXTERIOR_EDGE" else if (currentIndex < 100) "SLOW" else if (currentIndex < 200) "NORMAL" else "FAST",
             targetSlot = "ROW_${targetRow + 1}_COL_${targetCol + 1}",
             targetKeyId = targetKey.id.value,
-            targetLabel = targetKey.primaryLabel,
+            targetLabel = _targetLabel.value,
             targetRow = targetRow,
             targetCol = targetCol,
             targetCenterX = targetCenterX,
@@ -312,14 +365,14 @@ class HumanTargetTapBenchmarkManager(
             upY = upY,
             upTimeMs = upTimeMs,
             durationMs = durationMs,
-            downResolvedSlot = downHit?.slotId ?: "NONE",
-            downResolvedKeyId = downHit?.key?.id?.value ?: "NONE",
-            upResolvedSlot = upHit?.slotId ?: "NONE",
-            upResolvedKeyId = upHit?.key?.id?.value ?: "NONE",
-            centroidResolvedSlot = centroidHit?.slotId ?: "NONE",
-            centroidResolvedKeyId = centroidHit?.key?.id?.value ?: "NONE",
-            currentProductionResolvedSlot = if (prodRow >= 0) "ROW_${prodRow + 1}_COL_${prodCol + 1}" else "NONE",
-            currentProductionResolvedKeyId = effectiveProductionKey?.id?.value ?: "NONE",
+            downResolvedSlot = if (downHit != null) "ROW_${downHit.rowIndex + 1}_COL_${downHit.colIndex + 1}" else "NO_HIT",
+            downResolvedKeyId = downHit?.key?.id?.value ?: "NO_HIT",
+            upResolvedSlot = if (upHit != null) "ROW_${upHit.rowIndex + 1}_COL_${upHit.colIndex + 1}" else "NO_HIT",
+            upResolvedKeyId = upHit?.key?.id?.value ?: "NO_HIT",
+            centroidResolvedSlot = if (centroidHit != null) "ROW_${centroidHit.rowIndex + 1}_COL_${centroidHit.colIndex + 1}" else "NO_HIT",
+            centroidResolvedKeyId = centroidHit?.key?.id?.value ?: "NO_HIT",
+            currentProductionResolvedSlot = if (prodRow >= 0) "ROW_${prodRow + 1}_COL_${prodCol + 1}" else "NO_HIT",
+            currentProductionResolvedKeyId = effectiveProductionKey?.id?.value ?: "NO_HIT",
             dxFromTargetCenter = dx,
             dyFromTargetCenter = dy,
             downUpDriftX = driftX,
@@ -348,7 +401,14 @@ class HumanTargetTapBenchmarkManager(
             visualKeyCenterX = targetCenterX,
             visualKeyCenterY = targetCenterY,
             touchKeyCenterX = touchCenterX,
-            touchKeyCenterY = touchCenterY
+            touchKeyCenterY = touchCenterY,
+            candidateId = candidateId,
+            isNoHit = isNoHit,
+            insideVisualBounds = isInsideVisual,
+            insideTouchBounds = isInsideTouch,
+            contactMajorPx = touchMajorPx,
+            contactMinorPx = touchMinorPx,
+            pressure = pressure
         )
 
         records.add(record)
@@ -392,14 +452,31 @@ class HumanTargetTapBenchmarkManager(
             }
         }
 
-        val prefix = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) "CENTER_CALIBRATION" else "HUMAN_BENCHMARK"
-        val fileName = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) "aeris_center_calibration.json" else "aeris_human_raw_benchmark.json"
+        val candidateId = when (com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.value.geometryProfile) {
+            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> "PROFILE_X"
+            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> "PROFILE_Y"
+            else -> "PROFILE_BASE"
+        }
+        val prefix = when (currentMode) {
+            BenchmarkMode.CENTER_CALIBRATION_240 -> "CENTER_CALIBRATION"
+            BenchmarkMode.BLIND_BOTTOM_ROW_200 -> "BLIND_BOTTOM_ROW"
+            BenchmarkMode.EXTERIOR_EDGE_120 -> "EXTERIOR_EDGE"
+            else -> "HUMAN_BENCHMARK"
+        }
+        val fileName = when (currentMode) {
+            BenchmarkMode.CENTER_CALIBRATION_240 -> "aeris_center_calibration.json"
+            BenchmarkMode.BLIND_BOTTOM_ROW_200 -> "aeris_blind_bottom_row_${candidateId}.json"
+            BenchmarkMode.EXTERIOR_EDGE_120 -> "aeris_exterior_edge.json"
+            else -> "aeris_human_raw_benchmark.json"
+        }
 
         val dataset = HumanBenchmarkDataset(
             sessionId = "${prefix}_${System.currentTimeMillis()}",
             timestamp = sdf.format(Date()),
             deviceModel = android.os.Build.MODEL,
             totalTaps = total,
+            candidateId = candidateId,
+            benchmarkMode = currentMode.name,
             slowTapCount = slowRecords.size,
             normalTapCount = normalRecords.size,
             fastTapCount = fastRecords.size,
@@ -438,6 +515,29 @@ class HumanTargetTapBenchmarkManager(
     companion object {
         fun generateTargetSequence(mode: BenchmarkMode = BenchmarkMode.STANDARD_300): List<String> {
             val list = mutableListOf<String>()
+
+            if (mode == BenchmarkMode.BLIND_BOTTOM_ROW_200) {
+                // Requirement 3: Minimum 40 prompted intentional strikes per control (Language, Comma, Space, Period, Enter)
+                // Randomize control order in balanced mini-blocks of 5 so all controls appear uniformly
+                val controls = listOf("globe", "comma", "space", "period", "enter")
+                val rng = java.util.Random(1791)
+                repeat(40) {
+                    val shuffled = controls.shuffled(rng)
+                    list.addAll(shuffled)
+                }
+                return list // 40 * 5 = 200
+            }
+
+            if (mode == BenchmarkMode.EXTERIOR_EDGE_120) {
+                // Requirement 8: Minimum 30 trials per exterior key (Q, A, P, L)
+                val edgeKeys = listOf("q", "a", "p", "l")
+                val rng = java.util.Random(1792)
+                repeat(30) {
+                    val shuffled = edgeKeys.shuffled(rng)
+                    list.addAll(shuffled)
+                }
+                return list // 30 * 4 = 120
+            }
 
             if (mode == BenchmarkMode.CENTER_CALIBRATION_240) {
                 // Task Requirement 6: Genuine human prompted taps on visible key centers

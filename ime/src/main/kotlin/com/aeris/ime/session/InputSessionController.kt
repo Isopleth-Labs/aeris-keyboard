@@ -32,6 +32,7 @@ import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.core.model.prediction.SuggestionState
 import com.aeris.engine.gesture.GestureAction
 import com.aeris.engine.gesture.GestureEngine
+import com.aeris.engine.gesture.GestureState
 import com.aeris.engine.input.CompositionSession
 import com.aeris.engine.input.CompositionSource
 import com.aeris.engine.input.InputConnectionAdapter
@@ -88,9 +89,16 @@ import kotlinx.coroutines.launch
 /**
  * F2.15 Pointer-Isolated Session Track.
  * Bounded per-pointer state slots guaranteeing that concurrent two-thumb touches
- * maintain independent coordinates, timestamps, and hysteresis keys.
+ * maintain independent coordinates, timestamps, and spatial observations.
  */
 class PointerSessionTrack {
+    var sequence = 0L
+    var observation: TouchObservation? = null
+    var downNs = 0L
+    var resolvedNs = 0L
+    var visualNs = 0L
+    var hapticNs = 0L
+    var delivery = ""
     var pointerId: Int = -1
     var isActive: Boolean = false
     var downKey: CompiledKey? = null
@@ -104,12 +112,13 @@ class PointerSessionTrack {
     var downScreenY: Float = 0f
     var downHardwareNs: Long = 0L
     var downCallbackNs: Long = 0L
-    var hysteresisInitialKey: CompiledKey? = null
-    var hysteresisActiveKey: CompiledKey? = null
-    var hysteresisCandidateKey: CompiledKey? = null
-    var hysteresisCandidateStartMs: Long = 0L
+    var downPressure: Float = 0f
+    var downTouchMajorPx: Float = 0f
+    var downTouchMinorPx: Float = 0f
 
     fun reset() {
+        observation = null
+        hapticNs = 0L
         pointerId = -1
         isActive = false
         downKey = null
@@ -123,10 +132,9 @@ class PointerSessionTrack {
         downScreenY = 0f
         downHardwareNs = 0L
         downCallbackNs = 0L
-        hysteresisInitialKey = null
-        hysteresisActiveKey = null
-        hysteresisCandidateKey = null
-        hysteresisCandidateStartMs = 0L
+        downPressure = 0f
+        downTouchMajorPx = 0f
+        downTouchMinorPx = 0f
     }
 }
 
@@ -149,6 +157,7 @@ class InputSessionController(
         const val MAX_POINTER_TRACKS = 10
     }
 
+    internal var bottomInsetDp = 0f
     private val pointerTracks = Array(MAX_POINTER_TRACKS) { PointerSessionTrack() }
 
     internal fun getPointerTrack(pointerId: Int): PointerSessionTrack {
@@ -196,55 +205,54 @@ class InputSessionController(
 
     private val activeKeyPointers = java.util.concurrent.ConcurrentHashMap<Int, CompiledKey>()
     private var activePressedKey: CompiledKey? = null
-    private var lastDownX: Float = 0f
-    private var lastDownY: Float = 0f
-    private var lastDownWidth: Float = 0f
-    private var lastDownHeight: Float = 0f
-    private var lastDownDensity: Float = 1.0f
-    private var lastDownTimeMs: Long = 0L
-    private var lastDownScreenX: Float = 0f
-    private var lastDownScreenY: Float = 0f
+    private var contactSequence = 0L
+    private val waitingTaps = java.util.PriorityQueue<ReleasedTap>(compareBy { it.sequence })
+
+    private data class ReleasedTap(
+        val sequence: Long,
+        val action: GestureAction,
+        val observation: TouchObservation?,
+        val timeline: TouchTimelineEvent,
+        val previousUp: Long,
+        val repeated: Boolean,
+        val transferred: Boolean
+    )
+
+    private fun clearContacts() {
+        waitingTaps.clear()
+        activeKeyPointers.clear()
+        latestTouchObservation = null
+        lastTapUpNs = 0L
+        for (i in pointerTracks.indices) {
+            pointerTracks[i].reset()
+            gestureEngine.onCancel(i)
+        }
+        com.aeris.ime.ui.ContactVisualHotState.reset()
+    }
+
     private var lastSpaceTimestamp: Long = 0L
     private var expectedCursorPosition: Int = -1
     private var internalEditBatchDepth: Int = 0
     private val editLock = Any()
 
     // F2.12B Hardware Delivery Authority & Timing State (Monotonic Nanoseconds)
-    private var lastDownHardwareNs: Long = 0L
-    private var lastDownCallbackNs: Long = 0L
-    private var lastUpHardwareNs: Long = 0L
-    private var lastUpCallbackNs: Long = 0L
-    private var lastDeliveryMode: String = "DIRECT_MOTION_EVENT"
-
-    // F2.9 Glass Touch Timeline Tracking State (Monotonic Nanoseconds)
-    private var actionDownNs: Long = 0L
-    private var primaryKeyResolvedNs: Long = 0L
-    private var pressedStateSetNs: Long = 0L
-    internal var hapticRequestNs: Long = 0L
-    private var actionUpNs: Long = 0L
-    private var gestureTapAcceptedNs: Long = 0L
-    private var handleKeyActionNs: Long = 0L
+    private var dispatchTimeline: TouchTimelineEvent? = null
     private var commitKeyNs: Long = 0L
     private var inputConnectionMutationNs: Long = 0L
-    private var pressedStateClearNs: Long = 0L
     private var lastTapUpNs: Long = 0L
 
-    // F2.9 Bounded Drift Hysteresis State
-    private var hysteresisInitialKey: CompiledKey? = null
-    private var hysteresisActiveKey: CompiledKey? = null
-    private var hysteresisCandidateKey: CompiledKey? = null
-    private var hysteresisCandidateStartMs: Long = 0L
 
     internal fun recordTextMutationComplete() {
         val tNow = System.nanoTime()
-        commitKeyNs = tNow
+        val event = dispatchTimeline ?: return
+        if (commitKeyNs == 0L) commitKeyNs = tNow
         inputConnectionMutationNs = tNow
-        val eventUpToTextNs = (tNow - lastUpHardwareNs).coerceAtLeast(0L)
-        val softwareUpToTextNs = (tNow - lastUpCallbackNs).coerceAtLeast(0L)
-        ContinuousTelemetryManager.recordUpDelivery(eventUpToTextNs, softwareUpToTextNs)
+        val eventUpToTextNs = (tNow - event.motionEventUpTimeNs).coerceAtLeast(0L)
+        val softwareUpToTextNs = (tNow - event.upCallbackEntryNs).coerceAtLeast(0L)
+        ContinuousTelemetryManager.recordUpDelivery(softwareUpToTextNs)
 
-        val eventDownToIcNs = (tNow - lastDownHardwareNs).coerceAtLeast(0L)
-        val eventDownToMutationNs = (tNow - lastDownHardwareNs).coerceAtLeast(0L)
+        val eventDownToIcNs = (tNow - event.motionEventDownTimeNs).coerceAtLeast(0L)
+        val eventDownToMutationNs = (tNow - event.motionEventDownTimeNs).coerceAtLeast(0L)
         val eventUpToIcNs = eventUpToTextNs
         val eventUpToMutationNs = eventUpToTextNs
         ContinuousTelemetryManager.recordAuthoritativeMutationDelivery(
@@ -545,10 +553,18 @@ class InputSessionController(
         this.hostView = view
     }
 
+    private val configJob: Job
+
+    internal fun stopObservingSettings() {
+        configJob.cancel()
+    }
+
     init {
-        // Observe live config updates
+        // Serialize config-driven layout and composition changes with editor/touch events.
+        // Prediction and inference keep their existing worker dispatchers.
         var lastSeenConfig = RuntimeKeyboardConfigStore.config.value
-        coroutineScope.launch {
+        val settingsContext = if (context != null) Dispatchers.Main.immediate else kotlin.coroutines.EmptyCoroutineContext
+        configJob = coroutineScope.launch(settingsContext) {
             RuntimeKeyboardConfigStore.config.collect { config ->
                 if (config == lastSeenConfig) return@collect
                 lastSeenConfig = config
@@ -579,6 +595,8 @@ class InputSessionController(
                 val effectivePopup = if (_renderState.value.editorContext.isSensitive) false else config.keyPopupOnPress
 
                 _renderState.update { current ->
+                    val isKeypad = current.editorContext.layoutMode.isKeypad
+                    val effectivePreset = if (isKeypad) LayoutPresetId.AERIS_DEFAULT else activePresetId
                     val colors = if (themeChanged) resolveColors() else current.theme.colors
                     val theme = if (themeChanged) KeyboardTheme(
                         mode = activeThemeMode,
@@ -590,19 +608,20 @@ class InputSessionController(
                     current.copy(
                         layout = if (layoutOptionsChanged || presetChanged) {
                             try {
-                                LayoutRuntime.getLayout(activePresetId, current.layerType, options = newOptions)
+                                LayoutRuntime.getLayout(effectivePreset, current.layerType, options = newOptions)
                             } catch (_: Exception) {
                                 EmergencyLayout.getLayoutFor(current.layerType, newOptions)
                             }
                         } else current.layout,
-                        presetId = activePresetId,
-                        geometry = LayoutPresetRepository.getGeometry(activePresetId),
+                        presetId = effectivePreset,
+                        geometry = LayoutPresetRepository.getGeometry(effectivePreset, newOptions.geometryProfile),
                         layoutOptions = newOptions,
                         theme = theme,
                         vibrateOnKeypress = config.vibrateOnKeypress,
                         hapticIntensity = config.hapticIntensity,
                         keyPopupOnPress = effectivePopup,
                         heightPreset = config.heightPreset,
+                        showSuggestionStrip = config.showSuggestionStrip,
                         pressTonalProfile = config.pressTonalProfile,
                         releaseDurationMs = config.releaseDurationMs,
                         touchDeliveryMode = config.touchDeliveryMode,
@@ -662,7 +681,7 @@ class InputSessionController(
         return KeyboardRenderState(
             layout = layout,
             presetId = initialPreset,
-            geometry = LayoutPresetRepository.getGeometry(initialPreset),
+            geometry = LayoutPresetRepository.getGeometry(initialPreset, options.geometryProfile),
             layoutOptions = options,
             shiftState = ShiftState.OFF,
             layerType = LayerType.ALPHA_LOWER,
@@ -672,6 +691,7 @@ class InputSessionController(
             hapticIntensity = RuntimeKeyboardConfigStore.config.value.hapticIntensity,
             keyPopupOnPress = RuntimeKeyboardConfigStore.config.value.keyPopupOnPress,
             heightPreset = RuntimeKeyboardConfigStore.config.value.heightPreset,
+            showSuggestionStrip = RuntimeKeyboardConfigStore.config.value.showSuggestionStrip,
             pressTonalProfile = RuntimeKeyboardConfigStore.config.value.pressTonalProfile,
             releaseDurationMs = RuntimeKeyboardConfigStore.config.value.releaseDurationMs,
             touchDeliveryMode = RuntimeKeyboardConfigStore.config.value.touchDeliveryMode,
@@ -686,6 +706,7 @@ class InputSessionController(
     }
 
     fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?) {
+        clearContacts()
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
         val context = EditorContextParser.parse(editorInfo)
@@ -743,7 +764,7 @@ class InputSessionController(
             current.copy(
                 layout = layout,
                 presetId = effectivePreset,
-                geometry = LayoutPresetRepository.getGeometry(effectivePreset),
+                geometry = LayoutPresetRepository.getGeometry(effectivePreset, options.geometryProfile),
                 layoutOptions = options,
                 shiftState = initialShiftState,
                 layerType = initialLayer,
@@ -758,6 +779,7 @@ class InputSessionController(
     }
 
     fun finishSession() {
+        clearContacts()
         this.context?.let { ctx -> ContinuousTelemetryManager.onEditorSessionFinished(ctx) }
         inputConnectionAdapter.setInputConnectionProvider { null }
         krutiDevResolver.reset()
@@ -885,8 +907,8 @@ class InputSessionController(
 
     private fun updateLayoutForCurrentState() {
         val currentLayer = _renderState.value.layerType
-        val geometry = LayoutPresetRepository.getGeometry(activePresetId)
         val options = resolveOptionsForContext(_renderState.value.editorContext)
+        val geometry = LayoutPresetRepository.getGeometry(activePresetId, options.geometryProfile)
         val layout = try {
             LayoutRuntime.getLayout(activePresetId, currentLayer, options = options)
         } catch (_: Exception) {
@@ -915,6 +937,16 @@ class InputSessionController(
 
     fun startCenterCalibrationTest() {
         benchmarkManager?.startCalibration()
+        updateBenchmarkRenderState()
+    }
+
+    fun startBlindBottomRowBenchmark() {
+        benchmarkManager?.startBlindBottomRow()
+        updateBenchmarkRenderState()
+    }
+
+    fun startExteriorEdgeBenchmark() {
+        benchmarkManager?.startExteriorEdge()
         updateBenchmarkRenderState()
     }
 
@@ -951,6 +983,7 @@ class InputSessionController(
                 completedRepeatCount++
                 hasRepeatedDuringCurrentHold = true
                 executeCanonicalBackspace()
+                if (completedRepeatCount == 1) drainReleasedTaps()
                 val nextInterval = BackspaceRepeatConstants.intervalAfterRepeat(completedRepeatCount)
                 delay(nextInterval)
             }
@@ -992,7 +1025,10 @@ class InputSessionController(
         callbackEntryNs: Long = 0L,
         deliveryMode: String = "DIRECT_MOTION_EVENT"
     ) {
+        if (pointerId !in pointerTracks.indices) return
         val track = getPointerTrack(pointerId)
+        if (track.isActive) onTouchCancel(pointerId)
+        track.sequence = ++contactSequence
         track.pointerId = pointerId
         track.isActive = true
         track.downX = x
@@ -1004,34 +1040,29 @@ class InputSessionController(
         track.downTimeMs = nowMs
         track.downScreenX = screenX
         track.downScreenY = screenY
-
-        lastDownX = x
-        lastDownY = y
-        lastDownWidth = width
-        lastDownHeight = height
-        lastDownDensity = density
-        lastDownTimeMs = nowMs
-        lastDownScreenX = screenX
-        lastDownScreenY = screenY
+        track.downPressure = pressure
+        track.downTouchMajorPx = touchMajorPx
+        track.downTouchMinorPx = touchMinorPx
 
         val tDown = System.nanoTime()
-        actionDownNs = tDown
+        track.downNs = tDown
 
         val hwDown = if (motionEventDownTimeNs > 0L) motionEventDownTimeNs else tDown
         val cbDown = if (callbackEntryNs > 0L) callbackEntryNs else tDown
         track.downHardwareNs = hwDown
         track.downCallbackNs = cbDown
-        lastDownHardwareNs = hwDown
-        lastDownCallbackNs = cbDown
-        lastDeliveryMode = deliveryMode
-
+        track.delivery = deliveryMode
         val eventToCallbackNs = (cbDown - hwDown).coerceAtLeast(0L)
         val eventToControllerNs = (tDown - hwDown).coerceAtLeast(0L)
 
         val currentLayout = _renderState.value.layout
-        val key = touchTargetEngine.hitTestKey(x, y, width, height, currentLayout) ?: return
+        val key = touchTargetEngine.hitTestKey(x, y, width, height, currentLayout)
+        if (key == null) {
+            track.reset()
+            return
+        }
         val tLogicalKey = System.nanoTime()
-        primaryKeyResolvedNs = tLogicalKey
+        track.resolvedNs = tLogicalKey
 
         track.downKey = key
         TwoThumbRolloverTracer.recordDown(pointerId, hwDown, key.id, x, y)
@@ -1061,47 +1092,17 @@ class InputSessionController(
         }
 
         // F2.13 Rollover & Sticking Elimination:
-        // Conclude any key previously held on this pointerId cleanly.
-        val prevKeyOnPointer = activeKeyPointers.remove(pointerId)
-        if (prevKeyOnPointer != null && prevKeyOnPointer.id != key.id) {
-            if (prevKeyOnPointer.type == KeyType.BACKSPACE) {
-                if (!hasRepeatedDuringCurrentHold && !hasTransferredToSwipeDelete) {
-                    executeCanonicalBackspace()
-                }
-            } else {
-                handleKeyAction(prevKeyOnPointer)
-            }
-        }
         activeKeyPointers[pointerId] = key
         activePressedKey = key
 
-        // Initialize Bounded Hysteresis for this specific pointer
-        track.hysteresisInitialKey = key
-        track.hysteresisActiveKey = key
-        track.hysteresisCandidateKey = null
-        track.hysteresisCandidateStartMs = 0L
-
-        hysteresisInitialKey = key
-        hysteresisActiveKey = key
-        hysteresisCandidateKey = null
-        hysteresisCandidateStartMs = 0L
-
-        // F2.13 Haptic Timing Point & Candidate V3 Execution:
-        fun fireHaptic() {
-            if (config.vibrateOnKeypress && config.hapticIntensity != com.aeris.core.model.config.HapticIntensity.OFF) {
-                val handled = AerisHaptics.performHapticV3(context, hostView, config.hapticCandidateV3, isEnabled = true)
-                if (!handled) {
-                    val hapticType = if (key.type == KeyType.BACKSPACE) HapticFeedbackType.DELETE_COMMIT else HapticFeedbackType.TAP
-                    AerisHaptics.performHaptic(hostView, hapticType, config.hapticIntensity, isEnabled = true)
-                }
-            }
-            hapticRequestNs = System.nanoTime()
-        }
-
-        val timingPoint = config.hapticTimingPoint
-        if (timingPoint == com.aeris.core.model.config.HapticTimingPoint.AFTER_HIT_TEST) {
-            fireHaptic()
-        }
+        // Keep the physical owner unchanged through release.
+        // One request per normal DOWN. Lab selections never replace the user's intensity.
+        val requestStart = System.nanoTime()
+        val accepted = AerisHaptics.performHaptic(
+            hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress
+        )
+        val requestNs = if (accepted) requestStart else 0L
+        track.hapticNs = requestNs
 
         // F2.13 Visual Core Mode: ONE_FRAME_ACK vs VISUAL_OFF
         if (config.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK) {
@@ -1112,17 +1113,10 @@ class InputSessionController(
             }
         }
         val tVisual = System.nanoTime()
-        pressedStateSetNs = tVisual
+        track.visualNs = tVisual
         val eventToVisualNs = (tVisual - hwDown).coerceAtLeast(0L)
 
-        if (timingPoint == com.aeris.core.model.config.HapticTimingPoint.AFTER_STATE_MUTATION) {
-            fireHaptic()
-        } else if (timingPoint == com.aeris.core.model.config.HapticTimingPoint.AFTER_INVALIDATION) {
-            hostView?.postInvalidate()
-            fireHaptic()
-        }
-
-        val eventToHapticNs = (hapticRequestNs - hwDown).coerceAtLeast(0L)
+        val eventToHapticNs = if (accepted) (requestNs - hwDown).coerceAtLeast(0L) else -1L
 
         // Record hardware-authoritative delivery metrics
         ContinuousTelemetryManager.recordDownDelivery(
@@ -1132,8 +1126,9 @@ class InputSessionController(
             eventToVisualNs = eventToVisualNs
         )
 
-        // Parallel Top-4 probability vector & spatial candidate generation (off tactile hot-path)
-        captureMinimumTouchObservation(
+        // One synchronous evidence snapshot, after the visual and tactile requests.
+        track.observation = captureMinimumTouchObservation(
+            track = track,
             x = x, y = y, width = width, height = height, density = density,
             key = key, currentLayout = currentLayout,
             tLogicalKey = tLogicalKey, tDown = tDown,
@@ -1142,17 +1137,12 @@ class InputSessionController(
             velocityX = velocityX, velocityY = velocityY
         )
 
-        if (key.type == KeyType.BACKSPACE) {
-            startBackspaceRepeat(pointerId)
-        } else {
-            cancelBackspaceRepeat(clearHoldState = true)
-            hasRepeatedDuringCurrentHold = false
-            hasTransferredToSwipeDelete = false
-        }
+        latestTouchObservation = track.observation
+        if (key.type == KeyType.BACKSPACE) startBackspaceRepeat(pointerId)
 
         val xDp = x / density
         val yDp = y / density
-        val now = System.currentTimeMillis()
+        val now = nowMs
 
         val initialVariantIdx = if (key.type == KeyType.LANGUAGE_SWITCH) {
             key.longPressVariants.indexOf(activeLanguageTag).coerceAtLeast(0)
@@ -1171,53 +1161,31 @@ class InputSessionController(
             initialVariantIndex = initialVariantIdx,
             pointerId = pointerId
         )
-        handleGestureAction(action)
+        if (action != GestureAction.None) handleGestureAction(action)
 
         val downCpuNs = System.nanoTime() - tDown
         ContinuousTelemetryManager.recordDownHandlerCpu(downCpuNs)
 
-        // Asynchronous non-blocking telemetry and provisional TouchEvidence dispatch offloaded to Default dispatcher
+        // Keep optional hit diagnostics off the input thread and scoped to this editor.
+        if (!config.internalAlphaDiagnostics) return
+        val token = ContinuousTelemetryManager.sessionToken
         coroutineScope.launch(Dispatchers.Default) {
             val hitResult = touchTargetEngine.hitTest(x, y, width, height, currentLayout)
-            if (hitResult != null) {
+            if (hitResult != null && token === ContinuousTelemetryManager.sessionToken) {
                 ContinuousTelemetryManager.onTouchDownHit(
                     hitResult = hitResult,
                     downToLogicalKeyNs = tLogicalKey - tDown,
                     downToVisualNs = tVisual - tDown,
-                    downToHapticNs = (hapticRequestNs - tDown).coerceAtLeast(0L),
+                    downToHapticNs = if (accepted) requestNs - tDown else -1L,
                     context = context
                 )
             }
 
-            // Provisional DOWN-stage TouchEvidence (keyId, pointerId, x/y, Top-K spatial, timestamp)
-            val provisionalEvidence = touchLikelihoodProvider.computeTouchEvidence(
-                physicalX = x,
-                physicalY = y,
-                surfaceWidth = width,
-                surfaceHeight = height,
-                layout = currentLayout,
-                primaryKeyOverride = key,
-                touchMajorPx = touchMajorPx,
-                touchMinorPx = touchMinorPx,
-                orientationRad = orientationRad,
-                velocityX = velocityX,
-                velocityY = velocityY
-            )?.copy(
-                keyId = key.id,
-                pointerId = pointerId,
-                x = x,
-                y = y,
-                timestampNs = hwDown
-            )
-            if (provisionalEvidence != null) {
-                predictionCoordinator.onProvisionalTouchEvidence(provisionalEvidence)
-                val tMut = System.nanoTime()
-                ContinuousTelemetryManager.recordContactToCandidateMutation((tMut - hwDown).coerceAtLeast(0L))
-            }
         }
     }
 
     private fun captureMinimumTouchObservation(
+        track: PointerSessionTrack,
         x: Float,
         y: Float,
         width: Float,
@@ -1233,7 +1201,7 @@ class InputSessionController(
         pressure: Float,
         velocityX: Float,
         velocityY: Float
-    ) {
+    ): TouchObservation? {
         val touchEvidence = touchLikelihoodProvider.computeTouchEvidence(
             physicalX = x,
             physicalY = y,
@@ -1247,124 +1215,32 @@ class InputSessionController(
             velocityX = velocityX,
             velocityY = velocityY
         )
-        if (touchEvidence != null) {
-            latestTouchObservation = TouchObservation(
-                evidence = touchEvidence,
-                downTimestampMs = lastDownTimeMs,
-                resolutionLatencyNs = tLogicalKey - tDown,
-                downX = x / density,
-                downY = y / density,
-                surfaceWidthDp = width / density,
-                surfaceHeightDp = height / density,
-                hitConfidence = 1.0f,
-                touchMajorPx = touchMajorPx,
-                touchMinorPx = touchMinorPx,
-                orientationRad = orientationRad,
-                pressure = pressure,
-                velocityX = velocityX,
-                velocityY = velocityY
-            )
-        }
-    }
-
-    private fun ensureTouchObservation(driftDp: Float = 0f, pointerId: Int = 0): TouchObservation? {
-        val current = latestTouchObservation
-        if (current != null) {
-            val updated = current.copy(driftDp = driftDp)
-            latestTouchObservation = updated
-            return updated
-        }
-        val currentLayout = _renderState.value.layout
-        val track = getPointerTrack(pointerId)
-        val key = activePressedKey ?: (if (track.isActive) track.hysteresisInitialKey else hysteresisInitialKey)
-        val surfW = if (track.isActive && track.downWidth > 0f) track.downWidth else lastDownWidth
-        val surfH = if (track.isActive && track.downHeight > 0f) track.downHeight else lastDownHeight
-        val refX = if (track.isActive) track.downX else lastDownX
-        val refY = if (track.isActive) track.downY else lastDownY
-        val refDensity = if (track.isActive) track.downDensity else lastDownDensity
-        val refTime = if (track.isActive) track.downTimeMs else lastDownTimeMs
-
-        if (surfW > 0f && surfH > 0f && key != null) {
-            val touchEvidence = touchLikelihoodProvider.computeTouchEvidence(
-                physicalX = refX,
-                physicalY = refY,
-                surfaceWidth = surfW,
-                surfaceHeight = surfH,
-                layout = currentLayout,
-                primaryKeyOverride = key
-            )
-            if (touchEvidence != null) {
-                val obs = TouchObservation(
-                    evidence = touchEvidence,
-                    downTimestampMs = refTime,
-                    resolutionLatencyNs = (primaryKeyResolvedNs - actionDownNs).coerceAtLeast(0L),
-                    downX = refX / refDensity,
-                    downY = refY / refDensity,
-                    surfaceWidthDp = surfW / refDensity,
-                    surfaceHeightDp = surfH / refDensity,
-                    hitConfidence = 1.0f,
-                    driftDp = driftDp
-                )
-                latestTouchObservation = obs
-                return obs
-            }
-        }
-        return null
+        if (touchEvidence == null) return null
+        // Compute spatial evidence once, before UP. The handoff cannot race a later retraction.
+        val evidence = touchEvidence.copy(
+            keyId = key.id, pointerId = track.pointerId, x = x, y = y, timestampNs = track.downHardwareNs
+        )
+        predictionCoordinator.onProvisionalTouchEvidence(evidence)
+        return TouchObservation(
+            evidence = evidence, downTimestampMs = track.downTimeMs, resolutionLatencyNs = tLogicalKey - tDown,
+            downX = x / density, downY = y / density, surfaceWidthDp = width / density,
+            surfaceHeightDp = height / density, hitConfidence = 1f, touchMajorPx = touchMajorPx,
+            touchMinorPx = touchMinorPx, orientationRad = orientationRad, pressure = pressure,
+            velocityX = velocityX, velocityY = velocityY
+        )
     }
 
     fun onTouchMove(x: Float, y: Float, density: Float = 1.0f, pointerId: Int = 0) {
+        if (pointerId !in pointerTracks.indices) return
         val track = getPointerTrack(pointerId)
+        if (!track.isActive || track.downKey == null) {
+            return
+        }
         val xDp = x / density
         val yDp = y / density
         val now = System.currentTimeMillis()
 
-        // F2.9 Bounded Drift Hysteresis (Pointer-Isolated):
-        // DOWN establishes primary key. Small drift (< 12dp) remains owned by DOWN key.
-        // Retarget only if drift > 12dp AND finger penetrates neighboring key with margin >= 6dp AND persists >= 20ms.
-        val config = RuntimeKeyboardConfigStore.config.value
-        val initialKey = if (track.isActive) track.hysteresisInitialKey else hysteresisInitialKey
-        if (config.boundedHysteresisEnabled && initialKey != null) {
-            val refDownX = if (track.isActive) track.downX else lastDownX
-            val refDownY = if (track.isActive) track.downY else lastDownY
-            val dxDp = (x - refDownX) / density
-            val dyDp = (y - refDownY) / density
-            val driftDp = kotlin.math.hypot(dxDp, dyDp)
-
-            if (driftDp > 12.0f) {
-                val surfW = if (track.isActive && track.downWidth > 0f) track.downWidth else if (lastDownWidth > 0f) lastDownWidth else _renderState.value.layout.bounds.width
-                val surfH = if (track.isActive && track.downHeight > 0f) track.downHeight else if (lastDownHeight > 0f) lastDownHeight else _renderState.value.layout.bounds.height
-                val currentLayout = _renderState.value.layout
-                val hitResult = touchTargetEngine.hitTest(x, y, surfW, surfH, currentLayout)
-                val candidateKey = hitResult?.key
-                val currentActiveKey = if (track.isActive) track.hysteresisActiveKey else hysteresisActiveKey
-
-                if (candidateKey != null && candidateKey.id != currentActiveKey?.id) {
-                    val distToInitialCenter = kotlin.math.hypot(x / density - initialKey.touchBounds.centerX, y / density - initialKey.touchBounds.centerY)
-                    val distToCandidateCenter = kotlin.math.hypot(x / density - candidateKey.touchBounds.centerX, y / density - candidateKey.touchBounds.centerY)
-                    val marginDp = distToInitialCenter - distToCandidateCenter
-
-                    if (marginDp >= 6.0f) {
-                        val candidateInTrack = if (track.isActive) track.hysteresisCandidateKey else hysteresisCandidateKey
-                        if (candidateInTrack?.id == candidateKey.id) {
-                            val candStart = if (track.isActive) track.hysteresisCandidateStartMs else hysteresisCandidateStartMs
-                            val elapsed = now - candStart
-                            if (elapsed >= 20L) {
-                                track.hysteresisActiveKey = candidateKey
-                                hysteresisActiveKey = candidateKey
-                                activePressedKey = candidateKey
-                                _renderState.update { it.copy(pressedKeyId = candidateKey.id) }
-                            }
-                        } else {
-                            track.hysteresisCandidateKey = candidateKey
-                            track.hysteresisCandidateStartMs = now
-                            hysteresisCandidateKey = candidateKey
-                            hysteresisCandidateStartMs = now
-                        }
-                    }
-                }
-            }
-        }
-
+        // Motion belongs to the gesture recognizer. Never replace the DOWN owner.
         val action = gestureEngine.onTouchMove(
             xDp = xDp,
             yDp = yDp,
@@ -1372,13 +1248,17 @@ class InputSessionController(
             layoutSessionId = currentLayoutSessionId,
             pointerId = pointerId
         )
-        handleGestureAction(action)
+        if (action != GestureAction.None) handleGestureAction(action)
+        if (action is GestureAction.StartCursorGlide || action is GestureAction.StartDeleteSwipe) {
+            drainReleasedTaps()
+        }
         TwoThumbRolloverTracer.recordMove(pointerId, System.nanoTime(), x, y, gestureEngine.getPointerState(pointerId))
     }
 
     fun onTimeTick(currentTimeMs: Long, pointerId: Int = 0) {
+        if (pointerId !in pointerTracks.indices || !pointerTracks[pointerId].isActive) return
         val action = gestureEngine.onTimeTick(currentTimeMs, currentLayoutSessionId, pointerId)
-        if (action != null) {
+        if (action != GestureAction.None) {
             predictionCoordinator.retractProvisionalEvidence(pointerId)
         }
         handleGestureAction(action)
@@ -1405,14 +1285,16 @@ class InputSessionController(
         callbackEntryNs: Long = 0L,
         pointerId: Int = 0
     ) {
+        if (pointerId !in pointerTracks.indices) return
         val track = getPointerTrack(pointerId)
+        if (!track.isActive || track.downKey == null) {
+            track.reset()
+            return
+        }
         val tUp = System.nanoTime()
-        actionUpNs = tUp
 
         val hwUp = if (motionEventUpTimeNs > 0L) motionEventUpTimeNs else tUp
         val cbUp = if (callbackEntryNs > 0L) callbackEntryNs else tUp
-        lastUpHardwareNs = hwUp
-        lastUpCallbackNs = cbUp
 
         val xDp = x / density
         val yDp = y / density
@@ -1437,18 +1319,17 @@ class InputSessionController(
             }
         }
         val tVisualClear = System.nanoTime()
-        pressedStateClearNs = tVisualClear
-
-        val repeated = hasRepeatedDuringCurrentHold
-        val transferredToSwipe = hasTransferredToSwipeDelete
-        cancelBackspaceRepeat(clearHoldState = false)
-
-        val refDownX = if (track.isActive) track.downX else lastDownX
-        val refDownY = if (track.isActive) track.downY else lastDownY
+        if (dirtyRect != null) onContactInvalidate?.invoke(dirtyRect)
+        val ownsDelete = pointerId == activeBackspacePointerId
+        val repeated = ownsDelete && hasRepeatedDuringCurrentHold
+        val transferredToSwipe = ownsDelete && hasTransferredToSwipeDelete
+        if (ownsDelete) cancelBackspaceRepeat()
+        val refDownX = track.downX
+        val refDownY = track.downY
         val dxDp = (x - refDownX) / density
         val dyDp = (y - refDownY) / density
         val driftDp = kotlin.math.hypot(dxDp, dyDp)
-        latestTouchObservation = latestTouchObservation?.copy(driftDp = driftDp)
+        val obs = track.observation?.copy(driftDp = driftDp)
 
         // Down-based ownership: GestureEngine naturally preserves the key touched on DOWN (downKeyId).
         // Release drift does not mutate or swap the user's intended target key.
@@ -1460,20 +1341,17 @@ class InputSessionController(
             pointerId = pointerId
         )
         val tGestureAccepted = System.nanoTime()
-        gestureTapAcceptedNs = tGestureAccepted
 
         val upImmediateCpuNs = tGestureAccepted - tUp
         ContinuousTelemetryManager.recordUpHandlerCpu(upImmediateCpuNs)
 
-        val obs = ensureTouchObservation(driftDp, pointerId)
+        predictionCoordinator.retractProvisionalEvidence(pointerId)
 
         val isBenchmark = benchmarkManager?.isBenchmarkActive?.value == true
         if (isBenchmark) {
-            val surfW = if (track.isActive && track.downWidth > 0f) track.downWidth else if (lastDownWidth > 0f) lastDownWidth else _renderState.value.layout.bounds.width
-            val surfH = if (track.isActive && track.downHeight > 0f) track.downHeight else if (lastDownHeight > 0f) lastDownHeight else _renderState.value.layout.bounds.height
-            val trackHystActive = if (track.isActive) track.hysteresisActiveKey else hysteresisActiveKey
-            val trackHystInitial = if (track.isActive) track.hysteresisInitialKey else hysteresisInitialKey
-            val downKey = trackHystActive ?: trackHystInitial ?: activePressedKey ?: pointerKey
+            val surfW = track.downWidth
+            val surfH = track.downHeight
+            val downKey = pointerKey
             val resolvedProductionKey = when (action) {
                 is GestureAction.TapKey -> _renderState.value.layout.allKeys.firstOrNull { it.id == action.keyId }
                 is GestureAction.DoubleTapKey -> _renderState.value.layout.allKeys.firstOrNull { it.id == action.keyId }
@@ -1483,7 +1361,7 @@ class InputSessionController(
             benchmarkManager?.recordTap(
                 downX = refDownX,
                 downY = refDownY,
-                downTimeMs = if (track.isActive) track.downTimeMs else lastDownTimeMs,
+                downTimeMs = track.downTimeMs,
                 upX = x,
                 upY = y,
                 upTimeMs = now,
@@ -1493,8 +1371,11 @@ class InputSessionController(
                 layout = _renderState.value.layout,
                 currentProductionKey = resolvedProductionKey,
                 latestObservation = obs,
-                screenX = if (track.isActive) track.downScreenX else lastDownScreenX,
-                screenY = if (track.isActive) track.downScreenY else lastDownScreenY
+                screenX = track.downScreenX,
+                screenY = track.downScreenY,
+                pressure = track.downPressure,
+                touchMajorPx = track.downTouchMajorPx,
+                touchMinorPx = track.downTouchMinorPx
             )
             updateBenchmarkRenderState()
             track.reset()
@@ -1506,82 +1387,91 @@ class InputSessionController(
             return
         }
 
-        val trackActiveKey = if (track.isActive) track.hysteresisActiveKey else hysteresisActiveKey
-        val effectiveAction = if (action is GestureAction.TapKey && config.boundedHysteresisEnabled && trackActiveKey != null && trackActiveKey.id != action.keyId) {
-            // Apply bounded hysteresis retargeted key
-            GestureAction.TapKey(trackActiveKey.id, trackActiveKey.type, trackActiveKey.commitText ?: trackActiveKey.primaryLabel)
-        } else {
-            action
-        }
-
-        val tHandleAction = System.nanoTime()
-        handleKeyActionNs = tHandleAction
-
-        handleGestureAction(effectiveAction, backspaceRepeated = repeated, backspaceTransferredToSwipe = transferredToSwipe)
-        predictionCoordinator.retractProvisionalEvidence(pointerId)
-        if (dirtyRect != null) {
-            onContactInvalidate?.invoke(dirtyRect)
-        }
-
-        val committedKid = when (effectiveAction) {
-            is GestureAction.TapKey -> effectiveAction.keyId
-            is GestureAction.DoubleTapKey -> effectiveAction.keyId
-            is GestureAction.LongPressActivated -> effectiveAction.keyId
-            is GestureAction.CommitVariant -> effectiveAction.keyId
+        val isTap = action is GestureAction.TapKey || action is GestureAction.DoubleTapKey
+        val releasedId = when (action) {
+            is GestureAction.TapKey -> action.keyId
+            is GestureAction.DoubleTapKey -> action.keyId
+            is GestureAction.CommitVariant -> action.keyId
             else -> null
         }
-        TwoThumbRolloverTracer.recordUp(pointerId, hwUp, x, y, gestureEngine.getPointerState(pointerId), committedKid, driftDp)
-
-        // Record completed touch timeline to ContinuousTelemetryManager
-        val isTapOrDoubleTap = effectiveAction is GestureAction.TapKey || effectiveAction is GestureAction.DoubleTapKey
-        if (isTapOrDoubleTap) {
-            val prevUp = lastTapUpNs
-            lastTapUpNs = tUp
-            ContinuousTelemetryManager.recordTouchTimeline(
-                TouchTimelineEvent(
-                    actionDownNs = actionDownNs,
-                    primaryKeyResolvedNs = primaryKeyResolvedNs,
-                    pressedStateSetNs = pressedStateSetNs,
-                    hapticRequestNs = hapticRequestNs,
-                    actionUpNs = actionUpNs,
-                    gestureTapAcceptedNs = gestureTapAcceptedNs,
-                    handleKeyActionNs = handleKeyActionNs,
-                    commitKeyNs = commitKeyNs,
-                    inputConnectionMutationNs = inputConnectionMutationNs,
-                    pressedStateClearNs = pressedStateClearNs,
-                    nextFrameCallbackNs = System.nanoTime(),
-                    motionEventDownTimeNs = lastDownHardwareNs,
-                    callbackEntryNs = lastDownCallbackNs,
-                    motionEventUpTimeNs = lastUpHardwareNs,
-                    upCallbackEntryNs = lastUpCallbackNs,
-                    deliveryMode = lastDeliveryMode
-                ),
-                prevUpNs = prevUp
+        TwoThumbRolloverTracer.recordUp(pointerId, hwUp, x, y, gestureEngine.getPointerState(pointerId), releasedId, driftDp)
+        if (isTap) {
+            val timeline = TouchTimelineEvent(
+                actionDownNs = track.downNs, primaryKeyResolvedNs = track.resolvedNs,
+                pressedStateSetNs = track.visualNs, hapticRequestNs = track.hapticNs,
+                actionUpNs = tUp, gestureTapAcceptedNs = tGestureAccepted, handleKeyActionNs = 0L,
+                commitKeyNs = 0L, inputConnectionMutationNs = 0L, pressedStateClearNs = tVisualClear,
+                nextFrameCallbackNs = 0L, // Choreographer records actual callbacks separately.
+                motionEventDownTimeNs = track.downHardwareNs, callbackEntryNs = track.downCallbackNs,
+                motionEventUpTimeNs = hwUp, upCallbackEntryNs = cbUp, deliveryMode = track.delivery
             )
-
-            // Record F2.11 UP Breakdown: UP -> TAP_ACCEPT, UP -> COMMIT, UP -> INPUTCONNECTION
-            if (commitKeyNs >= tUp && inputConnectionMutationNs >= commitKeyNs) {
-                ContinuousTelemetryManager.recordUpBreakdown(
-                    toTapAcceptNs = (gestureTapAcceptedNs - tUp).coerceAtLeast(0L),
-                    toCommitNs = (commitKeyNs - tUp).coerceAtLeast(0L),
-                    toIcNs = (inputConnectionMutationNs - tUp).coerceAtLeast(0L)
-                )
-            }
+            val tap = ReleasedTap(track.sequence, action, obs, timeline, lastTapUpNs, repeated, transferredToSwipe)
+            lastTapUpNs = tUp
+            val ordered = pointerKey?.type == KeyType.CHARACTER || pointerKey?.type == KeyType.SPACE ||
+                (pointerKey?.type == KeyType.BACKSPACE && !repeated && !transferredToSwipe &&
+                    !_renderState.value.editorContext.layoutMode.isKeypad)
+            track.reset()
+            if (ordered && hasEarlierTap(tap.sequence)) waitingTaps.add(tap) else dispatchTap(tap)
+        } else {
+            track.reset()
+            latestTouchObservation = obs
+            handleGestureAction(action, repeated, transferredToSwipe)
         }
-
-        track.reset()
+        drainReleasedTaps()
         if (activeKeyPointers.isEmpty()) {
             hasRepeatedDuringCurrentHold = false
             hasTransferredToSwipeDelete = false
             activeBackspacePointerId = -1
-            hysteresisInitialKey = null
-            hysteresisActiveKey = null
-            hysteresisCandidateKey = null
-            hysteresisCandidateStartMs = 0L
+        }
+    }
+
+    // Preserve DOWN order for quick edits in either release order. A space or
+    // delete stops blocking as soon as it becomes a gesture or a repeating hold.
+    private fun hasEarlierTap(sequence: Long) = pointerTracks.any { track ->
+        if (!track.isActive || track.sequence >= sequence) return@any false
+        when (track.downKey?.type) {
+            KeyType.CHARACTER -> true
+            KeyType.SPACE, KeyType.BACKSPACE ->
+                !_renderState.value.editorContext.layoutMode.isKeypad &&
+                    gestureEngine.getPointerState(track.pointerId) == GestureState.PRESSED &&
+                    !(track.pointerId == activeBackspacePointerId && hasRepeatedDuringCurrentHold)
+            else -> false
+        }
+    }
+
+    private fun drainReleasedTaps() {
+        while (waitingTaps.isNotEmpty() && !hasEarlierTap(waitingTaps.element().sequence)) {
+            dispatchTap(waitingTaps.remove())
+        }
+    }
+
+    private fun dispatchTap(tap: ReleasedTap) {
+        latestTouchObservation = tap.observation
+        dispatchTimeline = tap.timeline
+        commitKeyNs = 0L
+        inputConnectionMutationNs = 0L
+        val handleNs = System.nanoTime()
+        try {
+            handleGestureAction(tap.action, tap.repeated, tap.transferred)
+        } finally {
+            dispatchTimeline = null
+        }
+        val event = tap.timeline.copy(
+            handleKeyActionNs = handleNs, commitKeyNs = commitKeyNs,
+            inputConnectionMutationNs = inputConnectionMutationNs
+        )
+        ContinuousTelemetryManager.recordTouchTimeline(event, tap.previousUp)
+        if (commitKeyNs >= event.actionUpNs && inputConnectionMutationNs >= commitKeyNs) {
+            ContinuousTelemetryManager.recordUpBreakdown(
+                toTapAcceptNs = event.gestureTapAcceptedNs - event.actionUpNs,
+                toCommitNs = commitKeyNs - event.actionUpNs,
+                toIcNs = inputConnectionMutationNs - event.actionUpNs
+            )
         }
     }
 
     fun onTouchCancel(pointerId: Int = -1) {
+        if (pointerId >= MAX_POINTER_TRACKS) return
         val config = RuntimeKeyboardConfigStore.config.value
         if (com.aeris.ime.ui.ContactVisualHotState.isContactAckMode(config.coreVisualMode)) {
             if (pointerId >= 0) {
@@ -1604,6 +1494,7 @@ class InputSessionController(
             val track = getPointerTrack(pointerId)
             track.reset()
             activeKeyPointers.remove(pointerId)
+            if (activeBackspacePointerId == pointerId) cancelBackspaceRepeat()
             val action = gestureEngine.onCancel(pointerId)
             handleGestureAction(action)
             if (activeKeyPointers.isEmpty()) {
@@ -1617,7 +1508,10 @@ class InputSessionController(
                 activePressedKey = remaining
                 _renderState.update { it.copy(pressedKeyId = remaining?.id) }
             }
+            drainReleasedTaps()
         } else {
+            waitingTaps.clear()
+            latestTouchObservation = null
             for (i in 0 until 10) {
                 TwoThumbRolloverTracer.recordCancel(i, System.nanoTime())
             }
@@ -1682,8 +1576,10 @@ class InputSessionController(
                     if (key.type == KeyType.SHIFT) {
                         AerisHaptics.performHaptic(hostView, HapticFeedbackType.CAPS_LOCK, config.hapticIntensity, config.vibrateOnKeypress)
                         setShiftState(ShiftState.CAPS_LOCKED)
+                    } else if (key.type == KeyType.BACKSPACE) {
+                        if (!backspaceRepeated && !backspaceTransferredToSwipe) executeCanonicalBackspace()
                     } else {
-                        AerisHaptics.performHaptic(hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress)
+                        // Both contacts already received their own DOWN impulse.
                         handleKeyAction(key)
                     }
                 }
@@ -1997,6 +1893,9 @@ class InputSessionController(
 
         when (key.type) {
             KeyType.CHARACTER -> {
+                // Only consecutive spaces qualify. A fast intervening word must never
+                // have its last character overwritten by the double-space shortcut.
+                lastSpaceTimestamp = 0L
                 val rawText = key.commitText ?: key.primaryLabel
 
                 // Transliteration session policy routing:
@@ -2280,7 +2179,7 @@ class InputSessionController(
                         manualShiftState = ManualShiftState.AUTO
                     }
                 }
-                recomputeShiftState()
+                recomputeShiftState(justTypedLetter = text.any { it.isLetter() })
             }
             KeyType.SPACE -> {
                 // Transliteration boundary flush on SPACE
@@ -2504,14 +2403,23 @@ class InputSessionController(
         }
     }
 
-    internal fun recomputeShiftState(textBeforeCursorOverride: CharSequence? = null) {
-        val editorContext = _renderState.value.editorContext
+    internal fun recomputeShiftState(textBeforeCursorOverride: CharSequence? = null, justTypedLetter: Boolean = false) {
+        val current = _renderState.value
+        val editorContext = current.editorContext
         val isKeypad = editorContext.layoutMode.isKeypad
         if (isKeypad) {
-            if (_renderState.value.shiftState != ShiftState.OFF) {
+            if (current.shiftState != ShiftState.OFF) {
                 _renderState.update { it.copy(shiftState = ShiftState.OFF) }
             }
             return
+        }
+
+        // F2.17.3 Fast-path: When typing continuous letters in standard lowercase,
+        // bypass blocking synchronous InputConnection IPC roundtrips (getCursorCapsMode & getTextBeforeCursor)
+        if (justTypedLetter && manualShiftState == ManualShiftState.AUTO && !editorContext.capitalizationFlags.capCharacters) {
+            if (current.shiftState == ShiftState.OFF && current.layerType == LayerType.ALPHA_LOWER) {
+                return
+            }
         }
 
         val reqModes = CapitalizationPolicyResolver.getAndroidRequestedModes(editorContext.capitalizationFlags)
@@ -2570,9 +2478,11 @@ class InputSessionController(
             EmergencyLayout.getLayoutFor(newLayer, options)
         }
 
-        currentLayoutSessionId++
-        gestureEngine.onLayoutChanged(currentLayoutSessionId)
-
+        // Case changes preserve physical IDs and positions. Keep the other thumb alive.
+        if (activeKeyPointers.isEmpty()) {
+            currentLayoutSessionId++
+            gestureEngine.onLayoutChanged(currentLayoutSessionId)
+        }
         _renderState.update {
             it.copy(
                 shiftState = newState,
@@ -2813,7 +2723,7 @@ class InputSessionController(
         _renderState.update { current ->
             current.copy(
                 presetId = activePresetId,
-                geometry = LayoutPresetRepository.getGeometry(activePresetId),
+                geometry = LayoutPresetRepository.getGeometry(activePresetId, options.geometryProfile),
                 layout = layout,
                 layoutOptions = options,
                 layerType = newLayer,
@@ -2823,9 +2733,11 @@ class InputSessionController(
             )
         }
 
-        // 9. Haptic feedback
-        val config = RuntimeKeyboardConfigStore.config.value
-        AerisHaptics.performHaptic(hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress)
+        // A globe tap already received its DOWN tick. Keep feedback for non-keyboard switches.
+        if (dispatchTimeline == null) {
+            val config = RuntimeKeyboardConfigStore.config.value
+            AerisHaptics.performHaptic(hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress)
+        }
     }
 
     internal fun toggleLanguageProfile() {
@@ -2852,6 +2764,11 @@ class InputSessionController(
             learningAllowed = !isSensitive && !isEmailOrUri && !isIndic, // Learning OFF for Indic
             languageTag = activeLanguageTag
         )
+    }
+
+    @androidx.annotation.VisibleForTesting
+    internal fun updateLayoutForTesting(layout: com.aeris.core.model.layout.CompiledLayout) {
+        _renderState.update { it.copy(layout = layout) }
     }
 
     fun setGeometry(geometry: com.aeris.core.model.layout.KeyGeometry) {

@@ -2,6 +2,7 @@ package com.aeris.engine.prediction.spatial
 
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.PredictionLanguage
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.touch.TouchObservation
 import com.aeris.engine.prediction.lexicon.PackedBinaryLexicon
@@ -14,10 +15,10 @@ import com.aeris.engine.prediction.lm.SparseBigramModel
  * with the Packed Binary Lexicon and Sparse Bigram Model.
  *
  * Invariants:
- * 1. Strictly bounded candidate generation (max 6 spatial hypotheses evaluated per token).
+ * 1. Substitutions use the supplied Top-K. Repeated-letter recovery checks at most six positions.
  * 2. Deterministic scoring: Lexicon Frequency - (Spatial Cost * Scale) + Bigram Context Boost.
  * 3. Does not alter raw physical touch visual feedback.
- * 4. Zero disk I/O, zero network calls, zero heap allocations in absence of ambiguous touches.
+ * 4. All lookups use the local packed lexicon.
  */
 class SpatialLatinCandidateGenerator(
     private val lexicon: PackedBinaryLexicon,
@@ -60,7 +61,11 @@ class SpatialLatinCandidateGenerator(
             val charPos = offset + i
             val obs = alignedTouches[i]
             for (candidate in obs.evidence.candidateKeys) {
-                if (candidate.spatialCost > 0.01f && candidate.spatialCost <= maxSingleTouchSpatialCost) {
+                // The physical owner stays first. Other keys may tie it or have a
+                // higher likelihood, both represented by zero cost after clamping.
+                if (candidate.key.id != obs.evidence.primaryKey.id &&
+                    candidate.spatialCost in 0f..maxSingleTouchSpatialCost
+                ) {
                     val label = candidate.key.commitText ?: candidate.key.primaryLabel
                     val altChar = label.lowercase().firstOrNull()
                     if (altChar != null && altChar.isLetter() && altChar != rawLower[charPos]) {
@@ -70,9 +75,15 @@ class SpatialLatinCandidateGenerator(
             }
         }
 
-        if (candidateAlts.isEmpty()) {
-            return emptyList()
-        }
+        // A missed second strike leaves no alternate touch to substitute.
+        // Offer exact dictionary matches only, never change the committed token.
+        val checkRepeat = policy.predictionLanguage == PredictionLanguage.ENGLISH &&
+            policy.correctionsAllowed && rawLower.length in 3..6 &&
+            rawLower.length == touchSequence.size && rawLower.all { it in 'a'..'z' } &&
+            alignedTouches.indices.all { i ->
+                alignedTouches[i].evidence.primaryLabel.equals(rawLower[i].toString(), ignoreCase = true)
+            } && !lexicon.containsWord(rawLower)
+        if (candidateAlts.isEmpty() && !checkRepeat) return emptyList()
 
         val lastPrecedingWord = precedingWords.lastOrNull()?.trim()?.lowercase()
         val hypotheses = mutableMapOf<String, Float>() // word -> totalSpatialCost
@@ -109,6 +120,15 @@ class SpatialLatinCandidateGenerator(
             }
         }
 
+        if (checkRepeat) {
+            for (i in rawLower.indices) {
+                val letter = rawLower[i]
+                if (rawLower.getOrNull(i - 1) == letter || rawLower.getOrNull(i + 1) == letter) continue
+                val doubled = rawLower.replaceRange(i, i, letter.toString())
+                if (lexicon.containsWord(doubled)) hypotheses[doubled] = maxSingleTouchSpatialCost
+            }
+        }
+
         if (hypotheses.isEmpty()) return emptyList()
 
         // 3. Evaluate hypotheses against the Packed Binary Lexicon
@@ -140,7 +160,7 @@ class SpatialLatinCandidateGenerator(
                     displayText = formatted,
                     commitText = formatted,
                     kind = CandidateKind.CORRECTION,
-                    source = "spatial_touch",
+                    source = if (hypWord.length > rawLower.length) "repeated_letter" else "spatial_touch",
                     score = finalScore,
                     languageTag = policy.languageTag
                 )

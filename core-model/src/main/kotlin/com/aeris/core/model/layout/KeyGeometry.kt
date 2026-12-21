@@ -28,6 +28,13 @@ enum class LayoutPresetId(val displayName: String, val description: String) {
 }
 
 @Serializable
+enum class GeometryProfile(val displayName: String, val description: String) {
+    G0_CURRENT("Profile Base", "Baseline geometry with 10dp radius and outline border"),
+    G1_BALANCED_DENSE("Profile X", "Blind candidate X for within-user physical evaluation"),
+    G2_ERGO_DENSE("Profile Y", "Blind candidate Y for within-user physical evaluation")
+}
+
+@Serializable
 data class KeyGeometry(
     val keyHeightDp: Float = 53.67f,
     val horizontalGapDp: Float = 6.0f,
@@ -35,5 +42,6 @@ data class KeyGeometry(
     val outerHorizontalPaddingDp: Float = 2.0f,
     val outerVerticalPaddingDp: Float = 0.0f,
     val cornerRadiusDp: Float = 9.0f,
-    val keyShape: KeyShape = KeyShape.SOFT_RECT
+    val keyShape: KeyShape = KeyShape.SOFT_RECT,
+    val profile: GeometryProfile = GeometryProfile.G1_BALANCED_DENSE
 )

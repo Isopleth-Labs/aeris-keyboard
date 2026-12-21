@@ -13,6 +13,10 @@ import com.aeris.core.model.session.InputClass
 import com.aeris.core.model.session.InputVariation
 import com.aeris.core.model.transliteration.TransliterationLanguage
 import com.aeris.engine.gesture.GestureAction
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -21,7 +25,14 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class FourLanguageCycleAndPickerTest {
+
+    // Process each config emission before the next simulated tap and keep
+    // collectors from observing global config changes in later tests.
+    private val controllerScope = CoroutineScope(UnconfinedTestDispatcher())
+
+    private fun createController() = InputSessionController(coroutineScope = controllerScope)
 
     private val globeKey = CompiledKey(
         id = KeyId("key_globe"),
@@ -39,6 +50,7 @@ class FourLanguageCycleAndPickerTest {
 
     @After
     fun tearDown() {
+        controllerScope.cancel()
         RuntimeKeyboardConfigStore.resetToDefaults()
     }
 
@@ -54,7 +66,7 @@ class FourLanguageCycleAndPickerTest {
         // Explicitly configure all five languages in fixture for test cycle
         RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "hi-IN", "mr-IN", "gu-IN", "pa-IN"))
         RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
-        val controller = InputSessionController(context = null)
+        val controller = createController()
 
         // 1. Initial State: English (US)
         assertEquals("en-US", controller.renderState.value.layoutOptions.activeLanguageTag)
@@ -100,7 +112,7 @@ class FourLanguageCycleAndPickerTest {
         // Enable only English, Marathi, Punjabi (skipping Hindi and Gujarati)
         RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "mr-IN", "pa-IN"))
         RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
-        val controller = InputSessionController(context = null)
+        val controller = createController()
 
         // Cycle 1: English -> Marathi (skips Hindi)
         controller.handleKeyAction(globeKey)
@@ -149,7 +161,7 @@ class FourLanguageCycleAndPickerTest {
     fun testDirectPickerSelectionByStableTag() {
         RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "hi-IN", "mr-IN", "gu-IN", "pa-IN"))
         RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
-        val controller = InputSessionController(context = null)
+        val controller = createController()
 
         // Direct picker jump to Punjabi
         controller.switchToLanguage("pa-IN")
@@ -174,7 +186,7 @@ class FourLanguageCycleAndPickerTest {
     fun testActiveCompositionSwitchFinishesComposingStateExactlyOnce() {
         RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "hi-IN", "mr-IN", "gu-IN", "pa-IN"))
         RuntimeKeyboardConfigStore.setCurrentLanguage("hi-IN")
-        val controller = InputSessionController(context = null)
+        val controller = createController()
 
         // Type Latin character in Hindi transliteration mode to start composing
         val charKey = CompiledKey(
@@ -200,11 +212,16 @@ class FourLanguageCycleAndPickerTest {
     fun testRapidRepeatedSwitchingConsistency() {
         RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "hi-IN", "mr-IN", "gu-IN", "pa-IN"))
         RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
-        val controller = InputSessionController(context = null)
+        val controller = createController()
 
         // Rapid switching 25 times
         for (i in 1..25) {
             controller.cycleNextLanguage()
+            val tag = controller.renderState.value.layoutOptions.activeLanguageTag
+            assertEquals("Language at switch $i", RuntimeKeyboardConfigStore.config.value.currentLanguageTag, tag)
+            LanguageDefinitions.getByTag(tag)?.transliterationLanguage?.let { expected ->
+                assertEquals("Engine at switch $i", expected, controller.transliterationEngine.activeLanguage)
+            }
         }
 
         // 25 cycles from en-US in a 5-language list returns to en-US (25 % 5 == 0)
@@ -217,7 +234,7 @@ class FourLanguageCycleAndPickerTest {
     fun testPhoneAndNumberKeypadSuppression() {
         RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "hi-IN", "mr-IN", "gu-IN", "pa-IN"))
         RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
-        val controller = InputSessionController(context = null)
+        val controller = createController()
 
         // Set editor context to PHONE mode
         val phoneInfo = android.view.inputmethod.EditorInfo().apply {
