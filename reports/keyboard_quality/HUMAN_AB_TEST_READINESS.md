@@ -27,7 +27,7 @@ To eliminate experimental bias and guarantee empirical validity, the Aeris bench
                                            │
                                            ▼ (Participant physical action)
                                   [ PHYSICAL TOUCH DOWN ]
-                                  Raw Touch: (385.0, 2580.0) px
+                                  Raw Touch: (420.0, 2540.0) px
                                   Contact: major=38.4px, minor=32.1px, p=0.48
                                            │
                                            ├─────────────────────────────────────┐
@@ -44,7 +44,7 @@ To eliminate experimental bias and guarantee empirical validity, the Aeris bench
 
 ### Architectural Safeguards
 1. **Intended Target vs Observed Resolution:** The prompted target key is recorded **before** touch delivery. The physically resolved key is recorded from `TouchTargetEngine.hitTestKey()` on `ACTION_DOWN`. There is **zero circular feedback** from the engine back to the prompt generator.
-2. **Blind Concealment:** The runtime IME engine and benchmark overlay identify profiles only as `PROFILE_X` and `PROFILE_Y`. Neither the participant nor the on-screen UI is aware of whether Candidate X corresponds to G1 or G2. The secret mapping is stored securely in `scratch/f2_18a_2_blind_secret.json` and will only be unblinded after trial completion.
+2. **Participant labels.** The overlay uses neutral study prompts. Candidate mapping is visible in source. The operator and source readers are unblinded.
 3. **Strict Privacy Safeguard (Non-Negotiable):**
    - **Zero Keystroke Content:** No typed text, no input connection buffer data, and no user words are recorded.
    - **Zero User Data:** Only synthetic benchmark target IDs (`key_comma`, `key_space`, etc.) and physical touch coordinates ($X, Y, \text{major}, \text{pressure}$) are logged.
@@ -64,7 +64,7 @@ To eliminate fatigue, motor learning, and order effects, trials are partitioned 
 ### B. Peripheral Edge Forgiveness Protocol (Exterior Edge Test)
 A dedicated 120-tap block evaluates outer boundary forgiveness:
 - 30 taps each targeting: $Q$, $A$, $P$, $L$.
-- Tests whether taps landing in the outer gutters ($X < 22.58$ dp on Row 1, $X < 2.85$ dp on Row 0) correctly resolve to the intended edge keys without false neighboring hits or system gesture collisions.
+- Use [compiled ranges](F2_18A_3_RUNTIME_GEOMETRY_AUDIT.md). On A–L at local y=230 px, expect A at x=80 and L at x=1180. Expect NO_HIT at x=25 and x=1235. Do not count the whole margin as an edge target.
 
 ---
 
@@ -120,7 +120,7 @@ PROFILE_Y,105,2,key_enter,"⏎",3,1170.80,2580.00,[AWAITING_TRIAL],,,,[AWAITING_
 
 ## 5. Execution Procedures via ADB Broadcast
 
-The entire evaluation session can be initiated and managed via external broadcast commands without interrupting normal keyboard operation:
+Use a debug build, an authorized adb shell and a blank synthetic editor. Match the multilingual fixture above. Benchmark taps are consumed while the study is active. Stop before changing layout or starting another run.
 
 ### 1. Set Geometry Profile
 ```bash
@@ -133,31 +133,28 @@ adb shell am broadcast -a com.aeris.keyboard.action.SET_GEOMETRY_PROFILE --es pr
 
 ### 2. Launch Blind Benchmark Mode
 ```bash
-# Start Bottom Row Benchmark (40 randomized prompts per run)
+# Start Bottom Row Benchmark (200 prompts per run)
 adb shell am broadcast -a com.aeris.keyboard.action.START_HUMAN_BENCHMARK --es mode blind_bottom_row
 
-# Start Exterior Edge Benchmark (40 peripheral prompts: Q, A, P, L)
+# Start Exterior Edge Benchmark (120 peripheral prompts: Q, A, P, L)
 adb shell am broadcast -a com.aeris.keyboard.action.START_HUMAN_BENCHMARK --es mode exterior_edge
 
 # Query Real-Time Progress
 adb shell am broadcast -a com.aeris.keyboard.action.STATUS_HUMAN_BENCHMARK
 
-# Stop Benchmark and Export CSV to Device Storage
+# Stop Benchmark and Export private JSON
 adb shell am broadcast -a com.aeris.keyboard.action.STOP_HUMAN_BENCHMARK
 ```
 
 ### 3. Retrieve Trial Results from Device
 ```bash
-adb pull /sdcard/Download/human_target_tap_benchmark_*.csv ./reports/keyboard_quality/
+adb shell run-as com.aeris.keyboard ls files
+# Keep records local. Use the exact filename listed above.
+adb exec-out run-as com.aeris.keyboard cat files/aeris_blind_bottom_row_PROFILE_X.json > local-trial.json
 ```
 
 ---
 
-## 6. Pre-Flight Verification & Stop Rule Compliance
+## 6. Pre-flight
 
-- [x] **Runtime Geometry Audited:** Complete sub-pixel truth established on Nothing Phone 3 `A024` ($1260 \times 2800$).
-- [x] **Touch Containment Verified:** Suggestion rail ($Y < 1966$), Chin ($Y > 2656$), and Row 1 margins verified as strict `NO_HIT`.
-- [x] **Double Separation Implemented:** Target prompt generation isolated completely from physical decoder resolution.
-- [x] **Blind Mapping Concealed:** Mapping stored in `scratch/f2_18a_2_blind_secret.json`.
-- [x] **Zero Mock Data:** No trial data invented; test harness verified in clean standby.
-- [x] **Stop Rule Satisfied:** No winner declared. `HI_HAND_FEEL` remains pending human trial execution.
+Verify the active layout and insets from the debug export. Maintain a separate record per profile. The historical block proposal above requires operator scheduling. The runtime generates 200 bottom-row or 120 edge prompts per invocation. Record only local synthetic trials and aggregate counts. Physical quality remains unapproved.

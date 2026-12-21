@@ -91,30 +91,28 @@ class BottomRowAlignmentAndSafeAreaTest {
         val systemSafeAreaTopPx = windowBottomPx - (bottomChinDp * density) // 2656px
 
         val options = LayoutOptions(showNumberRow = false)
-        val definition = LayoutPresetRepository.getPreset(LayoutPresetId.AERIS_DEFAULT, options)
-        val geometry = definition.geometry
+        val layout = LayoutRuntime.getLayout(LayoutPresetId.AERIS_DEFAULT, LayerType.ALPHA_LOWER, "en_US", options)
+        val height = layout.keybedHeightDp * density
+        val top = windowBottomPx - bottomChinDp * density - height
+        val bottomKeys = layout.rows.last().keys
+        val visibleBottom = top + bottomKeys.maxOf { it.visualBounds.bottom } * height / layout.bounds.height
+        val touchBottom = top + bottomKeys.maxOf { it.touchBounds.bottom } * height / layout.bounds.height
+        assertTrue("Key faces must stay above the chin", visibleBottom <= systemSafeAreaTopPx + 0.01f)
+        assertEquals("Touch coverage ends at the safe area", systemSafeAreaTopPx, touchBottom, 0.01f)
+    }
 
-        val rowCount = 4
-        val keyboardHeightDp = (geometry.keyHeightDp * rowCount) +
-                (geometry.verticalGapDp * (rowCount - 1)) +
-                (geometry.outerVerticalPaddingDp * 2)
-
-        val suggestionRailHeightDp = 44.0f
-        val topPaddingDp = 2.0f
-        val totalInteractiveHeightDp = topPaddingDp + suggestionRailHeightDp + keyboardHeightDp
-        val totalInteractiveHeightPx = totalInteractiveHeightDp * density
-
-        // With window placed at bottom of screen, interactive content stops exactly at systemSafeAreaTopPx
-        val windowHeightPx = (totalInteractiveHeightDp + bottomChinDp) * density
-        val windowTopPx = windowBottomPx - windowHeightPx
-        val interactiveBottomPx = windowTopPx + totalInteractiveHeightPx
-
-        assertEquals(
-            "Interactive keyboard content bottom must strictly equal system safe area top (zero penetration)",
-            systemSafeAreaTopPx,
-            interactiveBottomPx,
-            0.01f
-        )
+    @Test
+    fun fixedHeightTracksProfileWithoutChangingKeypadTargets() {
+        for (profile in com.aeris.core.model.layout.GeometryProfile.entries) {
+            val options = LayoutOptions(showNumberRow = false, geometryProfile = profile)
+            val expected = if (profile.name == "G0_CURRENT") 205.68f else 224.5f
+            val phone = LayoutPresetRepository.createPhoneLayout(options)
+            assertEquals(LayoutPresetRepository.createPhoneLayout().rows, phone.rows)
+            assertEquals(expected, phone.keybedHeightDp, 0.01f)
+            assertEquals(expected, LayoutPresetRepository.createNumberLayout(options).keybedHeightDp, 0.01f)
+            val fallback = com.aeris.engine.layout.EmergencyLayout.getLayoutFor(LayerType.ALPHA_LOWER, options)
+            assertEquals(expected, fallback.keybedHeightDp, 0.01f)
+        }
     }
 
     @Test

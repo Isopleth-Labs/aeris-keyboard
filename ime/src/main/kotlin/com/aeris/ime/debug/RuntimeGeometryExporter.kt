@@ -274,11 +274,15 @@ object RuntimeGeometryExporter {
     /**
      * Samples effective touch ownership across Z0, Z1, Z2, Z3 using the real TouchTargetEngine.
      */
+    fun fileName(profile: GeometryProfile): String = "${profile.name.substringBefore('_')}_LIVE_COMPILED_LAYOUT.json"
+
     fun auditEffectiveTouchOwnership(
         layout: CompiledLayout,
         surfaceWidthPx: Float = DEFAULT_DISPLAY_WIDTH_PX.toFloat(),
-        surfaceHeightPx: Float = (layout.keybedHeightDp * DEFAULT_DENSITY)
+        surfaceHeightPx: Float = (layout.keybedHeightDp * DEFAULT_DENSITY),
+        density: Float = DEFAULT_DENSITY
     ): JSONObject {
+        require(density.isFinite() && density > 0f)
         val engine = TouchTargetEngine()
         val result = JSONObject()
 
@@ -291,7 +295,7 @@ object RuntimeGeometryExporter {
         result.put("z0_below_keybed_hit", tapBelowKeybed?.id?.value ?: "NO_HIT")
 
         // 3. Row 1 Exterior Margins check (Blank inset left of 'A' and right of 'L')
-        val row1 = layout.rows.getOrNull(1)
+        val row1 = layout.rows.find { row -> row.keys.any { it.id.value == "key_a" } && row.keys.any { it.id.value == "key_l" } }
         if (row1 != null && row1.keys.isNotEmpty()) {
             val scaleX = surfaceWidthPx / layout.bounds.width
             val scaleY = surfaceHeightPx / layout.bounds.height
@@ -309,84 +313,35 @@ object RuntimeGeometryExporter {
         }
 
         // 4. Bottom row critical boundary scans
-        val row3 = layout.rows.getOrNull(3)
-        if (row3 != null && row3.keys.isNotEmpty()) {
+        val bottom = layout.rows.find { row -> row.keys.any { it.id.value == "key_space" } }
+        if (bottom != null) {
             val scaleX = surfaceWidthPx / layout.bounds.width
-            val scaleY = surfaceHeightPx / layout.bounds.height
-            val row3CenterYPx = ((row3.bounds.top + row3.bounds.bottom) / 2f) * scaleY
-
-            val commaKey = row3.keys.find { it.id.value == "key_comma" }
-            val spaceKey = row3.keys.find { it.id.value == "key_space" }
-            val periodKey = row3.keys.find { it.id.value == "key_period" }
-            val enterKey = row3.keys.find { it.id.value == "key_enter" }
-            val globeKey = row3.keys.find { it.id.value == "key_globe" }
-
-            // Comma - Space boundary search
-            if (commaKey != null && spaceKey != null) {
-                val boundaryX = findTransitionBoundary(
-                    engine, surfaceWidthPx, surfaceHeightPx, layout, row3CenterYPx,
-                    commaKey.touchBounds.left * scaleX, spaceKey.touchBounds.right * scaleX
-                )
-                result.put("comma_space_boundary_px", round2(boundaryX))
-                result.put("comma_space_boundary_dp", round3(boundaryX / DEFAULT_DENSITY))
-            }
-
-            // Space - Period boundary search
-            if (spaceKey != null && periodKey != null) {
-                val boundaryX = findTransitionBoundary(
-                    engine, surfaceWidthPx, surfaceHeightPx, layout, row3CenterYPx,
-                    spaceKey.touchBounds.left * scaleX, periodKey.touchBounds.right * scaleX
-                )
-                result.put("space_period_boundary_px", round2(boundaryX))
-                result.put("space_period_boundary_dp", round3(boundaryX / DEFAULT_DENSITY))
-            }
-
-            // Globe - Comma boundary search
-            if (globeKey != null && commaKey != null) {
-                val boundaryX = findTransitionBoundary(
-                    engine, surfaceWidthPx, surfaceHeightPx, layout, row3CenterYPx,
-                    globeKey.touchBounds.left * scaleX, commaKey.touchBounds.right * scaleX
-                )
-                result.put("globe_comma_boundary_px", round2(boundaryX))
-                result.put("globe_comma_boundary_dp", round3(boundaryX / DEFAULT_DENSITY))
-            }
-
-            // Period - Enter boundary search
-            if (periodKey != null && enterKey != null) {
-                val boundaryX = findTransitionBoundary(
-                    engine, surfaceWidthPx, surfaceHeightPx, layout, row3CenterYPx,
-                    periodKey.touchBounds.left * scaleX, enterKey.touchBounds.right * scaleX
-                )
-                result.put("period_enter_boundary_px", round2(boundaryX))
-                result.put("period_enter_boundary_dp", round3(boundaryX / DEFAULT_DENSITY))
+            val y = bottom.bounds.centerY * surfaceHeightPx / layout.bounds.height
+            // Search only confirmed neighbours. A gap or missing endpoint has no shared boundary.
+            for ((left, right) in bottom.keys.zipWithNext()) {
+                val name = left.id.value.removePrefix("key_") + "_" + right.id.value.removePrefix("key_")
+                if (name !in setOf("globe_comma", "comma_space", "space_period", "period_enter")) continue
+                var low = left.touchBounds.centerX * scaleX
+                var high = right.touchBounds.centerX * scaleX
+                fun hit(x: Float) = engine.hitTestKey(x, y, surfaceWidthPx, surfaceHeightPx, layout)?.id
+                if (hit(low) != left.id || hit(high) != right.id) continue
+                var adjacent = true
+                for (i in 0 until 20) {
+                    val mid = (low + high) / 2f
+                    when (hit(mid)) {
+                        left.id -> low = mid
+                        right.id -> high = mid
+                        else -> { adjacent = false; break }
+                    }
+                }
+                if (adjacent) {
+                    val boundary = (low + high) / 2f
+                    result.put("${name}_boundary_px", round2(boundary))
+                    result.put("${name}_boundary_dp", round3(boundary / density))
+                }
             }
         }
-
         return result
-    }
-
-    private fun findTransitionBoundary(
-        engine: TouchTargetEngine,
-        width: Float,
-        height: Float,
-        layout: CompiledLayout,
-        y: Float,
-        xMin: Float,
-        xMax: Float
-    ): Float {
-        var low = xMin
-        var high = xMax
-        val initialKey = engine.hitTestKey(low, y, width, height, layout)?.id?.value ?: return low
-        for (i in 0 until 20) { // binary search to < 0.05px precision
-            val mid = (low + high) / 2f
-            val hit = engine.hitTestKey(mid, y, width, height, layout)?.id?.value
-            if (hit == initialKey) {
-                low = mid
-            } else {
-                high = mid
-            }
-        }
-        return (low + high) / 2f
     }
 
     private fun rectJson(l: Float, t: Float, r: Float, b: Float): JSONObject {

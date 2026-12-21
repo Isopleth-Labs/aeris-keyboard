@@ -27,7 +27,6 @@ Aeris strictly rejects permanent icon clutter on high-frequency typing surfaces.
 ┌─────────────────────────────────────────────────────────────┐
 │ [×]                     Tools                     [⚙]       │
 │                                                             │
-│       [P1 Grid]        [P2 Cards]        [P3 Hybrid]        │
 │                                                             │
 │ [Clipboard]     [Text editing]     [Emoji]                  │
 │ [Theme]         [Language]         [Resize]                 │
@@ -47,7 +46,7 @@ Aeris strictly rejects permanent icon clutter on high-frequency typing surfaces.
 The Tools panel header maintains strict spatial anchoring to avoid disorientation:
 - **Height**: $48\text{ dp}$ nominal (touch bounds $48\text{dp}$ min).
 - **Left Control**: Close `[×]` (or Back `[←]` when navigating inside a sub-tool like Clipboard or Text Editing).
-- **Center Element**: Orientation title (`Tools` or current sub-tool name) and live Prototype Switcher pills.
+- **Center Element**: Orientation title (`Tools` or current sub-tool name) with no prototype selector.
 - **Right Control**: Settings gear `[⚙]`. **Permanent invariant position** across all keyboard states. Never shifts, moves, or hides behind overflow.
 
 ---
@@ -67,9 +66,9 @@ In accordance with strict anti-clutter invariants, Aeris displays **only fully i
 
 ---
 
-## 4. The Three Layout Prototypes (Emil Prototype Principle)
+## 4. Production tools evaluation
 
-To allow physical user validation on real hardware (Nothing Phone 3) without committing to an unverified model, Aeris provides three genuinely distinct layout prototypes switchable via live header pills:
+Open Tools from the suggestion strip. Verify the P2 Premium Cards grid, enter Emoji, use Backspace and return to the keyboard. Reopen Tools and focus a new editor. The panel should close. P1 and P3 below are historical design alternatives. There is no live switcher.
 
 ### P1 — QUIET GRID
 - **Grid Layout**: 3 columns (`GridCells.Fixed(3)`).

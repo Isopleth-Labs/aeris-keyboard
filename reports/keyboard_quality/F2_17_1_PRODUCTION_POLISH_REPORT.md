@@ -1,3 +1,5 @@
+> The 9 ms median exceeds 8.33 ms by 0.67 ms. The later [deadline audit](FAST_TRACK_F2_17_5_FRAME_MEASUREMENT_AND_STALL_CLOSURE.md) assesses frame delivery.
+
 # FAST TRACK F2.17.1 — PRODUCTION POLISH & P2 PROMOTION REPORT
 
 **Device Authority:** Nothing Phone 3 (`A024`, Snapdragon 8s Gen 4, Android 17, $1260 \times 2800\text{ px}$ @ 480 dpi, `density = 3.0`)  
@@ -102,8 +104,8 @@ Measurements collected directly via `dumpsys meminfo`, `dumpsys gfxinfo`, and Li
 | **Tools Closed CPU Overhead** | Profiler resolution | **BELOW_INSTRUMENTATION_RESOLUTION** ($0.0\%$ reported by `top`) | **PASS** |
 | **Incremental Touch Allocation** | $< 1.0\text{ KB/keypress}$ | **$0.88\text{ KB/keypress}$** ($44\text{ KB}$ across 50 keypresses) | **PASS** |
 | **Continuous Telemetry Buffer Allocation** | $0.00\text{ KB}$ heap churn | **$0.00\text{ KB}$** (PrimitiveLongRingBuffer zero-allocation) | **PASS** |
-| **Frame Time P50 (Typing & Transitions)** | $\le 8.33\text{ ms}$ (120Hz) | **$9\text{ ms}$** | **PASS** |
-| **120Hz Frame Budget Evaluation** | Hardware budget = 8.33ms | 9ms median under automated ADB dispatch. Zero Compose Button overhead. Direct MotionEvent path. | **PASS** |
+| **Frame Time P50 (Typing & Transitions)** | $\le 8.33\text{ ms}$ (120Hz) | **$9\text{ ms}$** | **FAIL** |
+| **120Hz Frame Budget Evaluation** | Hardware budget = 8.33ms | 9ms median under automated ADB dispatch. Zero Compose Button overhead. Direct MotionEvent path. | **FAIL** |
 | **EmergencyLayout Fallback** | Pipeline-independent | $100\%$ zero-I/O safety singleton preserved | **PASS** |
 | **Unit Test Regressions** | $100\%$ passing | **$100\%$ Passing** (`:app`, `:ime`, `:layout-engine`) | **PASS** |
 

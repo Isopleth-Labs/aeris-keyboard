@@ -698,3 +698,7 @@ Keep completed quick edits in DOWN order across letters, Space and Backspace in 
 ### 2026-12-21 | Retain English offers and keep the delivery baseline
 
 Use physical key identity to exclude the owner from spatial alternatives. Permit one dictionary-backed repeated-letter offer with full aligned evidence for unknown short English tokens. Explicit acceptance recovered hello in 3/3 warmed emulator trials versus 0/3 on F. Leave automatic correction unchanged. Keep Compose, Light and the existing Canvas path. One A024 pair showed short-contact draw loss in both delivery modes, and the emulator visual experiment did not improve draw coverage. See [evidence](../../reports/keyboard_quality/a024-delivery-spatial/README.md). Physical quality remains unapproved.
+
+### 2026-12-21 | DEC-029 | PR 29 input timing and lifecycle
+
+A queued UP can dispatch much later than the physical release. Evaluate the double-space window from the saved monotonic release event while retaining DOWN ordering. Keep panel state scoped to each editor, persisted settings scoped to the application and diagnostics restricted to privileged senders in debug builds. [Review evidence](PR29_REVIEW.md).

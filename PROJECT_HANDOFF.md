@@ -126,9 +126,9 @@ Per `docs/agent/CURRENT_STATE.md` and `docs/agent/NEXT_TASK.md`, development is 
 ### Active Bugs & Architectural Defects Verified in Code / Repo Reports
 1. **Uncommitted `gradle/wrapper/gradle-wrapper.properties` corruption (Observed in code):**
    - Line 8 currently contains stray text `w3333333333333333333333333333333333333333333333333333333333333333333`, which may break Gradle wrapper invocations until cleaned up.
-2. **Overlap Order Inversion (`DOWN_ORDER != UP_ORDER`) & Residual Global Pointer Scalars (`InputSessionController.kt`):**
-   - `InputSessionController.kt` commits characters on `ACTION_UP`, so rapid alternating two-thumb taps where Thumb 2 releases before Thumb 1 can invert letter order (e.g., `"TO"` -> `"OT"`).
-   - Although `PointerSessionTrack` (`pointerTracks = Array(10)`) and `activeKeyPointers` were added, `InputSessionController.kt` still keeps and reads scalar fields (`activePressedKey`, `lastDownHardwareNs`, `lastUpHardwareNs`, `actionDownNs`, `hapticRequestNs`, `hysteresisActiveKey`, etc.)—for example in `TouchTimelineEvent` construction in `onTouchUp()`—which contaminates multi-pointer telemetry/state.
+2. **Two-thumb ordering fixed for ordinary taps.**
+   - Released characters, Space and quick Backspace wait for earlier eligible contacts in DOWN order. Each pointer clears feedback on release. Gesture takeover, repeat and cancellation have separate paths.
+   - [TwoThumbRolloverSessionTest](ime/src/test/kotlin/com/aeris/ime/session/TwoThumbRolloverSessionTest.kt) exercises reversed releases, cancellation, slot reuse and queued Space timing. Physical comfort remains unapproved.
 3. **120Hz Long-Tail MainThread Frame Contention (`FAIL_NOT_CLOSED` in `F2.17.5` report):**
    - `ime/src/main/AndroidManifest.xml` does not isolate `AerisInputMethodService` in `android:process=":ime"`. Perfetto trace analysis (`FAST_TRACK_F2_17_5_FRAME_MEASUREMENT_AND_STALL_CLOSURE.md`) showed `MainActivity` Compose `OutlinedTextField` recompositions contend on the same MainThread (`PID 25046`), causing `InputMethod` `P95 = 24.44–25.34 ms` (13.33% >8.33ms miss rate), plus a first-open Tools `LazyVerticalGrid` measure/JIT stall (`69.91 ms`). *(Note: report metrics not re-measured in this session.)*
 4. **Numb Visual Feedback under `VISUAL_OFF`:**
@@ -152,7 +152,7 @@ Per `docs/agent/CURRENT_STATE.md` and `docs/agent/NEXT_TASK.md`, development is 
 
 ### Unit Tests (CI-Verified Command Set in `.github/workflows/ci.yml`)
 ```powershell
-.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :ime:testBaseAppDebugUnitTest --console=plain --no-daemon
+.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest --console=plain --no-daemon
 ```
 *(Other modules with tests not in that CI one-liner: `:app:testBaseAppDebugUnitTest`, `:input-engine:test`, `:prediction-engine:test`, `:language-pack-tools:test`, `:training-tools:test`, `:transliteration-model-core:test`, `:transliteration-runtime-android:testBaseAppDebugUnitTest` — **unverified in this session**).*
 
@@ -218,7 +218,7 @@ Execute in this strict order to keep workspace integrity and respect the F2.18A/
 
 1. **Workspace Hygiene & Baseline Verification (First Action for Codex):**
    - Inspect `git diff gradle/wrapper/gradle-wrapper.properties` and remove the stray `w333...` line 8 corruption (without discarding valid work).
-   - Run the CI test & build commands (`:touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :ime:testBaseAppDebugUnitTest` and `:app:assembleBaseAppDebug`) to verify the actual current working tree compiles and passes all unit tests cleanly.
+   - Run the CI test & build commands (`:touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest` and `:app:assembleBaseAppDebug`) to verify the actual current working tree compiles and passes all unit tests cleanly.
    - Consider committing or stashing/checkpointing the verified F2.16–F2.18A working tree changes cleanly once green.
 2. **Complete F2.18A Human Physical Gate (Requires User on `A024`):**
    - Obtain user physical verdict comparing `G1_BALANCED_DENSE` vs `G2_ERGO_DENSE` on Nothing Phone 3 (containment `NO_HIT`, `Q`/`P`/`A`/`L` edge false-rejects, bottom-row Comma/Period/Language comfort).
@@ -227,5 +227,5 @@ Execute in this strict order to keep workspace integrity and respect the F2.18A/
    - On the approved F2.18A geometry, apply the neutral bed / tonal keycap visual polish and switch default contact acknowledgement from `VISUAL_OFF` to a calibrated `0ms` instant subtle luminance delta (`ContactVisualHotState` / `CONTACT_ACK_V2` or `V3`, zero white flash, zero animation/scale).
 4. **Fix Remaining Verified Touch/Runtime Bugs:**
    - Fix `InputSessionController.kt` `getGeometry(effectivePreset, options.geometryProfile)` propagation in `startSession()` / `updateLayoutForCurrentState()` and `InKeyboardToolsPanel.kt` `onBackspace` wiring for `InKeyboardEmojiPanel`.
-   - Address **Overlap Order Inversion** (`DOWN_ORDER` vs `UP_ORDER` arbiter) and remove remaining `InputSessionController` scalar field contamination in favor of `PointerSessionTrack`.
+   - Preserve the two-thumb regression suite during future input changes.
    - Evaluate isolating `AerisInputMethodService` (`android:process=":ime"` or SharedPreferences IPC considerations) / pre-warming Tools panel to close the F2.17.5 120Hz `P95` MainThread frame-delivery gap.

@@ -46,7 +46,7 @@ The keyboard root surface is strictly partitioned into two non-overlapping verti
 
 ## 3. Mathematical Inset Derivation
 
-In [AerisKeyboardRoot.kt](file:///ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardRoot.kt):
+In [AerisKeyboardRoot.kt](../../ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardRoot.kt):
 
 ```kotlin
 // 1. Resolve raw WindowInsets

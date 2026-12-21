@@ -1,7 +1,6 @@
 package com.aeris.ime.session
 
-import android.content.Context
-import android.os.Environment
+import com.aeris.core.model.layout.GeometryProfile
 import com.aeris.core.model.key.CompiledKey
 import com.aeris.core.model.key.KeyId
 import com.aeris.core.model.layout.CompiledLayout
@@ -115,7 +114,8 @@ data class HumanBenchmarkDataset(
 )
 
 class HumanTargetTapBenchmarkManager(
-    private val context: Context,
+    private val filesDir: File,
+    private val deviceModel: String,
     private val touchTargetEngine: TouchTargetEngine
 ) {
     private var currentMode = BenchmarkMode.STANDARD_300
@@ -135,33 +135,42 @@ class HumanTargetTapBenchmarkManager(
     private val _targetLabel = MutableStateFlow("")
     val targetLabel: StateFlow<String> = _targetLabel.asStateFlow()
 
-    fun startBenchmark(mode: BenchmarkMode = BenchmarkMode.STANDARD_300) {
+    private var runLayout: CompiledLayout? = null
+    private var candidateId = ""
+
+    fun startBenchmark(mode: BenchmarkMode, layout: CompiledLayout, profile: GeometryProfile): Boolean {
+        if (_isBenchmarkActive.value) return false
+        val sequence = generateTargetSequence(mode)
+        val available = layout.allKeys.mapTo(mutableSetOf()) { it.id.value }
+        if (sequence.any { "key_$it" !in available }) return false
         currentMode = mode
-        targetSequence = generateTargetSequence(mode)
+        targetSequence = sequence
+        runLayout = layout
+        candidateId = when (profile) {
+            GeometryProfile.G1_BALANCED_DENSE -> "PROFILE_X"
+            GeometryProfile.G2_ERGO_DENSE -> "PROFILE_Y"
+            GeometryProfile.G0_CURRENT -> "PROFILE_BASE"
+        }
         records.clear()
         currentIndex = 0
         _isBenchmarkActive.value = true
         updateTarget()
-    }
-
-    fun startCalibration() {
-        startBenchmark(BenchmarkMode.CENTER_CALIBRATION_240)
-    }
-
-    fun startBlindBottomRow() {
-        startBenchmark(BenchmarkMode.BLIND_BOTTOM_ROW_200)
-    }
-
-    fun startExteriorEdge() {
-        startBenchmark(BenchmarkMode.EXTERIOR_EDGE_120)
+        return true
     }
 
     fun stopBenchmark(): File? {
+        if (!_isBenchmarkActive.value) return null
+        runLayout = null
         _isBenchmarkActive.value = false
         _currentTargetKeyId.value = null
         _targetLabel.value = ""
         _progressText.value = ""
-        return if (records.isNotEmpty()) exportDataset() else null
+        if (records.isEmpty()) return null
+        return try {
+            exportDataset()
+        } catch (_: java.io.IOException) {
+            null
+        }
     }
 
     private fun updateTarget() {
@@ -236,6 +245,10 @@ class HumanTargetTapBenchmarkManager(
     ) {
         if (!_isBenchmarkActive.value || currentIndex >= targetSequence.size) return
 
+        if (layout !== runLayout) {
+            stopBenchmark()
+            return
+        }
         val targetKeyId = _currentTargetKeyId.value ?: return
         val targetKey = layout.allKeys.firstOrNull { it.id == targetKeyId } ?: return
 
@@ -329,23 +342,8 @@ class HumanTargetTapBenchmarkManager(
         val dx = downX - targetCenterX
         val dy = downY - targetCenterY
 
-        // Internal Screen-to-Canvas debug probe (NO typed text)
-        android.util.Log.i(
-            "AerisTouchProbe",
-            "PROBE: target=${targetKey.id.value} screen=(${screenX.toInt()},${screenY.toInt()}) " +
-            "rawLocal=(${downX.toInt()},${downY.toInt()}) canvasLocal=(${downX.toInt()},${downY.toInt()}) " +
-            "row=$targetRow col=$targetCol visCenter=(${targetCenterX.toInt()},${targetCenterY.toInt()}) " +
-            "touchCenter=(${touchCenterX.toInt()},${touchCenterY.toInt()}) dx=${dx.toInt()} dy=${dy.toInt()} " +
-            "resolved=${downHit?.key?.id?.value ?: "NONE"}"
-        )
-
         val isInsideVisual = targetKey.visualBounds.contains(downX / scaleX, downY / scaleY)
         val isInsideTouch = targetKey.touchBounds.contains(downX / scaleX, downY / scaleY)
-        val candidateId = when (com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.value.geometryProfile) {
-            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> "PROFILE_X"
-            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> "PROFILE_Y"
-            else -> "PROFILE_BASE"
-        }
         val isNoHit = downHit == null
 
         val record = HumanBenchmarkTapRecord(
@@ -414,7 +412,7 @@ class HumanTargetTapBenchmarkManager(
         records.add(record)
         currentIndex++
 
-        if (records.size % 20 == 0 || currentIndex >= targetSequence.size) {
+        if (records.size % 20 == 0 && currentIndex < targetSequence.size) {
             try {
                 exportDataset()
             } catch (_: Exception) {}
@@ -452,11 +450,6 @@ class HumanTargetTapBenchmarkManager(
             }
         }
 
-        val candidateId = when (com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.value.geometryProfile) {
-            com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> "PROFILE_X"
-            com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> "PROFILE_Y"
-            else -> "PROFILE_BASE"
-        }
         val prefix = when (currentMode) {
             BenchmarkMode.CENTER_CALIBRATION_240 -> "CENTER_CALIBRATION"
             BenchmarkMode.BLIND_BOTTOM_ROW_200 -> "BLIND_BOTTOM_ROW"
@@ -473,7 +466,7 @@ class HumanTargetTapBenchmarkManager(
         val dataset = HumanBenchmarkDataset(
             sessionId = "${prefix}_${System.currentTimeMillis()}",
             timestamp = sdf.format(Date()),
-            deviceModel = android.os.Build.MODEL,
+            deviceModel = deviceModel,
             totalTaps = total,
             candidateId = candidateId,
             benchmarkMode = currentMode.name,
@@ -495,20 +488,8 @@ class HumanTargetTapBenchmarkManager(
         val jsonString = Json { prettyPrint = true }.encodeToString(dataset)
 
         // Internal files directory
-        val internalFile = File(context.filesDir, fileName)
+        val internalFile = File(filesDir, fileName)
         internalFile.writeText(jsonString)
-        android.util.Log.i("AerisAlphaReceiver", "Exported human benchmark to ${internalFile.absolutePath}, total records: $total")
-
-        // Public Download directory
-        try {
-            val downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-            if (downloadDir.exists()) {
-                val publicFile = File(downloadDir, fileName)
-                publicFile.writeText(jsonString)
-                return publicFile
-            }
-        } catch (_: Exception) {}
-
         return internalFile
     }
 

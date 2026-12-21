@@ -232,17 +232,17 @@ class PhysicalContainmentContractTest {
 
     @Test
     fun DOWN_ON_VALID_KEY_THEN_DRIFT_INTO_GUTTER_RETAINS_ORIGINAL_KEY() {
-        // DOWN on center of Q (X=250, Y=50)
-        controller.onTouchDown(x = 250f, y = 50f, width = 1000f, height = 400f, pointerId = 0)
+        // DOWN on Q near its right edge (X=493, Y=50)
+        controller.onTouchDown(x = 493f, y = 50f, width = 1000f, height = 400f, pointerId = 0)
         assertTrue("Track 0 must be active", controller.getPointerTrack(0).isActive)
         assertEquals("k_q", controller.getPointerTrack(0).downKey?.id?.value)
 
-        // Small drift of 5px into gutter towards W (X=255, Y=50)
-        controller.onTouchMove(x = 255f, y = 50f, density = 1.0f, pointerId = 0)
+        // Small drift of 5px into gutter towards W (X=498, Y=50)
+        controller.onTouchMove(x = 498f, y = 50f, density = 1.0f, pointerId = 0)
         assertEquals("k_q", controller.getPointerTrack(0).downKey?.id?.value)
 
         // UP
-        controller.onTouchUp(x = 255f, y = 50f, density = 1.0f, pointerId = 0)
+        controller.onTouchUp(x = 498f, y = 50f, density = 1.0f, pointerId = 0)
         assertFalse("Track 0 must be inactive after UP", controller.getPointerTrack(0).isActive)
         assertEquals("Key Q must be committed", "q", committedBuffer.toString())
     }

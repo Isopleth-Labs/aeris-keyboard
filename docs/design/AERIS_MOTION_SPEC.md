@@ -20,7 +20,7 @@ Aeris is an Android-first, calm keyboard experience. Motion in Aeris adheres to 
 
 ## 2. Suggestion Rail State Transitions
 
-In [AerisSuggestionStrip.kt](file:///ime/src/main/kotlin/com/aeris/ime/ui/AerisSuggestionStrip.kt):
+In [AerisSuggestionStrip.kt](../../ime/src/main/kotlin/com/aeris/ime/ui/AerisSuggestionStrip.kt):
 
 The suggestion strip displays two discrete states:
 - **`IDLE_STATE`**: Evenly distributed calm utility icons (`::`, Emoji, Clipboard, Cursor Edit, Theme, Settings, Voice). Fixed height = 44dp.
@@ -57,7 +57,7 @@ AnimatedContent(
 
 ## 3. In-Keyboard Tool Panel Transitions
 
-In [AerisKeyboardRoot.kt](file:///ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardRoot.kt):
+In [AerisKeyboardRoot.kt](../../ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardRoot.kt):
 
 When accessing Quick Settings via `::` or Settings gear:
 - The keyboard switches from the Canvas keybed to the `InKeyboardQuickSettingsPanel`.

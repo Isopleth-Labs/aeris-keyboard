@@ -272,6 +272,18 @@ class ItransBenchmarkTypingTest {
     }
 
     @Test
+    fun toolsFinishItransBeforeInserting() {
+        "bhaarat".forEach { typeKey(it) }
+        controller.commitEmoji("🙂")
+        assertEquals("भारत🙂", committedBuffer.toString())
+        assertEquals("", composingText)
+        "bhaarat".forEach { typeKey(it) }
+        controller.commitClipboardText("ok")
+        assertEquals("भारत🙂भारतok", committedBuffer.toString())
+        assertEquals("", composingText)
+    }
+
+    @Test
     fun testNoDuplicateTextOnWordBoundaryCommit() {
         committedBuffer.clear()
         composingText = ""

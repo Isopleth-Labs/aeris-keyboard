@@ -9,14 +9,14 @@
 ## 1. Core Model & Lexicon Inventories
 
 ### 1. AERX Hindi transliteration lexicon
-- **Canonical Provenance:** See the [Hindi vocabulary manifest](reports/hindi_200k_coverage/HINDI_CANONICAL_VOCABULARY_MANIFEST.json) and [publication review](docs/security/PUBLICATION_REVIEW.md).
+- **Historical inventory only.** The [Hindi vocabulary manifest](reports/hindi_200k_coverage/HINDI_CANONICAL_VOCABULARY_MANIFEST.json) counts 200,000 rows including variants. Its Samanantar commercial-clearance label is unverified. Use the binary counts below and the [publication review](docs/security/PUBLICATION_REVIEW.md) for open distribution questions.
 - **Exact Quantified Headwords:**
   - **Unique Canonical Headwords:** `186,304`
   - **Deduplicated Variant Rows:** `13,696`
   - **Total Searchable Roman Keys:** `711,390`
 - **PROHIBITION:** Never claim or record "200k unique canonical headwords". The authoritative binary count is strictly `186,304` unique headwords.
 - **Format:** `AERX_SORTED_BINARY` packed format for zero-disk-allocation sub-millisecond prefix searches.
-- **Distribution Classification:** Private pending the [asset review](docs/security/PUBLICATION_REVIEW.md).
+- **Distribution Classification:** Redistribution rights pending the [asset review](docs/security/PUBLICATION_REVIEW.md).
 
 ### 2. Hindi Neural Transliteration Engine (`hi-IN.onnx`)
 - **Model Architecture:** Quantized INT8 Sequence-to-Sequence Key-Value Model (7.48M parameters, $\alpha = 0.5$).

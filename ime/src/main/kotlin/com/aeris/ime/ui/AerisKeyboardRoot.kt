@@ -24,7 +24,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.structuralEqualityPolicy
-import androidx.compose.runtime.setValue
+import com.aeris.core.model.render.ActiveToolPanel
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -61,7 +61,7 @@ fun AerisKeyboardRoot(
     val colors = renderState.theme.colors
 
     val context = androidx.compose.ui.platform.LocalContext.current
-    var activeTool by androidx.compose.runtime.remember(renderState.editorContext.layoutMode, renderState.showSuggestionStrip) { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    val toolsVisible = renderState.activeToolPanel == ActiveToolPanel.MORE && railHeightDp > 0f
 
     val onOpenSettingsLaunch: () -> Unit = {
         try {
@@ -123,7 +123,8 @@ fun AerisKeyboardRoot(
                         sessionController.onSuggestionCandidateClicked(candidate)
                     },
                     onOpenMore = {
-                        activeTool = if (activeTool == "tools") null else "tools"
+                        if (toolsVisible) sessionController.closeToolPanel()
+                            else sessionController.openToolPanel(ActiveToolPanel.MORE)
                     },
                 )
             }
@@ -154,7 +155,7 @@ fun AerisKeyboardRoot(
 
                 // Tools Panel Motion Layer (150ms enter / 120ms exit, CubicBezierEasing)
                 this@interactiveScope.AnimatedVisibility(
-                    visible = activeTool == "tools",
+                    visible = toolsVisible,
                     enter = fadeIn(animationSpec = TOOLS_ENTER_SPEC) + slideInVertically(
                         animationSpec = TOOLS_ENTER_OFFSET_SPEC,
                         initialOffsetY = { 12 }
@@ -167,13 +168,14 @@ fun AerisKeyboardRoot(
                     com.aeris.ime.ui.tools.InKeyboardToolsPanel(
                         colors = colors,
                         currentTheme = renderState.theme,
-                        onClose = { activeTool = null },
+                        onClose = sessionController::closeToolPanel,
                         onOpenTheme = onOpenTheme,
                         onOpenFullSettings = onOpenSettingsLaunch,
                         onLanguageSwitch = { sessionController.cycleNextLanguage() },
                         onTextEditAction = { action -> sessionController.onTextToolAction(action) },
                         onPasteText = { text -> sessionController.commitClipboardText(text) },
-                        onInsertEmoji = { emoji -> sessionController.commitEmoji(emoji) },
+                        onInsertEmoji = sessionController::commitEmoji,
+                        onBackspace = sessionController::executeCanonicalBackspace,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(keyboardHeightDp.dp)

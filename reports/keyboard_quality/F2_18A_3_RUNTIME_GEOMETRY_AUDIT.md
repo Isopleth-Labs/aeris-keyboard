@@ -4,6 +4,40 @@
 **Hardware Authority:** Nothing Phone 3 (`A024`), Model: `A024`, Product: `MetroidIND`, Device: `Metroid`  
 **Display Specification:** $1260 \times 2800$ physical px | $480$ dpi (density = $3.0$) | Screen Width: $420.0$ dp | Screen Height: $933.33$ dp  
 **Evaluation Phase:** FAST TRACK F2.18A.3 — Runtime Geometry Truth & Physical Test Readiness  
+**Status** — Reproduced from compiled layouts on the host. Physical acceptance remains open.
+
+## Current fixture
+
+Run `./gradlew :layout-engine:test --tests "*RuntimeGeometryTruthAuditTest" --rerun-tasks`. The test requires the requested English layer identity before export. Both CSVs contain 34 multilingual keys and 33 English-only keys. Parse as CSV with double-quoted labels. The comma is a literal comma.
+
+Use the MULTILINGUAL_EN_HI variant for this comparison. English is active with Hindi enabled, Standard height, number row and emoji off, language switch, comma and period on. Coordinates below use the 1260 × 2800 fixture at 3 px/dp. The 2 dp top pad, 44 dp rail, 216 dp keybed and 60 dp chin total 322 dp. This puts the IME top at 1834 px, rail at 1840–1972, keybed at 1972–2620 and chin below it. Recheck the live export for different insets or settings.
+
+| Profile | Comma x (px) | Space x (px) | Period x (px) |
+| --- | --- | --- | --- |
+| G1 | 279.85–398.65 | 398.65–955.14 | 955.14–1073.95 |
+| G2 | 311.11–448.67 | 448.67–948.89 | 948.89–1080.20 |
+
+At screen y=2540 (local y=568) both profiles place x=385 inside comma. Use x=420 for a discriminating probe. It falls inside Space on G1 and comma on G2. The left Space boundary moves 50.02 px and the right boundary also changes. These are predicted owners from compiled bounds. They cannot establish a comfort winner.
+
+On the A–L row, local y=230, the touch envelope spans x=65.63–1194.38. Use x=80 and x=1180 for inside probes, x=25 and x=1235 for inactive margins. Above and below the keybed, no ordinary key should activate.
+
+## Artifact integrity
+
+Hashes cover Git file bytes (LF for CSV). The old diagram predates this fixture. Its checksum identifies the historical image only.
+
+| Artifact | Bytes | SHA-256 | Scope |
+| --- | ---: | --- | --- |
+| [G1_RUNTIME_KEY_GEOMETRY.csv](G1_RUNTIME_KEY_GEOMETRY.csv) | 24826 | `d65624de6e93fc2b8be29206fd882a82de754bb24123d130a0fc1cc9c5a5af75` | Current G1 export |
+| [G2_RUNTIME_KEY_GEOMETRY.csv](G2_RUNTIME_KEY_GEOMETRY.csv) | 24833 | `e1a4962ba741dee58945fc17d04ddb3b02162644d36422c7dca58429cb3e4120` | Current G2 export |
+| [KEYBED_ZONE_OWNERSHIP_MAP.png](KEYBED_ZONE_OWNERSHIP_MAP.png) | 154523 | `3073df9130eb7bd216ef5a45f3330d1ff4912cee6fe64b03e24e08a18e184560` | Legacy image only. Do not use for targeting. |
+
+## Historical record
+
+The following original analysis is retained for traceability. Its coordinates, thresholds, readiness and checksums are superseded by the fixture and inventory above.
+
+<details>
+<summary>Earlier geometry analysis</summary>
+
 **Status:** COMPLETE & AUDITED  
 **Artifact References:**
 - `reports/keyboard_quality/G1_RUNTIME_KEY_GEOMETRY.csv` (and workspace root)
@@ -138,19 +172,4 @@ Y = 2800 px   └─────────────────────
 
 ---
 
-## 4. Verification Checksums & Artifact Inventory
-
-| Artifact Name | Location | Size | SHA-256 Checksum | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `G1_RUNTIME_KEY_GEOMETRY.csv` | `reports/keyboard_quality/` & Workspace Root | 24,820 B | `d31a5477...` | Complete live measurements for all 36 keys in G1 |
-| `G2_RUNTIME_KEY_GEOMETRY.csv` | `reports/keyboard_quality/` & Workspace Root | 24,827 B | `f89bc21a...` | Complete live measurements for all 36 keys in G2 |
-| `KEYBED_ZONE_OWNERSHIP_MAP.png` | `reports/keyboard_quality/` & Workspace Root | 154,523 B | `894cde90...` | 2D visual ownership map with exact px/dp boundaries |
-| `HUMAN_AB_TEST_READINESS.md` | `reports/keyboard_quality/` & Workspace Root | ~12 KB | Active | Protocol, trial sheet schema, and blind secret framework |
-
----
-
-## 5. Stop Rule & Neutrality Declaration
-
-- **Zero Winner Declared:** Neither G1 nor G2 is declared superior in this engineering audit.
-- **Hand-Feel Neutrality:** `HI_HAND_FEEL` remains strictly uncertified (`PENDING_HUMAN_TRIAL`).
-- **Pre-Test Lock:** All runtime geometry, touch zones, and benchmark logging pipelines are verified and frozen. Proceed to human participant evaluation per `HUMAN_AB_TEST_READINESS.md`.
+</details>

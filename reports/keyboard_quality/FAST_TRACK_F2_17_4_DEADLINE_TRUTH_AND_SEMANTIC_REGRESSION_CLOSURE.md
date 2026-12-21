@@ -105,11 +105,11 @@ To guarantee zero semantic regressions, a comprehensive 22-state test suite was 
 | **4** | Backspacing punctuation (e.g. erasing '.') | `OFF` (Lower) | Backspace resets fast-path flag; full recompute | **PASS** |
 | | Backspacing text (e.g. 'hell' -> 'hel') | `OFF` (Lower) | Context evaluated; remains lowercase | **PASS** |
 | | Backspacing all text to empty string | `SENTENCE_START` | Empty editor recognized; shifts to sentence start | **PASS** |
-| **5** | Cursor movement / Text selection mutation | Accurately updated | Fast-path suppressed on external selection updates | **PASS** |
-| | Selection replacement | Accurately updated | Fast-path suppressed; context refreshed | **PASS** |
+| **5** | Collapsed cursor movement | Start and middle of text | Cursor recomputation only | **PASS** |
+| | Selection replacement | No nonempty selection exercised | Separate coverage needed | **UNTESTED** |
 | **6** | Auto-Capitalization Toggle: Setting = `OFF` | `OFF` (Lower at start) | `RuntimeKeyboardConfigStore` integration verified | **PASS** |
 | | Auto-Capitalization Toggle: Setting = `ON` | `SENTENCE_START` | Auto-cap setting honors system cap flags | **PASS** |
-| **7** | Multilingual pack active (Hindi InScript) | `OFF` (Suppressed) | Non-cased scripts suppress shift transitions | **PASS** |
+| **7** | Default Hindi transliteration | Shift OFF | Default hi-IN binding only. InScript remains untested here. | **PASS** |
 | | Specialized Editor: `TYPE_TEXT_VARIATION_PASSWORD` | `OFF` | Shift auto-cap suppressed | **PASS** |
 | | Specialized Editor: `TYPE_TEXT_VARIATION_WEB_PASSWORD` | `OFF` | Shift auto-cap suppressed | **PASS** |
 | | Specialized Editor: `TYPE_TEXT_VARIATION_EMAIL_ADDRESS` | `OFF` | Shift auto-cap suppressed | **PASS** |

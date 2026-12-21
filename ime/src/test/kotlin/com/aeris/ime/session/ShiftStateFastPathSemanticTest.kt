@@ -13,6 +13,7 @@ import com.aeris.core.model.session.EditorLayoutMode
 import com.aeris.core.model.session.LayerType
 import com.aeris.core.model.session.ShiftState
 import org.junit.Assert.*
+import kotlinx.coroutines.cancel
 import org.junit.Before
 import org.junit.Test
 import java.lang.reflect.Proxy
@@ -29,6 +30,15 @@ class ShiftStateFastPathSemanticTest {
 
     private val textBuffer = StringBuilder()
     private var cursorIndex = 0
+
+    private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.test.StandardTestDispatcher())
+    private val controller by lazy { InputSessionController(context = null, coroutineScope = scope) }
+
+    @org.junit.After
+    fun tearDown() {
+        controller.finishSession()
+        scope.cancel()
+    }
 
     @Before
     fun setUp() {
@@ -145,7 +155,6 @@ class ShiftStateFastPathSemanticTest {
     // ── 1. Fresh Empty Editor & Start of Sentence ──
     @Test
     fun testFreshEmptyEditorAndSentenceStart() {
-        val controller = InputSessionController(context = null)
         val info = createEditorInfo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         controller.startSession({ createSimulatedInputConnection() }, info)
 
@@ -168,8 +177,10 @@ class ShiftStateFastPathSemanticTest {
     // ── 2. After Period, Question Mark, Exclamation, and Newline ──
     @Test
     fun testPunctuationAndNewlineSentenceBoundaries() {
-        val controller = InputSessionController(context = null)
-        val info = createEditorInfo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+        val info = createEditorInfo(
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_MULTI_LINE,
+            EditorInfo.IME_ACTION_NONE
+        )
         controller.startSession({ createSimulatedInputConnection() }, info)
 
         // Type "Hi"
@@ -205,13 +216,13 @@ class ShiftStateFastPathSemanticTest {
 
         // D. Newline (Enter) -> Sentence boundary -> ShiftState.SHIFTED
         controller.handleKeyAction(enterKey)
+        org.junit.Assert.assertTrue(textBuffer.endsWith("\n"))
         assertEquals(ShiftState.SHIFTED, controller.renderState.value.shiftState)
     }
 
     // ── 3. Deleting Punctuation and Deleting to Empty ──
     @Test
     fun testBackspacePunctuationAndEmptyDeletions() {
-        val controller = InputSessionController(context = null)
         val info = createEditorInfo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         controller.startSession({ createSimulatedInputConnection() }, info)
 
@@ -239,10 +250,9 @@ class ShiftStateFastPathSemanticTest {
         assertEquals(ShiftState.SHIFTED, controller.renderState.value.shiftState)
     }
 
-    // ── 4. Cursor Movement & Selection Replacement ──
+    // ── 4. Collapsed Cursor Movement ──
     @Test
-    fun testCursorMovementAndSelectionReplacement() {
-        val controller = InputSessionController(context = null)
+    fun testCollapsedCursorMovement() {
         val info = createEditorInfo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         controller.startSession({ createSimulatedInputConnection() }, info)
 
@@ -264,7 +274,6 @@ class ShiftStateFastPathSemanticTest {
     // ── 5. Auto-Capitalization ON vs OFF ──
     @Test
     fun testAutoCapOnVsOff() {
-        val controller = InputSessionController(context = null)
 
         // A. Auto-cap ON (default)
         RuntimeKeyboardConfigStore.setAutoCapitalization(true)
@@ -282,7 +291,6 @@ class ShiftStateFastPathSemanticTest {
     // ── 6. Multilingual State (Hindi InScript / Transliteration) ──
     @Test
     fun testMultilingualStateSuppression() {
-        val controller = InputSessionController(context = null)
         val info = createEditorInfo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         controller.startSession({ createSimulatedInputConnection() }, info)
 
@@ -307,7 +315,6 @@ class ShiftStateFastPathSemanticTest {
     // ── 7. Sensitive Fields & Editor Variations (Password, Email, URL, Phone, Number, No-Suggestions) ──
     @Test
     fun testEditorVariationsShiftContracts() {
-        val controller = InputSessionController(context = null)
 
         // A. Password (Sensitive) -> ALWAYS OFF
         textBuffer.clear()

@@ -142,7 +142,8 @@ class InputSessionController(
     private val context: Context? = null,
     private val coroutineScope: CoroutineScope = CoroutineScope(Dispatchers.Default + Job()),
     private val mainDispatcher: CoroutineDispatcher = try { Dispatchers.Main } catch (_: Throwable) { Dispatchers.Default },
-    keySoundPlayer: KeySoundPlayer? = null
+    keySoundPlayer: KeySoundPlayer? = null,
+    studyManager: HumanTargetTapBenchmarkManager? = null
 ) {
     internal val keySoundPlayer: KeySoundPlayer? = keySoundPlayer ?: context?.let { ctx ->
         try {
@@ -269,8 +270,8 @@ class InputSessionController(
         recordTextMutationComplete()
     }
 
-    val benchmarkManager: HumanTargetTapBenchmarkManager? = context?.let { ctx ->
-        HumanTargetTapBenchmarkManager(ctx, touchTargetEngine)
+    val benchmarkManager: HumanTargetTapBenchmarkManager? = studyManager ?: context?.let { ctx ->
+        HumanTargetTapBenchmarkManager(ctx.filesDir, android.os.Build.MODEL, touchTargetEngine)
     }
 
     @Volatile
@@ -707,6 +708,7 @@ class InputSessionController(
 
     fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?) {
         clearContacts()
+        if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
         val context = EditorContextParser.parse(editorInfo)
@@ -769,6 +771,7 @@ class InputSessionController(
                 shiftState = initialShiftState,
                 layerType = initialLayer,
                 editorContext = context,
+                activeToolPanel = com.aeris.core.model.render.ActiveToolPanel.NONE,
                 keyPopupOnPress = effectivePopup,
                 pressedKeyId = null,
                 activeGestureVisualState = GestureVisualState.Idle,
@@ -780,6 +783,7 @@ class InputSessionController(
 
     fun finishSession() {
         clearContacts()
+        if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         this.context?.let { ctx -> ContinuousTelemetryManager.onEditorSessionFinished(ctx) }
         inputConnectionAdapter.setInputConnectionProvider { null }
         krutiDevResolver.reset()
@@ -814,12 +818,31 @@ class InputSessionController(
         _renderState.update { it.copy(activeToolPanel = com.aeris.core.model.render.ActiveToolPanel.NONE) }
     }
 
-    fun commitEmoji(emoji: String) {
-        inputConnectionAdapter.commitText(emoji)
-    }
+    fun commitEmoji(emoji: String) = insertToolText(emoji)
 
-    fun commitClipboardText(text: String) {
+    fun commitClipboardText(text: String) = insertToolText(text)
+
+    private fun insertToolText(text: String) = runInternalEdit {
+        if (text.isEmpty()) return@runInternalEdit
+        lastSpaceTimestamp = 0L
+        if (transliterationEngine.isComposing) {
+            finalizeTransliterationAndReset()
+        } else if (hindiItransResolver.isComposing) {
+            val previous = hindiItransResolver.currentResolvedText.length
+            val word = hindiItransResolver.onBoundaryAction(ResolverBoundaryAction.PUNCTUATION).textToCommit
+            inputConnectionAdapter.setComposingText(word)
+            inputConnectionAdapter.finishComposingText()
+            if (expectedCursorPosition >= 0) expectedCursorPosition += word.length - previous
+        } else {
+            inputConnectionAdapter.finishComposingText()
+        }
+        // Tool contents must never become prediction or learning input.
+        compositionSession.resetComposingState()
+        predictionCoordinator.reset()
+        _renderState.update { it.copy(suggestionState = SuggestionState.Idle) }
         inputConnectionAdapter.commitText(text)
+        if (expectedCursorPosition >= 0) expectedCursorPosition += text.length
+        recomputeShiftState()
     }
 
     fun onTextToolAction(action: com.aeris.core.model.session.TextEditAction) {
@@ -930,24 +953,17 @@ class InputSessionController(
         }
     }
 
-    fun startHumanBenchmark() {
-        benchmarkManager?.startBenchmark()
-        updateBenchmarkRenderState()
-    }
+    fun startHumanBenchmark() = startStudy(BenchmarkMode.STANDARD_300)
+    fun startCenterCalibrationTest() = startStudy(BenchmarkMode.CENTER_CALIBRATION_240)
+    fun startBlindBottomRowBenchmark() = startStudy(BenchmarkMode.BLIND_BOTTOM_ROW_200)
+    fun startExteriorEdgeBenchmark() = startStudy(BenchmarkMode.EXTERIOR_EDGE_120)
 
-    fun startCenterCalibrationTest() {
-        benchmarkManager?.startCalibration()
+    private fun startStudy(mode: BenchmarkMode): Boolean {
+        val state = _renderState.value
+        if (state.editorContext.isSensitive || state.editorContext.layoutMode.isKeypad || state.railHeightDp <= 0f) return false
+        if (benchmarkManager?.startBenchmark(mode, state.layout, state.layoutOptions.geometryProfile) != true) return false
         updateBenchmarkRenderState()
-    }
-
-    fun startBlindBottomRowBenchmark() {
-        benchmarkManager?.startBlindBottomRow()
-        updateBenchmarkRenderState()
-    }
-
-    fun startExteriorEdgeBenchmark() {
-        benchmarkManager?.startExteriorEdge()
-        updateBenchmarkRenderState()
+        return true
     }
 
     fun stopHumanBenchmark(): java.io.File? {
@@ -1058,6 +1074,8 @@ class InputSessionController(
         val currentLayout = _renderState.value.layout
         val key = touchTargetEngine.hitTestKey(x, y, width, height, currentLayout)
         if (key == null) {
+            // A study miss counts only on release. It never owns a key or enters the gesture queue.
+            if (benchmarkManager?.isBenchmarkActive?.value == true) return
             track.reset()
             return
         }
@@ -1287,6 +1305,15 @@ class InputSessionController(
     ) {
         if (pointerId !in pointerTracks.indices) return
         val track = getPointerTrack(pointerId)
+        if (track.isActive && track.downKey == null && benchmarkManager?.isBenchmarkActive?.value == true) {
+            benchmarkManager.recordTap(
+                track.downX, track.downY, track.downTimeMs, x, y, System.currentTimeMillis(),
+                track.downDensity, track.downWidth, track.downHeight, _renderState.value.layout, null,
+                screenX = track.downScreenX, screenY = track.downScreenY, pressure = track.downPressure,
+                touchMajorPx = track.downTouchMajorPx, touchMinorPx = track.downTouchMinorPx
+            )
+            updateBenchmarkRenderState()
+        }
         if (!track.isActive || track.downKey == null) {
             track.reset()
             return
@@ -1889,7 +1916,8 @@ class InputSessionController(
             val config = RuntimeKeyboardConfigStore.config.value
             val editorContext = _renderState.value.editorContext
             val policy = resolvePredictionPolicy(editorContext)
-            val now = System.currentTimeMillis()
+            // Queue delivery can collapse two releases into one callback. Use monotonic UP time.
+            val now = (dispatchTimeline?.motionEventUpTimeNs ?: System.nanoTime()) / 1_000_000L
 
         when (key.type) {
             KeyType.CHARACTER -> {
@@ -2224,7 +2252,7 @@ class InputSessionController(
                         editorContext.variation != InputVariation.PASSWORD
 
                 val timeSinceLastSpace = now - lastSpaceTimestamp
-                if (config.doubleSpacePeriod && isAllowedForPeriod && timeSinceLastSpace in 50..450) {
+                if (config.doubleSpacePeriod && isAllowedForPeriod && lastSpaceTimestamp != 0L && timeSinceLastSpace in 50..450) {
                     // Replace previous space with period + space
                     if (expectedCursorPosition >= 0) expectedCursorPosition = (expectedCursorPosition - 1 + 2).coerceAtLeast(0)
                     inputConnectionAdapter.replaceTextBeforeCursor(1, ". ")

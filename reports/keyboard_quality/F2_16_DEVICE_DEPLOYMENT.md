@@ -91,8 +91,14 @@ HI_HAND_FEEL_STATUS = PENDING_USER_PHYSICAL_CONFIRMATION
 
 The default active candidate has been set to **G1 Balanced** (the controlled middle ground). 
 
-Please test all three candidates using the in-keyboard Quick Settings panel:
-1. Tap `::` (top-left of suggestion strip) ➔ Tap `⚙️` (Settings gear) ➔ Under **Keyboard Geometry (F2.16)** select **G0 Base**, **G1 Balanced**, or **G2 Ergo** ➔ Tap **`ABC`** to return to the keyboard.
+1. In a debug build open a normal text editor with Aeris active. The gear opens full settings. For the study use the authorized adb shell, replacing SERIAL and the profile value (G0, G1 or G2). Check the reported profile before typing.
+
+```sh
+adb -s SERIAL shell am broadcast -p com.aeris.keyboard -a com.aeris.keyboard.action.SET_GEOMETRY_PROFILE --es profile G1
+adb -s SERIAL shell am broadcast -p com.aeris.keyboard -a com.aeris.keyboard.action.GET_GEOMETRY_PROFILE
+adb -s SERIAL logcat -d -s AerisAlphaReceiver:I
+```
+
 2. For each profile, perform:
    - **30 sec** normal conversational typing
    - **60 sec** fast one-thumb typing

@@ -1,8 +1,8 @@
 # Aeris Project Continuity — Current State
 
-## 2026-12-21 | Private GitHub integration
+## 2026-12-21 | PR 29 review and regression work
 
-[PR #28](https://github.com/Isopleth-Labs/aeris-keyboard/pull/28) merged at `18829b9` after CI and CodeRabbit passed. The Gujarati long-vowel alias addresses a reproduced INT8 candidate ranking difference. The original sanity test remains intact. The integrated six-module regression run passed 391 tests, including 7 Gujarati smoke tests and one independent long-vowel regression. The separate Hindi ranker parity check remains open. See the [publication review](../security/PUBLICATION_REVIEW.md). Owner decision is to keep the repository private. The private plan currently rejects server-side branch protection.
+The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 409 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The separate Hindi ranker parity gate remains open. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.
 
 ## 2026-12-21 | English recovery preview, physical typing gate FAILED
 

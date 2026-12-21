@@ -4,8 +4,8 @@
 **Device Context:** Nothing Phone 3 (`A024`, Snapdragon 8s Gen 4, 1260 x 2800 px, 480 dpi, `density = 3.0`)  
 **Host Context:** `com.aeris.keyboard/com.aeris.app.MainActivity` (Input Field Verification)  
 **Standard:** Zero-Fabrication Scientific Authority  
-**Screenshot Analyzed:** [aeris_normal_text.png](file:///reference_lab/android_a024/aeris/fresh_2026_10/aeris_normal_text.png)  
-**Layout Code Audited:** [LayoutResolver.kt](file:///layout-engine/src/main/kotlin/com/aeris/engine/layout/runtime/LayoutResolver.kt), [LayoutCompiler.kt](file:///layout-engine/src/main/kotlin/com/aeris/engine/layout/runtime/LayoutCompiler.kt), [AerisThemeTokens.kt](file:///ime/src/main/kotlin/com/aeris/ime/theme/AerisThemeTokens.kt), [AerisKeyboardSurface.kt](file:///ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardSurface.kt)  
+**Screenshot provenance** — The original historical capture is private. Use the [current synthetic geometry audit](reports/keyboard_quality/F2_18A_3_RUNTIME_GEOMETRY_AUDIT.md) for reproducible measurements.
+**Layout Code Audited:** [LayoutResolver.kt](layout-engine/src/main/kotlin/com/aeris/engine/layout/runtime/LayoutResolver.kt), [LayoutCompiler.kt](layout-engine/src/main/kotlin/com/aeris/engine/layout/runtime/LayoutCompiler.kt), [AerisThemeTokens.kt](ime/src/main/kotlin/com/aeris/ime/theme/AerisThemeTokens.kt), [AerisKeyboardSurface.kt](ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardSurface.kt)
 
 ---
 
@@ -87,7 +87,7 @@ When the user observes `HI_KEY_SIZE_FEEL = TOO_SMALL_USER_OBSERVED`, the underly
 | Hypothesis Factor | Current Reality | Diagnostic Verdict |
 | :--- | :--- | :--- |
 | **A. Visual face too small** | Visual face occupies only **69.8%** of pitch cell area (107x132px). Gutters consume 30.2% of keybed! | **CONFIRMED ROOT CAUSE**: Large visual gutters make keycap face look small and isolated. |
-| **B. Touch target too small** | Touch target covers **100% of cell ($125 \times 162\text{ px}$)** via `touchBounds` + dynamic Voronoi touch engine. | **REJECTED**: Physical touch target is already full cell pitch ($41.7 \times 54.0\text{ dp}$), meeting 48dp minimum criteria. |
+| **B. Touch target too small** | The historical 125 × 162 px pitch at density 3 is 41.7 × 54 dp. | The width falls below 48 dp. Full pitch coverage alone cannot establish target compliance or exclude thumb misses. Current ownership uses compiled touch bounds with inactive margins. |
 | **C. Pitch too tight** | Pitch $125\text{ px}$ ($41.7\text{ dp}$) is virtually identical to Gboard ($124.8\text{ px}$, $41.6\text{ dp}$). | **REJECTED**: Hardware pitch is standard for 10-column Latin on 1260px screens. |
 | **D. Spacing too large** | Visible gutters are **$18\text{ px}$ horizontal** and **$30\text{ px}$ vertical** ($6.0\text{ dp}$ and $10.0\text{ dp}$). | **CONFIRMED ROOT CAUSE**: Excessive negative space between keycaps drains perceived keycap mass. |
 | **E. Glyph too small & thin** | Glyph cap-height ratio is only **0.397** (vs Gboard 0.481), weight is light/thin **450** (vs Gboard Medium ~500). | **CONFIRMED ROOT CAUSE**: Letters lack visual confidence; tiny glyphs make entire button look tiny. |

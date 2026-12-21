@@ -12,7 +12,6 @@ import com.aeris.core.model.transliteration.TransliterationMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.serialization.Serializable
 
 import com.aeris.core.model.language.LanguageDefinitions
@@ -132,16 +131,26 @@ data class RuntimeKeyboardConfig(
     }
 }
 
-/**
- * Process-local observable in-memory configuration store for Stage 1.
- *
- * Lifecycle & Persistence Architecture:
- * - Stage 1: Runtime settings are process-local (RAM-only).
- * - Process recreation: Safe defaults restored.
- * - Persistence: Deferred to post-Stage 1.
- * - Real-time: Emits immediately to both Settings UI and active IME pipeline.
- */
+// Shared by the settings activity and the IME in the same application process.
 object RuntimeKeyboardConfigStore {
+
+    private var persist: ((String) -> Unit)? = null
+
+    @Synchronized
+    fun initializePersistence(read: () -> String?, write: (String) -> Unit) {
+        if (persist != null) return
+        val restored = runCatching { read()?.let(::deserializeConfig) }.getOrNull()
+        if (restored != null) _config.value = restored
+        persist = write
+    }
+
+    @Synchronized
+    private fun update(change: (RuntimeKeyboardConfig) -> RuntimeKeyboardConfig) {
+        val next = change(_config.value)
+        if (next == _config.value) return
+        _config.value = next
+        persist?.invoke(serializeConfig())
+    }
 
     private val _config = MutableStateFlow(RuntimeKeyboardConfig())
     val config: StateFlow<RuntimeKeyboardConfig> = _config.asStateFlow()
@@ -161,154 +170,154 @@ object RuntimeKeyboardConfigStore {
     }
 
     fun applyMigratedConfig(migrated: RuntimeKeyboardConfig) {
-        _config.value = migrated
+        update { migrated }
     }
 
     fun setThemeMode(mode: ThemeMode) {
-        _config.update { it.copy(themeMode = mode) }
+        update { it.copy(themeMode = mode) }
     }
 
     fun setDynamicPalette(palette: DynamicPalette) {
-        _config.update { it.copy(dynamicPalette = palette, themeMode = ThemeMode.DYNAMIC) }
+        update { it.copy(dynamicPalette = palette, themeMode = ThemeMode.DYNAMIC) }
     }
 
     fun setPreset(preset: LayoutPresetId) {
-        _config.update { it.copy(presetId = preset) }
+        update { it.copy(presetId = preset) }
     }
 
     fun setActiveHindiPreset(preset: LayoutPresetId) {
-        _config.update { current ->
+        update { current ->
             val updatedPreset = if (current.currentLanguageTag == "hi-IN") preset else current.presetId
             current.copy(activeHindiPresetId = preset, presetId = updatedPreset)
         }
     }
 
     fun setShowNumberRow(show: Boolean) {
-        _config.update { it.copy(showNumberRow = show) }
+        update { it.copy(showNumberRow = show) }
     }
 
     fun setHeightPreset(preset: KeyboardHeightPreset) {
-        _config.update { it.copy(heightPreset = preset) }
+        update { it.copy(heightPreset = preset) }
     }
 
     fun setShowNumberRowForPasswords(show: Boolean) {
-        _config.update { it.copy(showNumberRowForPasswords = show) }
+        update { it.copy(showNumberRowForPasswords = show) }
     }
 
     fun setShowEmojiKey(show: Boolean) {
-        _config.update { it.copy(showEmojiKey = show) }
+        update { it.copy(showEmojiKey = show) }
     }
 
     fun setShowLanguageSwitchKey(show: Boolean) {
-        _config.update { it.copy(showLanguageSwitchKey = show) }
+        update { it.copy(showLanguageSwitchKey = show) }
     }
 
     fun setShowCommaKey(show: Boolean) {
-        _config.update { it.copy(showCommaKey = show) }
+        update { it.copy(showCommaKey = show) }
     }
 
     fun setShowPeriodKey(show: Boolean) {
-        _config.update { it.copy(showPeriodKey = show) }
+        update { it.copy(showPeriodKey = show) }
     }
 
     fun setDoubleSpacePeriod(enabled: Boolean) {
-        _config.update { it.copy(doubleSpacePeriod = enabled) }
+        update { it.copy(doubleSpacePeriod = enabled) }
     }
 
     fun setAutoSpaceAfterPunctuation(enabled: Boolean) {
-        _config.update { it.copy(autoSpaceAfterPunctuation = enabled) }
+        update { it.copy(autoSpaceAfterPunctuation = enabled) }
     }
 
     fun setAutoSwitchAfterApostrophes(enabled: Boolean) {
-        _config.update { it.copy(autoSwitchAfterApostrophes = enabled) }
+        update { it.copy(autoSwitchAfterApostrophes = enabled) }
     }
 
     fun setAutoCapitalization(enabled: Boolean) {
-        _config.update { it.copy(autoCapitalization = enabled) }
+        update { it.copy(autoCapitalization = enabled) }
     }
 
     fun setShowSuggestionStrip(enabled: Boolean) {
-        _config.update { it.copy(showSuggestionStrip = enabled) }
+        update { it.copy(showSuggestionStrip = enabled) }
     }
 
     fun setVibrateOnKeypress(vibrate: Boolean) {
-        _config.update { it.copy(vibrateOnKeypress = vibrate) }
+        update { it.copy(vibrateOnKeypress = vibrate) }
     }
 
     fun setHapticIntensity(intensity: HapticIntensity) {
-        _config.update { it.copy(hapticIntensity = intensity) }
+        update { it.copy(hapticIntensity = intensity) }
     }
 
     fun setInternalAlphaDiagnostics(enabled: Boolean) {
-        _config.update { it.copy(internalAlphaDiagnostics = enabled) }
+        update { it.copy(internalAlphaDiagnostics = enabled) }
     }
 
     fun setKeyPopupOnPress(popup: Boolean) {
-        _config.update { it.copy(keyPopupOnPress = popup) }
+        update { it.copy(keyPopupOnPress = popup) }
     }
 
     fun setLongPressDuration(duration: Float) {
-        _config.update { it.copy(longPressDurationMs = duration) }
+        update { it.copy(longPressDurationMs = duration) }
     }
 
     fun setSoundOnKeypress(enabled: Boolean) {
-        _config.update { it.copy(soundOnKeypress = enabled) }
+        update { it.copy(soundOnKeypress = enabled) }
     }
 
     fun setPressTonalProfile(profile: PressTonalProfile) {
-        _config.update { it.copy(pressTonalProfile = profile) }
+        update { it.copy(pressTonalProfile = profile) }
     }
 
     fun setReleaseDurationMs(durationMs: Int) {
-        _config.update { it.copy(releaseDurationMs = durationMs) }
+        update { it.copy(releaseDurationMs = durationMs) }
     }
 
     fun setBoundedHysteresisEnabled(enabled: Boolean) {
-        _config.update { it.copy(boundedHysteresisEnabled = enabled) }
+        update { it.copy(boundedHysteresisEnabled = enabled) }
     }
 
     fun setPressBubbleStyle(style: PressBubbleStyle) {
-        _config.update { it.copy(pressBubbleStyle = style) }
+        update { it.copy(pressBubbleStyle = style) }
     }
 
     fun setPressIntensity(intensity: PressIntensity) {
-        _config.update { it.copy(pressIntensity = intensity) }
+        update { it.copy(pressIntensity = intensity) }
     }
 
     fun setBubbleFadeDurationMs(durationMs: Int) {
-        _config.update { it.copy(bubbleFadeDurationMs = durationMs) }
+        update { it.copy(bubbleFadeDurationMs = durationMs) }
     }
 
     fun setTouchDeliveryMode(mode: TouchDeliveryMode) {
-        _config.update { it.copy(touchDeliveryMode = mode) }
+        update { it.copy(touchDeliveryMode = mode) }
     }
 
     fun setCoreVisualMode(mode: CoreVisualMode) {
-        _config.update { it.copy(coreVisualMode = mode) }
+        update { it.copy(coreVisualMode = mode) }
     }
 
     fun setHapticCandidateV3(candidate: HapticCandidateV3) {
-        _config.update { it.copy(hapticCandidateV3 = candidate) }
+        update { it.copy(hapticCandidateV3 = candidate) }
     }
 
     fun setHapticTimingPoint(point: HapticTimingPoint) {
-        _config.update { it.copy(hapticTimingPoint = point) }
+        update { it.copy(hapticTimingPoint = point) }
     }
 
     fun setTransliterationEnabled(enabled: Boolean) {
-        _config.update { it.copy(transliterationEnabled = enabled) }
+        update { it.copy(transliterationEnabled = enabled) }
     }
 
     fun setTransliterationTargetLanguage(language: TransliterationLanguage) {
-        _config.update { it.copy(transliterationTargetLanguage = language) }
+        update { it.copy(transliterationTargetLanguage = language) }
     }
 
     fun setTransliterationMode(mode: TransliterationMode) {
-        _config.update { it.copy(transliterationMode = mode) }
+        update { it.copy(transliterationMode = mode) }
     }
 
     fun setLanguageEnabled(tag: String, enabled: Boolean) {
-        _config.update { current ->
+        update { current ->
             val updatedList = if (enabled) {
                 if (current.enabledLanguageTags.contains(tag)) current.enabledLanguageTags
                 else current.enabledLanguageTags + tag
@@ -347,7 +356,7 @@ object RuntimeKeyboardConfigStore {
     }
 
     fun setCurrentLanguage(tag: String) {
-        _config.update { current ->
+        update { current ->
             if (!current.enabledLanguageTags.contains(tag)) {
                 current
             } else {
@@ -368,7 +377,7 @@ object RuntimeKeyboardConfigStore {
     }
 
     fun setEnabledLanguages(tags: List<String>) {
-        _config.update { current ->
+        update { current ->
             val valid = tags.filter { LanguageDefinitions.getByTag(it) != null }.distinct()
             if (valid.isEmpty()) return@update current
             val newCurrent = if (valid.contains(current.currentLanguageTag)) {
@@ -402,14 +411,14 @@ object RuntimeKeyboardConfigStore {
 
     fun loadFromSerialized(json: String) {
         val loaded = deserializeConfig(json)
-        _config.value = loaded
+        update { loaded }
     }
 
     fun setGeometryProfile(profile: com.aeris.core.model.layout.GeometryProfile) {
-        _config.update { it.copy(geometryProfile = profile) }
+        update { it.copy(geometryProfile = profile) }
     }
 
     fun resetToDefaults() {
-        _config.value = RuntimeKeyboardConfig()
+        update { RuntimeKeyboardConfig() }
     }
 }

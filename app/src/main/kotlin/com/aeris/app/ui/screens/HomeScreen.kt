@@ -371,11 +371,13 @@ private fun SetupStatusCard(
                             )
                         }
                     }
-                    OutlinedButton(
-                        onClick = onTestHarness,
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Text(text = "Test", color = colors.sageAccent)
+                    if (com.aeris.app.BuildConfig.DEBUG) {
+                        OutlinedButton(
+                            onClick = onTestHarness,
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text(text = "Test", color = colors.sageAccent)
+                        }
                     }
                 }
             }

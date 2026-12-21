@@ -1,3 +1,5 @@
+> **Superseded median-only verdict.** The [F2.17.5 deadline audit](FAST_TRACK_F2_17_5_FRAME_MEASUREMENT_AND_STALL_CLOSURE.md) recorded 16/120 deadline misses (13.33%) at each typing cadence. The 120 Hz gate remains open. The original medians below are historical.
+
 # F2.17.3 — Frame Delivery & Icon Optical Closure Report
 
 **Project**: Aeris Keyboard  
@@ -35,13 +37,13 @@ A comprehensive benchmark suite (`scratch/run_f2_17_3_benchmark.py`) was execute
 
 | Scenario | Window | Sample Size | App Duration $P_{50}$ | Main Thread $P_{50}$ | Render Thread $P_{50}$ | GPU Exec $P_{50}$ | 120Hz Target ($8.33\text{ ms}$) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Normal Typing** (120 keys @ 220ms) | **InputMethod (IME)** | **535 frames** | **$\mathbf{7.49\text{ ms}}$** | $5.71\text{ ms}$ | $1.72\text{ ms}$ | $1.63\text{ ms}$ | **PASS** ($\le 8.33\text{ ms}$) |
+| **Normal Typing** (120 keys @ 220ms) | **InputMethod (IME)** | **535 frames** | **$\mathbf{7.49\text{ ms}}$** | $5.71\text{ ms}$ | $1.72\text{ ms}$ | $1.63\text{ ms}$ | **SUPERSEDED** ($\le 8.33\text{ ms}$) |
 | | MainActivity (Host) | 244 frames | $17.65\text{ ms}$ | $12.82\text{ ms}$ | $5.80\text{ ms}$ | $5.71\text{ ms}$ | Host Compose Overhead |
-| **Fast Typing** (120 keys @ 105ms) | **InputMethod (IME)** | **527 frames** | **$\mathbf{6.97\text{ ms}}$** | $5.05\text{ ms}$ | $1.80\text{ ms}$ | $1.69\text{ ms}$ | **PASS** ($\le 8.33\text{ ms}$) |
+| **Fast Typing** (120 keys @ 105ms) | **InputMethod (IME)** | **527 frames** | **$\mathbf{6.97\text{ ms}}$** | $5.05\text{ ms}$ | $1.80\text{ ms}$ | $1.69\text{ ms}$ | **SUPERSEDED** ($\le 8.33\text{ ms}$) |
 | | MainActivity (Host) | 241 frames | $15.57\text{ ms}$ | $11.88\text{ ms}$ | $3.92\text{ ms}$ | $3.78\text{ ms}$ | Host Compose Overhead |
-| **Tools Open/Close** (32 cycles) | **InputMethod (IME)** | **480 frames** | **$\mathbf{5.81\text{ ms}}$** | $2.42\text{ ms}$ | $2.27\text{ ms}$ | $2.10\text{ ms}$ | **PASS** ($\le 8.33\text{ ms}$) |
+| **Tools Open/Close** (32 cycles) | **InputMethod (IME)** | **480 frames** | **$\mathbf{5.81\text{ ms}}$** | $2.42\text{ ms}$ | $2.27\text{ ms}$ | $2.10\text{ ms}$ | **SUPERSEDED** ($\le 8.33\text{ ms}$) |
 | | MainActivity (Host) | 46 frames | $7.51\text{ ms}$ | $2.98\text{ ms}$ | $3.54\text{ ms}$ | $3.35\text{ ms}$ | — |
-| **Settings Open/Close** (22 cycles) | MainActivity (Host) | **600 frames** | **$\mathbf{7.84\text{ ms}}$** | $5.48\text{ ms}$ | $2.23\text{ ms}$ | $2.11\text{ ms}$ | **PASS** ($\le 8.33\text{ ms}$) |
+| **Settings Open/Close** (22 cycles) | MainActivity (Host) | **600 frames** | **$\mathbf{7.84\text{ ms}}$** | $5.48\text{ ms}$ | $2.23\text{ ms}$ | $2.11\text{ ms}$ | **SUPERSEDED** ($\le 8.33\text{ ms}$) |
 | **Idle Keyboard Baseline** | **InputMethod (IME)** | **0 frames** | **$0.00\text{ ms}$** | $0.00\text{ ms}$ | $0.00\text{ ms}$ | $0.00\text{ ms}$ | **ZERO INVALIDATION** |
 
 ### B. FrameTimeline Actual Deadlines vs. Naive Arithmetic
@@ -153,7 +155,7 @@ All developer and test instruments are strictly guarded and completely absent fr
 ```properties
 # F2.17.3 Closure Status Indicators
 HI_F2_17_3_STATUS                         = IMPLEMENTED_PENDING_PHYSICAL_APPROVAL
-HI_IME_120HZ_APP_DURATION_P50             = 6.97ms - 7.49ms (PASS <= 8.33ms)
+HI_IME_120HZ_APP_DURATION_P50             = 6.97ms - 7.49ms (median only, superseded)
 HI_HOST_VS_IME_WINDOW_DECOUPLING          = PROVEN (Host Compose TextField accounted for earlier jank)
 HI_IDLE_KEYBOARD_INVALIDATIONS            = ZERO (0 frames over 10s baseline)
 HI_ICON_DUAL_METHOD_AUDIT                 = COMPLETE (Method A Code + Method B Isolated Screen)

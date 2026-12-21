@@ -464,6 +464,7 @@ object EmergencyLayout {
             name = name,
             localeTag = "en-US",
             bounds = totalBounds,
+            keybedHeightDp = LayoutPresetRepository.fixedKeybedHeight(options, rows.size),
             rows = rows
         )
     }

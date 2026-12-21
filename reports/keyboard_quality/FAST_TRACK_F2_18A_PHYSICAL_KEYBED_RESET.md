@@ -136,7 +136,7 @@ A rigorous automated containment harness (`scratch/test_device_containment.py`) 
 ```
 1. Clearing input field...
 2. Tapping NO_HIT areas:
-   - Empty Suggestion Rail (x=600, y=1750)...
+   - Above IME (x=600, y=1750), outside the rail
    - Bottom Chin (x=600, y=2740)...
    - Left margin of Row 1 (x=25, y=2180)...
    - Right margin of Row 1 (x=1235, y=2180)...
@@ -150,7 +150,9 @@ Captured field content after keycap taps: ['al']
 ```
 
 ### Verification Findings:
-1. **Empty Suggestion Rail:** Tap at $(600, 1750)$ yielded **0 characters, 0 haptic pulses, 0 gestures**.
+**Independent emulator rerun (PR #29).** In a synthetic external editor at 1260 × 2800 and density 3, the observed IME inset was 1110 px. The runtime export placed the rail at y=1696–1828. Tapping (600, 1762) left the character count at zero. Tapping the compiled A face at (128, 2218) then raised it to one. This run used the emulator’s number row. It is separate from the A024 measurements.
+
+1. **Suggestion rail unverified on A024.** The historical y=1750 point is above the reported IME top of 1828. Use y=1900 inside the historical 1834–1966 interval or recompute from current insets. No haptic or gesture conclusion follows from the empty field.
 2. **Bottom Chin:** Tap at $(600, 2740)$ yielded **0 characters, 0 haptic pulses, 0 gestures**.
 3. **Left Margin of Row 1:** Tap at $(25, 2180)$ yielded **0 characters**.
 4. **Right Margin of Row 1:** Tap at $(1235, 2180)$ yielded **0 characters**.

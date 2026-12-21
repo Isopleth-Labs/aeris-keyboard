@@ -1082,6 +1082,12 @@ object LayoutPresetRepository {
         )
     }
 
+    internal fun fixedKeybedHeight(options: LayoutOptions, rows: Int): Float {
+        val geometry = getGeometry(profile = options.geometryProfile)
+        return geometry.keyHeightDp * rows + geometry.verticalGapDp * (rows - 1) +
+            geometry.outerVerticalPaddingDp * 2
+    }
+
     fun createPhoneLayout(options: LayoutOptions = LayoutOptions(), imeAction: com.aeris.core.model.session.ImeAction = com.aeris.core.model.session.ImeAction.NONE): com.aeris.core.model.layout.CompiledLayout {
         val geometry = getGeometry()
         val rows = listOf(
@@ -1110,7 +1116,7 @@ object LayoutPresetRepository {
                 KeyDefinition(id = KeyId("phone_action"), type = KeyType.ENTER, label = getActionLabel(imeAction), weight = 1.0f, isAction = true)
             )
         )
-        return buildCompiledKeypad("phone_keypad", "Phone Keypad", rows, geometry)
+        return buildCompiledKeypad("phone_keypad", "Phone Keypad", rows, geometry, options)
     }
 
     fun createNumberLayout(
@@ -1167,7 +1173,7 @@ object LayoutPresetRepository {
             isDecimal -> "Decimal"
             else -> "Integer"
         }
-        return buildCompiledKeypad("number_keypad", "Number Keypad ($nameSuffix)", rows, geometry)
+        return buildCompiledKeypad("number_keypad", "Number Keypad ($nameSuffix)", rows, geometry, options)
     }
 
     private fun getActionLabel(action: com.aeris.core.model.session.ImeAction): String {
@@ -1185,7 +1191,8 @@ object LayoutPresetRepository {
         layoutId: String,
         layoutName: String,
         matrix: List<List<KeyDefinition>>,
-        geometry: KeyGeometry
+        geometry: KeyGeometry,
+        options: LayoutOptions
     ): com.aeris.core.model.layout.CompiledLayout {
         val virtualWidth = 1000f
         val virtualHeight = 508f
@@ -1260,6 +1267,7 @@ object LayoutPresetRepository {
             name = layoutName,
             localeTag = "en_US",
             bounds = com.aeris.core.model.geometry.AerisRect(0f, 0f, virtualWidth, virtualHeight),
+            keybedHeightDp = fixedKeybedHeight(options, rowCount),
             rows = compiledRows
         )
     }

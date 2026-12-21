@@ -14,17 +14,21 @@ import com.aeris.core.model.layout.CompiledLayout
 object DebugHitMapConfig {
     @Volatile
     var isEnabled: Boolean = false
-        get() {
-            if (field) return true
-            return try {
-                val clazz = Class.forName("android.os.SystemProperties")
-                val method = clazz.getMethod("get", String::class.java, String::class.java)
-                val prop = method.invoke(null, "debug.aeris.hitmap", "0") as String
-                prop == "1" || prop.equals("true", ignoreCase = true)
-            } catch (_: Throwable) {
-                false
-            }
+        private set
+
+    fun refresh() {
+        if (!com.aeris.ime.BuildConfig.DEBUG) return
+        isEnabled = try {
+            val clazz = Class.forName("android.os.SystemProperties")
+            val method = clazz.getMethod("get", String::class.java, String::class.java)
+            val prop = method.invoke(null, "debug.aeris.hitmap", "0") as String
+            prop == "1" || prop.equals("true", ignoreCase = true)
+        } catch (_: ReflectiveOperationException) {
+            false
+        } catch (_: SecurityException) {
+            false
         }
+    }
 }
 
 /**

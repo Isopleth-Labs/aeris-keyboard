@@ -1,8 +1,12 @@
 # Aeris Project Continuity — Next Executable Task
 
-## 2026-12-21 | Integration constraints
+## 2026-12-21 | PR 29 follow-up
 
-Keep repository visibility private. Use pull requests and verify the Build & Verify Core Engines and CodeRabbit checks on the exact head before merging. These checks currently run without server-side merge enforcement. Preserve the original Gujarati sanity assertions and the Roman buffer when testing the long-vowel alias. The [publication review](../security/PUBLICATION_REVIEW.md) records unresolved privacy and redistribution issues.
+Check [PR 29](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29) against its exact head. Keep main protected. Check new inline reviews, unresolved discussions, up-to-date branch, required approval and Build & Verify Core Engines. Keep this PR open until those gates and the requested review are complete. See [evidence](PR29_REVIEW.md). Preserve frozen Indic weights and the original Hindi parity test.
+
+```powershell
+.\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest :app:assembleBaseAppDebug :app:testBaseAppDebugUnitTest --console=plain --no-daemon
+```
 
 ## 2026-12-21 | Reconnect A024 and validate English recovery, physical gate FAILED
 

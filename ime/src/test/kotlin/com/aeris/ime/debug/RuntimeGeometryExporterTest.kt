@@ -15,6 +15,26 @@ import java.io.File
 class RuntimeGeometryExporterTest {
 
     @Test
+    fun profilesHaveIndependentFilesAndNumberRowDoesNotShiftAuditTargets() {
+        assertEquals(listOf("G0", "G1", "G2").map { "${it}_LIVE_COMPILED_LAYOUT.json" },
+            GeometryProfile.entries.map(RuntimeGeometryExporter::fileName))
+        for (numbers in listOf(true, false)) {
+            val options = LayoutOptions(showNumberRow = numbers, showLanguageSwitchKey = true,
+                showEmojiKey = false, enabledLanguageTags = listOf("en-US", "hi-IN"))
+            val layout = LayoutRuntime.getLayout(LayoutPresetId.AERIS_DEFAULT, LayerType.ALPHA_LOWER, options = options)
+            val report = RuntimeGeometryExporter.auditEffectiveTouchOwnership(layout, 1000f, layout.keybedHeightDp * 2.5f, 2.5f)
+            assertEquals("NO_HIT", report.getString("z1_row1_left_margin_hit"))
+            assertEquals("NO_HIT", report.getString("z1_row1_right_margin_hit"))
+            for (pair in listOf("comma_space", "space_period", "globe_comma", "period_enter")) {
+                val px = report.getDouble("${pair}_boundary_px")
+                assertEquals(px / 2.5, report.getDouble("${pair}_boundary_dp"), 0.004)
+                val key = layout.allKeys.first { it.id.value == "key_" + pair.substringBefore('_') }
+                assertEquals(key.touchBounds.right * 1000.0 / layout.bounds.width, px, 0.05)
+            }
+        }
+    }
+
+    @Test
     fun testExportG1AndG2LiveCompiledLayouts() {
         val rootDir = File(".").canonicalFile
 

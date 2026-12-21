@@ -152,6 +152,7 @@ fun InKeyboardToolsPanel(
     onLanguageSwitch: (() -> Unit)? = null,
     onTextEditAction: ((TextEditAction) -> Unit)? = null,
     onPasteText: ((String) -> Unit)? = null,
+    onBackspace: () -> Unit,
     onInsertEmoji: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
@@ -258,7 +259,7 @@ fun InKeyboardToolsPanel(
                     InKeyboardEmojiPanel(
                         colors = colors,
                         onEmojiSelect = { emoji -> onInsertEmoji?.invoke(emoji) },
-                        onBackspace = {},
+                        onBackspace = onBackspace,
                         onClose = { activeSubView = null },
                         modifier = Modifier.fillMaxSize()
                     )

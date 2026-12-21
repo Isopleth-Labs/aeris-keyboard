@@ -252,16 +252,62 @@ class TwoThumbRolloverSessionTest {
         controller.onTouchUp(track.downX, track.downY, pointerId = slot)
     }
 
+    private fun releaseAt(slot: Int, ms: Long) {
+        val track = controller.getPointerTrack(slot)
+        controller.onTouchUp(track.downX, track.downY, motionEventUpTimeNs = ms * 1_000_000L, pointerId = slot)
+    }
+
+    @Test
+    fun queuedSpacesUsePhysicalReleaseTimesAndPreserveEarlierLetter() {
+        down("a", 0)
+        down("key_space", 1)
+        releaseAt(1, 1000)
+        down("key_space", 1)
+        releaseAt(1, 1100)
+        assertEquals("", output())
+        releaseAt(0, 1110)
+        assertEquals("a. ", output())
+    }
+
+    @Test
+    fun queuedSpacesOutsideShortcutWindowStaySeparate() {
+        down("a", 0)
+        down("key_space", 1)
+        releaseAt(1, 1000)
+        down("key_space", 1)
+        releaseAt(1, 1451)
+        releaseAt(0, 1470)
+        assertEquals("a  ", output())
+    }
+
+    @Test
+    fun toolInsertDisarmsPeriodAndBackspaceEditsInsertedText() {
+        down("key_space", 0)
+        releaseAt(0, 1000)
+        controller.commitClipboardText("ok")
+        down("key_space", 0)
+        releaseAt(0, 1100)
+        assertEquals(" ok ", output())
+        controller.executeCanonicalBackspace()
+        assertEquals(" ok", output())
+    }
+
+    @Test
+    fun sameModeNewEditorClosesTools() {
+        controller.openToolPanel(com.aeris.core.model.render.ActiveToolPanel.MORE)
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT })
+        assertEquals(com.aeris.core.model.render.ActiveToolPanel.NONE, controller.renderState.value.activeToolPanel)
+    }
+
     private fun output() = committedBuffer.toString() + composingText
 
     @Test
     fun shortWordBetweenSpacesIsNotADoubleSpace() {
         down("a", 0); up(0)
-        down("key_space", 0); up(0)
+        down("key_space", 0); releaseAt(0, 1000)
         down("t", 0); up(0)
         down("o", 0); up(0)
-        Thread.sleep(65) // inside the shortcut window, after its debounce
-        down("key_space", 0); up(0)
+        down("key_space", 0); releaseAt(0, 1100)
         assertEquals("a to ", output())
     }
 

@@ -5,7 +5,6 @@ import com.aeris.core.model.layout.LayoutOptions
 import com.aeris.core.model.layout.LayoutPresetId
 import com.aeris.core.model.session.LayerType
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -55,7 +54,7 @@ class RuntimeGeometryTruthAuditTest {
                 "en_US",
                 multiOptions
             )
-            assertNotNull("Multilingual layout must compile for $profileCode", multiLayout)
+            assertEquals("aeris_default_alpha_lower_en-US", multiLayout.id)
 
             // 2. Audit standard English alpha lower layout (without language switch key)
             val standardOptions = LayoutOptions(
@@ -73,7 +72,7 @@ class RuntimeGeometryTruthAuditTest {
                 "en_US",
                 standardOptions
             )
-            assertNotNull("Standard layout must compile for $profileCode", standardLayout)
+            assertEquals("aeris_default_alpha_lower_en-US", standardLayout.id)
 
             // Let's generate the comprehensive CSV for the profile
             val csvContent = buildCsvForProfile(
@@ -83,6 +82,7 @@ class RuntimeGeometryTruthAuditTest {
                 standardLayout = standardLayout
             )
 
+            assertTrue(csvContent.contains(",key_comma,\",\","))
             // Write to both reports directory and workspace root
             val repCsv = File(reportsDir, "${profileCode}_RUNTIME_KEY_GEOMETRY.csv")
             repCsv.writeText(csvContent)
@@ -186,7 +186,7 @@ class RuntimeGeometryTruthAuditTest {
                     val ratioY = if (pitchHeightDp > 0f) (vHeightDp / pitchHeightDp) * 100f else 0f
                     val ratioArea = if (pitchWidthDp > 0f && pitchHeightDp > 0f) ((vWidthDp * vHeightDp) / (pitchWidthDp * pitchHeightDp)) * 100f else 0f
 
-                    val label = (key.primaryLabel ?: "").replace(",", ";")
+                    val label = key.primaryLabel.orEmpty().replace("\"", "\"\"")
 
                     sb.append(String.format(
                         Locale.US,
