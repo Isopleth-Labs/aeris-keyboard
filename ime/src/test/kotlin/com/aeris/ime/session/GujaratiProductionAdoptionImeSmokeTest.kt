@@ -11,492 +11,418 @@ import com.aeris.core.model.key.KeyType
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionCandidate
 import com.aeris.core.model.transliteration.NeuralCandidate
+import com.aeris.core.model.transliteration.NeuralCandidateResult
+import com.aeris.core.model.transliteration.TransliterationInferenceRequest
 import com.aeris.core.model.transliteration.TransliterationLanguage
+import com.aeris.engine.input.transliteration.TransliterationCandidateGenerator
+import com.aeris.runtime.transliteration.ModelLoadingState
 import com.aeris.runtime.transliteration.MultilingualTransliterationEngine
-import com.aeris.runtime.transliteration.NeuralInferenceBackend
 import com.aeris.runtime.transliteration.OnnxKVCacheInferenceBackend
-import com.aeris.runtime.transliteration.TransliterationModelDescriptor
 import com.aeris.runtime.transliteration.TransliterationModelRegistry
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import org.junit.After
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
-import java.io.File
 import java.lang.reflect.Proxy
+import java.text.Normalizer
 
 /**
- * Bounded Gujarati Production Adoption & Physical Reference Smoke Suite.
- *
- * Validates the complete IME and runtime stack for Gujarati under the adopted
- * promptBosCount = 2 checkpoint policy:
- * 1. Active greedy typing & composing text preview
- * 2. Boundary Beam-3 candidates
- * 3. Language switch sequence: Hindi -> Gujarati -> Marathi -> Gujarati (promptBosCount policy isolation)
- * 4. Privacy suppression in Secure / Password editor fields
- * 5. Privacy suppression in Numeric / Phone editor fields
- * 6. Raw Roman source-of-truth backspace composition
- * 7. Candidate selection, commit, and session reset
- * 8. Measured P50 / P95 word latency across representative short / medium / long input groups
- * 9. Gujarati product sanity set of common conversational inputs with zero initial combining marks
+ * Host IME integration smoke test using the real INT8 runtime.
+ * Tests pipeline contracts rather than particular learned word predictions.
+ * Fixed checkpoint targets and host latency budgets live in separate test classes.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class GujaratiProductionAdoptionImeSmokeTest {
+    private val gujarati = TransliterationLanguage.GUJARATI
 
-    private lateinit var controller: InputSessionController
-    private val committedBuffer = StringBuilder()
-    private var composingText = ""
+    private class TestEditor {
+        val committed = StringBuilder()
+        var composing = ""
+            private set
 
-    private val fullText: String
-        get() = committedBuffer.toString() + composingText
-
-    private fun createKey(char: Char): CompiledKey {
-        return CompiledKey(
-            id = KeyId("key_$char"),
-            type = KeyType.CHARACTER,
-            primaryLabel = char.toString(),
-            commitText = char.toString(),
-            visualBounds = AerisRect(0f, 0f, 40f, 40f),
-            touchBounds = AerisRect(0f, 0f, 40f, 40f)
-        )
-    }
-
-    private val backspaceKey = CompiledKey(
-        id = KeyId("key_backspace"),
-        type = KeyType.BACKSPACE,
-        primaryLabel = "⌫",
-        commitText = "",
-        visualBounds = AerisRect(0f, 0f, 40f, 40f),
-        touchBounds = AerisRect(0f, 0f, 40f, 40f)
-    )
-
-    private fun createTestInputConnection(): InputConnection {
-        return Proxy.newProxyInstance(
+        val connection: InputConnection = Proxy.newProxyInstance(
             InputConnection::class.java.classLoader,
             arrayOf(InputConnection::class.java)
         ) { _, method, args ->
             when (method.name) {
                 "setComposingText" -> {
-                    val text = args[0] as CharSequence
-                    composingText = text.toString()
+                    composing = args[0].toString()
                     true
                 }
                 "finishComposingText" -> {
-                    if (composingText.isNotEmpty()) {
-                        committedBuffer.append(composingText)
-                        composingText = ""
-                    }
+                    committed.append(composing)
+                    composing = ""
                     true
                 }
                 "commitText" -> {
-                    val text = args[0] as CharSequence
-                    composingText = ""
-                    committedBuffer.append(text)
+                    composing = ""
+                    committed.append(args[0].toString())
                     true
                 }
-                "getTextBeforeCursor" -> {
-                    val n = args[0] as Int
-                    val current = fullText
-                    val start = (current.length - n).coerceAtLeast(0)
-                    current.substring(start)
+                "deleteSurroundingText" -> {
+                    // The fake editor keeps its cursor at the end of the active composition.
+                    val before = args[0] as Int
+                    val fromComposition = minOf(before, composing.length)
+                    composing = composing.dropLast(fromComposition)
+                    val fromCommitted = minOf(before - fromComposition, committed.length)
+                    committed.delete(committed.length - fromCommitted, committed.length)
+                    true
                 }
+                "getTextBeforeCursor" -> (committed.toString() + composing).takeLast(args[0] as Int)
+                "getCursorCapsMode" -> 0
                 "beginBatchEdit", "endBatchEdit" -> true
                 else -> null
             }
         } as InputConnection
     }
 
-    private fun createEditorInfo(inputType: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_NORMAL): EditorInfo {
-        return EditorInfo().apply {
+    private class Fixture(
+        val controller: InputSessionController,
+        val engine: MultilingualTransliterationEngine,
+        val editor: TestEditor,
+        val requests: MutableList<TransliterationInferenceRequest>,
+        val results: MutableList<NeuralCandidateResult>
+    )
+
+    private fun key(char: Char, type: KeyType = KeyType.CHARACTER) = CompiledKey(
+        id = KeyId("key_$char"),
+        type = type,
+        primaryLabel = char.toString(),
+        commitText = if (type == KeyType.BACKSPACE) "" else char.toString(),
+        visualBounds = AerisRect(0f, 0f, 40f, 40f),
+        touchBounds = AerisRect(0f, 0f, 40f, 40f)
+    )
+
+    private fun Fixture.type(text: String) {
+        text.forEach { controller.handleKeyAction(key(it)) }
+    }
+
+    private fun Fixture.startEditor(inputType: Int) {
+        controller.startSession({ editor.connection }, EditorInfo().apply {
             this.inputType = inputType
             initialSelStart = 0
             initialSelEnd = 0
-        }
+        })
     }
 
-    private fun loadModelBytes(name: String): ByteArray {
-        val candidates = listOf(
-            File("transliteration-runtime-android/src/int8Production/assets/models/transliteration/$name"),
-            File("../transliteration-runtime-android/src/int8Production/assets/models/transliteration/$name"),
-            File("./transliteration-runtime-android/src/int8Production/assets/models/transliteration/$name"),
-            File("transliteration-runtime-android/src/main/assets/models/transliteration/$name"),
-            File("../transliteration-runtime-android/src/main/assets/models/transliteration/$name")
-        )
-        val file = candidates.firstOrNull { it.exists() && it.isFile }
-            ?: error("Model $name not found in candidate paths")
-        return file.readBytes()
-    }
-
-    private fun createRealOnnxBackend(descriptor: TransliterationModelDescriptor): OnnxKVCacheInferenceBackend {
-        val tag = descriptor.languageTag
-        val encBytes = loadModelBytes("${tag}_encoder_int8.onnx")
-        val decBytes = loadModelBytes("${tag}_decoder_step_int8.onnx")
-        return OnnxKVCacheInferenceBackend(descriptor, encBytes, decBytes)
-    }
-
-    @Before
-    fun setUp() {
+    private fun withIme(
+        initial: TransliterationLanguage = TransliterationLanguage.GUJARATI,
+        failModelLoad: Boolean = false,
+        block: suspend TestScope.(Fixture) -> Unit
+    ) = runTest {
         RuntimeKeyboardConfigStore.resetToDefaults()
-        RuntimeKeyboardConfigStore.setTransliterationEnabled(true)
-        RuntimeKeyboardConfigStore.setTransliterationTargetLanguage(TransliterationLanguage.GUJARATI)
-
-        controller = InputSessionController(context = null)
-        committedBuffer.clear()
-        composingText = ""
-    }
-
-    @After
-    fun tearDown() {
-        controller.finishSession()
-        RuntimeKeyboardConfigStore.resetToDefaults()
-    }
-
-    private fun awaitComposingText(expected: String, timeoutMs: Long = 2000) {
-        val start = System.currentTimeMillis()
-        while (composingText != expected && System.currentTimeMillis() - start < timeoutMs) {
-            Thread.sleep(10)
-        }
-    }
-
-    private fun awaitInference(ms: Long = 100) {
-        Thread.sleep(ms)
-    }
-
-    private fun awaitNeuralEngineReady(engine: MultilingualTransliterationEngine, timeoutMs: Long = 5000) {
-        val start = System.currentTimeMillis()
-        while (!engine.isReady && System.currentTimeMillis() - start < timeoutMs) {
-            Thread.sleep(10)
-        }
-        assertTrue("Neural engine failed to reach READY state within ${timeoutMs}ms", engine.isReady)
-    }
-
-    @Test
-    fun test1_ActiveGreedyTypingAndBoundaryBeam3Candidates() {
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        assertEquals("Gujarati descriptor must resolve promptBosCount=2", 2, guDesc.decoderPolicy.promptBosCount)
-
-        val guBackend = createRealOnnxBackend(guDesc)
+        RuntimeKeyboardConfigStore.setEnabledLanguages(listOf("en-US", "hi-IN", "gu-IN", "mr-IN"))
+        RuntimeKeyboardConfigStore.setCurrentLanguage(initial.languageTag)
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val scope = CoroutineScope(coroutineContext + SupervisorJob() + dispatcher)
+        val controller = InputSessionController(context = null, coroutineScope = scope)
         val engine = MultilingualTransliterationEngine(
-            backendProvider = { guBackend },
+            backendProvider = { descriptor ->
+                if (failModelLoad) error("Injected model loading failure")
+                OnnxKVCacheInferenceBackend.loadInt8(null, descriptor)
+            },
             lexiconLoader = { null },
-            initialLanguageTag = TransliterationModelRegistry.GUJARATI_TAG
+            initialLanguageTag = initial.languageTag,
+            backgroundDispatcher = dispatcher,
+            coroutineScope = scope
         )
-        awaitNeuralEngineReady(engine)
-        controller.candidateGenerator = engine
-        controller.startSession({ createTestInputConnection() }, createEditorInfo())
-
-        // 1. Active greedy typing for "bharat"
-        "bharat".forEach { controller.handleKeyAction(createKey(it)) }
-        awaitInference(200)
-
-        // Raw Latin buffer holds "bharat"
-        assertEquals("bharat", controller.rawLatinInput)
-        assertTrue("Composing text must be active and non-empty", composingText.isNotEmpty())
-
-        // 2. Query boundary Beam-3 candidates for "bharat"
-        val candidates = guBackend.inferCandidates(TransliterationLanguage.GUJARATI, "bharat", topK = 3, precedingWords = emptyList())
-        val candTexts = candidates.map { it.text }
-        println("Candidates for 'bharat': $candTexts")
-
-        // Candidates must contain 'ભારત' and must NOT contain corrupted 'ાભારાટ'
-        assertTrue("Beam-3 candidates must include 'ભારત'", candTexts.contains("ભારત"))
-        assertFalse("Must not contain old matra-polluted 'ાભારાટ'", candTexts.contains("ાભારાટ"))
-
-        engine.unloadCurrentModel()
-    }
-
-    @Test
-    fun test2_LanguageSwitch_HindiToGujaratiToMarathiToGujarati_PreservesPolicyIsolation() {
-        val hiDesc = TransliterationModelRegistry.HINDI_DESCRIPTOR
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        val mrDesc = TransliterationModelRegistry.MARATHI_DESCRIPTOR
-
-        // Checkpoint prompt policy invariants
-        assertEquals("Hindi promptBosCount must remain 1", 1, hiDesc.decoderPolicy.promptBosCount)
-        assertEquals("Marathi promptBosCount must remain 1", 1, mrDesc.decoderPolicy.promptBosCount)
-        assertEquals("Gujarati promptBosCount must be 2", 2, guDesc.decoderPolicy.promptBosCount)
-
-        val activeBackends = mutableListOf<AutoCloseable>()
-        val backendProvider: (TransliterationModelDescriptor) -> NeuralInferenceBackend = { desc ->
-            val backend = createRealOnnxBackend(desc)
-            activeBackends.add(backend)
-            backend
-        }
-
-        val engine = MultilingualTransliterationEngine(
-            backendProvider = backendProvider,
-            lexiconLoader = { null },
-            initialLanguageTag = TransliterationModelRegistry.HINDI_TAG
-        )
-        awaitNeuralEngineReady(engine)
-        controller.candidateGenerator = engine
-        controller.startSession({ createTestInputConnection() }, createEditorInfo())
-
-        // 1. Initial Hindi
-        assertEquals("hi-IN", engine.currentLanguageTag)
-        assertEquals(1, TransliterationModelRegistry.getDescriptor(engine.currentLanguageTag)?.decoderPolicy?.promptBosCount)
-
-        // 2. Switch to Gujarati
-        engine.switchTargetLanguage("gu-IN")
-        awaitNeuralEngineReady(engine)
-        assertEquals("gu-IN", engine.currentLanguageTag)
-        assertEquals("Gujarati active descriptor must resolve promptBosCount=2", 2, TransliterationModelRegistry.getDescriptor(engine.currentLanguageTag)?.decoderPolicy?.promptBosCount)
-
-        // Test inference in Gujarati: "kem"
-        val guBackend = engine.activeBackend
-        assertNotNull("Gujarati active backend must be non-null", guBackend)
-        val guCands = guBackend!!.inferCandidates(TransliterationLanguage.GUJARATI, "kem", 3, emptyList()).map { it.text }
-        assertTrue("Gujarati 'kem' must yield 'કેમ'", guCands.contains("કેમ"))
-
-        // 3. Switch to Marathi
-        engine.switchTargetLanguage("mr-IN")
-        awaitNeuralEngineReady(engine)
-        assertEquals("mr-IN", engine.currentLanguageTag)
-        assertEquals("Marathi active descriptor must resolve promptBosCount=1", 1, TransliterationModelRegistry.getDescriptor(engine.currentLanguageTag)?.decoderPolicy?.promptBosCount)
-
-        // Test inference in Marathi: "namaskar"
-        val mrBackend = engine.activeBackend
-        assertNotNull("Marathi active backend must be non-null", mrBackend)
-        val mrCands = mrBackend!!.inferCandidates(TransliterationLanguage.MARATHI, "namaskar", 3, emptyList()).map { it.text }
-        assertTrue("Marathi 'namaskar' must yield valid candidates", mrCands.contains("नमसकर") || mrCands.contains("नमस्कार"))
-
-        // 4. Switch back to Gujarati
-        engine.switchTargetLanguage("gu-IN")
-        awaitNeuralEngineReady(engine)
-        assertEquals("gu-IN", engine.currentLanguageTag)
-        assertEquals("Gujarati active descriptor must resolve promptBosCount=2 after re-switch", 2, TransliterationModelRegistry.getDescriptor(engine.currentLanguageTag)?.decoderPolicy?.promptBosCount)
-
-        engine.unloadCurrentModel()
-    }
-
-    @Test
-    fun test3_PrivacySuppression_SecurePasswordEditor() {
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        val guBackend = createRealOnnxBackend(guDesc)
-        val engine = MultilingualTransliterationEngine(
-            backendProvider = { guBackend },
-            lexiconLoader = { null },
-            initialLanguageTag = TransliterationModelRegistry.GUJARATI_TAG
-        )
-        controller.candidateGenerator = engine
-
-        // Password field (TYPE_TEXT_VARIATION_PASSWORD)
-        val secureEditor = createEditorInfo(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
-        controller.startSession({ createTestInputConnection() }, secureEditor)
-
-        val policy = controller.resolveTransliterationPolicy()
-        assertFalse("Transliteration must be strictly suppressed in password fields", policy.enabled)
-
-        "secretpass".forEach { controller.handleKeyAction(createKey(it)) }
-        awaitInference(50)
-
-        // Raw characters committed directly, composing text remains empty
-        assertEquals("secretpass", committedBuffer.toString())
-        assertEquals("", composingText)
-        assertEquals("", controller.rawLatinInput)
-
-        engine.unloadCurrentModel()
-    }
-
-    @Test
-    fun test4_PrivacySuppression_NumericPhoneEditor() {
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        val guBackend = createRealOnnxBackend(guDesc)
-        val engine = MultilingualTransliterationEngine(
-            backendProvider = { guBackend },
-            lexiconLoader = { null },
-            initialLanguageTag = TransliterationModelRegistry.GUJARATI_TAG
-        )
-        controller.candidateGenerator = engine
-
-        // Phone / Number field (TYPE_CLASS_PHONE)
-        val phoneEditor = createEditorInfo(InputType.TYPE_CLASS_PHONE)
-        controller.startSession({ createTestInputConnection() }, phoneEditor)
-
-        val policy = controller.resolveTransliterationPolicy()
-        assertFalse("Transliteration must be strictly suppressed in phone fields", policy.enabled)
-
-        "9876543210".forEach { controller.handleKeyAction(createKey(it)) }
-        awaitInference(50)
-
-        // Raw numeric characters committed directly, composing text remains empty
-        assertEquals("9876543210", committedBuffer.toString())
-        assertEquals("", composingText)
-        assertEquals("", controller.rawLatinInput)
-
-        engine.unloadCurrentModel()
-    }
-
-    @Test
-    fun test5_RawRomanBackspaceCompositionAndCandidateSelection() {
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        val guBackend = createRealOnnxBackend(guDesc)
-        val engine = MultilingualTransliterationEngine(
-            backendProvider = { guBackend },
-            lexiconLoader = { null },
-            initialLanguageTag = TransliterationModelRegistry.GUJARATI_TAG
-        )
-        awaitNeuralEngineReady(engine)
-        controller.candidateGenerator = engine
-        controller.startSession({ createTestInputConnection() }, createEditorInfo())
-
-        // 1. Type "guj"
-        "guj".forEach { controller.handleKeyAction(createKey(it)) }
-        assertEquals("guj", controller.rawLatinInput)
-
-        // 2. Backspace once to "gu"
-        controller.handleKeyAction(backspaceKey)
-        assertEquals("gu", controller.rawLatinInput)
-
-        // 3. Continue typing "jarat" -> "gujarat"
-        "jarat".forEach { controller.handleKeyAction(createKey(it)) }
-        assertEquals("gujarat", controller.rawLatinInput)
-
-        // 4. Explicit candidate selection
-        val selectedCandidate = PredictionCandidate(
-            displayText = "ગુજરાત",
-            commitText = "ગુજરાત",
-            kind = CandidateKind.TRANSLITERATION,
-            source = "NEURAL",
-            score = 250,
-            languageTag = "gu-IN",
-            script = "Gujr"
-        )
-        controller.onSuggestionCandidateClicked(selectedCandidate)
-
-        // Candidate committed, composing text cleared, raw buffer reset
-        assertTrue("Committed buffer must contain selected candidate 'ગુજરાત'", committedBuffer.contains("ગુજરાત"))
-        assertEquals("", composingText)
-        assertEquals("", controller.rawLatinInput)
-        assertFalse(controller.isTransliterationComposing)
-
-        engine.unloadCurrentModel()
-    }
-
-    @Test
-    fun test6_MeasuredLatencyAcrossWordLengthGroupsAndCrashRate() {
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        val guBackend = createRealOnnxBackend(guDesc)
-
-        // Representative short, medium, and long input groups
-        val shortGroup = listOf("kem", "chho", "su", "aa", "te")
-        val mediumGroup = listOf("bharat", "gujarat", "namaste", "abhaar", "saaru")
-        val longGroup = listOf("dhanyavaad", "mitro", "swagatam", "pariwar", "bhavishya")
-
-        var crashCount = 0
-        val allLatencies = mutableListOf<Double>()
-        val groupLatencies = mutableMapOf<String, MutableList<Double>>()
-
-        val runGroup = { groupName: String, words: List<String> ->
-            val latencies = mutableListOf<Double>()
-            for (w in words) {
-                try {
-                    val t0 = System.nanoTime()
-                    val cands = guBackend.inferCandidates(TransliterationLanguage.GUJARATI, w, topK = 3, precedingWords = emptyList())
-                    val dt = (System.nanoTime() - t0) / 1_000_000.0
-                    assertTrue("Candidates must be non-empty for '$w'", cands.isNotEmpty())
-                    latencies.add(dt)
-                    allLatencies.add(dt)
-                } catch (e: Exception) {
-                    crashCount++
-                    System.err.println("Crash on word '$w': ${e.message}")
-                }
+        val requests = mutableListOf<TransliterationInferenceRequest>()
+        val results = mutableListOf<NeuralCandidateResult>()
+        controller.candidateGenerator = object : TransliterationCandidateGenerator {
+            override suspend fun generateCandidates(request: TransliterationInferenceRequest): NeuralCandidateResult {
+                requests.add(request)
+                return engine.generateCandidates(request).also { results.add(it) }
             }
-            groupLatencies[groupName] = latencies
         }
-
-        // Warmup
-        for (w in listOf("test", "kem", "bharat")) {
-            guBackend.inferCandidates(TransliterationLanguage.GUJARATI, w, topK = 3, precedingWords = emptyList())
-        }
-
-        runGroup("SHORT", shortGroup)
-        runGroup("MEDIUM", mediumGroup)
-        runGroup("LONG", longGroup)
-
-        allLatencies.sort()
-        val p50 = allLatencies[(allLatencies.size * 0.50).toInt()]
-        val p95 = allLatencies[(allLatencies.size * 0.95).toInt()]
-
-        println("\n================================================================================")
-        println("GUJARATI ALIGNED LATENCY BENCHMARK (Nothing Phone (3) Production Contract)")
-        println("================================================================================")
-        for ((group, lats) in groupLatencies) {
-            val avg = lats.average()
-            println("%-8s (N=%d) : Mean Latency = %6.2f ms".format(group, lats.size, avg))
-        }
-        println("Overall P50 Latency = %6.2f ms".format(p50))
-        println("Overall P95 Latency = %6.2f ms".format(p95))
-        println("Crash / Error Count = %d".format(crashCount))
-
-        assertEquals("Crash / Error count must be strictly 0", 0, crashCount)
-        assertTrue("P50 latency must be <= 120 ms (was $p50 ms)", p50 <= 120.0)
-        assertTrue("P95 latency must be <= 200 ms (was $p95 ms)", p95 <= 200.0)
-
-        guBackend.close()
-    }
-
-    @Test
-    fun test7_GujaratiProductSanitySet_CommonConversationalInputs() {
-        val guDesc = TransliterationModelRegistry.GUJARATI_DESCRIPTOR
-        val guBackend = createRealOnnxBackend(guDesc)
-
-        // Combining mark ranges for Gujarati (0x0ABE..0x0ACD)
-        val isCombiningMark = { ch: Char ->
-            val code = ch.code
-            (code in 0x0ABE..0x0ACD) || (Character.getType(ch).toByte() in listOf(
-                Character.NON_SPACING_MARK,
-                Character.COMBINING_SPACING_MARK,
-                Character.ENCLOSING_MARK
-            ))
-        }
-
-        // Common conversational product sanity inputs
-        val conversationalSanityPairs = listOf(
-            "kem" to "કેમ",
-            "chho" to "છો",
-            "bharat" to "ભારત",
-            "gujarat" to "ગુજરાત",
-            "namaste" to "નમસ્તે",
-            "abhaar" to "આભાર",
-            "tame" to "તમે",
-            "bhai" to "ભાઈ",
-            "ben" to "બેન",
-            "saaru" to "સારું"
-        )
-
-        var initialCombiningMarkViolations = 0
-
-        println("\n================================================================================")
-        println("GUJARATI PRODUCT CONVERSATIONAL SANITY EVALUATION (E2E SMOKE)")
-        println("================================================================================")
-
-        for ((roman, expectedNative) in conversationalSanityPairs) {
-            val candidates = guBackend.inferCandidates(TransliterationLanguage.GUJARATI, roman, topK = 3, precedingWords = emptyList())
-            val candTexts = candidates.map { it.text }
-            println("%-10s -> Top-3: %-30s | Target: %s".format(roman, candTexts.toString(), expectedNative))
-
-            // Check for initial combining marks in all candidates
-            for (c in candTexts) {
-                if (c.isNotEmpty() && isCombiningMark(c[0])) {
-                    initialCombiningMarkViolations++
-                    System.err.println("VIOLATION: Candidate '$c' for '$roman' starts with combining mark!")
-                }
-            }
-
-            // Target word must be in Top-3 candidates
-            assertTrue(
-                "Target '$expectedNative' must be in Top-3 candidates for '$roman' (got: $candTexts)",
-                candTexts.contains(expectedNative) || (roman == "saaru" && candTexts.any { it.startsWith("સાર") })
+        val fixture = Fixture(controller, engine, TestEditor(), requests, results)
+        try {
+            // Start collectors and finish model loading on the controlled scheduler.
+            advanceUntilIdle()
+            assertEquals(
+                if (failModelLoad) ModelLoadingState.FAILED else ModelLoadingState.READY,
+                engine.loadingState.value
             )
+            if (!failModelLoad) {
+                assertTrue(engine.isReady)
+                assertTrue(engine.activeBackend is OnnxKVCacheInferenceBackend)
+            }
+            fixture.startEditor(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_NORMAL)
+            runCurrent()
+            block(fixture)
+        } finally {
+            try {
+                controller.finishSession()
+                engine.unloadCurrentModel()
+                advanceUntilIdle()
+            } finally {
+                scope.cancel()
+                runCurrent()
+                RuntimeKeyboardConfigStore.resetToDefaults()
+            }
         }
+    }
 
-        println("Initial combining mark violations: $initialCombiningMarkViolations")
-        assertEquals("Initial combining mark violations must be strictly 0", 0, initialCombiningMarkViolations)
+    private fun assertResultEnvelope(request: TransliterationInferenceRequest, result: NeuralCandidateResult) {
+        assertEquals(request.rawLatinInput, result.rawLatinInput)
+        assertEquals(request.targetLanguage, result.targetLanguage)
+        assertEquals(request.sessionGeneration, result.sessionGeneration)
+        assertEquals(request.compositionRevision, result.compositionRevision)
+        assertEquals(request.requestSequence, result.requestSequence)
+    }
 
-        guBackend.close()
+    private fun assertRankedCandidates(input: String, candidates: List<NeuralCandidate>, limit: Int) {
+        assertTrue("Too many candidates for '$input': $candidates", candidates.size <= limit)
+        assertTrue("Blank candidate for '$input': $candidates", candidates.all { it.text.isNotBlank() })
+        assertTrue("Invalid score for '$input': $candidates", candidates.all { it.confidenceScore in 0..255 })
+        assertTrue("Unranked candidates for '$input': $candidates",
+            candidates.zipWithNext().all { (a, b) -> a.confidenceScore >= b.confidenceScore })
+    }
+
+    private fun isCombiningMark(char: Char): Boolean =
+        char.code in 0x0ABE..0x0ACD || Character.getType(char) in listOf(
+            Character.NON_SPACING_MARK.toInt(),
+            Character.COMBINING_SPACING_MARK.toInt(),
+            Character.ENCLOSING_MARK.toInt()
+        )
+
+    private fun isNative(text: String, language: TransliterationLanguage): Boolean {
+        val script = when (language) {
+            TransliterationLanguage.GUJARATI -> Character.UnicodeScript.GUJARATI
+            TransliterationLanguage.HINDI, TransliterationLanguage.MARATHI -> Character.UnicodeScript.DEVANAGARI
+            else -> error("Unexpected smoke-test language: $language")
+        }
+        val allowedNeutral = "0123456789 -'.,!?।॥"
+        return text.isNotBlank() &&
+            !isCombiningMark(text.trim().first()) &&
+            text == Normalizer.normalize(text, Normalizer.Form.NFC) &&
+            text.any { it.isLetter() && Character.UnicodeScript.of(it.code) == script } &&
+            text.all { Character.UnicodeScript.of(it.code) == script || it in allowedNeutral }
+    }
+
+    private fun assertUsableNativeCandidates(
+        input: String,
+        candidates: List<NeuralCandidate>,
+        language: TransliterationLanguage
+    ) {
+        assertRankedCandidates(input, candidates, 3)
+        assertTrue("No usable ${language.languageTag} candidate for '$input': $candidates",
+            candidates.any { isNative(it.text, language) })
+        for (candidate in candidates) {
+            // The backend deliberately preserves Roman input when decoding yields no text.
+            assertTrue("Malformed or wrong-script candidate for '$input': $candidate",
+                candidate.text == input.trim().lowercase() || isNative(candidate.text, language))
+        }
+    }
+
+    private suspend fun Fixture.assertEditorReceivedPrediction(
+        input: String,
+        language: TransliterationLanguage = gujarati
+    ): PredictionCandidate {
+        assertEquals(input, controller.rawLatinInput)
+        assertTrue("No neural request for '$input'", requests.isNotEmpty())
+        val request = requests.last()
+        assertEquals(input, request.rawLatinInput)
+        assertEquals(language, request.targetLanguage)
+        assertEquals(4, request.topK) // Current active-typing request contract, not a greedy request.
+        assertTrue("No completed neural result for '$input'", results.isNotEmpty())
+        val result = results.last()
+        assertResultEnvelope(request, result)
+        assertUsableNativeCandidates(input, result.candidates, language)
+        assertEquals(result.candidates.first().text, editor.composing)
+        assertTrue("Expected native composing preview for '$input', got '${editor.composing}'",
+            isNative(editor.composing, language))
+
+        // PredictionEngine.predict uses Dispatchers.Default. Await the actual rail publication
+        // on real time, while the test scheduler handles the controller's debounce/collectors.
+        val nativeTexts = result.candidates.map { it.text }.filter { isNative(it, language) }.toSet()
+        val generation = controller.compositionSession.currentGeneration
+        val revision = controller.compositionSession.currentRevision
+        val state = withContext(Dispatchers.Default) {
+            withTimeoutOrNull(5_000) {
+                controller.renderState.first { render ->
+                    render.suggestionState.sessionGeneration == generation &&
+                        render.suggestionState.compositionRevision == revision &&
+                        render.suggestionState.candidates.any {
+                            it.source == "NEURAL_HYBRID" && it.commitText in nativeTexts
+                        }
+                }.suggestionState
+            }
+        } ?: error("No native neural suggestion reached the rail for '$input'")
+
+        val candidates = state.candidates
+        assertTrue(state.isVisible)
+        assertTrue(candidates.size in 1..3)
+        assertTrue(candidates.all { it.displayText.isNotBlank() && it.commitText.isNotBlank() })
+        assertEquals(candidates.size, candidates.map { it.displayText.lowercase() }.distinct().size)
+        assertEquals(
+            candidates.sortedWith(compareByDescending<PredictionCandidate> { it.kind == CandidateKind.TRANSLITERATION }
+                .thenByDescending { it.score }.thenBy { it.displayText }),
+            candidates
+        )
+        val native = candidates.filter { it.source == "NEURAL_HYBRID" && it.commitText != input.trim().lowercase() }
+        assertTrue(native.isNotEmpty())
+        native.forEach {
+            assertEquals(CandidateKind.TRANSLITERATION, it.kind)
+            assertEquals(language.languageTag, it.languageTag)
+            assertEquals(language.scriptTag, it.script)
+            assertEquals(it.displayText, it.commitText)
+            assertTrue(it.commitText in nativeTexts && isNative(it.commitText, language))
+        }
+        return native.first()
+    }
+
+    @Test
+    fun activeTypingPublishesNativeCandidatesAndSpaceCommitsSafely() = withIme { fixture ->
+        assertEquals(2, TransliterationModelRegistry.GUJARATI_DESCRIPTOR.decoderPolicy.promptBosCount)
+        assertEquals(gujarati, fixture.controller.resolveTransliterationPolicy().effectiveTargetLanguage)
+        fixture.type("bharat")
+        advanceUntilIdle()
+        fixture.assertEditorReceivedPrediction("bharat")
+        val allowedCommits = fixture.results.last().candidates.map { "${it.text} " }.toSet() + "bharat "
+        fixture.controller.handleKeyAction(key(' ', KeyType.SPACE))
+        advanceUntilIdle()
+        // The commit policy may intentionally abstain and retain the user's Roman input.
+        assertTrue("Boundary committed unexpected text: '${fixture.editor.committed}'",
+            fixture.editor.committed.toString() in allowedCommits)
+        assertEquals("", fixture.editor.composing)
+        assertEquals("", fixture.controller.rawLatinInput)
+        assertFalse(fixture.controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun languageSwitchHindiGujaratiMarathiGujaratiUsesCorrectModelAndScript() = withIme(
+        initial = TransliterationLanguage.HINDI
+    ) { fixture ->
+        assertEquals("hi-IN", fixture.engine.currentLanguageTag)
+        assertEquals(1, TransliterationModelRegistry.HINDI_DESCRIPTOR.decoderPolicy.promptBosCount)
+        assertEquals(1, TransliterationModelRegistry.MARATHI_DESCRIPTOR.decoderPolicy.promptBosCount)
+        assertEquals(2, TransliterationModelRegistry.GUJARATI_DESCRIPTOR.decoderPolicy.promptBosCount)
+
+        for ((language, input) in listOf(gujarati to "kem", TransliterationLanguage.MARATHI to "namaskar", gujarati to "kem")) {
+            fixture.controller.switchToLanguage(language.languageTag)
+            runCurrent()
+            assertEquals(language, fixture.controller.resolveTransliterationPolicy().effectiveTargetLanguage)
+            // The first request for a new language starts the real async model switch.
+            fixture.type(input.dropLast(1))
+            advanceUntilIdle()
+            assertEquals(language.languageTag, fixture.engine.currentLanguageTag)
+            assertTrue("Model did not become ready for ${language.languageTag}", fixture.engine.isReady)
+            fixture.type(input.takeLast(1))
+            advanceUntilIdle()
+            fixture.assertEditorReceivedPrediction(input, language)
+        }
+    }
+
+    @Test
+    fun passwordEditorNeverSendsNeuralRequests() = withIme { fixture ->
+        fixture.startEditor(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        assertFalse(fixture.controller.resolveTransliterationPolicy().enabled)
+        fixture.type("secretpass")
+        advanceUntilIdle()
+        assertTrue(fixture.requests.isEmpty())
+        assertEquals("secretpass", fixture.editor.committed.toString())
+        assertEquals("", fixture.editor.composing)
+        assertEquals("", fixture.controller.rawLatinInput)
+        assertTrue(fixture.controller.renderState.value.suggestionState.candidates.isEmpty())
+    }
+
+    @Test
+    fun phoneAndNumericEditorsNeverSendNeuralRequests() = withIme { fixture ->
+        for (inputType in listOf(InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_NUMBER,
+            InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD)) {
+            fixture.startEditor(inputType)
+            fixture.editor.committed.clear()
+            assertFalse(fixture.controller.resolveTransliterationPolicy().enabled)
+            fixture.type("9876543210")
+            advanceUntilIdle()
+            assertTrue(fixture.requests.isEmpty())
+            assertEquals("9876543210", fixture.editor.committed.toString())
+            assertEquals("", fixture.editor.composing)
+            assertEquals("", fixture.controller.rawLatinInput)
+            assertTrue(fixture.controller.renderState.value.suggestionState.candidates.isEmpty())
+        }
+    }
+
+    @Test
+    fun backspaceThenSelectActualGeneratedCandidateCommitsAndResets() = withIme { fixture ->
+        fixture.type("guj")
+        advanceUntilIdle()
+        assertEquals("guj", fixture.controller.rawLatinInput)
+        assertEquals("guj", fixture.requests.last().rawLatinInput)
+        assertResultEnvelope(fixture.requests.last(), fixture.results.last())
+        fixture.controller.handleKeyAction(key('⌫', KeyType.BACKSPACE))
+        advanceUntilIdle()
+        assertEquals("gu", fixture.controller.rawLatinInput)
+        assertEquals("gu", fixture.editor.composing)
+        assertEquals("gu", fixture.requests.last().rawLatinInput)
+        assertResultEnvelope(fixture.requests.last(), fixture.results.last())
+        assertTrue(fixture.results.last().candidates.isEmpty()) // runtime min input length is 3
+
+        fixture.type("jarat")
+        advanceUntilIdle()
+        val selected = fixture.assertEditorReceivedPrediction("gujarat")
+        fixture.controller.onSuggestionCandidateClicked(selected)
+        advanceUntilIdle()
+        assertEquals("${selected.commitText} ", fixture.editor.committed.toString())
+        assertEquals("", fixture.editor.composing)
+        assertEquals("", fixture.controller.rawLatinInput)
+        assertFalse(fixture.controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun representativeInputsYieldRankedUsableGujaratiCandidates() = withIme { fixture ->
+        val words = listOf("kem", "chho", "bharat", "gujarat", "namaste", "abhaar", "tame", "bhai", "ben", "saaru")
+        for ((index, word) in words.withIndex()) {
+            val request = TransliterationInferenceRequest(1L, index.toLong(), index.toLong(), gujarati, word, topK = 3)
+            val result = fixture.engine.generateCandidates(request)
+            assertResultEnvelope(request, result)
+            assertUsableNativeCandidates(word, result.candidates, gujarati)
+        }
+    }
+
+    @Test
+    fun shortBlankAndUnusualInputsPreserveRequestWithoutCrashing() = withIme { fixture ->
+        val inputs = listOf("", "  ", "a", "gu", "  KEM  ", "zzqxv", "?!", "a".repeat(80), "🙂")
+        for ((index, input) in inputs.withIndex()) {
+            val request = TransliterationInferenceRequest(2L, index.toLong(), index.toLong(), gujarati, input, topK = 3)
+            val result = fixture.engine.generateCandidates(request)
+            assertResultEnvelope(request, result)
+            assertRankedCandidates(input, result.candidates, 3)
+            when {
+                input.trim().length < 3 -> assertTrue("Short/blank input should bypass neural decoding", result.candidates.isEmpty())
+                input == "  KEM  " -> assertUsableNativeCandidates(input, result.candidates, gujarati)
+                else -> Unit // Unknown and unsupported input may produce no native prediction.
+            }
+        }
+    }
+
+    @Test
+    fun failedModelLoadPreservesRawInputAndAllowsBoundaryCommit() = withIme(failModelLoad = true) { fixture ->
+        assertFalse(fixture.engine.isReady)
+        fixture.type("kem")
+        advanceUntilIdle()
+        assertTrue(fixture.requests.isNotEmpty())
+        assertResultEnvelope(fixture.requests.last(), fixture.results.last())
+        assertTrue(fixture.results.last().candidates.isEmpty())
+        assertEquals("kem", fixture.editor.composing)
+        assertEquals("kem", fixture.controller.rawLatinInput)
+        fixture.controller.handleKeyAction(key(' ', KeyType.SPACE))
+        advanceUntilIdle()
+        assertEquals("kem ", fixture.editor.committed.toString())
+        assertEquals("", fixture.controller.rawLatinInput)
+        assertEquals("", fixture.editor.composing)
     }
 }
