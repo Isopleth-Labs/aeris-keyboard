@@ -10,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.experimental.categories.Category
 import kotlin.system.measureNanoTime
 import kotlin.system.measureTimeMillis
 
@@ -181,17 +182,19 @@ class DefaultPredictionEngineTest {
     }
 
     @Test
+    @Category(PredictionPerformanceBenchmark::class)
     fun testBenchmarkLatencyAndMemory() = runBlocking {
         val engine = DefaultPredictionEngine()
 
-        // 1. Warm-up
-        repeat(50) {
-            engine.predict(PredictionRequest(1L, 1L, 1L, composingPrefix = "hel"))
+        val testPrefixes = listOf("h", "he", "hel", "hell", "goo", "tha", "bec", "rec")
+
+        // 1. Warm up all measured prefixes.
+        repeat(1000) { i ->
+            engine.predict(PredictionRequest(1L, 1L, i.toLong(), composingPrefix = testPrefixes[i % testPrefixes.size]))
         }
 
         // 2. Measure prefix latency
         val prefixLatencies = mutableListOf<Double>()
-        val testPrefixes = listOf("h", "he", "hel", "hell", "goo", "tha", "bec", "rec")
 
         for (p in testPrefixes) {
             repeat(100) {

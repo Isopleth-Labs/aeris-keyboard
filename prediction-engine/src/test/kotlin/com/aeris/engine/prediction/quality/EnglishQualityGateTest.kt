@@ -4,6 +4,7 @@ import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.engine.prediction.DefaultPredictionEngine
+import com.aeris.engine.prediction.PredictionPerformanceBenchmark
 import com.aeris.engine.prediction.autocorrect.AutocorrectEngine
 import com.aeris.engine.prediction.autocorrect.KnownCorrectionTable
 import com.aeris.engine.prediction.lexicon.EnglishLexiconData
@@ -12,6 +13,7 @@ import com.aeris.engine.prediction.lm.SparseBigramModel
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.experimental.categories.Category
 import kotlin.system.measureNanoTime
 import kotlin.system.measureTimeMillis
 
@@ -304,12 +306,14 @@ class EnglishQualityGateTest {
     }
 
     @Test
+    @Category(PredictionPerformanceBenchmark::class)
     fun test5_EndToEndLatencyBenchmark() = runBlocking {
         println("=== 5. END-TO-END LATENCY BENCHMARK ===")
 
-        // Warm up JIT
-        repeat(500) {
-            engine.predict(PredictionRequest(1L, 1L, it.toLong(), "hel"))
+        val prefixes = listOf("h", "he", "hel", "hell")
+        // Warm up JIT on every measured prefix and context.
+        repeat(1000) {
+            engine.predict(PredictionRequest(1L, 1L, it.toLong(), prefixes[it % prefixes.size]))
             engine.predict(PredictionRequest(1L, 1L, it.toLong(), "", listOf("how", "are")))
         }
 
@@ -318,12 +322,7 @@ class EnglishQualityGateTest {
         val bigramLatencies = LongArray(iterations)
 
         for (i in 0 until iterations) {
-            val prefix = when (i % 4) {
-                0 -> "h"
-                1 -> "he"
-                2 -> "hel"
-                else -> "hell"
-            }
+            val prefix = prefixes[i % prefixes.size]
             val tPrefix = measureNanoTime {
                 engine.predict(PredictionRequest(1L, 1L, i.toLong(), prefix))
             }

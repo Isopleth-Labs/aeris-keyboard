@@ -48,6 +48,10 @@ jobs:
                     :ime:testBaseAppDebugUnitTest \
                     --max-workers=1 --console=plain --no-daemon
 
+      # Run timing benchmarks in their own invocation, without competing build tasks.
+      - name: Run prediction performance benchmarks
+        run: ./gradlew :prediction-engine:performanceTest --console=plain --no-daemon --max-workers=1
+
       - name: Verify No Internet Permission in Manifest
         run: |
           if grep -qi "android.permission.INTERNET" app/src/main/AndroidManifest.xml; then

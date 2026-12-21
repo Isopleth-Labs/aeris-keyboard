@@ -5,6 +5,7 @@ import com.aeris.core.model.prediction.PredictionLanguage
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.engine.prediction.DefaultPredictionEngine
+import com.aeris.engine.prediction.PredictionPerformanceBenchmark
 import com.aeris.engine.prediction.lexicon.BinaryLexiconBuilder
 import com.aeris.engine.prediction.lexicon.PackedBinaryLexicon
 import com.aeris.engine.prediction.lexicon.hindi.HindiLexiconData
@@ -16,6 +17,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.experimental.categories.Category
 import kotlin.system.measureNanoTime
 
 class HindiPredictionCoreTest {
@@ -167,16 +169,19 @@ class HindiPredictionCoreTest {
     }
 
     @Test
+    @Category(PredictionPerformanceBenchmark::class)
     fun testHindiPredictionLatencyBenchmark() = runBlocking {
         val warmupPrefixes = listOf("नम", "भा", "सम", "आप", "धन्य", "कृप", "सत्य", "धर्म", "ज्ञान")
-        for (p in warmupPrefixes) {
-            val req = PredictionRequest(1L, 1L, 1L, p, emptyList(), hindiPolicy)
+        repeat(1000) { i ->
+            val p = warmupPrefixes[i % warmupPrefixes.size]
+            val req = PredictionRequest(1L, 1L, i.toLong(), p, emptyList(), hindiPolicy)
             predictionEngine.predict(req)
         }
 
-        // Measure 500 prefix completion queries
-        val latenciesNs = LongArray(500)
-        for (i in 0 until 500) {
+        // Measure repeated prefix completion queries after the warm-up.
+        val iterations = 2000
+        val latenciesNs = LongArray(iterations)
+        for (i in 0 until iterations) {
             val p = warmupPrefixes[i % warmupPrefixes.size]
             val req = PredictionRequest(1L, 1L, i.toLong(), p, emptyList(), hindiPolicy)
             val elapsed = measureNanoTime {
@@ -186,9 +191,9 @@ class HindiPredictionCoreTest {
         }
 
         latenciesNs.sort()
-        val p50Ms = latenciesNs[250] / 1_000_000.0
-        val p95Ms = latenciesNs[475] / 1_000_000.0
-        val p99Ms = latenciesNs[495] / 1_000_000.0
+        val p50Ms = latenciesNs[(iterations * 0.50).toInt()] / 1_000_000.0
+        val p95Ms = latenciesNs[(iterations * 0.95).toInt()] / 1_000_000.0
+        val p99Ms = latenciesNs[(iterations * 0.99).toInt()] / 1_000_000.0
 
         println("Hindi Prefix Completion Latency:")
         println("  p50: %.4f ms".format(p50Ms))

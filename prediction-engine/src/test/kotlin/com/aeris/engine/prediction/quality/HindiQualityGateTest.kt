@@ -5,6 +5,7 @@ import com.aeris.core.model.prediction.PredictionLanguage
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.engine.prediction.DefaultPredictionEngine
+import com.aeris.engine.prediction.PredictionPerformanceBenchmark
 import com.aeris.engine.prediction.indic.IndicTokenClassifier
 import com.aeris.engine.prediction.indic.IndicTokenType
 import com.aeris.engine.prediction.indic.IndicUnicodeNormalizer
@@ -17,6 +18,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.experimental.categories.Category
 import java.io.InputStreamReader
 import java.nio.charset.StandardCharsets
 
@@ -127,7 +129,7 @@ class HindiQualityGateTest {
         println("  Unicode / Normalization Architecture : FROZEN")
         println("  Stale-Result Protection              : FROZEN")
         println("  Editor Precedence                    : FROZEN")
-        println("  Performance & Latency                : PASS")
+        println("  Performance & Latency                : MEASURED SEPARATELY")
         println("  Privacy Guards                       : PASS")
         println("  Hindi Lexical Coverage               : BOOTSTRAP")
         println("  Hindi Next-Word Quality              : BOOTSTRAP")
@@ -306,19 +308,20 @@ class HindiQualityGateTest {
     }
 
     @Test
+    @Category(PredictionPerformanceBenchmark::class)
     fun test5_LatencyAndPerformance() = runBlocking {
-        // Warm up
-        for (i in 0 until 50) {
-            engine.predict(PredictionRequest(1L, 1L, 1L, "भार", emptyList(), policy = policy))
-            engine.predict(PredictionRequest(1L, 1L, 2L, "", listOf("भारत"), policy = policy))
-        }
-
-        val iterations = 500
-        val prefixLatencies = LongArray(iterations)
-        val nextWordLatencies = LongArray(iterations)
-
         val prefixes = listOf("भ", "भा", "भार", "क", "का", "सम", "घ", "प्र", "ज्ञ", "फ़")
         val words = listOf("भारत", "आप", "समय", "घर", "काम", "नमस्ते", "बहुत", "यह")
+
+        // Warm up all measured paths (including the dispatcher) before sampling.
+        repeat(1000) { i ->
+            engine.predict(PredictionRequest(1L, 1L, i.toLong(), prefixes[i % prefixes.size], emptyList(), policy = policy))
+            engine.predict(PredictionRequest(1L, 1L, i.toLong(), "", listOf(words[i % words.size]), policy = policy))
+        }
+
+        val iterations = 2000
+        val prefixLatencies = LongArray(iterations)
+        val nextWordLatencies = LongArray(iterations)
 
         for (i in 0 until iterations) {
             val p = prefixes[i % prefixes.size]
