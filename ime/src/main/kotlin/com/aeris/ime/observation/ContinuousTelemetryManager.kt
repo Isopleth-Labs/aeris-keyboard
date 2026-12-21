@@ -19,7 +19,6 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.roundToInt
@@ -49,6 +48,83 @@ data class TouchTimelineEvent(
 )
 
 /**
+ * Zero-allocation fixed circular primitive ring buffer for high-frequency telemetry.
+ * Completely eliminates heap garbage (no Node allocations, no boxed Longs) on the touch hot path.
+ */
+class PrimitiveLongRingBuffer(val capacity: Int = 2000) {
+    private val buffer = LongArray(capacity)
+    private var head = 0
+    private var count = 0
+
+    @Synchronized
+    fun offer(value: Long) {
+        buffer[head] = value
+        head = (head + 1) % capacity
+        if (count < capacity) count++
+    }
+
+    @Synchronized
+    fun clear() {
+        head = 0
+        count = 0
+    }
+
+    val size: Int @Synchronized get() = count
+    val isEmpty: Boolean @Synchronized get() = count == 0
+
+    @Synchronized
+    fun calculatePercentileMs(percentile: Double, isNano: Boolean = true): Double {
+        if (count == 0) return 0.0
+        val copy = LongArray(count)
+        val start = if (count < capacity) 0 else head
+        for (i in 0 until count) {
+            copy[i] = buffer[(start + i) % capacity]
+        }
+        copy.sort()
+        val index = ((count - 1) * percentile).toInt().coerceIn(0, count - 1)
+        val value = copy[index]
+        return if (isNano) value / 1_000_000.0 else value.toDouble()
+    }
+
+    @Synchronized
+    fun calculateAverageMs(isNano: Boolean = true): Double {
+        if (count == 0) return 0.0
+        var sum = 0.0
+        val start = if (count < capacity) 0 else head
+        for (i in 0 until count) {
+            val v = buffer[(start + i) % capacity]
+            sum += if (isNano) v / 1_000_000.0 else v.toDouble()
+        }
+        return sum / count
+    }
+
+    @Synchronized
+    fun calculateStdDevMs(): Double {
+        if (count < 2) return 0.0
+        val avg = calculateAverageMs(isNano = true)
+        var varSum = 0.0
+        val start = if (count < capacity) 0 else head
+        for (i in 0 until count) {
+            val vMs = buffer[(start + i) % capacity] / 1_000_000.0
+            val diff = vMs - avg
+            varSum += diff * diff
+        }
+        return kotlin.math.sqrt(varSum / count)
+    }
+
+    @Synchronized
+    fun toList(): List<Long> {
+        if (count == 0) return emptyList()
+        val out = ArrayList<Long>(count)
+        val start = if (count < capacity) 0 else head
+        for (i in 0 until count) {
+            out.add(buffer[(start + i) % capacity])
+        }
+        return out
+    }
+}
+
+/**
  * FAST TRACK F2 — CONTINUOUS LOCAL TELEMETRY V2 & SAFE TOUCH TELEMETRY
  *
  * Privacy Contract (STRICT & NON-NEGOTIABLE):
@@ -70,6 +146,9 @@ object ContinuousTelemetryManager {
     private val isSessionActive = AtomicBoolean(false)
 
     // Current Session ID and Timestamps
+    // Identity only. A queued callback may outlive the editor that scheduled it.
+    @Volatile internal var sessionToken = Any()
+        private set
     @Volatile private var currentSessionId: String = ""
     @Volatile private var currentSessionStartTimeMs: Long = 0L
     @Volatile private var currentSessionEndTimeMs: Long = 0L
@@ -105,24 +184,24 @@ object ContinuousTelemetryManager {
     private val sessionAnonymousSlotCounts = ConcurrentHashMap<String, AtomicLong>()
     private val sessionEditorContextCounts = ConcurrentHashMap<String, AtomicLong>()
 
-    // Latency Queues for Current Session
-    private val sessionTouchResolutionLatenciesNs = ConcurrentLinkedQueue<Long>()
-    private val sessionDownToLogicalKeyNs = ConcurrentLinkedQueue<Long>()
-    private val sessionDownToVisualStateNs = ConcurrentLinkedQueue<Long>()
-    private val sessionDownToHapticNs = ConcurrentLinkedQueue<Long>()
-    private val sessionCandidateUpdateLatenciesMs = ConcurrentLinkedQueue<Long>()
+    // Latency Queues for Current Session (Zero-allocation primitive ring buffers)
+    private val sessionTouchResolutionLatenciesNs = PrimitiveLongRingBuffer()
+    private val sessionDownToLogicalKeyNs = PrimitiveLongRingBuffer()
+    private val sessionDownToVisualStateNs = PrimitiveLongRingBuffer()
+    private val sessionDownToHapticNs = PrimitiveLongRingBuffer()
+    private val sessionCandidateUpdateLatenciesMs = PrimitiveLongRingBuffer()
 
     // F2.8 Tactile Engine & Frame Presentation Queues
-    private val sessionInputToPresentedPixelNs = ConcurrentLinkedQueue<Long>()
-    private val sessionHapticPixelSkewNs = ConcurrentLinkedQueue<Long>()
+    private val sessionInputToFrameCallbackNs = PrimitiveLongRingBuffer()
+    private val sessionHapticCallbackSkewNs = PrimitiveLongRingBuffer()
 
     // F2.9 Glass-Touch Response Latency Queues
-    private val sessionTouchDurationNs = ConcurrentLinkedQueue<Long>()
-    private val sessionDownToTextMutationNs = ConcurrentLinkedQueue<Long>()
-    private val sessionUpToTextMutationNs = ConcurrentLinkedQueue<Long>()
-    private val sessionHapticToTextMutationNs = ConcurrentLinkedQueue<Long>()
-    private val sessionUpToVisualReleaseNs = ConcurrentLinkedQueue<Long>()
-    private val sessionPrevUpToNextDownNs = ConcurrentLinkedQueue<Long>()
+    private val sessionTouchDurationNs = PrimitiveLongRingBuffer()
+    private val sessionDownToTextMutationNs = PrimitiveLongRingBuffer()
+    private val sessionUpToTextMutationNs = PrimitiveLongRingBuffer()
+    private val sessionHapticToTextMutationNs = PrimitiveLongRingBuffer()
+    private val sessionUpToVisualReleaseNs = PrimitiveLongRingBuffer()
+    private val sessionPrevUpToNextDownNs = PrimitiveLongRingBuffer()
     private val sessionPressStateOverlapCount = AtomicLong(0L)
     private val sessionTotalTapsCount = AtomicLong(0L)
 
@@ -135,34 +214,34 @@ object ContinuousTelemetryManager {
     val touchHarmedGold = AtomicLong(0L)
 
     // F2.11 Raw Touch Responsiveness & CPU Queues
-    val sessionDownHandlerCpuNs = ConcurrentLinkedQueue<Long>()
-    val sessionUpHandlerCpuNs = ConcurrentLinkedQueue<Long>()
-    val sessionUpToTapAcceptNs = ConcurrentLinkedQueue<Long>()
-    val sessionUpToCommitNs = ConcurrentLinkedQueue<Long>()
-    val sessionUpToInputConnectionNs = ConcurrentLinkedQueue<Long>()
+    val sessionDownHandlerCpuNs = PrimitiveLongRingBuffer()
+    val sessionUpHandlerCpuNs = PrimitiveLongRingBuffer()
+    val sessionUpToTapAcceptNs = PrimitiveLongRingBuffer()
+    val sessionUpToCommitNs = PrimitiveLongRingBuffer()
+    val sessionUpToInputConnectionNs = PrimitiveLongRingBuffer()
 
     // F2.12B End-to-End Touch Delivery Queues (Hardware eventTime authority)
-    val sessionEventToCallbackNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventToControllerNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventToHapticNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventToVisualNs = ConcurrentLinkedQueue<Long>()
-    val sessionInputFrameWaitNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventDownToTextNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventUpToTextNs = ConcurrentLinkedQueue<Long>()
-    val sessionSoftwareUpToTextNs = ConcurrentLinkedQueue<Long>()
+    val sessionEventToCallbackNs = PrimitiveLongRingBuffer()
+    val sessionEventToControllerNs = PrimitiveLongRingBuffer()
+    val sessionEventToHapticNs = PrimitiveLongRingBuffer()
+    val sessionEventToVisualNs = PrimitiveLongRingBuffer()
+    val sessionInputFrameWaitNs = PrimitiveLongRingBuffer()
+    val sessionEventDownToTextNs = PrimitiveLongRingBuffer()
+    val sessionEventUpToTextNs = PrimitiveLongRingBuffer()
+    val sessionSoftwareUpToTextNs = PrimitiveLongRingBuffer()
 
     // F2.15R4 Authoritative Down/Up to IC and Editor Mutation Queues
-    val sessionEventDownToInputConnectionNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventDownToEditorMutationNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventUpToInputConnectionNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventUpToEditorMutationNs = ConcurrentLinkedQueue<Long>()
+    val sessionEventDownToInputConnectionNs = PrimitiveLongRingBuffer()
+    val sessionEventDownToEditorMutationNs = PrimitiveLongRingBuffer()
+    val sessionEventUpToInputConnectionNs = PrimitiveLongRingBuffer()
+    val sessionEventUpToEditorMutationNs = PrimitiveLongRingBuffer()
 
     // F2.13 Visual / Haptic Phase Metrics
-    val sessionEventToHapticRequestNs = ConcurrentLinkedQueue<Long>()
-    val sessionEventToFirstRenderCallbackNs = ConcurrentLinkedQueue<Long>()
-    val sessionHapticToRenderCallbackSkewNs = ConcurrentLinkedQueue<Long>()
-    val sessionContactToDrawRequestNs = ConcurrentLinkedQueue<Long>()
-    val sessionContactToCandidateMutationNs = ConcurrentLinkedQueue<Long>()
+    val sessionEventToHapticRequestNs = PrimitiveLongRingBuffer()
+    val sessionEventToFirstRenderCallbackNs = PrimitiveLongRingBuffer()
+    val sessionHapticToRenderCallbackSkewNs = PrimitiveLongRingBuffer()
+    val sessionContactToDrawRequestNs = PrimitiveLongRingBuffer()
+    val sessionContactToCandidateMutationNs = PrimitiveLongRingBuffer()
     val countHapticEarly = AtomicLong(0L)
     val countAligned = AtomicLong(0L)
     val countVisualEarly = AtomicLong(0L)
@@ -220,7 +299,7 @@ object ContinuousTelemetryManager {
     }
 
     private fun isDiagnosticsEnabled(): Boolean {
-        return true
+        return RuntimeKeyboardConfigStore.config.value.internalAlphaDiagnostics
     }
 
     fun onEditorSessionStarted(context: Context, editorContext: EditorContext) {
@@ -350,7 +429,7 @@ object ContinuousTelemetryManager {
         recordLatency(sessionTouchResolutionLatenciesNs, hitResult.resolutionLatencyNs)
         recordLatency(sessionDownToLogicalKeyNs, downToLogicalKeyNs)
         recordLatency(sessionDownToVisualStateNs, downToVisualNs)
-        recordLatency(sessionDownToHapticNs, downToHapticNs)
+        if (downToHapticNs >= 0L) recordLatency(sessionDownToHapticNs, downToHapticNs)
 
         // Periodic flush check - dispatch to background executor to prevent UI thread disk I/O
         unpersistedEventsCounter++
@@ -400,13 +479,13 @@ object ContinuousTelemetryManager {
         if (spatialHarmed) spatialHarmedFinal.incrementAndGet()
     }
 
-    fun recordFramePresentation(
-        inputToPresentedNs: Long,
-        hapticPixelSkewNs: Long
+    fun recordFrameCallback(
+        inputToCallbackNs: Long,
+        hapticCallbackSkewNs: Long
     ) {
         if (!isDiagnosticsEnabled()) return
-        recordLatency(sessionInputToPresentedPixelNs, inputToPresentedNs)
-        recordLatency(sessionHapticPixelSkewNs, hapticPixelSkewNs)
+        recordLatency(sessionInputToFrameCallbackNs, inputToCallbackNs)
+        if (hapticCallbackSkewNs >= 0L) recordLatency(sessionHapticCallbackSkewNs, hapticCallbackSkewNs)
     }
 
     fun recordTouchTimeline(event: TouchTimelineEvent, prevUpNs: Long = 0L) {
@@ -416,41 +495,15 @@ object ContinuousTelemetryManager {
         val hwDownTime = if (event.motionEventDownTimeNs > 0L) event.motionEventDownTimeNs else event.actionDownNs
         val hwUpTime = if (event.motionEventUpTimeNs > 0L) event.motionEventUpTimeNs else event.actionUpNs
         val touchDurationNs = (hwUpTime - hwDownTime).coerceAtLeast(0L)
-        val downToHapticNs = (event.hapticRequestNs - event.actionDownNs).coerceAtLeast(0L)
-        val downToTextNs = (event.inputConnectionMutationNs - event.actionDownNs).coerceAtLeast(0L)
-        val upToTextNs = (event.inputConnectionMutationNs - event.actionUpNs).coerceAtLeast(0L)
-        val hapticToTextNs = (event.inputConnectionMutationNs - event.hapticRequestNs).coerceAtLeast(0L)
-        val upToReleaseNs = (event.pressedStateClearNs - event.actionUpNs).coerceAtLeast(0L)
-
         recordLatency(sessionTouchDurationNs, touchDurationNs)
-        recordLatency(sessionDownToHapticNs, downToHapticNs)
-        recordLatency(sessionDownToTextMutationNs, downToTextNs)
-        recordLatency(sessionUpToTextMutationNs, upToTextNs)
-        recordLatency(sessionHapticToTextMutationNs, hapticToTextNs)
-        recordLatency(sessionUpToVisualReleaseNs, upToReleaseNs)
-
-        // F2.12B Hardware Delivery Authority
-        val hwDown = if (event.motionEventDownTimeNs > 0L) event.motionEventDownTimeNs else event.actionDownNs
-        val cbDown = if (event.callbackEntryNs > 0L) event.callbackEntryNs else event.actionDownNs
-        val hwUp = if (event.motionEventUpTimeNs > 0L) event.motionEventUpTimeNs else event.actionUpNs
-        val cbUp = if (event.upCallbackEntryNs > 0L) event.upCallbackEntryNs else event.actionUpNs
-
-        val eventToCallbackNs = (cbDown - hwDown).coerceAtLeast(0L)
-        val eventToControllerNs = (event.actionDownNs - hwDown).coerceAtLeast(0L)
-        val eventToHapticNs = (event.hapticRequestNs - hwDown).coerceAtLeast(0L)
-        val eventToVisualNs = (event.pressedStateSetNs - hwDown).coerceAtLeast(0L)
-        val eventDownToTextNs = (event.inputConnectionMutationNs - hwDown).coerceAtLeast(0L)
-        val eventUpToTextNs = (event.inputConnectionMutationNs - hwUp).coerceAtLeast(0L)
-        val softwareUpToTextNs = (event.inputConnectionMutationNs - cbUp).coerceAtLeast(0L)
-
-        recordLatency(sessionEventToCallbackNs, eventToCallbackNs)
-        recordLatency(sessionEventToControllerNs, eventToControllerNs)
-        recordLatency(sessionEventToHapticNs, eventToHapticNs)
-        recordLatency(sessionEventToVisualNs, eventToVisualNs)
-        recordLatency(sessionEventDownToTextNs, eventDownToTextNs)
-        recordLatency(sessionEventUpToTextNs, eventUpToTextNs)
-        recordLatency(sessionSoftwareUpToTextNs, softwareUpToTextNs)
-
+        recordLatency(sessionUpToVisualReleaseNs, (event.pressedStateClearNs - event.actionUpNs).coerceAtLeast(0L))
+        val mutation = event.inputConnectionMutationNs
+        val cbDown = event.callbackEntryNs
+        if (mutation >= event.actionUpNs && mutation > 0L) {
+            recordLatency(sessionDownToTextMutationNs, mutation - event.actionDownNs)
+            recordLatency(sessionUpToTextMutationNs, mutation - event.actionUpNs)
+            if (event.hapticRequestNs > 0L) recordLatency(sessionHapticToTextMutationNs, mutation - event.hapticRequestNs)
+        }
         if (event.nextFrameCallbackNs > 0L && cbDown > 0L) {
             val waitNs = (event.nextFrameCallbackNs - cbDown).coerceAtLeast(0L)
             recordLatency(sessionInputFrameWaitNs, waitNs)
@@ -475,13 +528,12 @@ object ContinuousTelemetryManager {
         if (!isDiagnosticsEnabled()) return
         recordLatency(sessionEventToCallbackNs, eventToCallbackNs.coerceAtLeast(0L))
         recordLatency(sessionEventToControllerNs, eventToControllerNs.coerceAtLeast(0L))
-        recordLatency(sessionEventToHapticNs, eventToHapticNs.coerceAtLeast(0L))
+        if (eventToHapticNs >= 0L) recordLatency(sessionEventToHapticNs, eventToHapticNs)
         recordLatency(sessionEventToVisualNs, eventToVisualNs.coerceAtLeast(0L))
     }
 
-    fun recordUpDelivery(eventUpToTextNs: Long, softwareUpToTextNs: Long) {
+    fun recordUpDelivery(softwareUpToTextNs: Long) {
         if (!isDiagnosticsEnabled()) return
-        recordLatency(sessionEventUpToTextNs, eventUpToTextNs.coerceAtLeast(0L))
         recordLatency(sessionSoftwareUpToTextNs, softwareUpToTextNs.coerceAtLeast(0L))
     }
 
@@ -533,12 +585,8 @@ object ContinuousTelemetryManager {
         recordLatency(sessionContactToCandidateMutationNs, ns.coerceAtLeast(0L))
     }
 
-    fun calculateStdDevMs(queue: ConcurrentLinkedQueue<Long>): Double {
-        if (queue.size < 2) return 0.0
-        val list = queue.toList()
-        val mean = list.map { it / 1_000_000.0 }.average()
-        val variance = list.map { (it / 1_000_000.0) - mean }.sumOf { it * it } / list.size
-        return kotlin.math.sqrt(variance)
+    fun calculateStdDevMs(queue: PrimitiveLongRingBuffer): Double {
+        return queue.calculateStdDevMs()
     }
 
     fun recordSpatialTouchTelemetry(
@@ -651,29 +699,29 @@ object ContinuousTelemetryManager {
         }
     }
 
-    private fun recordLatency(queue: ConcurrentLinkedQueue<Long>, latency: Long) {
-        queue.add(latency)
-        while (queue.size > MAX_LATENCY_SAMPLES) {
-            queue.poll()
-        }
+    private fun recordLatency(queue: PrimitiveLongRingBuffer, latency: Long) {
+        queue.offer(latency)
     }
 
-    private fun calculatePercentileMs(queue: ConcurrentLinkedQueue<Long>, percentile: Double, isNano: Boolean = true): Double {
-        if (queue.isEmpty()) return 0.0
-        val list = queue.toList().sorted()
-        val index = ((list.size - 1) * percentile).toInt()
-        val raw = list[index]
-        return if (isNano) raw / 1_000_000.0 else raw.toDouble()
+    private fun calculatePercentileMs(queue: PrimitiveLongRingBuffer, percentile: Double, isNano: Boolean = true): Double {
+        return queue.calculatePercentileMs(percentile, isNano)
     }
 
-    private fun calculateAverageMs(queue: ConcurrentLinkedQueue<Long>, isNano: Boolean = true): Double {
-        if (queue.isEmpty()) return 0.0
-        val sum = queue.sumOf { it }
-        val avg = sum.toDouble() / queue.size
-        return if (isNano) avg / 1_000_000.0 else avg
+    private fun calculateAverageMs(queue: PrimitiveLongRingBuffer, isNano: Boolean = true): Double {
+        return queue.calculateAverageMs(isNano)
     }
 
-    private fun resetSessionCounters() {
+    internal fun resetSessionCounters() {
+        sessionToken = Any()
+        sessionInputToFrameCallbackNs.clear()
+        sessionHapticCallbackSkewNs.clear()
+        sessionEventToHapticRequestNs.clear()
+        sessionEventToFirstRenderCallbackNs.clear()
+        sessionHapticToRenderCallbackSkewNs.clear()
+        countHapticEarly.set(0L)
+        countVisualEarly.set(0L)
+        countAligned.set(0L)
+        com.aeris.ime.ui.ContactVisualHotState.contactDrawCpuSamplesNs.clear()
         sessionTouchCount.set(0L)
         sessionRow1Touches.set(0L)
         sessionRow2Touches.set(0L)
@@ -824,12 +872,12 @@ object ContinuousTelemetryManager {
                 val tapCount = sessionTotalTapsCount.get()
                 put("press_state_overlap_rate", if (tapCount > 0) sessionPressStateOverlapCount.get().toDouble() / tapCount else 0.0)
                 // Part 14: INPUT_TO_FRAME_CALLBACK (not presented pixel)
-                put("input_to_frame_callback_p50_ms", calculatePercentileMs(sessionInputToPresentedPixelNs, 0.50, isNano = true))
-                put("input_to_frame_callback_p95_ms", calculatePercentileMs(sessionInputToPresentedPixelNs, 0.95, isNano = true))
-                put("input_to_frame_callback_p99_ms", calculatePercentileMs(sessionInputToPresentedPixelNs, 0.99, isNano = true))
-                put("haptic_frame_callback_skew_p50_ms", calculatePercentileMs(sessionHapticPixelSkewNs, 0.50, isNano = true))
-                put("haptic_frame_callback_skew_p95_ms", calculatePercentileMs(sessionHapticPixelSkewNs, 0.95, isNano = true))
-                put("haptic_frame_callback_skew_p99_ms", calculatePercentileMs(sessionHapticPixelSkewNs, 0.99, isNano = true))
+                put("input_to_frame_callback_p50_ms", calculatePercentileMs(sessionInputToFrameCallbackNs, 0.50, isNano = true))
+                put("input_to_frame_callback_p95_ms", calculatePercentileMs(sessionInputToFrameCallbackNs, 0.95, isNano = true))
+                put("input_to_frame_callback_p99_ms", calculatePercentileMs(sessionInputToFrameCallbackNs, 0.99, isNano = true))
+                put("haptic_frame_callback_skew_p50_ms", calculatePercentileMs(sessionHapticCallbackSkewNs, 0.50, isNano = true))
+                put("haptic_frame_callback_skew_p95_ms", calculatePercentileMs(sessionHapticCallbackSkewNs, 0.95, isNano = true))
+                put("haptic_frame_callback_skew_p99_ms", calculatePercentileMs(sessionHapticCallbackSkewNs, 0.99, isNano = true))
 
                 // F2.11 Hot Path CPU & UP to Commit Breakdown
                 put("down_handler_cpu_p50_ms", calculatePercentileMs(sessionDownHandlerCpuNs, 0.50, isNano = true))

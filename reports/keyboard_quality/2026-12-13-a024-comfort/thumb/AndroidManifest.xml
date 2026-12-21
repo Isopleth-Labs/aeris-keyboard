@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.aeris.frameprobe">
+<uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
+<application android:label="Aeris frame check" android:allowBackup="false" android:testOnly="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+<profileable android:shell="true"/>
+<activity android:name=".Editor" android:exported="false" android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize|stateAlwaysVisible"/>
+</application>
+<instrumentation android:name=".Trial" android:targetPackage="dev.aeris.frameprobe"/>
+</manifest>

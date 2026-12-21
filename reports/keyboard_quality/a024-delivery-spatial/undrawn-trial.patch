@@ -1,0 +1,149 @@
+--- a/ime/src/main/kotlin/com/aeris/ime/session/InputSessionController.kt
++++ b/ime/src/main/kotlin/com/aeris/ime/session/InputSessionController.kt
+@@ -1313,6 +1313,9 @@
+         // F2.15R4 Contact Visual Hot-State: Slot clear (< 1 microsecond primitive write)
+         val config = RuntimeKeyboardConfigStore.config.value
+         val isContactAck = com.aeris.ime.ui.ContactVisualHotState.isContactAckMode(config.coreVisualMode)
++        val undrawn = if (config.coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 &&
++            !_renderState.value.editorContext.isSensitive && !_renderState.value.editorContext.layoutMode.isKeypad
++        ) com.aeris.ime.ui.ContactVisualHotState.releaseIndex(pointerId) else -1
+         val dirtyRect = if (isContactAck) com.aeris.ime.ui.ContactVisualHotState.onPointerUp(pointerId) else null
+ 
+         val pointerKey = activeKeyPointers.remove(pointerId) ?: track.downKey ?: activePressedKey
+@@ -1400,6 +1403,9 @@
+ 
+         FrameProbe.mark("act/"+action.javaClass.simpleName)
+         val isTap = action is GestureAction.TapKey || action is GestureAction.DoubleTapKey
++        if (undrawn >= 0 && isTap && (pointerKey?.type == KeyType.CHARACTER || pointerKey?.type == KeyType.SPACE)) {
++            com.aeris.ime.ui.ContactVisualHotState.queueUndrawnTap(pointerId, undrawn, tUp)
++        }
+         val releasedId = when (action) {
+             is GestureAction.TapKey -> action.keyId
+             is GestureAction.DoubleTapKey -> action.keyId
+--- a/ime/src/main/kotlin/com/aeris/ime/ui/ContactVisualHotState.kt
++++ b/ime/src/main/kotlin/com/aeris/ime/ui/ContactVisualHotState.kt
+@@ -22,6 +22,32 @@
+ 
+     // Pointer slot -> keyIndex in compiledLayout.allKeys (-1 if slot is idle)
+     val pressedPointerSlots = IntArray(MAX_POINTERS) { -1 }
++
++    private val drawn = BooleanArray(MAX_POINTERS)
++    private val pending = IntArray(MAX_POINTERS) { -1 }
++    private val releaseNs = LongArray(MAX_POINTERS)
++
++    fun releaseIndex(slot: Int): Int = if (drawn[slot]) -1 else pressedPointerSlots[slot]
++
++    fun queueUndrawnTap(slot: Int, index: Int, nowNs: Long) {
++        pending[slot] = index
++        releaseNs[slot] = nowNs
++    }
++
++    fun indexForDraw(slot: Int, nowNs: Long): Int {
++        val current = pressedPointerSlots[slot]
++        if (current >= 0) return current
++        return if (nowNs - releaseNs[slot] in 0L..24_000_000L) pending[slot] else -1
++    }
++
++    fun didDraw(slot: Int): Boolean {
++        if (pressedPointerSlots[slot] >= 0) {
++            drawn[slot] = true
++            return false
++        }
++        pending[slot] = -1
++        return true
++    }
+ 
+     // Preallocated Rect instances per pointer slot to avoid heap allocation on DOWN/UP
+     private val dirtyRects = Array(MAX_POINTERS) { Rect() }
+@@ -74,6 +100,8 @@
+         if (pointerId !in 0 until MAX_POINTERS || keyIndex < 0) return null
+ 
+         if (pressedPointerSlots[pointerId] == -1) activePointerCount++
++        pending[pointerId] = -1
++        drawn[pointerId] = false
+         pressedPointerSlots[pointerId] = keyIndex
+         val rect = dirtyRects[pointerId]
+ 
+@@ -98,6 +126,7 @@
+      */
+     fun onPointerUp(pointerId: Int): Rect? {
+         if (pointerId !in 0 until MAX_POINTERS) return null
++        pending[pointerId] = -1
+         val prevIndex = pressedPointerSlots[pointerId]
+         if (prevIndex == -1) return null
+ 
+@@ -127,6 +156,8 @@
+ 
+     fun reset() {
+         for (i in 0 until MAX_POINTERS) {
++            pending[i] = -1
++            drawn[i] = false
+             pressedPointerSlots[i] = -1
+             dirtyRects[i].left = 0
+             dirtyRects[i].top = 0
+--- a/ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardSurface.kt
++++ b/ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardSurface.kt
+@@ -97,6 +97,7 @@
+     val view = LocalView.current
+ 
+     val drawInvalidationTrigger = remember { androidx.compose.runtime.mutableIntStateOf(0) }
++    val clearAcknowledgement = remember { Runnable { drawInvalidationTrigger.intValue++ } }
+     val bitmapCache = remember { KeyboardBaseBitmapCache() }
+ 
+     LaunchedEffect(view, sessionController) {
+@@ -514,7 +515,7 @@
+         drawIntoCanvas { composeCanvas ->
+             val _trigger = drawInvalidationTrigger.intValue // Zero-recomposition Draw phase dependency
+             val canvas = composeCanvas.nativeCanvas
+-            FrameProbe.mark("bed/"+FrameProbe.mask())
++
+ 
+             // Tick bubble animations and request continued invalidation if needed (experimental only)
+             val isBubbleActive = pressBubbleStyle == PressBubbleStyle.GLASS || pressBubbleStyle == PressBubbleStyle.PRISM
+@@ -545,7 +546,9 @@
+                 pressIntensity = pressIntensity,
+                 coreVisualMode = coreVisualMode,
+                 activeTouchX = activeTouchX,
+-                activeTouchY = activeTouchY
++                activeTouchY = activeTouchY,
++                clearAcknowledgement = clearAcknowledgement,
++                host = view
+             )
+ 
+             // Drive continued invalidation for bubble fade without Compose recomposition
+@@ -1345,6 +1348,8 @@
+ }
+ 
+ private fun drawKeyboard(
++    clearAcknowledgement: Runnable,
++    host: android.view.View,
+     canvas: Canvas,
+     canvasSize: Size,
+     compiledLayout: CompiledLayout,
+@@ -1433,9 +1438,11 @@
+             canvas.drawBitmap(baseBitmap, 0f, 0f, null)
+ 
+             // Redraw ONLY touched keys if in Contact Ack mode
+-            if (isContactAck && ContactVisualHotState.activePointerCount > 0) {
++            if (isContactAck) {
++                var drewReleased = false
++                var drawnMask = 0
+                 for (slot in 0 until ContactVisualHotState.MAX_POINTERS) {
+-                    val keyIndex = ContactVisualHotState.pressedPointerSlots[slot]
++                    val keyIndex = ContactVisualHotState.indexForDraw(slot, drawStartNs)
+                     if (keyIndex in compiledLayout.allKeys.indices) {
+                         val key = compiledLayout.allKeys[keyIndex]
+                         drawSingleKey(
+@@ -1460,8 +1467,12 @@
+                             keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle,
+                             cornerRadiusDp = compiledLayout.cornerRadiusDp
+                         )
++                        drawnMask = drawnMask or (1 shl slot)
++                        if (ContactVisualHotState.didDraw(slot)) drewReleased = true
+                     }
+                 }
++                FrameProbe.mark("bed/"+drawnMask)
++                if (drewReleased) host.postOnAnimation(clearAcknowledgement)
+             }
+         }
+     } else {

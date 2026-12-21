@@ -147,23 +147,23 @@ fun HomeScreen(
         AerisKeyboardPreview(modifier = Modifier.fillMaxWidth())
 
         // ── 4. Preferences Section ──
-        AerisSettingsSection(title = "Preferences") {
-
+        // ── 4. Production Settings (8 Sections) ──
+        AerisSettingsSection(title = "Settings") {
             AerisSettingRow(
-                title = "Languages & Layouts",
-                supportingText = languagesSummary,
-                icon = Icons.Rounded.Language,
+                title = "Typing",
+                supportingText = "Auto-capitalization, suggestions, and punctuation",
+                icon = Icons.Rounded.Spellcheck,
                 showChevron = true,
-                onClick = { onNavigate("settings/languages") }
+                onClick = { onNavigate("settings/typing") }
             )
             AerisDivider()
 
             AerisSettingRow(
-                title = "Keyboard & Feel",
-                supportingText = "Keys, haptics, gestures, shortcuts",
-                icon = Icons.Rounded.Keyboard,
+                title = "Languages",
+                supportingText = languagesSummary,
+                icon = Icons.Rounded.Language,
                 showChevron = true,
-                onClick = { onNavigate("settings/keyboard-feel") }
+                onClick = { onNavigate("settings/languages") }
             )
             AerisDivider()
 
@@ -177,53 +177,29 @@ fun HomeScreen(
             AerisDivider()
 
             AerisSettingRow(
-                title = "Corrections & Suggestions",
-                supportingText = "Typing assistance and capitalization",
-                icon = Icons.Rounded.Spellcheck,
+                title = "Layout",
+                supportingText = "Number row, bottom row keys, and touch timing",
+                icon = Icons.Rounded.Keyboard,
                 showChevron = true,
-                onClick = { onNavigate("settings/corrections") }
+                onClick = { onNavigate("settings/layout") }
             )
             AerisDivider()
 
             AerisSettingRow(
-                title = "Glide & Gestures",
-                supportingText = "Swipe and cursor controls",
-                icon = Icons.Rounded.Gesture,
+                title = "Sound & haptics",
+                supportingText = if (currentConfig.vibrateOnKeypress)
+                    "Haptics on (${currentConfig.hapticIntensity.displayName.lowercase()}) · Click ${if (currentConfig.soundOnKeypress) "on" else "off"}"
+                else
+                    "Haptics off · Click ${if (currentConfig.soundOnKeypress) "on" else "off"}",
+                icon = Icons.Rounded.Tune,
                 showChevron = true,
-                onClick = { onNavigate("settings/glide") }
-            )
-            AerisDivider()
-
-            AerisSettingRow(
-                title = "Voice Typing",
-                supportingText = "On-device voice options",
-                icon = Icons.Rounded.Mic,
-                showChevron = true,
-                onClick = { onNavigate("settings/voice") }
-            )
-            AerisDivider()
-
-            AerisSettingRow(
-                title = "Physical Keyboard",
-                supportingText = "External keyboard behavior",
-                icon = Icons.Rounded.KeyboardAlt,
-                showChevron = true,
-                onClick = { onNavigate("settings/physical-keyboard") }
-            )
-            AerisDivider()
-
-            AerisSettingRow(
-                title = "Handwriting",
-                supportingText = "Stylus and handwriting input",
-                icon = Icons.Rounded.Edit,
-                showChevron = true,
-                onClick = { onNavigate("settings/handwriting") }
+                onClick = { onNavigate("settings/sound-haptics") }
             )
             AerisDivider()
 
             AerisSettingRow(
                 title = "Clipboard",
-                supportingText = "Local clipboard controls",
+                supportingText = "Local ephemeral clipboard and sensitive filtering",
                 icon = Icons.Rounded.ContentPaste,
                 showChevron = true,
                 onClick = { onNavigate("settings/clipboard") }
@@ -231,26 +207,8 @@ fun HomeScreen(
             AerisDivider()
 
             AerisSettingRow(
-                title = "Dictionary",
-                supportingText = "Session learning & vocabulary",
-                icon = Icons.AutoMirrored.Rounded.MenuBook,
-                showChevron = true,
-                onClick = { onNavigate("settings/dictionary") }
-            )
-            AerisDivider()
-
-            AerisSettingRow(
-                title = "Emoji & Expression",
-                supportingText = "Emoji and expressive input",
-                icon = Icons.Rounded.EmojiEmotions,
-                showChevron = true,
-                onClick = { onNavigate("settings/expression") }
-            )
-            AerisDivider()
-
-            AerisSettingRow(
-                title = "Privacy & Security",
-                supportingText = "Local data and secure typing",
+                title = "Privacy",
+                supportingText = "Processing stays on your device · No internet permission",
                 icon = Icons.Rounded.Security,
                 showChevron = true,
                 onClick = { onNavigate("settings/privacy") }
@@ -258,17 +216,8 @@ fun HomeScreen(
             AerisDivider()
 
             AerisSettingRow(
-                title = "Advanced",
-                supportingText = "Compatibility, diagnostics, test fields",
-                icon = Icons.Rounded.Tune,
-                showChevron = true,
-                onClick = { onNavigate("settings/advanced") }
-            )
-            AerisDivider()
-
-            AerisSettingRow(
-                title = "About Aeris",
-                supportingText = "Version, licenses, help and feedback",
+                title = "About",
+                supportingText = "Version 0.1.0 · Private multilingual typing for Android",
                 icon = Icons.Rounded.Info,
                 showChevron = true,
                 onClick = { onNavigate("settings/about") }
@@ -304,15 +253,58 @@ fun HomeScreen(
                 showChevron = true,
                 onClick = { onNavigate("onboarding") }
             )
-            AerisDivider()
+        }
 
-            AerisSettingRow(
-                title = "Test Input Fields",
-                supportingText = "Interactive harness with various IME actions and field types",
-                icon = Icons.Rounded.Tune,
-                showChevron = true,
-                onClick = { onNavigate("settings/test-harness") }
-            )
+        // ── 6. Internal Developer Harness & Diagnostics (Debug-only) ──
+        if (com.aeris.app.BuildConfig.DEBUG) {
+            AerisSettingsSection(
+                title = "Internal Developer Harness",
+                description = "Local diagnostic instruments, field testing, and calibration"
+            ) {
+                AerisSettingRow(
+                    title = "Test Input Fields",
+                    supportingText = "Interactive harness with various IME actions and field types",
+                    icon = Icons.AutoMirrored.Rounded.MenuBook,
+                    showChevron = true,
+                    onClick = { onNavigate("settings/test-harness") }
+                )
+                AerisDivider()
+
+                AerisSettingRow(
+                    title = "Human Touch Calibration",
+                    supportingText = "Live prompted tap accuracy, drift, and decision boundary harness",
+                    icon = Icons.Rounded.Tune,
+                    showChevron = true,
+                    onClick = { onNavigate("settings/touch-calibration") }
+                )
+                AerisDivider()
+
+                AerisSettingRow(
+                    title = "Competitive Benchmark",
+                    supportingText = "Side-by-side transcription test with live WPM/KSPC telemetry",
+                    icon = Icons.Rounded.SwapHoriz,
+                    showChevron = true,
+                    onClick = { onNavigate("settings/competitive-benchmark") }
+                )
+                AerisDivider()
+
+                AerisSettingRow(
+                    title = "Engine Diagnostics",
+                    supportingText = "EmergencyLayout, Matrix renderer, and telemetry export",
+                    icon = Icons.Rounded.Info,
+                    showChevron = true,
+                    onClick = { onNavigate("settings/advanced") }
+                )
+                AerisDivider()
+
+                AerisSettingRow(
+                    title = "Icon Optical Audit",
+                    supportingText = "Isolated 48x48dp calibration boxes on pitch-black background",
+                    icon = Icons.Rounded.CheckCircle,
+                    showChevron = true,
+                    onClick = { onNavigate("settings/icon-audit") }
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(AerisTheme.spacing.huge))

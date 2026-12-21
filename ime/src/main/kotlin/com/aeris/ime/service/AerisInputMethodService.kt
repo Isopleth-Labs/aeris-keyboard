@@ -47,17 +47,36 @@ class AerisInputMethodService : InputMethodService() {
                 }
                 "com.aeris.keyboard.action.START_HUMAN_BENCHMARK" -> {
                     val mode = intent?.getStringExtra("mode")
-                    if (mode == "calibration" || mode == "center_calibration") {
-                        sessionController.startCenterCalibrationTest()
-                        android.util.Log.i("AerisAlphaReceiver", "Center calibration test STARTED via START_HUMAN_BENCHMARK")
-                    } else {
-                        sessionController.startHumanBenchmark()
-                        android.util.Log.i("AerisAlphaReceiver", "Human benchmark STARTED via broadcast")
+                    when (mode) {
+                        "calibration", "center_calibration" -> {
+                            sessionController.startCenterCalibrationTest()
+                            android.util.Log.i("AerisAlphaReceiver", "Center calibration test STARTED via START_HUMAN_BENCHMARK")
+                        }
+                        "blind_bottom_row" -> {
+                            sessionController.startBlindBottomRowBenchmark()
+                            android.util.Log.i("AerisAlphaReceiver", "Blind bottom row benchmark STARTED via START_HUMAN_BENCHMARK")
+                        }
+                        "exterior_edge" -> {
+                            sessionController.startExteriorEdgeBenchmark()
+                            android.util.Log.i("AerisAlphaReceiver", "Exterior edge benchmark STARTED via START_HUMAN_BENCHMARK")
+                        }
+                        else -> {
+                            sessionController.startHumanBenchmark()
+                            android.util.Log.i("AerisAlphaReceiver", "Human benchmark STARTED via broadcast")
+                        }
                     }
                 }
                 "com.aeris.keyboard.action.START_CALIBRATION_TEST" -> {
                     sessionController.startCenterCalibrationTest()
                     android.util.Log.i("AerisAlphaReceiver", "Center calibration test STARTED via broadcast")
+                }
+                "com.aeris.keyboard.action.START_BLIND_BOTTOM_ROW" -> {
+                    sessionController.startBlindBottomRowBenchmark()
+                    android.util.Log.i("AerisAlphaReceiver", "Blind bottom row benchmark STARTED via broadcast")
+                }
+                "com.aeris.keyboard.action.START_EXTERIOR_EDGE" -> {
+                    sessionController.startExteriorEdgeBenchmark()
+                    android.util.Log.i("AerisAlphaReceiver", "Exterior edge benchmark STARTED via broadcast")
                 }
                 "com.aeris.keyboard.action.STOP_HUMAN_BENCHMARK" -> {
                     val file = sessionController.stopHumanBenchmark()
@@ -122,7 +141,62 @@ class AerisInputMethodService : InputMethodService() {
                 }
                 "com.aeris.keyboard.action.GET_PRESS_CORE_STATUS" -> {
                     val cfg = RuntimeKeyboardConfigStore.config.value
-                    android.util.Log.i("AerisAlphaReceiver", "Press Core Status: delivery=${cfg.touchDeliveryMode}, visual=${cfg.coreVisualMode}, haptic=${cfg.hapticCandidateV3}, timing=${cfg.hapticTimingPoint}")
+                    android.util.Log.i("AerisAlphaReceiver", "Press Core Status: delivery=${cfg.touchDeliveryMode}, visual=${cfg.coreVisualMode}, haptic=USER, timing=AFTER_HIT_TEST, height=${cfg.heightPreset}, numbers=${cfg.showNumberRow}, emoji=${cfg.showEmojiKey}, popup=${cfg.keyPopupOnPress}, theme=${cfg.themeMode}, intensity=${cfg.hapticIntensity}, enabled=${cfg.vibrateOnKeypress}")
+                }
+                "com.aeris.keyboard.action.SET_GEOMETRY_PROFILE" -> {
+                    val profStr = intent?.getStringExtra("profile") ?: "G1"
+                    val profile = when (profStr.uppercase()) {
+                        "G0", "G0_CURRENT", "BASE" -> com.aeris.core.model.layout.GeometryProfile.G0_CURRENT
+                        "G2", "G2_ERGO_DENSE", "ERGO" -> com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE
+                        else -> com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE
+                    }
+                    RuntimeKeyboardConfigStore.setGeometryProfile(profile)
+                    android.util.Log.i("AerisAlphaReceiver", "Geometry profile SET to: $profile")
+                }
+                "com.aeris.keyboard.action.GET_GEOMETRY_PROFILE" -> {
+                    val prof = RuntimeKeyboardConfigStore.config.value.geometryProfile
+                    android.util.Log.i("AerisAlphaReceiver", "Current geometry profile: $prof")
+                }
+                "com.aeris.keyboard.action.QUERY_DORMANCY" -> {
+                    val p = com.aeris.ime.ui.tools.ToolsDormancyInstrumentation.toolsPanelRecompositionCount.get()
+                    val g = com.aeris.ime.ui.tools.ToolsDormancyInstrumentation.toolsGridRecompositionCount.get()
+                    val l = com.aeris.ime.ui.tools.ToolsDormancyInstrumentation.measureLayoutPassCount.get()
+                    android.util.Log.i("AerisToolsDormancy", "DORMANCY_METRICS: panel=$p, grid=$g, layout=$l")
+                }
+                "com.aeris.keyboard.action.EXPORT_RUNTIME_GEOMETRY" -> {
+                    try {
+                        val renderState = sessionController.renderState.value
+                        val profile = renderState.layoutOptions.geometryProfile
+                        val layout = renderState.layout
+                        val dm = resources.displayMetrics
+                        val windowGeo = com.aeris.ime.debug.RuntimeGeometryExporter.WindowGeometry(
+                            displayWidthPx = dm.widthPixels,
+                            displayHeightPx = dm.heightPixels,
+                            density = dm.density,
+                            fontScale = resources.configuration.fontScale,
+                            railDp = renderState.railHeightDp,
+                            chinDp = sessionController.bottomInsetDp
+                        )
+                        val json = com.aeris.ime.debug.RuntimeGeometryExporter.exportLayoutToJson(
+                            layout = layout,
+                            profile = profile,
+                            options = renderState.layoutOptions,
+                            editorMode = renderState.editorContext.layoutMode,
+                            windowGeo = windowGeo
+                        )
+                        val ownership = com.aeris.ime.debug.RuntimeGeometryExporter.auditEffectiveTouchOwnership(
+                            layout = layout,
+                            surfaceWidthPx = dm.widthPixels.toFloat(),
+                            surfaceHeightPx = layout.keybedHeightDp * dm.density
+                        )
+                        json.put("effective_touch_ownership", ownership)
+                        val outName = if (profile == com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE) "G2_LIVE_COMPILED_LAYOUT.json" else "G1_LIVE_COMPILED_LAYOUT.json"
+                        val outFile = java.io.File(filesDir, outName)
+                        outFile.writeText(json.toString(2))
+                        android.util.Log.i("AerisGeometryExporter", "Exported live geometry to ${outFile.absolutePath} (profile=$profile, keys=${layout.allKeys.size})")
+                    } catch (e: Exception) {
+                        android.util.Log.e("AerisGeometryExporter", "Failed to export runtime geometry", e)
+                    }
                 }
             }
         }
@@ -130,6 +204,14 @@ class AerisInputMethodService : InputMethodService() {
 
     override fun onCreate() {
         super.onCreate()
+        // Load persistent runtime config (theme, height preset, languages) across process restarts
+        try {
+            val prefs = getSharedPreferences("aeris_runtime_config", android.content.Context.MODE_PRIVATE)
+            prefs.getString("config_json", null)?.let { json ->
+                RuntimeKeyboardConfigStore.loadFromSerialized(json)
+            }
+        } catch (_: Exception) {}
+
         com.aeris.ime.observation.ContinuousTelemetryManager.initialize(this)
         com.aeris.ime.haptics.AerisHaptics.initialize(this)
         val audioManager = getSystemService(android.content.Context.AUDIO_SERVICE) as? android.media.AudioManager
@@ -157,6 +239,11 @@ class AerisInputMethodService : InputMethodService() {
             addAction("com.aeris.keyboard.action.SET_HAPTIC_CANDIDATE")
             addAction("com.aeris.keyboard.action.SET_HAPTIC_TIMING_POINT")
             addAction("com.aeris.keyboard.action.GET_PRESS_CORE_STATUS")
+            addAction("com.aeris.keyboard.action.SET_GEOMETRY_PROFILE")
+            addAction("com.aeris.keyboard.action.GET_GEOMETRY_PROFILE")
+            addAction("com.aeris.keyboard.action.QUERY_DORMANCY")
+            addAction("com.aeris.keyboard.action.RESET_DORMANCY")
+            addAction("com.aeris.keyboard.action.EXPORT_RUNTIME_GEOMETRY")
         }
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(alphaObservationReceiver, filter, android.content.Context.RECEIVER_EXPORTED)
@@ -205,6 +292,11 @@ class AerisInputMethodService : InputMethodService() {
 
     override fun onFinishInputView(finishingInput: Boolean) {
         super.onFinishInputView(finishingInput)
+        try {
+            val prefs = getSharedPreferences("aeris_runtime_config", android.content.Context.MODE_PRIVATE)
+            val json = RuntimeKeyboardConfigStore.serializeConfig()
+            prefs.edit().putString("config_json", json).apply()
+        } catch (_: Exception) {}
         lifecycleOwner.onPause()
         sessionController.finishSession()
     }
@@ -232,6 +324,7 @@ class AerisInputMethodService : InputMethodService() {
         try {
             unregisterReceiver(alphaObservationReceiver)
         } catch (_: Exception) {}
+        sessionController.stopObservingSettings()
         lifecycleOwner.onDestroy()
         transliterationEngine?.unloadCurrentModel()
         transliterationEngine = null

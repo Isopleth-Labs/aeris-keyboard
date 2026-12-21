@@ -81,8 +81,10 @@ data class RuntimeKeyboardConfig(
     val doubleSpacePeriod: Boolean = true,
     val autoSpaceAfterPunctuation: Boolean = false,
     val autoSwitchAfterApostrophes: Boolean = true,
+    val autoCapitalization: Boolean = true,
+    val showSuggestionStrip: Boolean = true,
     val vibrateOnKeypress: Boolean = true,
-    val hapticIntensity: HapticIntensity = HapticIntensity.SYSTEM,
+    val hapticIntensity: HapticIntensity = HapticIntensity.LIGHT,
     val soundOnKeypress: Boolean = false,
     val keyPopupOnPress: Boolean = false,
     val longPressDurationMs: Float = 300f,
@@ -94,9 +96,10 @@ data class RuntimeKeyboardConfig(
     val pressIntensity: PressIntensity = PressIntensity.SOFT,
     val bubbleFadeDurationMs: Int = 0,
     val touchDeliveryMode: TouchDeliveryMode = TouchDeliveryMode.COMPOSE_POINTER_INPUT,
-    val coreVisualMode: CoreVisualMode = CoreVisualMode.VISUAL_OFF,
+    val coreVisualMode: CoreVisualMode = CoreVisualMode.CONTACT_ACK_V2,
     val hapticCandidateV3: HapticCandidateV3 = HapticCandidateV3.A,
-    val hapticTimingPoint: HapticTimingPoint = HapticTimingPoint.AFTER_HIT_TEST
+    val hapticTimingPoint: HapticTimingPoint = HapticTimingPoint.AFTER_HIT_TEST,
+    val geometryProfile: com.aeris.core.model.layout.GeometryProfile = com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE
 ) {
     fun toLayoutOptions(
         isPasswordContext: Boolean = false,
@@ -122,7 +125,9 @@ data class RuntimeKeyboardConfig(
             numericConfig = numericConfig,
             imeAction = imeAction,
             activeLanguageTag = activeLanguageTag,
-            enabledLanguageTags = enabledLanguageTags
+            enabledLanguageTags = enabledLanguageTags,
+            geometryProfile = geometryProfile,
+            heightPreset = heightPreset
         )
     }
 }
@@ -216,6 +221,14 @@ object RuntimeKeyboardConfigStore {
 
     fun setAutoSwitchAfterApostrophes(enabled: Boolean) {
         _config.update { it.copy(autoSwitchAfterApostrophes = enabled) }
+    }
+
+    fun setAutoCapitalization(enabled: Boolean) {
+        _config.update { it.copy(autoCapitalization = enabled) }
+    }
+
+    fun setShowSuggestionStrip(enabled: Boolean) {
+        _config.update { it.copy(showSuggestionStrip = enabled) }
     }
 
     fun setVibrateOnKeypress(vibrate: Boolean) {
@@ -390,6 +403,10 @@ object RuntimeKeyboardConfigStore {
     fun loadFromSerialized(json: String) {
         val loaded = deserializeConfig(json)
         _config.value = loaded
+    }
+
+    fun setGeometryProfile(profile: com.aeris.core.model.layout.GeometryProfile) {
+        _config.update { it.copy(geometryProfile = profile) }
     }
 
     fun resetToDefaults() {

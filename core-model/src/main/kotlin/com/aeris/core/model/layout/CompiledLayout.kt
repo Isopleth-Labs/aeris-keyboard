@@ -18,7 +18,11 @@ data class CompiledLayout(
     val name: String,
     val localeTag: String,
     val bounds: AerisRect,
-    val rows: List<CompiledRow>
+    val rows: List<CompiledRow>,
+    val cornerRadiusDp: Float = 8.5f,
+    // Fixed four-row keypad and emergency fallback keep their previous host height.
+    val keybedHeightDp: Float = 224.5f,
+    val fixedKeypad: Boolean = false
 ) {
     val allKeys: List<CompiledKey> by lazy {
         rows.flatMap { it.keys }
