@@ -4,6 +4,8 @@
 
 Check [PR 29](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29) against its exact head. Keep main protected. Check new inline reviews, unresolved discussions, up-to-date branch, required approval and Build & Verify Core Engines. Keep this PR open until those gates and the requested review are complete. See [evidence](PR29_REVIEW.md). Preserve frozen Indic weights and the original Hindi parity test.
 
+Run the commands below only in an isolated build copy at the exact PR head. Preserve the verified APK in the original checkout before testing.
+
 ```powershell
 .\gradlew.bat :touch-engine:test :gesture-engine:test :layout-engine:test :core-model:test :prediction-engine:test :ime:testBaseAppDebugUnitTest :app:assembleBaseAppDebug :app:testBaseAppDebugUnitTest --console=plain --no-daemon
 ```

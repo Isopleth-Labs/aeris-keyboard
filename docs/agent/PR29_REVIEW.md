@@ -2,7 +2,7 @@
 
 The original 36 inline threads are listed in GitHub order. Four bodies were empty in both the connector and REST response. Those entries describe what could be checked independently at the anchor. Their descriptions are not quotations. No physical acceptance or new training is inferred.
 
-The six CI tasks passed 412 tests locally. BaseApp debug passed another 15 app tests and assembled. The wider input-engine suite still reports the [separate Hindi parity discrepancy](../../reports/keyboard_quality/a024-delivery-spatial/hindi-parity.md). The security and rail probes used a disposable emulator, a separate synthetic editor and character counts only.
+The six CI tasks passed 419 tests locally. BaseApp debug passed another 15 app tests and assembled. The wider input-engine suite still reports the [separate Hindi parity discrepancy](../../reports/keyboard_quality/a024-delivery-spatial/hindi-parity.md). The security and rail probes used a disposable emulator, a separate synthetic editor and character counts only.
 
 | Thread | Finding and verification |
 | --- | --- |
@@ -46,3 +46,16 @@ The six CI tasks passed 412 tests locally. BaseApp debug passed another 15 app t
 ## Additional ordering finding in the review summary
 
 With A held and B released, a subsequent symbol switch discarded both letters. Cancelling the held A also lost the accepted B. Both regressions failed on a74f040. Queue the symbol switch behind earlier eligible actions and retain the accepted key on deferred taps. The rerun commits AB or B respectively, and a third regression verifies a letter released while the switch waits. Session end and global cancellation still discard deferred edits.
+
+## Follow-up review of c805faf
+
+The two focused test classes reproduced five failures on c805faf. All seven added regressions pass after the changes. The build guidance was checked against the actual isolated build paths.
+
+| Discussion | Evidence |
+| --- | --- |
+| [37](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533549) | A restored 700 ms hold setting still used 300 ms on startup. Initialize the gesture engine from the initial snapshot. The regression verifies the value before any setting changes. |
+| [38](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533561) | The assembly task writes to the checkout's debug output. NEXT_TASK now calls for an isolated copy before assembly. The original APK hash was preserved. |
+| [39](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533576) | Simulated storage failure lost the pending export on the next start. Suspend capture, block replacement and retry on STOP in the same manager. Recovery exports exactly one recorded tap. |
+| [40](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533585) | Tool insertion after composition counted the displayed span twice. The test now matches the actual UTF-16 cursor at the end of the committed word and emoji. |
+| [41](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533599) | A queued symbol switch dropped a later held C, producing only a. Waiting for overlapping edit contacts preserves ac. Alternate symbols and pointer cancellation have dedicated regressions. |
+| [42](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29#discussion_r5003533620) | Releasing B before A with one-shot Shift produced AB. Dispatch retains the owned key ID and permits a case-only transition. Both release orders now produce Ab. |

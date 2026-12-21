@@ -565,6 +565,7 @@ class InputSessionController(
         // Serialize config-driven layout and composition changes with editor/touch events.
         // Prediction and inference keep their existing worker dispatchers.
         var lastSeenConfig = RuntimeKeyboardConfigStore.config.value
+        gestureEngine.longPressTimeoutMs = lastSeenConfig.longPressDurationMs.toLong()
         val settingsContext = if (context != null) Dispatchers.Main.immediate else kotlin.coroutines.EmptyCoroutineContext
         configJob = coroutineScope.launch(settingsContext) {
             RuntimeKeyboardConfigStore.config.collect { config ->
@@ -827,7 +828,10 @@ class InputSessionController(
         if (text.isEmpty()) return@runInternalEdit
         lastSpaceTimestamp = 0L
         if (transliterationEngine.isComposing) {
+            val displayedLength = transliterationEngine.resolvedScriptText.length
             finalizeTransliterationAndReset()
+            // The composing span was already counted as each character arrived.
+            if (expectedCursorPosition >= 0) expectedCursorPosition -= displayedLength
         } else if (hindiItransResolver.isComposing) {
             val previous = hindiItransResolver.currentResolvedText.length
             val word = hindiItransResolver.onBoundaryAction(ResolverBoundaryAction.PUNCTUATION).textToCommit
@@ -1439,7 +1443,8 @@ class InputSessionController(
                 KeyType.BACKSPACE -> !repeated && !transferredToSwipe && !_renderState.value.editorContext.layoutMode.isKeypad
                 else -> false
             }
-            val defer = ordered && (waitingTaps.isNotEmpty() || hasEarlierTap(track.sequence))
+            val defer = ordered && (waitingTaps.isNotEmpty() || hasEarlierTap(track.sequence) ||
+                switchWouldCancelContact(pointerKey?.type))
             val acceptedKey = if (defer && pointerKey?.id == releasedId) pointerKey else null
             val tap = ReleasedTap(track.sequence, action, acceptedKey, obs, timeline, lastTapUpNs, repeated, transferredToSwipe)
             lastTapUpNs = tUp
@@ -1472,8 +1477,18 @@ class InputSessionController(
         }
     }
 
+    // A layer swap resets the gesture session for every pointer. Keep the current
+    // layout alive until the last overlapping edit is released or cancelled.
+    private fun switchWouldCancelContact(type: KeyType?): Boolean =
+        (type == KeyType.SYMBOL_SWITCH || type == KeyType.ALT_SYMBOL_SWITCH) &&
+            activeKeyPointers.values.any {
+                it.type == KeyType.CHARACTER || it.type == KeyType.SPACE || it.type == KeyType.BACKSPACE
+            }
+
     private fun drainReleasedTaps() {
-        while (waitingTaps.isNotEmpty() && !hasEarlierTap(waitingTaps.element().sequence)) {
+        while (true) {
+            val next = waitingTaps.peek() ?: break
+            if (hasEarlierTap(next.sequence) || switchWouldCancelContact(next.acceptedKey?.type)) break
             dispatchTap(waitingTaps.remove())
         }
     }
@@ -1485,7 +1500,17 @@ class InputSessionController(
         inputConnectionMutationNs = 0L
         val handleNs = System.nanoTime()
         try {
-            handleGestureAction(tap.action, tap.repeated, tap.transferred, tap.acceptedKey)
+            val accepted = tap.acceptedKey
+            val current = _renderState.value
+            // Retain DOWN ownership, but let an earlier letter consume one-shot Shift.
+            // Only substitute the same physical ID on a case-only alphabet transition.
+            val key = if (accepted?.type == KeyType.CHARACTER &&
+                (current.layerType == LayerType.ALPHA_LOWER || current.layerType == LayerType.ALPHA_UPPER)) {
+                current.layout.findKeyById(accepted.id)?.takeIf {
+                    it.type == KeyType.CHARACTER && it.primaryLabel.equals(accepted.primaryLabel, ignoreCase = true)
+                } ?: accepted
+            } else accepted
+            handleGestureAction(tap.action, tap.repeated, tap.transferred, key)
         } finally {
             dispatchTimeline = null
         }

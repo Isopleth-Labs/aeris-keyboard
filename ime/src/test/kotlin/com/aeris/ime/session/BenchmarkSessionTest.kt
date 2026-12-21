@@ -55,6 +55,25 @@ class BenchmarkSessionTest {
     }
 
     @Test
+    fun failedExportCanBeRetriedWithoutFurtherCapture() {
+        val path = java.io.File(directory.root, "unavailable")
+        val manager = HumanTargetTapBenchmarkManager(path, "fixture", TouchTargetEngine())
+        val layout = LayoutRuntime.getLayout(LayoutPresetId.AERIS_DEFAULT, LayerType.ALPHA_LOWER)
+        val mode = BenchmarkMode.EXTERIOR_EDGE_120
+        val profile = GeometryProfile.G1_BALANCED_DENSE
+        assertTrue(manager.startBenchmark(mode, layout, profile))
+        manager.recordTap(20f, -5f, 100L, 20f, 20f, 160L, 1f, 1000f, 600f, layout, null)
+        assertNull(manager.stopBenchmark())
+        assertFalse(manager.isBenchmarkActive.value)
+        assertFalse(manager.startBenchmark(mode, layout, profile))
+        assertTrue(path.mkdir())
+        val report = JSONObject(manager.stopBenchmark()!!.readText())
+        assertEquals(1, report.getInt("totalTaps"))
+        assertNull(manager.stopBenchmark())
+        assertTrue(manager.startBenchmark(mode, layout, profile))
+    }
+
+    @Test
     fun resetClearsEveryReportedCounter() {
         with(com.aeris.ime.ui.tools.ToolsDormancyInstrumentation) {
             val counters = listOf(toolsPanelRecompositionCount, toolsGridRecompositionCount, measureLayoutPassCount)

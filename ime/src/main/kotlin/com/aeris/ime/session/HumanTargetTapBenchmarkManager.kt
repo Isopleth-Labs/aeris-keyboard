@@ -135,11 +135,12 @@ class HumanTargetTapBenchmarkManager(
     private val _targetLabel = MutableStateFlow("")
     val targetLabel: StateFlow<String> = _targetLabel.asStateFlow()
 
+    private var exportPending = false
     private var runLayout: CompiledLayout? = null
     private var candidateId = ""
 
     fun startBenchmark(mode: BenchmarkMode, layout: CompiledLayout, profile: GeometryProfile): Boolean {
-        if (_isBenchmarkActive.value) return false
+        if (_isBenchmarkActive.value || exportPending) return false
         val sequence = generateTargetSequence(mode)
         val available = layout.allKeys.mapTo(mutableSetOf()) { it.id.value }
         if (sequence.any { "key_$it" !in available }) return false
@@ -159,16 +160,18 @@ class HumanTargetTapBenchmarkManager(
     }
 
     fun stopBenchmark(): File? {
-        if (!_isBenchmarkActive.value) return null
+        if (!_isBenchmarkActive.value && !exportPending) return null
         runLayout = null
         _isBenchmarkActive.value = false
         _currentTargetKeyId.value = null
         _targetLabel.value = ""
         _progressText.value = ""
         if (records.isEmpty()) return null
+        exportPending = true
         return try {
-            exportDataset()
+            exportDataset().also { exportPending = false }
         } catch (_: java.io.IOException) {
+            // A later STOP retries the same records without recapturing input.
             null
         }
     }

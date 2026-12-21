@@ -328,6 +328,83 @@ class TwoThumbRolloverSessionTest {
         assertEquals(com.aeris.core.model.render.ActiveToolPanel.NONE, controller.renderState.value.activeToolPanel)
     }
 
+    @Test
+    fun queuedSwitchWaitsForLaterHeldLetter() {
+        down("a", 0)
+        down("key_symbol_switch", 1); up(1)
+        down("c", 1)
+        up(0)
+        assertEquals("a", output())
+        up(1)
+        assertEquals("ac", output())
+        assertTrue(controller.renderState.value.layerType.isSymbols)
+    }
+
+    @Test
+    fun alternateSymbolsWaitForPressedDigit() {
+        down("key_symbol_switch", 0); up(0)
+        val symbols = controller.renderState.value.layout.allKeys.filter { it.type == KeyType.CHARACTER }
+        val first = symbols.first()
+        val second = symbols.last()
+        down(first.id.value, 0)
+        down("key_alt_symbol_switch", 1); up(1)
+        down(second.id.value, 1)
+        up(0)
+        up(1)
+        assertEquals((first.commitText ?: first.primaryLabel) + (second.commitText ?: second.primaryLabel), output())
+        assertEquals(com.aeris.core.model.session.LayerType.SYMBOLS_2, controller.renderState.value.layerType)
+    }
+
+    @Test
+    fun queuedSwitchDrainsOnLaterPointerCancel() {
+        down("a", 0)
+        down("key_symbol_switch", 1); up(1)
+        down("c", 1)
+        up(0)
+        controller.onTouchCancel(1)
+        assertEquals("a", output())
+        assertTrue(controller.renderState.value.layerType.isSymbols)
+    }
+
+    @Test
+    fun reversedReleaseConsumesOneShotShiftOnce() {
+        down("key_shift", 0); up(0)
+        down("a", 0)
+        down("b", 1); up(1)
+        up(0)
+        assertEquals("Ab", output())
+    }
+
+    @Test
+    fun restoredHoldTimeAppliesBeforeAnyFurtherSettingsChange() {
+        RuntimeKeyboardConfigStore.setLongPressDuration(700f)
+        val restored = InputSessionController(null, sessionScope, dispatcher)
+        try {
+            assertEquals(700L, restored.gestureEngine.longPressTimeoutMs)
+        } finally {
+            restored.stopObservingSettings()
+            RuntimeKeyboardConfigStore.resetToDefaults()
+        }
+    }
+
+    @Test
+    fun toolInsertTracksActualEndOfFinalizedWord() {
+        controller.switchToLanguage("hi-IN")
+        controller.startSession({ createTestInputConnection() }, EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            initialSelStart = 0
+            initialSelEnd = 0
+        })
+        down("k", 0); up(0)
+        assertTrue(controller.rawLatinInput.isNotEmpty())
+        controller.commitEmoji("🙂")
+        assertEquals("", controller.rawLatinInput)
+        assertTrue(output().endsWith("🙂"))
+        val cursor = InputSessionController::class.java.getDeclaredField("expectedCursorPosition")
+        cursor.isAccessible = true
+        assertEquals(output().length, cursor.getInt(controller))
+    }
+
     private fun output() = committedBuffer.toString() + composingText
 
     @Test
