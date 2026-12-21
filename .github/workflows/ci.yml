@@ -43,6 +43,7 @@ jobs:
                     :gesture-engine:test \
                     :layout-engine:test \
                     :core-model:test \
+                    :prediction-engine:test \
                     :ime:testBaseAppDebugUnitTest \
                     --console=plain --no-daemon
 

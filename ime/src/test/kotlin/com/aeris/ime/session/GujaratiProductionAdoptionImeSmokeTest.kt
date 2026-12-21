@@ -499,4 +499,37 @@ class GujaratiProductionAdoptionImeSmokeTest {
 
         guBackend.close()
     }
+
+    @Test
+    fun test8_GujaratiLongVowelAliasPreservesTheTypedBuffer() {
+        val backend = createRealOnnxBackend(TransliterationModelRegistry.GUJARATI_DESCRIPTOR)
+        val engine = MultilingualTransliterationEngine(
+            backendProvider = { backend },
+            lexiconLoader = { null },
+            initialLanguageTag = TransliterationModelRegistry.GUJARATI_TAG
+        )
+        try {
+            awaitNeuralEngineReady(engine)
+            controller.candidateGenerator = engine
+            controller.startSession({ createTestInputConnection() }, createEditorInfo())
+
+            fun candidates(input: String, count: Int) = backend.inferCandidates(
+                TransliterationLanguage.GUJARATI, input, topK = count, precedingWords = emptyList()
+            ).map { it.text }
+
+            for (count in listOf(1, 3)) {
+                val canonical = candidates("aabhaar", count)
+                assertEquals("આભાર", canonical.first())
+                assertEquals(canonical, candidates("abhaar", count))
+                assertEquals(canonical, candidates(" ABHAAR ", count))
+            }
+
+            "abhaar".forEach { controller.handleKeyAction(createKey(it)) }
+            assertEquals("abhaar", controller.rawLatinInput)
+            controller.handleKeyAction(backspaceKey)
+            assertEquals("abhaa", controller.rawLatinInput)
+        } finally {
+            engine.unloadCurrentModel()
+        }
+    }
 }

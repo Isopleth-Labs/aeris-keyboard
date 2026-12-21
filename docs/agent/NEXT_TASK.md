@@ -1,5 +1,9 @@
 # Aeris Project Continuity — Next Executable Task
 
+## 2026-12-21 | Integration constraints
+
+Keep repository visibility private. Use pull requests and verify the Build & Verify Core Engines and CodeRabbit checks on the exact head before merging. These checks currently run without server-side merge enforcement. Preserve the original Gujarati sanity assertions and the Roman buffer when testing the long-vowel alias. The [publication review](../security/PUBLICATION_REVIEW.md) records unresolved privacy and redistribution issues.
+
 ## 2026-12-21 | Reconnect A024 and validate English recovery, physical gate FAILED
 
 1. Check adb devices -l for the unique authorized A024 and use its current transport ID. Check the original com.aeris.keyboard APK hash against [the identity table](../../reports/keyboard_quality/a024-delivery-spatial/README.md). Verify or restore Aeris selection. Check for com.aeris.frameb and dev.aeris.frameprobe and remove only these temporary packages if their hashes match the A024 lab identities. Check the temporary a024-13-frame.pbtxt config. Preserve the original app, data, verified debug APK and uncommitted work.
