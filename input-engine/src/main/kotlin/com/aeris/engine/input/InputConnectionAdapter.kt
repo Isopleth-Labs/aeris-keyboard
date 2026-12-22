@@ -32,6 +32,20 @@ class InputConnectionAdapter {
         }
     }
 
+    // A failed preview must not commit a partial word. A later boundary
+    // can replace the composing span and its separator in one accepted edit.
+    fun tryPreview(text: CharSequence): Boolean = try {
+        inputConnection?.setComposingText(text, 1) == true
+    } catch (_: Exception) {
+        false
+    }
+
+    fun tryCommitComposition(text: CharSequence): Boolean = try {
+        inputConnection?.commitText(text, 1) == true
+    } catch (_: Exception) {
+        false
+    }
+
     fun setComposingText(text: CharSequence) {
         val ic = inputConnection ?: return
         try {

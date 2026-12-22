@@ -2,7 +2,7 @@
 
 ## 2026-12-22 | PR 31 Hindi commit and deletion
 
-[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) reconciles the dedicated Hindi preview with Backspace. The original head passed CI but failed six IME checks and one prediction check with the additional regression cases. The reconciled code passed the 284 IME tests, including all five editor precedence checks, plus 157 core, gesture, layout, prediction and touch tests. Check the PR for current device, CI and review evidence. No haptic, renderer, model, geometry or single-decode change is part of the fix. Hindi ranker parity and the separate runtime fixtures remain open. Natural thumb typing remains unapproved.
+[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) reconciles the dedicated Hindi preview with Backspace. The original head passed CI but failed six IME checks and one prediction check with the additional regression cases. A rejecting test editor also reproduced a stale prefix and an action after a failed write. The follow-up retries an unaccepted preview at the boundary, defers the action on failure and discards a rejected span when the editor changes. The reconciled code passed the 287 IME tests, including all five editor precedence checks, plus 157 core, gesture, layout, prediction and touch tests. Check the PR for current device, CI and review evidence. No haptic, renderer, model, geometry or single-decode change is part of the fix. Hindi ranker parity and the separate runtime fixtures remain open. Natural thumb typing remains unapproved.
 
 ## 2026-12-21 | PR 29 review and regression work
 

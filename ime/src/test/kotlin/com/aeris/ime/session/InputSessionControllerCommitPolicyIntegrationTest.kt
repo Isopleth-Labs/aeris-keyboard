@@ -47,6 +47,8 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     private lateinit var controller: InputSessionController
     private var composingText = ""
     private var performed = false
+    private var rejectPreview = false
+    private var rejectCommit = false
     private val committedBuffer = StringBuilder()
 
     private val spaceKey = CompiledKey(
@@ -94,6 +96,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         ) { _, method, args ->
             when (method.name) {
                 "setComposingText" -> {
+                    if (rejectPreview) return@newProxyInstance false
                     val text = args[0] as CharSequence
                     composingText = text.toString()
                     true
@@ -106,6 +109,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     true
                 }
                 "commitText" -> {
+                    if (rejectCommit) return@newProxyInstance false
                     val text = args[0] as CharSequence
                     composingText = ""
                     committedBuffer.append(text)
@@ -156,8 +160,8 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
     // A bilingual decision may abstain. Dedicated locked Hindi has a separate display contract.
     private fun useAutomaticMode() {
-        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
         controller.transliterationEngine.setMode(TransliterationMode.AUTO)
+        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
     }
 
     private fun typeWord(word: String) {
@@ -470,5 +474,46 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         controller.handleKeyAction(spaceKey)
         assertFalse(controller.applyNeuralCandidateResult(literal))
         assertEquals("home ", committedBuffer.toString())
+    }
+
+    @Test
+    fun rejectedHindiPreviewIsReplacedAtSpaceWithoutDuplicatingThePrefix() {
+        typeWord("gha")
+        rejectPreview = true
+        typeWord("r")
+        assertFalse(composingText == "घर")
+        rejectPreview = false
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals("घर", controller.transliterationEngine.precedingCommittedWords.last())
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("घर", committedBuffer.toString())
+    }
+
+    @Test
+    fun rejectedHindiBoundaryRetainsWordForRetryAndDefersAction() {
+        rejectPreview = true
+        rejectCommit = true
+        typeWord("ghar")
+        val enter = spaceKey.copy(id = KeyId("key_enter"), type = KeyType.ENTER)
+        controller.handleKeyAction(enter)
+        assertFalse(performed)
+        assertEquals("ghar", controller.rawLatinInput)
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+        rejectCommit = false
+        controller.handleKeyAction(enter)
+        assertTrue(performed)
+        assertEquals("घर", committedBuffer.toString())
+    }
+
+    @Test
+    fun rejectedPreviewNeverReplaysIntoAnotherEditor() {
+        rejectPreview = true
+        typeWord("ghar")
+        rejectPreview = false
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        assertEquals("", committedBuffer.toString())
+        assertEquals("", composingText)
+        assertEquals("", controller.rawLatinInput)
     }
 }

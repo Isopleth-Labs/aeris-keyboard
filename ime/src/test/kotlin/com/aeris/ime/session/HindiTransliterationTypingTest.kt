@@ -131,8 +131,8 @@ class HindiTransliterationTypingTest {
 
     // Preserve F1.2 raw-abstention coverage for automatic bilingual decisions.
     private fun useAutomaticMode() {
-        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
         controller.transliterationEngine.setMode(TransliterationMode.AUTO)
+        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
     }
 
     private fun typeKey(char: Char) {
