@@ -47,8 +47,11 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     private lateinit var controller: InputSessionController
     private var composingText = ""
     private var performed = false
+    private var acknowledgeDispatchOnly = false
     private var rejectPreview = false
     private var rejectCommit = false
+    private var dropCommitReadback = false
+    private var skipNextRead = false
     private val committedBuffer = StringBuilder()
 
     private val spaceKey = CompiledKey(
@@ -96,7 +99,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         ) { _, method, args ->
             when (method.name) {
                 "setComposingText" -> {
-                    if (rejectPreview) return@newProxyInstance false
+                    if (rejectPreview) return@newProxyInstance acknowledgeDispatchOnly
                     val text = args[0] as CharSequence
                     composingText = text.toString()
                     true
@@ -109,10 +112,11 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     true
                 }
                 "commitText" -> {
-                    if (rejectCommit) return@newProxyInstance false
+                    if (rejectCommit) return@newProxyInstance acknowledgeDispatchOnly
                     val text = args[0] as CharSequence
                     composingText = ""
                     committedBuffer.append(text)
+                    skipNextRead = dropCommitReadback
                     true
                 }
                 "deleteSurroundingText" -> {
@@ -124,6 +128,10 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     true
                 }
                 "getTextBeforeCursor" -> {
+                    if (skipNextRead) {
+                        skipNextRead = false
+                        return@newProxyInstance null
+                    }
                     val n = args[0] as Int
                     val total = committedBuffer.toString() + composingText
                     total.takeLast(n)
@@ -515,5 +523,71 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         assertEquals("", committedBuffer.toString())
         assertEquals("", composingText)
         assertEquals("", controller.rawLatinInput)
+    }
+
+    @Test
+    fun remoteDispatchDoesNotConfirmTheFinalHindiPreview() {
+        typeWord("gha")
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("r")
+        assertEquals("घा", composingText)
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals("घर", controller.transliterationEngine.precedingCommittedWords.last())
+    }
+
+    @Test
+    fun remoteDispatchOfRejectedCommitMustNotSendDone() {
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        rejectCommit = true
+        typeWord("ghar")
+        val enter = spaceKey.copy(id = KeyId("key_enter"), type = KeyType.ENTER)
+        controller.handleKeyAction(enter)
+        assertFalse(performed)
+        assertEquals("ghar", controller.rawLatinInput)
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+        rejectCommit = false
+        controller.handleKeyAction(enter)
+        assertEquals("घर", committedBuffer.toString())
+        assertTrue(performed)
+    }
+
+    @Test
+    fun rejectedPreviewSurvivesUnchangedSelectionButNotExternalMovement() {
+        rejectPreview = true
+        typeWord("ghar")
+        controller.onUpdateSelection(0, 0, 0, 0)
+        assertEquals("ghar", controller.rawLatinInput)
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        typeWord("ghar")
+        controller.onUpdateSelection(3, 3, 1, 1)
+        assertEquals("", controller.rawLatinInput)
+        assertEquals("घर ", committedBuffer.toString())
+    }
+
+    @Test
+    fun lostSpaceReadbackDoesNotInsertASecondCopyOnRetry() {
+        typeWord("ghar")
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+        dropCommitReadback = false
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals("घर", controller.transliterationEngine.precedingCommittedWords.last())
+        assertEquals("", controller.rawLatinInput)
+    }
+
+    @Test
+    fun confirmedWordDoesNotSuppressAnIdenticalFollowingWord() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर घर ", committedBuffer.toString())
     }
 }

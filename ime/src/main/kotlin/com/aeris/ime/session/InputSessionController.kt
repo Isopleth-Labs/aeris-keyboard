@@ -331,6 +331,8 @@ class InputSessionController(
         private set
 
     private var hindiPreviewRejected = false
+    private var hindiSpanLength = 0
+    private var unconfirmedHindiSeparator: String? = null
     private var hindiDeletionRevision = -1L
     var candidateGenerator: TransliterationCandidateGenerator? = null
     private var activeNeuralInferenceJob: Job? = null
@@ -372,7 +374,12 @@ class InputSessionController(
 
     private fun showTransliterationPreview(text: String) {
         if (isExplicitHindi()) {
-            hindiPreviewRejected = !inputConnectionAdapter.tryPreview(text)
+            unconfirmedHindiSeparator = null
+            hindiPreviewRejected = !inputConnectionAdapter.dispatchPreview(text)
+            if (!hindiPreviewRejected) {
+                if (expectedCursorPosition >= 0) expectedCursorPosition += text.length - hindiSpanLength
+                hindiSpanLength = text.length
+            }
         } else {
             hindiPreviewRejected = false
             inputConnectionAdapter.setComposingText(text)
@@ -404,10 +411,21 @@ class InputSessionController(
                         CommitAction.ABSTAIN_PRESERVE_RAW -> rawLatin
                     }
                 }
-                val recoverPreview = keepPreview && hindiPreviewRejected
-                if (recoverPreview && !inputConnectionAdapter.tryCommitComposition(textToCommit + separator)) {
-                    // No accepted write. Keep the token and do not send Enter or punctuation.
-                    return false
+                val verifyPreview = keepPreview && !_renderState.value.editorContext.isSensitive
+                if (verifyPreview) {
+                    val generation = transliterationSessionGeneration
+                    val revision = transliterationRevision
+                    val result = inputConnectionAdapter.finishHindiPreview(
+                        textToCommit, separator, !hindiPreviewRejected,
+                        retryAfterLostRead = unconfirmedHindiSeparator == separator
+                    )
+                    if (generation != transliterationSessionGeneration || revision != transliterationRevision) return false
+                    unconfirmedHindiSeparator = separator.takeIf { result == InputConnectionAdapter.BoundaryResult.UNKNOWN }
+                    if (result != InputConnectionAdapter.BoundaryResult.CONFIRMED) {
+                        // Keep this token for retry, never send Done on stale text.
+                        hindiPreviewRejected = true
+                        return false
+                    }
                 }
                 AlphaObservationRecorder.onBoundaryCommit(
                     separator = separator,
@@ -422,7 +440,7 @@ class InputSessionController(
                 currentTransliterationTouches.clear()
 
                 if (textToCommit.isNotEmpty()) {
-                    if (!recoverPreview) {
+                    if (!verifyPreview) {
                         if (!keepPreview) inputConnectionAdapter.setComposingText(textToCommit)
                         inputConnectionAdapter.finishComposingText()
                         if (separator.isNotEmpty()) inputConnectionAdapter.commitText(separator)
@@ -437,7 +455,8 @@ class InputSessionController(
                     val plan = compositionSession.onWordSeparator(separator, correction)
                     predictionCoordinator.submitRequest(plan.postRequest)
                     if (expectedCursorPosition >= 0) {
-                        expectedCursorPosition += textToCommit.length + separator.length - displayedLength
+                        val previousSpan = if (keepPreview) hindiSpanLength else displayedLength
+                        expectedCursorPosition += textToCommit.length + separator.length - previousSpan
                     }
 
                     if (TransliterationDebugTracer.isEnabled) {
@@ -486,6 +505,8 @@ class InputSessionController(
         transliterationRequestSequence = 0L
         transliterationLastAcceptedSequence = 0L
         hindiPreviewRejected = false
+        hindiSpanLength = 0
+        unconfirmedHindiSeparator = null
         hindiDeletionRevision = -1L
     }
 
@@ -612,7 +633,7 @@ class InputSessionController(
             if (preview != previous) {
                 showTransliterationPreview(preview)
                 transliterationEngine.setComposingScriptText(preview)
-                if (expectedCursorPosition >= 0) expectedCursorPosition += preview.length - previous.length
+                if (!isExplicitHindi() && expectedCursorPosition >= 0) expectedCursorPosition += preview.length - previous.length
             }
             val candidates = result.candidates.map { nc ->
                 PredictionCandidate(
@@ -972,6 +993,16 @@ class InputSessionController(
         }
     }
 
+    private fun releaseCompositionAfterCursorMove() {
+        // Never query or replace the pending token at an unrelated cursor.
+        if (transliterationEngine.isComposing && isExplicitHindi()) {
+            inputConnectionAdapter.finishComposingText()
+            abandonTransliteration()
+        } else {
+            finalizeTransliterationAndReset()
+        }
+    }
+
     fun onUpdateSelection(oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int) {
         if (internalEditBatchDepth > 0) {
             // Intermediate edit event inside batch -> do not invalidate
@@ -979,6 +1010,10 @@ class InputSessionController(
         }
 
         if (newSelStart == newSelEnd) {
+            // A remote editor may decline a length-changing preview and echo
+            // its unchanged cursor. Only an actual move invalidates that retry.
+            if (oldSelStart == newSelStart && oldSelEnd == newSelEnd &&
+                transliterationEngine.isComposing && isExplicitHindi()) return
             if (expectedCursorPosition >= 0 && newSelStart == expectedCursorPosition) {
                 cursorCount = 0
                 return
@@ -1004,7 +1039,7 @@ class InputSessionController(
                 activePresetId == LayoutPresetId.HINDI_PHONETIC) {
                 hindiItransResolver.reset()
             }
-            if (hindiPreviewRejected) abandonTransliteration() else finalizeTransliterationAndReset()
+            releaseCompositionAfterCursorMove()
             recomputeShiftState()
             return
         }
@@ -1017,7 +1052,7 @@ class InputSessionController(
                 activePresetId == LayoutPresetId.HINDI_PHONETIC) {
                 hindiItransResolver.reset()
             }
-            if (hindiPreviewRejected) abandonTransliteration() else finalizeTransliterationAndReset()
+            releaseCompositionAfterCursorMove()
             recomputeShiftState()
         } else {
             // Internal edit cursor advance -> sync tracked cursor position
@@ -1979,7 +2014,7 @@ class InputSessionController(
                     isComposing = true
                 )
                 applyTransliterationResult(result)
-                if (expectedCursorPosition >= 0) {
+                if (!isExplicitHindi() && expectedCursorPosition >= 0) {
                     expectedCursorPosition += (output.resolvedScriptText.length - previousLength)
                 }
 
@@ -2015,8 +2050,11 @@ class InputSessionController(
                 transliterationEngine.resetEmptyState()
                 currentTransliterationTouches.clear()
                 if (expectedCursorPosition >= 0) {
-                    expectedCursorPosition -= previousLength
+                    expectedCursorPosition -= if (isExplicitHindi()) hindiSpanLength else previousLength
                 }
+                hindiSpanLength = 0
+                unconfirmedHindiSeparator = null
+                hindiPreviewRejected = false
             }
             return@runInternalEdit
         }
@@ -2149,7 +2187,7 @@ class InputSessionController(
                         transliterationEngine.onCharacterInput(char)
                         // Preserve the exact touch-aware preview sent to the editor.
                         if (isExplicitHindi()) transliterationEngine.setComposingScriptText(result.resolvedScriptText)
-                        if (expectedCursorPosition >= 0) {
+                        else if (expectedCursorPosition >= 0) {
                             expectedCursorPosition += (result.resolvedScriptText.length - previousLength)
                         }
                     }

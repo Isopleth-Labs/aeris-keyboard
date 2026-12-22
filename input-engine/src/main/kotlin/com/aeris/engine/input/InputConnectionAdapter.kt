@@ -32,18 +32,48 @@ class InputConnectionAdapter {
         }
     }
 
-    // A failed preview must not commit a partial word. A later boundary
-    // can replace the composing span and its separator in one accepted edit.
-    fun tryPreview(text: CharSequence): Boolean = try {
+    // RemoteInputConnection acknowledges dispatch, not application by the editor.
+    fun dispatchPreview(text: CharSequence): Boolean = try {
         inputConnection?.setComposingText(text, 1) == true
     } catch (_: Exception) {
         false
     }
 
-    fun tryCommitComposition(text: CharSequence): Boolean = try {
-        inputConnection?.commitText(text, 1) == true
-    } catch (_: Exception) {
-        false
+    enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN }
+
+    /**
+     * Check only the pending token at an explicit Hindi boundary. Keep the same
+     * connection for the check, replacement and readback. Never cache editor text.
+     */
+    fun finishHindiPreview(
+        word: String,
+        separator: String,
+        previewDispatched: Boolean,
+        retryAfterLostRead: Boolean
+    ): BoundaryResult {
+        val ic = inputConnection ?: return BoundaryResult.DECLINED
+        val expected = word + separator
+        val visible = try {
+            ic.getTextBeforeCursor(expected.length, 0)
+        } catch (_: Exception) {
+            null
+        } ?: return if (retryAfterLostRead) BoundaryResult.UNKNOWN else BoundaryResult.DECLINED
+
+        // Only deduplicate an uncertain write of this same boundary. A new
+        // occurrence of the same word still needs its own commit.
+        if (retryAfterLostRead && expected.contentEquals(visible)) return BoundaryResult.CONFIRMED
+        return try {
+            if (previewDispatched && separator.isEmpty() && word.contentEquals(visible)) {
+                if (ic.finishComposingText()) BoundaryResult.CONFIRMED else BoundaryResult.DECLINED
+            } else {
+                // commitText replaces the composing span, including a stale prefix.
+                if (!ic.commitText(expected, 1)) return BoundaryResult.DECLINED
+                val applied = ic.getTextBeforeCursor(expected.length, 0) ?: return BoundaryResult.UNKNOWN
+                if (expected.contentEquals(applied)) BoundaryResult.CONFIRMED else BoundaryResult.DECLINED
+            }
+        } catch (_: Exception) {
+            BoundaryResult.UNKNOWN
+        }
     }
 
     fun setComposingText(text: CharSequence) {
