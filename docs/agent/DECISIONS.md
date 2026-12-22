@@ -702,3 +702,7 @@ Use physical key identity to exclude the owner from spatial alternatives. Permit
 ### 2026-12-21 | DEC-029 | PR 29 input timing and lifecycle
 
 A queued UP can dispatch much later than the physical release. Evaluate the double-space window from the saved monotonic release event while retaining DOWN ordering. Keep panel state scoped to each editor, persisted settings scoped to the application and diagnostics restricted to privileged senders in debug builds. [Review evidence](PR29_REVIEW.md).
+
+### 2026-12-22 | DEC-031 | Explicit Hindi composition
+
+In locked Hindi, finish the preview already shown in the editor. Retain bilingual abstention in automatic mode. Treat committed Hindi as the chosen word so Backspace removes the separator without invoking spelling undo. Validate asynchronous updates against the active token and session before editing. The previous speed and haptic experiments remain outside [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31).

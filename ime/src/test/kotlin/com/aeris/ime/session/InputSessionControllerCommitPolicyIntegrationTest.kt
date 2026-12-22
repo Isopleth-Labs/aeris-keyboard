@@ -18,6 +18,8 @@ import com.aeris.engine.input.transliteration.CommitAction
 import com.aeris.engine.input.transliteration.CommitDecision
 import com.aeris.engine.input.transliteration.CommitPolicy
 import com.aeris.engine.input.transliteration.HindiTransliterationModel
+import com.aeris.core.model.transliteration.NeuralCandidate
+import com.aeris.core.model.transliteration.NeuralCandidateResult
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -37,13 +39,14 @@ import java.lang.reflect.Proxy
  * 1. ABSTAIN_PRESERVE_RAW on conservative policy: Space preserves raw Latin for tokens below MS183.
  * 2. ABSTAIN_PRESERVE_RAW: Space preserves verbatim Latin typing on ambiguous/low-confidence tokens.
  * 3. Candidate-strip manual selection: Tapping suggestion strip commits candidate cleanly and updates history.
- * 4. Backspace after Hindi autocommit removes the separator and keeps the chosen script.
+ * 4. A committed Hindi word must survive deletion of its separator.
  * 5. Editor restart / composing restart: Resetting editor cleans state and history.
  */
 class InputSessionControllerCommitPolicyIntegrationTest {
 
     private lateinit var controller: InputSessionController
     private var composingText = ""
+    private var performed = false
     private val committedBuffer = StringBuilder()
 
     private val spaceKey = CompiledKey(
@@ -121,6 +124,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     val total = committedBuffer.toString() + composingText
                     total.takeLast(n)
                 }
+                "performEditorAction" -> { performed = true; true }
                 "beginBatchEdit" -> true
                 "endBatchEdit" -> true
                 "getSelectedText" -> null
@@ -150,6 +154,12 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         RuntimeKeyboardConfigStore.resetToDefaults()
     }
 
+    // A bilingual decision may abstain. Dedicated locked Hindi has a separate display contract.
+    private fun useAutomaticMode() {
+        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
+        controller.transliterationEngine.setMode(TransliterationMode.AUTO)
+    }
+
     private fun typeWord(word: String) {
         for (ch in word) {
             controller.handleKeyAction(createCharKey(ch))
@@ -158,6 +168,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
     @Test
     fun test1_AbstainPreserveRaw_OnConservativePolicy() {
+        useAutomaticMode()
         // With F1.2 calibrated policy (MS183), even "namaste" abstains
         // because the policy is intentionally conservative for beta safety.
         typeWord("namaste")
@@ -177,6 +188,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
     @Test
     fun test2_AbstainPreserveRaw_OnEnglishLoanword() {
+        useAutomaticMode()
         // English word "meeting" -> recognized by CodeSwitchModel as high-confidence English (Latin intent)
         typeWord("meeting")
         assertTrue(controller.isTransliterationComposing)
@@ -220,6 +232,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
     @Test
     fun hindiAutocommitBackspaceRemovesSpaceThenOneLetterWithoutRestoringRoman() {
+        useAutomaticMode()
         controller.commitPolicy = object : CommitPolicy {
             override fun evaluateCommit(
                 rankedCandidates: List<TransliterationCandidate>, rawInput: String,
@@ -242,6 +255,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
     @Test
     fun test4_BackspaceAfterRawPreserved_DeletesCharacters() {
+        useAutomaticMode()
         // Type "namaste" -> F1.2 policy preserves raw Latin "namaste "
         typeWord("namaste")
         controller.handleKeyAction(spaceKey)
@@ -277,6 +291,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
     @Test
     fun test6_CustomCommitPolicy_InjectionExercisedDirectly() {
+        useAutomaticMode()
         // Verify custom policy injection behaves predictably in IME path
         var evaluatedCount = 0
         controller.commitPolicy = object : CommitPolicy {
@@ -303,5 +318,157 @@ class InputSessionControllerCommitPolicyIntegrationTest {
 
         assertEquals(1, evaluatedCount)
         assertEquals("kuch ", committedBuffer.toString())
+    }
+
+    @Test
+    fun committedHindiIsNotAnEnglishSpellingCorrection() {
+        useAutomaticMode()
+        controller.commitPolicy = object : CommitPolicy {
+            override fun evaluateCommit(
+                rankedCandidates: List<TransliterationCandidate>,
+                rawInput: String,
+                mode: String,
+                causalContext: List<String>,
+                scriptIntentEvidence: Float,
+                nameIntentEvidence: Float?
+            ) = CommitDecision(
+                action = CommitAction.AUTOCOMMIT_TOP1,
+                selectedText = "घर",
+                candidateMargin = 1f,
+                scriptIntentEvidence = 0f
+            )
+        }
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        val cursor = InputSessionController::class.java.getDeclaredField("expectedCursorPosition")
+        cursor.isAccessible = true
+        assertEquals(committedBuffer.length, cursor.getInt(controller))
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals("", controller.rawLatinInput)
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("घ", committedBuffer.toString())
+    }
+
+    @Test
+    fun activeHindiBackspaceRestoresPrefixAndClearsLastToken() {
+        typeWord("gh")
+        val prefix = composingText
+        assertTrue(prefix.any { it in '\u0900'..'\u097f' })
+        typeWord("a")
+        controller.handleKeyAction(backspaceKey)
+        assertEquals(prefix, composingText)
+        assertEquals("gh", controller.rawLatinInput)
+        repeat(2) { controller.handleKeyAction(backspaceKey) }
+        assertEquals("", composingText)
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun explicitHindiKeepsVisibleWordsAndSeparator() {
+        val words = listOf(
+            "ghar" to "घर", "namaste" to "नमस्ते", "bharat" to "भारत", "mera" to "मेरा",
+            "aap" to "आप", "kaise" to "कैसे", "hindi" to "हिंदी", "pani" to "पानी"
+        )
+        var sentence = ""
+        for ((input, expected) in words) {
+            typeWord(input)
+            assertEquals(input, expected, composingText)
+            controller.handleKeyAction(spaceKey)
+            sentence += "$expected "
+            assertEquals(input, sentence, committedBuffer.toString())
+            assertEquals(expected, controller.transliterationEngine.precedingCommittedWords.last())
+        }
+    }
+
+    @Test
+    fun explicitHindiCommitsBeforePunctuationAndDone() {
+        typeWord("ghar")
+        controller.handleKeyAction(createCharKey('.'))
+        assertEquals("घर.", committedBuffer.toString())
+        typeWord("mera")
+        controller.handleKeyAction(spaceKey.copy(id = KeyId("key_enter"), type = KeyType.ENTER))
+        assertEquals("घर.मेरा", committedBuffer.toString())
+        assertTrue(performed)
+    }
+
+    @Test
+    fun explicitHindiPreservesLatestPreviewAndRejectsDelayedInference() {
+        typeWord("ghar")
+        val result = NeuralCandidateResult(
+            sessionGeneration = controller.transliterationSessionGeneration,
+            compositionRevision = controller.transliterationRevision,
+            requestSequence = controller.transliterationRequestSequence,
+            targetLanguage = TransliterationLanguage.HINDI,
+            rawLatinInput = "ghar",
+            candidates = listOf(NeuralCandidate("घरों", 95))
+        )
+        assertFalse(controller.applyNeuralCandidateResult(result.copy(rawLatinInput = "other")))
+        assertTrue(controller.applyNeuralCandidateResult(result))
+        assertEquals("घरों", composingText)
+        controller.handleKeyAction(spaceKey)
+        assertFalse(controller.applyNeuralCandidateResult(result))
+        assertEquals("घरों ", committedBuffer.toString())
+        assertEquals("", composingText)
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("घरों", committedBuffer.toString())
+    }
+
+    @Test
+    fun explicitRomanChoiceKeepsPreviousHindiAndDoesNotRecompose() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        typeWord("namaste")
+        controller.onSuggestionCandidateClicked(PredictionCandidate(
+            displayText = "namaste", commitText = "namaste",
+            kind = com.aeris.core.model.prediction.CandidateKind.COMPLETION,
+            source = "RAW_LATIN", score = 100, languageTag = "en"
+        ))
+        assertEquals("घर namaste ", committedBuffer.toString())
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("घर namaste", committedBuffer.toString())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun englishModeIsLiteralAfterHindi() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        RuntimeKeyboardConfigStore.setTransliterationEnabled(false)
+        controller.switchToLanguage("en-US")
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ghar ", committedBuffer.toString())
+    }
+
+    @Test
+    fun delayedEditorEchoAfterSpaceDoesNotFinalizeTheNextHindiWord() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        typeWord("me")
+        controller.onUpdateSelection(0, 0, 2, 2)
+        controller.onUpdateSelection(2, 2, 3, 3)
+        assertEquals("me", controller.rawLatinInput)
+        typeWord("ra")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर मेरा ", committedBuffer.toString())
+    }
+
+    @Test
+    fun visibleRomanPreviewStaysRomanInExplicitMode() {
+        typeWord("home")
+        val literal = NeuralCandidateResult(
+            sessionGeneration = controller.transliterationSessionGeneration,
+            compositionRevision = controller.transliterationRevision,
+            requestSequence = controller.transliterationRequestSequence,
+            targetLanguage = TransliterationLanguage.HINDI,
+            rawLatinInput = "home",
+            candidates = listOf(NeuralCandidate("home", 95))
+        )
+        assertTrue(controller.applyNeuralCandidateResult(literal))
+        controller.handleKeyAction(spaceKey)
+        assertFalse(controller.applyNeuralCandidateResult(literal))
+        assertEquals("home ", committedBuffer.toString())
     }
 }

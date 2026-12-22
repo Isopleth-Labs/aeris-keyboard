@@ -140,13 +140,14 @@ class NeuralTransliterationCoordinatorTest {
 
     @Test
     fun testFreshNeuralResultIsAppliedAndUpdatesComposingText() {
+        "namaste".forEach { controller.handleKeyAction(createKey(it)) }
         val gen = controller.transliterationSessionGeneration
         val rev = controller.transliterationRevision
 
         val freshResult = NeuralCandidateResult(
             sessionGeneration = gen,
             compositionRevision = rev,
-            requestSequence = 1L,
+            requestSequence = controller.transliterationRequestSequence,
             targetLanguage = TransliterationLanguage.HINDI,
             rawLatinInput = "namaste",
             candidates = listOf(
@@ -159,6 +160,15 @@ class NeuralTransliterationCoordinatorTest {
         val applied = controller.applyNeuralCandidateResult(freshResult)
         assertTrue(applied)
         assertEquals("नमस्ते", composingText)
+        controller.finalizeTransliterationAndReset(" ")
+        val afterCommit = committedBuffer.toString()
+        val idle = freshResult.copy(
+            sessionGeneration = controller.transliterationSessionGeneration,
+            compositionRevision = controller.transliterationRevision
+        )
+        assertFalse(controller.applyNeuralCandidateResult(idle))
+        assertEquals("", composingText)
+        assertEquals(afterCommit, committedBuffer.toString())
     }
 
     @Test

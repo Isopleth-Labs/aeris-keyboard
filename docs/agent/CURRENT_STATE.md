@@ -1,5 +1,9 @@
 # Aeris Project Continuity — Current State
 
+## 2026-12-22 | PR 31 Hindi commit and deletion
+
+[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) reconciles the dedicated Hindi preview with Backspace. The original head passed CI but failed six IME checks and one prediction check with the additional regression cases. The reconciled code passed the 284 IME tests, including all five editor precedence checks, plus 157 core, gesture, layout, prediction and touch tests. Check the PR for current device, CI and review evidence. No haptic, renderer, model, geometry or single-decode change is part of the fix. Hindi ranker parity and the separate runtime fixtures remain open. Natural thumb typing remains unapproved.
+
 ## 2026-12-21 | PR 29 review and regression work
 
 The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 428 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The follow-up review of c805faf reproduced five defects and identified an APK preservation gap in the instructions. Review summary regressions also cover selection changes during rollover, double-space after cursor movement and the layer used to interpret queued Hindi letters. The separate Hindi ranker parity gate remains open. Wider runtime fixture and ONNX checks also failed. The full device and model sweeps were interrupted by a Windows restart. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.

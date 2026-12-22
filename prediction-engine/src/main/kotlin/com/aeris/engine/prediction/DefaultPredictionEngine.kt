@@ -94,11 +94,21 @@ class DefaultPredictionEngine(
                 }
             }
 
-            blended.sortedWith(
+            val ranked = blended.sortedWith(
                 compareByDescending<PredictionCandidate> { it.kind == CandidateKind.TRANSLITERATION }
                     .thenByDescending { it.score }
                     .thenBy { it.displayText }
             )
+            // In the locked Hindi rail the controller puts a literal spelling first,
+            // then the actual preview. Keep both selectable even with many alternatives.
+            // AUTO appends the literal choice and retains ordinary ranking.
+            val explicit = request.explicitCandidates
+            if (explicit.firstOrNull()?.source == "RAW_LATIN" &&
+                explicit.getOrNull(1)?.kind == CandidateKind.TRANSLITERATION
+            ) {
+                val pinned = explicit.take(2)
+                pinned + ranked.filterNot { it in pinned }
+            } else ranked
         } else if (request.precedingWords.isNotEmpty()) {
             model.predictNextWords(request.precedingWords, request.policy, limit = 3)
         } else {

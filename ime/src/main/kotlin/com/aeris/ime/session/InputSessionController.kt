@@ -355,31 +355,44 @@ class InputSessionController(
             activeLanguageBinding = activeLanguageTag,
             editorLayoutMode = editorContext.layoutMode,
             transliterationEnabled = translitEnabled,
-            transliterationMode = TransliterationMode.LOCKED_LANGUAGE,
+            transliterationMode = config.transliterationMode,
             lockedTargetLanguage = targetLang
         )
         return TransliterationSessionPolicy.resolve(input)
     }
+
+    // The dedicated locked preset is an explicit script choice. Only automatic or
+    // other sessions should reinterpret the preview via the bilingual commit policy.
+    private fun isExplicitHindi() =
+        activeLanguageTag == "hi-IN" && activePresetId == LayoutPresetId.HINDI_TRANSLITERATION &&
+            transliterationEngine.activeLanguage == TransliterationLanguage.HINDI &&
+            transliterationEngine.activeMode == TransliterationMode.LOCKED_LANGUAGE &&
+            RuntimeKeyboardConfigStore.config.value.transliterationMode == TransliterationMode.LOCKED_LANGUAGE
 
     internal fun finalizeTransliterationAndReset(separator: String = "") {
         synchronized(editLock) {
             if (transliterationEngine.isComposing) {
                 val displayedLength = transliterationEngine.resolvedScriptText.length
                 val rawLatin = transliterationEngine.rawLatinInput
-                val candidates = transliterationEngine.candidateAlternatives
-                val history = transliterationEngine.precedingCommittedWords
-                val mode = transliterationEngine.activeMode.name
-                val scriptEvidence = codeSwitchModel.estimateScriptIntentEvidence(rawLatin, history)
-                val decision = commitPolicy.evaluateCommit(
-                    rankedCandidates = candidates,
-                    rawInput = rawLatin,
-                    mode = mode,
-                    causalContext = history,
-                    scriptIntentEvidence = scriptEvidence
-                )
-                val textToCommit = when (decision.action) {
-                    CommitAction.AUTOCOMMIT_TOP1 -> decision.selectedText
-                    CommitAction.ABSTAIN_PRESERVE_RAW -> rawLatin
+                val keepPreview = isExplicitHindi() && displayedLength > 0
+                val textToCommit = if (keepPreview) {
+                    transliterationEngine.resolvedScriptText
+                } else {
+                    val candidates = transliterationEngine.candidateAlternatives
+                    val history = transliterationEngine.precedingCommittedWords
+                    val mode = transliterationEngine.activeMode.name
+                    val scriptEvidence = codeSwitchModel.estimateScriptIntentEvidence(rawLatin, history)
+                    val decision = commitPolicy.evaluateCommit(
+                        rankedCandidates = candidates,
+                        rawInput = rawLatin,
+                        mode = mode,
+                        causalContext = history,
+                        scriptIntentEvidence = scriptEvidence
+                    )
+                    when (decision.action) {
+                        CommitAction.AUTOCOMMIT_TOP1 -> decision.selectedText
+                        CommitAction.ABSTAIN_PRESERVE_RAW -> rawLatin
+                    }
                 }
                 AlphaObservationRecorder.onBoundaryCommit(
                     separator = separator,
@@ -394,20 +407,22 @@ class InputSessionController(
                 currentTransliterationTouches.clear()
 
                 if (textToCommit.isNotEmpty()) {
-                    inputConnectionAdapter.setComposingText(textToCommit)
+                    if (!keepPreview) inputConnectionAdapter.setComposingText(textToCommit)
                     inputConnectionAdapter.finishComposingText()
                     if (separator.isNotEmpty()) {
                         inputConnectionAdapter.commitText(separator)
                     }
-                    // Transliteration commits the chosen script. Registering it as a typo
-                    // correction would make Backspace replace the word with Roman input.
+                    // A transliterated word is already committed in its target script.
+                    // Registering it as an English typo makes Backspace restore Latin.
+                    val hindi = transliterationEngine.activeLanguage == TransliterationLanguage.HINDI
                     compositionSession.replaceActiveComposition(
-                        textToCommit, CompositionSource.TRANSLITERATION
+                        if (hindi) textToCommit else rawLatin, CompositionSource.TRANSLITERATION
                     )
-                    val plan = compositionSession.onWordSeparator(separator)
+                    val correction = textToCommit.takeIf { !hindi && it != rawLatin }
+                    val plan = compositionSession.onWordSeparator(separator, correction)
                     predictionCoordinator.submitRequest(plan.postRequest)
                     if (expectedCursorPosition >= 0) {
-                        expectedCursorPosition += textToCommit.length - displayedLength + separator.length
+                        expectedCursorPosition += textToCommit.length + separator.length - displayedLength
                     }
 
                     if (TransliterationDebugTracer.isEnabled) {
@@ -472,6 +487,22 @@ class InputSessionController(
                 result.targetLanguage == policy.effectiveTargetLanguage
     }
 
+    private fun withRomanChoice(
+        candidates: List<PredictionCandidate>, raw: String, explicit: Boolean
+    ): List<PredictionCandidate> {
+        val roman = raw.trim()
+        if (roman.isEmpty() || candidates.firstOrNull()?.commitText == roman) return candidates
+        if (!explicit && candidates.any { it.commitText == roman }) return candidates
+        val choice = PredictionCandidate(
+            displayText = roman, commitText = roman,
+            kind = com.aeris.core.model.prediction.CandidateKind.COMPLETION,
+            source = "RAW_LATIN", score = 100, languageTag = "en", script = "Latn"
+        )
+        // Keep the displayed Hindi choice in the centre and the literal spelling on the left.
+        if (!explicit) return candidates + choice
+        return listOf(choice) + candidates.filterNot { it.commitText == roman }
+    }
+
     fun applyTransliterationResult(result: TransliterationResult): Boolean {
         if (!isTransliterationResultValid(result)) {
             // Drop with zero UI side effects!
@@ -494,7 +525,9 @@ class InputSessionController(
             }
             val req = compositionSession.replaceActiveComposition(
                 result.resolvedScriptText, CompositionSource.TRANSLITERATION
-            ).copy(explicitCandidates = candidates)
+            ).copy(explicitCandidates = if (isExplicitHindi()) {
+                withRomanChoice(candidates, result.rawLatinInput, explicit = true)
+            } else candidates)
             predictionCoordinator.submitRequest(req)
         } else {
             inputConnectionAdapter.setComposingText("")
@@ -507,14 +540,22 @@ class InputSessionController(
 
     fun isNeuralCandidateResultValid(result: NeuralCandidateResult): Boolean {
         val policy = resolveTransliterationPolicy()
-        return policy.enabled &&
+        return policy.enabled && transliterationEngine.isComposing &&
+                result.rawLatinInput == transliterationEngine.rawLatinInput &&
                 result.sessionGeneration == transliterationSessionGeneration &&
                 result.compositionRevision == transliterationRevision &&
                 result.requestSequence >= transliterationLastAcceptedSequence &&
                 result.targetLanguage == policy.effectiveTargetLanguage
     }
 
-    fun applyNeuralCandidateResult(result: NeuralCandidateResult): Boolean {
+    private suspend fun deliverNeuralResult(result: NeuralCandidateResult) {
+        val dispatcher = if (context != null) mainDispatcher else kotlin.coroutines.EmptyCoroutineContext
+        kotlinx.coroutines.withContext(dispatcher) {
+            applyNeuralCandidateResult(result)
+        }
+    }
+
+    fun applyNeuralCandidateResult(result: NeuralCandidateResult): Boolean = runInternalEdit {
         if (!isNeuralCandidateResultValid(result)) {
             // Drop with zero UI side effects!
             return false
@@ -554,27 +595,19 @@ class InputSessionController(
                     languageTag = result.targetLanguage.languageTag,
                     script = result.targetLanguage.scriptTag
                 )
-            }.toMutableList()
-
-            // Smart Mode Hinglish Latin alternative
-            val rawLatin = result.rawLatinInput.trim()
-            if (rawLatin.isNotEmpty() && candidates.none { it.commitText == rawLatin }) {
-                candidates.add(
-                    PredictionCandidate(
-                        displayText = rawLatin,
-                        commitText = rawLatin,
-                        kind = com.aeris.core.model.prediction.CandidateKind.COMPLETION,
-                        source = "RAW_LATIN",
-                        score = 100,
-                        languageTag = "en",
-                        script = "Latn"
-                    )
-                )
             }
 
+            // A Roman rerank after deletion must leave the visible prefix selectable.
+            val explicit = isExplicitHindi()
+            val choices = if (explicit && preview != topCandidate.text) {
+                val retained = candidates.first().copy(
+                    displayText = preview, commitText = preview, source = "HINDI_PREVIEW"
+                )
+                listOf(retained) + candidates.filterNot { it.commitText == preview }
+            } else candidates
             val req = compositionSession.replaceActiveComposition(
                 preview, CompositionSource.TRANSLITERATION
-            ).copy(explicitCandidates = candidates)
+            ).copy(explicitCandidates = withRomanChoice(choices, result.rawLatinInput, explicit))
             predictionCoordinator.submitRequest(req)
             return true
         }
@@ -873,6 +906,7 @@ class InputSessionController(
         if (text.isEmpty()) return@runInternalEdit
         lastSpaceTimestamp = 0L
         if (transliterationEngine.isComposing) {
+            // The finalizer accounts for replacement of the displayed span.
             finalizeTransliterationAndReset()
         } else if (hindiItransResolver.isComposing) {
             val previous = hindiItransResolver.currentResolvedText.length
@@ -1833,7 +1867,8 @@ class InputSessionController(
         }
         inputConnectionAdapter.acceptComposingCandidate(
             text = plan.textToCommit,
-            fallbackReplacementLength = plan.charsToDeleteBeforeCursor
+            // Android excludes the composing span from deleteSurroundingText.
+            fallbackReplacementLength = if (transliterationEngine.isComposing) 0 else plan.charsToDeleteBeforeCursor
         )
         if (policy.learningAllowed && candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
             predictionEngine.learnWord(candidate.commitText, policy)
@@ -1844,9 +1879,11 @@ class InputSessionController(
         }
         val translitPolicy = resolveTransliterationPolicy()
         if (translitPolicy.enabled) {
+            activeNeuralInferenceJob?.cancel()
+            activeNeuralInferenceJob = null
+            currentTransliterationTouches.clear()
             transliterationEngine.recordCommittedToken(candidate.commitText)
             transliterationEngine.resetEmptyState()
-            currentTransliterationTouches.clear()
             transliterationSessionGeneration++
             transliterationRevision = 0L
             transliterationRequestSequence = 0L
@@ -1939,7 +1976,7 @@ class InputSessionController(
                     activeNeuralInferenceJob = coroutineScope.launch {
                         delay(15)
                         val neuralResult = generator.generateCandidates(inferenceReq)
-                        applyNeuralCandidateResult(neuralResult)
+                        deliverNeuralResult(neuralResult)
                     }
                 }
             } else {
@@ -2071,8 +2108,8 @@ class InputSessionController(
 
                     transliterationRevision++
                     transliterationRequestSequence++
-                    hindiDeletionRevision = -1L
                     val previousLength = transliterationEngine.resolvedScriptText.length
+                    hindiDeletionRevision = -1L
                     val nextLatin = transliterationEngine.rawLatinInput + char
                     latestTouchObservation?.let { currentTransliterationTouches.add(it) }
                     val request = TransliterationRequest(
@@ -2085,7 +2122,9 @@ class InputSessionController(
                     )
                     val result = transliterationEngine.evaluateRequest(request)
                     if (applyTransliterationResult(result)) {
-                        transliterationEngine.acceptEvaluatedCharacter(char, result)
+                        transliterationEngine.onCharacterInput(char)
+                        // Preserve the exact touch-aware preview sent to the editor.
+                        if (isExplicitHindi()) transliterationEngine.setComposingScriptText(result.resolvedScriptText)
                         if (expectedCursorPosition >= 0) {
                             expectedCursorPosition += (result.resolvedScriptText.length - previousLength)
                         }
@@ -2111,7 +2150,7 @@ class InputSessionController(
                         activeNeuralInferenceJob = coroutineScope.launch {
                             delay(15) // Short debounce
                             val neuralResult = generator.generateCandidates(inferenceReq)
-                            applyNeuralCandidateResult(neuralResult)
+                            deliverNeuralResult(neuralResult)
                         }
                     }
 

@@ -843,7 +843,7 @@ private fun drawSingleKey(
     fillPaint.color = when {
         !isContacted -> restingColor
         !isDark && coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 ->
-            blendColors(restingColor, colors.labelColor.toInt(), 0.08f)
+            blendColors(restingColor, colors.labelColor.toInt(), 0.10f)
         else -> colors.resolveContactAckSurface(key, isDark, coreVisualMode).toInt()
     }
 

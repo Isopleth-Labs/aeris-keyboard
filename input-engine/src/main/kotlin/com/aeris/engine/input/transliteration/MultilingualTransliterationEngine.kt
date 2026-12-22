@@ -183,18 +183,6 @@ class MultilingualTransliterationEngine(
         return evaluate()
     }
 
-    /** Use the already validated preview, including its touch evidence, once per keystroke. */
-    fun acceptEvaluatedCharacter(char: Char, result: TransliterationResult) {
-        if (!result.isComposing || result.targetLanguage != currentLanguage ||
-            result.rawLatinInput.length != rawLatinBuffer.length + 1 ||
-            result.rawLatinInput.last() != char || !result.rawLatinInput.startsWith(rawLatinBuffer)
-        ) return
-        rawLatinBuffer.append(char)
-        revision++
-        currentResolvedScriptText = result.resolvedScriptText
-        currentCandidateAlternatives = result.candidateAlternatives
-    }
-
     fun onBackspace(): TransliterationOutput {
         revision++
         if (rawLatinBuffer.isNotEmpty()) {
@@ -267,7 +255,12 @@ class MultilingualTransliterationEngine(
         } else {
             model.transliterate(input, precedingCommittedWords)
         }
-        val topText = candidates.firstOrNull()?.commitText ?: model.transliteratePrefix(input)
+        val prefixVisual = model.transliteratePrefix(input)
+        val topText = if (candidates.isNotEmpty()) {
+            candidates.first().commitText
+        } else {
+            prefixVisual
+        }
 
         return TransliterationResult(
             sessionGeneration = request.sessionGeneration,
@@ -311,7 +304,13 @@ class MultilingualTransliterationEngine(
         }
 
         val candidates = model.transliterate(input, precedingCommittedWords)
-        val topText = candidates.firstOrNull()?.commitText ?: model.transliteratePrefix(input)
+        val prefixVisual = model.transliteratePrefix(input)
+
+        val topText = if (candidates.isNotEmpty()) {
+            candidates.first().commitText
+        } else {
+            prefixVisual
+        }
 
         currentResolvedScriptText = topText
         currentCandidateAlternatives = candidates
