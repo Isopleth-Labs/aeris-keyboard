@@ -590,4 +590,58 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         controller.handleKeyAction(spaceKey)
         assertEquals("घर घर ", committedBuffer.toString())
     }
+
+    private fun startNoSuggestionsEditor() {
+        controller.startSession({ createTestInputConnection() }, createEditorInfo().apply {
+            inputType = inputType or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        })
+        val editor = controller.renderState.value.editorContext
+        assertTrue(editor.isSensitive)
+        assertTrue(controller.resolveTransliterationPolicy().enabled)
+        val policy = controller.resolvePredictionPolicy(editor)
+        assertFalse(policy.predictionsAllowed)
+        assertFalse(policy.learningAllowed)
+        assertFalse(policy.correctionsAllowed)
+        typeWord("gha")
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("r")
+        assertEquals("घा", composingText)
+    }
+
+    @Test
+    fun noSuggestionsSpaceRecoversStalePrefixWithoutSavingHistory() {
+        startNoSuggestionsEditor()
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+        assertEquals("", controller.rawLatinInput)
+    }
+
+    @Test
+    fun noSuggestionsDoneWaitsForConfirmationOfReplacement() {
+        startNoSuggestionsEditor()
+        val enter = spaceKey.copy(id = KeyId("key_enter"), type = KeyType.ENTER)
+        rejectCommit = true
+        controller.handleKeyAction(enter)
+        assertFalse(performed)
+        assertEquals("ghar", controller.rawLatinInput)
+        rejectCommit = false
+        controller.handleKeyAction(enter)
+        assertTrue(performed)
+        assertEquals("घर", committedBuffer.toString())
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+    }
+
+    @Test
+    fun passwordVariationsNeverEnterHindiComposition() {
+        for (variation in listOf(InputType.TYPE_TEXT_VARIATION_PASSWORD,
+            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD)) {
+            controller.startSession({ createTestInputConnection() }, createEditorInfo().apply {
+                inputType = InputType.TYPE_CLASS_TEXT or variation
+            })
+            assertFalse(controller.resolveTransliterationPolicy().enabled)
+            assertFalse(controller.isTransliterationComposing)
+        }
+    }
 }

@@ -411,8 +411,11 @@ class InputSessionController(
                         CommitAction.ABSTAIN_PRESERVE_RAW -> rawLatin
                     }
                 }
-                val verifyPreview = keepPreview && !_renderState.value.editorContext.isSensitive
-                if (verifyPreview) {
+                if (keepPreview) {
+                    // NO_SUGGESTIONS can still be an explicit Hindi text field.
+                    // Never query a password or keypad even for a stale composition.
+                    val editor = _renderState.value.editorContext
+                    if (editor.layoutMode == EditorLayoutMode.PASSWORD || editor.layoutMode.isKeypad) return false
                     val generation = transliterationSessionGeneration
                     val revision = transliterationRevision
                     val result = inputConnectionAdapter.finishHindiPreview(
@@ -425,6 +428,16 @@ class InputSessionController(
                         // Keep this token for retry, never send Done on stale text.
                         hindiPreviewRejected = true
                         return false
+                    }
+                    if (editor.isSensitive) {
+                        // No token history, suggestion request, telemetry or debug trace.
+                        if (expectedCursorPosition >= 0) {
+                            expectedCursorPosition += textToCommit.length + separator.length - hindiSpanLength
+                        }
+                        abandonTransliteration()
+                        compositionSession.resetComposingState()
+                        predictionCoordinator.reset()
+                        return true
                     }
                 }
                 AlphaObservationRecorder.onBoundaryCommit(
@@ -440,8 +453,8 @@ class InputSessionController(
                 currentTransliterationTouches.clear()
 
                 if (textToCommit.isNotEmpty()) {
-                    if (!verifyPreview) {
-                        if (!keepPreview) inputConnectionAdapter.setComposingText(textToCommit)
+                    if (!keepPreview) {
+                        inputConnectionAdapter.setComposingText(textToCommit)
                         inputConnectionAdapter.finishComposingText()
                         if (separator.isNotEmpty()) inputConnectionAdapter.commitText(separator)
                     }

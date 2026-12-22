@@ -4,9 +4,11 @@
 
 [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) reconciles the dedicated Hindi preview with Backspace. The original head passed CI but failed six IME checks and one prediction check with the additional regression cases. The A024 external test editor accepted a prefix but declined the final preview. Android reported successful dispatch to the IME. Space kept the prefix and Done could submit it.
 
-At a locked Hindi boundary in a non-sensitive field, check the pending word against the editor and verify any replacement before advancing history or sending an action. Preserve a retry across a stationary selection callback. Clear the pending word on an external cursor move or editor change. If a readback was lost, recheck the same boundary before writing it again.
+At a locked Hindi boundary in an eligible text field, check the pending word against the editor and verify any replacement before advancing history or sending an action. Preserve a retry across a stationary selection callback. Clear the pending word on an external cursor move or editor change. If a readback was lost, recheck the same boundary before writing it again.
 
-The scoped run passed 560 tests including 292 IME tests (all five editor precedence checks), 96 selected input tests, 15 app tests and 157 core, gesture, layout, prediction and touch tests. On A024, the rejecting editor recovered the complete word on Space and withheld Done until a successful retry. All eight ordinary Hindi words kept their preview through Space and the first Backspace, then edited in Hindi. The lost readback case was reproduced and verified in the JVM fixture. Check the PR for current CI and review evidence.
+The same failures reproduced on 8a2c2e5 when the editor set `TYPE_TEXT_FLAG_NO_SUGGESTIONS`. These fields still allow explicit Hindi. Verify the pending boundary there too and skip history, prediction and learning. Keep passwords and keypads excluded.
+
+The scoped run passed 563 tests including 295 IME tests (all five editor precedence checks), 96 selected input tests, 15 app tests and 157 core, gesture, layout, prediction and touch tests. On A024, the rejecting editor in both ordinary and no-suggestions modes recovered the complete word on Space and withheld Done until a successful retry. All eight ordinary Hindi words kept their preview through Space and the first Backspace, then edited in Hindi. The lost readback case was reproduced and verified in the JVM fixture. Check the PR for current CI and review evidence.
 
 No haptic, renderer, model, geometry or single-decode change is part of the fix. Hindi ranker parity and the separate runtime fixtures remain open. Natural thumb typing remains unapproved.
 
