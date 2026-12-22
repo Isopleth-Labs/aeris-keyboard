@@ -140,7 +140,12 @@ object AerisHaptics {
     ): Boolean {
         if (!isEnabled || view == null || intensity == HapticIntensity.OFF || !isSystemHapticEnabled(view.context)) return false
         return try {
-            val constant = when (type) {
+            // Light stays quiet through rapid cursor movement and swipe deletion too.
+            // Preserve platform feedback for long press and Caps Lock.
+            val feedback = if (intensity == HapticIntensity.LIGHT &&
+                (type == HapticFeedbackType.CURSOR_TICK || type == HapticFeedbackType.DELETE_COMMIT)
+            ) HapticFeedbackType.TAP else type
+            val constant = when (feedback) {
                 HapticFeedbackType.TAP -> {
                     when (intensity) {
                         HapticIntensity.OFF -> return false

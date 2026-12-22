@@ -37,7 +37,7 @@ import java.lang.reflect.Proxy
  * 1. ABSTAIN_PRESERVE_RAW on conservative policy: Space preserves raw Latin for tokens below MS183.
  * 2. ABSTAIN_PRESERVE_RAW: Space preserves verbatim Latin typing on ambiguous/low-confidence tokens.
  * 3. Candidate-strip manual selection: Tapping suggestion strip commits candidate cleanly and updates history.
- * 4. Backspace after correction: Autocommit can be undone by immediate backspace, restoring raw typing.
+ * 4. Backspace after Hindi autocommit removes the separator and keeps the chosen script.
  * 5. Editor restart / composing restart: Resetting editor cleans state and history.
  */
 class InputSessionControllerCommitPolicyIntegrationTest {
@@ -214,6 +214,30 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         // Verify history tracked in transliteration engine
         val history = controller.transliterationEngine.precedingCommittedWords
         assertTrue("Committed candidate must be recorded in history", history.contains("मेरी"))
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("मेरी", committedBuffer.toString())
+    }
+
+    @Test
+    fun hindiAutocommitBackspaceRemovesSpaceThenOneLetterWithoutRestoringRoman() {
+        controller.commitPolicy = object : CommitPolicy {
+            override fun evaluateCommit(
+                rankedCandidates: List<TransliterationCandidate>, rawInput: String,
+                mode: String, causalContext: List<String>, scriptIntentEvidence: Float,
+                nameIntentEvidence: Float?
+            ) = CommitDecision(
+                action = CommitAction.AUTOCOMMIT_TOP1, selectedText = "भारत",
+                candidateMargin = 1f, scriptIntentEvidence = 1f
+            )
+        }
+        typeWord("bharat")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("भारत ", committedBuffer.toString())
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("भारत", committedBuffer.toString())
+        assertEquals("", controller.rawLatinInput)
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("भार", committedBuffer.toString())
     }
 
     @Test

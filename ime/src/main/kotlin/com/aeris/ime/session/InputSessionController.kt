@@ -330,6 +330,7 @@ class InputSessionController(
     internal var transliterationLastAcceptedSequence: Long = 0L
         private set
 
+    private var hindiDeletionRevision = -1L
     var candidateGenerator: TransliterationCandidateGenerator? = null
     private var activeNeuralInferenceJob: Job? = null
     private var pendingTouchEvidenceJob: Job? = null
@@ -363,6 +364,7 @@ class InputSessionController(
     internal fun finalizeTransliterationAndReset(separator: String = "") {
         synchronized(editLock) {
             if (transliterationEngine.isComposing) {
+                val displayedLength = transliterationEngine.resolvedScriptText.length
                 val rawLatin = transliterationEngine.rawLatinInput
                 val candidates = transliterationEngine.candidateAlternatives
                 val history = transliterationEngine.precedingCommittedWords
@@ -397,16 +399,15 @@ class InputSessionController(
                     if (separator.isNotEmpty()) {
                         inputConnectionAdapter.commitText(separator)
                     }
+                    // Transliteration commits the chosen script. Registering it as a typo
+                    // correction would make Backspace replace the word with Roman input.
                     compositionSession.replaceActiveComposition(
-                        rawLatin, CompositionSource.TRANSLITERATION
+                        textToCommit, CompositionSource.TRANSLITERATION
                     )
-                    val correctionCandidate = if (decision.action == CommitAction.AUTOCOMMIT_TOP1 && textToCommit != rawLatin) {
-                        textToCommit
-                    } else null
-                    val plan = compositionSession.onWordSeparator(separator, correctionCandidate)
+                    val plan = compositionSession.onWordSeparator(separator)
                     predictionCoordinator.submitRequest(plan.postRequest)
                     if (expectedCursorPosition >= 0) {
-                        expectedCursorPosition += textToCommit.length + separator.length
+                        expectedCursorPosition += textToCommit.length - displayedLength + separator.length
                     }
 
                     if (TransliterationDebugTracer.isEnabled) {
@@ -533,8 +534,16 @@ class InputSessionController(
                 hasNativeCandidate = hasNative
             )
             val topCandidate = result.candidates.first()
-            inputConnectionAdapter.setComposingText(topCandidate.text)
-            transliterationEngine.setComposingScriptText(topCandidate.text)
+            val previous = transliterationEngine.resolvedScriptText
+            val preview = if (result.targetLanguage == TransliterationLanguage.HINDI &&
+                result.compositionRevision == hindiDeletionRevision &&
+                previous.any { it in '\u0900'..'\u097F' } && topCandidate.text.none { it in '\u0900'..'\u097F' }
+            ) previous else topCandidate.text
+            if (preview != previous) {
+                inputConnectionAdapter.setComposingText(preview)
+                transliterationEngine.setComposingScriptText(preview)
+                if (expectedCursorPosition >= 0) expectedCursorPosition += preview.length - previous.length
+            }
             val candidates = result.candidates.map { nc ->
                 PredictionCandidate(
                     displayText = nc.text,
@@ -564,7 +573,7 @@ class InputSessionController(
             }
 
             val req = compositionSession.replaceActiveComposition(
-                topCandidate.text, CompositionSource.TRANSLITERATION
+                preview, CompositionSource.TRANSLITERATION
             ).copy(explicitCandidates = candidates)
             predictionCoordinator.submitRequest(req)
             return true
@@ -864,10 +873,7 @@ class InputSessionController(
         if (text.isEmpty()) return@runInternalEdit
         lastSpaceTimestamp = 0L
         if (transliterationEngine.isComposing) {
-            val displayedLength = transliterationEngine.resolvedScriptText.length
             finalizeTransliterationAndReset()
-            // The composing span was already counted as each character arrived.
-            if (expectedCursorPosition >= 0) expectedCursorPosition -= displayedLength
         } else if (hindiItransResolver.isComposing) {
             val previous = hindiItransResolver.currentResolvedText.length
             val word = hindiItransResolver.onBoundaryAction(ResolverBoundaryAction.PUNCTUATION).textToCommit
@@ -1840,6 +1846,7 @@ class InputSessionController(
         if (translitPolicy.enabled) {
             transliterationEngine.recordCommittedToken(candidate.commitText)
             transliterationEngine.resetEmptyState()
+            currentTransliterationTouches.clear()
             transliterationSessionGeneration++
             transliterationRevision = 0L
             transliterationRequestSequence = 0L
@@ -1892,6 +1899,7 @@ class InputSessionController(
             val previousLength = transliterationEngine.resolvedScriptText.length
             transliterationRevision++
             transliterationRequestSequence++
+            hindiDeletionRevision = transliterationRevision
             val output = transliterationEngine.onBackspace()
             if (output.isComposing) {
                 if (currentTransliterationTouches.isNotEmpty()) {
@@ -2063,6 +2071,7 @@ class InputSessionController(
 
                     transliterationRevision++
                     transliterationRequestSequence++
+                    hindiDeletionRevision = -1L
                     val previousLength = transliterationEngine.resolvedScriptText.length
                     val nextLatin = transliterationEngine.rawLatinInput + char
                     latestTouchObservation?.let { currentTransliterationTouches.add(it) }
@@ -2076,7 +2085,7 @@ class InputSessionController(
                     )
                     val result = transliterationEngine.evaluateRequest(request)
                     if (applyTransliterationResult(result)) {
-                        transliterationEngine.onCharacterInput(char)
+                        transliterationEngine.acceptEvaluatedCharacter(char, result)
                         if (expectedCursorPosition >= 0) {
                             expectedCursorPosition += (result.resolvedScriptText.length - previousLength)
                         }

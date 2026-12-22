@@ -546,6 +546,52 @@ class TwoThumbRolloverSessionTest {
     private fun output() = committedBuffer.toString() + composingText
 
     @Test
+    fun projectedThumbPadsKeepDownOrderAcrossSizesAndRollAngles() {
+        // Synthetic stress fixtures only. No user measurements or age inference.
+        // Slice a tilted 3D ellipsoid at the screen. Distances in mm, then convert
+        // to the fixture's virtual dp. Width is not the contact diameter.
+        val layout = controller.renderState.value.layout
+        val expected = StringBuilder()
+        val dpPerMm = 160.0 / 25.4
+        val sizes = List(24) { 16.0 + 9.0 * it / 23 } + List(8) { 12.0 + 5.0 * it / 7 }
+        val pairs = listOf("qp", "wo", "al", "sk", "dj", "fn", "vm")
+        sizes.forEachIndexed { index, width ->
+            val pitch = Math.toRadians(20.0 + index % 6 * 5.0)
+            val a = width * (0.64 + index % 4 * 0.025)
+            val b = width / 2
+            val c = width * 0.40
+            val s = kotlin.math.sin(pitch)
+            val t = kotlin.math.cos(pitch)
+            val height = kotlin.math.sqrt(a * a * s * s + c * c * t * t)
+            val depth = height - width * (0.035 + index % 3 * 0.012)
+            val section = kotlin.math.sqrt(1 - depth * depth / (height * height))
+            val along = 2 * a * c / height * section * dpPerMm
+            val across = 2 * b * section * dpPerMm
+            val pair = pairs[index % pairs.size]
+            val start = 1000L + index * 180L
+            for (slot in 0..1) {
+                val key = layout.allKeys.first { it.primaryLabel.equals(pair[slot].toString(), true) }
+                val yaw = Math.toRadians((if (slot == 0) 1 else -1) * (28.0 + index % 5 * 6))
+                val offset = (a * a - c * c) * s * t * depth / (height * height)
+                // The aim compensates for most of the projected pad displacement.
+                val bias = 0.30 * offset * dpPerMm
+                val x = key.touchBounds.centerX + (bias * kotlin.math.sin(yaw)).toFloat()
+                val y = key.touchBounds.centerY - (bias * kotlin.math.cos(yaw)).toFloat()
+                controller.onTouchDown(x, y, layout.bounds.width, layout.bounds.height,
+                    pointerId = slot, touchMajorPx = along.toFloat(), touchMinorPx = across.toFloat(),
+                    orientationRad = yaw.toFloat(), pressure = 0.45f + index % 3 * 0.1f,
+                    motionEventDownTimeNs = (start + slot * 24L) * 1_000_000L)
+                assertEquals(key.id, controller.getPointerTrack(slot).downKey?.id)
+                controller.onTouchMove(x + (if (slot == 0) 1f else -1f), y + 0.8f, pointerId = slot)
+            }
+            releaseAt(1, start + 47 + index % 9)
+            releaseAt(0, start + 70 + index % 12)
+            expected.append(pair)
+            assertEquals("Profile $index", expected.toString(), output())
+        }
+    }
+
+    @Test
     fun shortWordBetweenSpacesIsNotADoubleSpace() {
         down("a", 0); up(0)
         down("key_space", 0); releaseAt(0, 1000)

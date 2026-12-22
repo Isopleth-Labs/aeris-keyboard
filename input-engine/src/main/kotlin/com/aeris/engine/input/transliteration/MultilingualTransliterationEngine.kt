@@ -183,6 +183,18 @@ class MultilingualTransliterationEngine(
         return evaluate()
     }
 
+    /** Use the already validated preview, including its touch evidence, once per keystroke. */
+    fun acceptEvaluatedCharacter(char: Char, result: TransliterationResult) {
+        if (!result.isComposing || result.targetLanguage != currentLanguage ||
+            result.rawLatinInput.length != rawLatinBuffer.length + 1 ||
+            result.rawLatinInput.last() != char || !result.rawLatinInput.startsWith(rawLatinBuffer)
+        ) return
+        rawLatinBuffer.append(char)
+        revision++
+        currentResolvedScriptText = result.resolvedScriptText
+        currentCandidateAlternatives = result.candidateAlternatives
+    }
+
     fun onBackspace(): TransliterationOutput {
         revision++
         if (rawLatinBuffer.isNotEmpty()) {
@@ -193,7 +205,17 @@ class MultilingualTransliterationEngine(
             currentCandidateAlternatives = emptyList()
             return TransliterationOutput.empty(currentLanguage, revision)
         }
-        return evaluate()
+        val keepHindi = currentLanguage == TransliterationLanguage.HINDI &&
+            currentResolvedScriptText.any { it in '\u0900'..'\u097F' }
+        val output = evaluate()
+        if (!keepHindi || output.resolvedScriptText.any { it in '\u0900'..'\u097F' }) return output
+        // Keep Roman alternatives selectable without switching the editor back to Latin.
+        val native = output.candidateAlternatives.firstOrNull { c ->
+            c.commitText.any { it in '\u0900'..'\u097F' }
+        }?.commitText ?: modelRegistry[currentLanguage]?.transliteratePrefix(output.rawLatinInput)
+        if (native == null || native.none { it in '\u0900'..'\u097F' }) return output
+        currentResolvedScriptText = native
+        return output.copy(resolvedScriptText = native)
     }
 
     fun onBoundaryAction(separator: String = ""): TransliterationBoundaryResult {
@@ -245,12 +267,7 @@ class MultilingualTransliterationEngine(
         } else {
             model.transliterate(input, precedingCommittedWords)
         }
-        val prefixVisual = model.transliteratePrefix(input)
-        val topText = if (candidates.isNotEmpty()) {
-            candidates.first().commitText
-        } else {
-            prefixVisual
-        }
+        val topText = candidates.firstOrNull()?.commitText ?: model.transliteratePrefix(input)
 
         return TransliterationResult(
             sessionGeneration = request.sessionGeneration,
@@ -294,13 +311,7 @@ class MultilingualTransliterationEngine(
         }
 
         val candidates = model.transliterate(input, precedingCommittedWords)
-        val prefixVisual = model.transliteratePrefix(input)
-
-        val topText = if (candidates.isNotEmpty()) {
-            candidates.first().commitText
-        } else {
-            prefixVisual
-        }
+        val topText = candidates.firstOrNull()?.commitText ?: model.transliteratePrefix(input)
 
         currentResolvedScriptText = topText
         currentCandidateAlternatives = candidates

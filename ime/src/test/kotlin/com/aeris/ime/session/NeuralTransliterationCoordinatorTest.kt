@@ -122,6 +122,23 @@ class NeuralTransliterationCoordinatorTest {
     }
 
     @Test
+    fun romanSuggestionAfterHindiBackspaceDoesNotOverwriteNativePreview() {
+        "bharat".forEach { controller.handleKeyAction(createKey(it)) }
+        controller.handleKeyAction(backspaceKey)
+        assertEquals("भार", composingText)
+        val response = NeuralCandidateResult(
+            sessionGeneration = controller.transliterationSessionGeneration,
+            compositionRevision = controller.transliterationRevision,
+            requestSequence = controller.transliterationRequestSequence,
+            targetLanguage = TransliterationLanguage.HINDI,
+            rawLatinInput = "bhara", candidates = listOf(NeuralCandidate("bhara", 99))
+        )
+        assertTrue(controller.applyNeuralCandidateResult(response))
+        assertEquals("भार", composingText)
+        assertEquals("bhara", controller.rawLatinInput)
+    }
+
+    @Test
     fun testFreshNeuralResultIsAppliedAndUpdatesComposingText() {
         val gen = controller.transliterationSessionGeneration
         val rev = controller.transliterationRevision
