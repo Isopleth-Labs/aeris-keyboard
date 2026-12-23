@@ -89,6 +89,15 @@ class TwoThumbRolloverSessionTest {
                     }
                     true
                 }
+                // This editor appends at the end and has no selection range.
+                // Return its actual caret independently of any capped text read.
+                "getExtractedText" -> android.view.inputmethod.ExtractedText().apply {
+                    partialStartOffset = -1
+                    startOffset = 0
+                    selectionStart = committedBuffer.length + composingText.length
+                    selectionEnd = selectionStart
+                    text = committedBuffer.toString() + composingText
+                }
                 "getTextBeforeCursor" -> {
                     val n = args[0] as Int
                     val text = committedBuffer.toString() + composingText

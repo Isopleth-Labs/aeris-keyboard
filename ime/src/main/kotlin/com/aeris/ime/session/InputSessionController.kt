@@ -449,7 +449,7 @@ class InputSessionController(
                     val boundary = pending ?: InputConnectionAdapter.HindiBoundary(
                         textToCommit, boundarySeparator, expectedCursorPosition - hindiSpanLength
                     )
-                    val result = inputConnectionAdapter.finishHindiPreview(boundary)
+                    val result = inputConnectionAdapter.finishHindiPreview(boundary, editor.isSensitive)
                     if (generation != transliterationSessionGeneration || revision != transliterationRevision) return false
                     if (result == InputConnectionAdapter.BoundaryResult.DETACHED) {
                         abandonTransliteration()

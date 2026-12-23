@@ -55,6 +55,10 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     private var skipNextRead = false
     private var blockReads = false
     private var partialRead = false
+    private var readLimit = Int.MAX_VALUE
+    private var positionsAvailable = true
+    private var extractSuffix = false
+    private var extractCalls = 0
     private var writes = 0
     private val committedBuffer = StringBuilder()
 
@@ -141,7 +145,20 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     }
                     val n = args[0] as Int
                     val total = committedBuffer.toString() + composingText
-                    total.takeLast(if (partialRead) 1 else n)
+                    total.takeLast(if (partialRead) 1 else minOf(n, readLimit))
+                }
+                "getExtractedText" -> {
+                    extractCalls++
+                    if (!positionsAvailable) return@newProxyInstance null
+                    val total = committedBuffer.toString() + composingText
+                    android.view.inputmethod.ExtractedText().apply {
+                        val portion = total.takeLast(10)
+                        startOffset = total.length - portion.length
+                        selectionStart = portion.length
+                        selectionEnd = selectionStart
+                        partialStartOffset = -1
+                        if (extractSuffix) text = portion
+                    }
                 }
                 "performEditorAction" -> { actions.add(args[0] as Int); performed = true; true }
                 "beginBatchEdit" -> true
@@ -1053,4 +1070,135 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         assertEquals(TransliterationMode.AUTO, controller.transliterationEngine.activeMode)
         assertEquals("घर ", committedBuffer.toString())
     }
+
+    private fun startAtOffset(offset: Int) {
+        committedBuffer.append("x".repeat(offset))
+        controller.startSession({ connection }, createEditorInfo().apply {
+            initialSelStart = offset
+            initialSelEnd = offset
+        })
+    }
+
+    @Test
+    fun legacyEditorDonePastOffset255UsesAbsoluteSelection() {
+        startAtOffset(300)
+        typeWord("ghar")
+        controller.handleKeyAction(enterKey)
+        assertEquals("x".repeat(300) + "घर", committedBuffer.toString())
+        assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
+    @Test
+    fun legacyEditorPunctuationPastOffset255DoesNotStall() {
+        startAtOffset(300)
+        typeWord("ghar.")
+        assertEquals("x".repeat(300) + "घर.", committedBuffer.toString())
+    }
+
+    @Test
+    fun truncatedReadCannotAuthorizeASecondCopyOfAnAppliedRepeat() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("ghar")
+        readLimit = 3
+        controller.handleKeyAction(spaceKey)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर घर ", committedBuffer.toString())
+        assertEquals(2, writes)
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun missingPositionDoesNotTurnACappedReadIntoRejection() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("ghar")
+        readLimit = 3
+        positionsAvailable = false
+        controller.handleKeyAction(spaceKey)
+        controller.handleKeyAction(enterKey)
+        assertEquals(2, writes)
+        assertTrue(actions.isEmpty())
+        positionsAvailable = true
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर घर ", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun movedCaretAtIdenticalSuffixCannotReleaseDeferredDeletionOrDone() {
+        typeWord("ghar")
+        acknowledgeDispatchOnly = true
+        rejectCommit = true
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        // The receiving app moves to an existing identical suffix.
+        composingText = ""
+        committedBuffer.append("घर ")
+        controller.onUpdateSelection(2, 2, 3, 3)
+        blockReads = false
+        dropCommitReadback = false
+        rejectCommit = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+    }
+
+    @Test
+    fun editorWithNoBeforeCursorReadCanConfirmViaIndependentSnapshot() {
+        typeWord("ghar")
+        blockReads = true
+        extractSuffix = true
+        controller.handleKeyAction(spaceKey)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(1, writes)
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun sensitiveBoundaryNeverRequestsLegacyExtraction() {
+        startNoSuggestionsEditor()
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        dropCommitReadback = false
+        assertEquals("घर ", committedBuffer.toString())
+        blockReads = true
+        extractSuffix = true
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals(1, actions.size)
+        assertEquals(0, extractCalls)
+    }
+
+    @Test
+    fun snapshotOnlyEditorCanSubmitDoneOnFirstPress() {
+        typeWord("ghar")
+        blockReads = true
+        extractSuffix = true
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun movedCaretWithoutIndependentEvidenceCannotSendDone() {
+        positionsAvailable = false
+        loseSpaceReadback()
+        controller.onUpdateSelection(2, 2, 3, 3)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
 }

@@ -2,6 +2,7 @@ package com.aeris.engine.input
 
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import com.aeris.core.model.session.EditorContext
 import com.aeris.core.model.session.ImeAction
@@ -47,24 +48,39 @@ class InputConnectionAdapter {
         internal var connection: InputConnection? = null
         internal var awaitingRead = false
         internal var needsPosition = false
+        internal var observedEnd = false
         var confirmOnly = false
         val end: Int get() = if (start < 0) -1 else start + word.length + separator.length
     }
 
-    // In a long editor the zero-width API supplies the absolute offset without
-    // retrieving the document. A saturated legacy window cannot prove position.
-    private fun cursorOffset(ic: InputConnection, end: Int): Int? {
+    // A short read can be an editor-imposed cap, even with a large request.
+    // Only explicit selection metadata supplies an absolute position. Never
+    // retain editor text. Legacy extraction hints are advisory, so skip it in
+    // private fields even when we only need a position.
+    private fun cursorOffset(ic: InputConnection, sensitive: Boolean, suffix: String = ""): Int? {
+        fun checked(offset: Int, start: Int, end: Int, text: CharSequence?): Int? {
+            if (offset < 0 || start < 0 || start != end || offset > Int.MAX_VALUE - end) return null
+            if (suffix.isNotEmpty() && (text == null || end > text.length || end < suffix.length ||
+                    !text.regionMatches(end - suffix.length, suffix, 0, suffix.length))) return null
+            return offset + end
+        }
         if (android.os.Build.VERSION.SDK_INT >= 31) {
-            val context = runCatching { ic.getSurroundingText(0, 0, 0) }.getOrNull()
-            if (context != null && context.offset >= 0 && context.selectionStart == context.selectionEnd) {
-                return context.offset + context.selectionEnd
+            val context = runCatching { ic.getSurroundingText(suffix.length, 0, 0) }.getOrNull()
+            if (context != null && context.offset >= 0) {
+                return checked(context.offset, context.selectionStart, context.selectionEnd, context.text)
             }
         }
-        val limit = end.coerceIn(0, 255) + 1
-        return ic.getTextBeforeCursor(limit, 0)?.length?.takeIf { it < limit }
+        if (sensitive) return null
+        val request = ExtractedTextRequest().apply {
+            hintMaxChars = suffix.length.coerceAtLeast(1)
+            hintMaxLines = 1
+        }
+        val snapshot = runCatching { ic.getExtractedText(request, 0) }.getOrNull() ?: return null
+        if (snapshot.partialStartOffset >= 0) return null
+        return checked(snapshot.startOffset, snapshot.selectionStart, snapshot.selectionEnd, snapshot.text)
     }
 
-    fun finishHindiPreview(boundary: HindiBoundary): BoundaryResult {
+    fun finishHindiPreview(boundary: HindiBoundary, sensitive: Boolean): BoundaryResult {
         val ic = inputConnection ?: return BoundaryResult.UNKNOWN
         if (boundary.connection != null && boundary.connection !== ic) return BoundaryResult.DETACHED
         boundary.connection = ic
@@ -73,7 +89,7 @@ class InputConnectionAdapter {
             if (boundary.start < 0) return BoundaryResult.UNKNOWN
             // Replacement may leave the cursor stationary. Compare to the
             // beginning of THIS composition, not to the pre-commit cursor.
-            return when (cursorOffset(ic, boundary.end)) {
+            return when (cursorOffset(ic, sensitive)) {
                 boundary.end -> BoundaryResult.CONFIRMED
                 boundary.start -> BoundaryResult.DECLINED
                 null -> BoundaryResult.UNKNOWN
@@ -87,10 +103,20 @@ class InputConnectionAdapter {
             }
             return if (boundary.needsPosition) position() else BoundaryResult.CONFIRMED
         }
+        // A move onto an existing matching word cannot prove the previous
+        // write. Only accept a cursor echo if we observed the endpoint first.
+        if (boundary.confirmOnly && !boundary.observedEnd) return BoundaryResult.DETACHED
         return try {
             val visible = ic.getTextBeforeCursor(expected.length, 0)
             if (boundary.awaitingRead || boundary.confirmOnly) {
-                val status = applied(visible ?: return BoundaryResult.UNKNOWN)
+                if (visible == null) {
+                    // Some editors implement only the snapshot API. Require
+                    // both text and position before releasing any queued edit.
+                    return if (boundary.end >= 0 && cursorOffset(ic, sensitive, expected) == boundary.end) {
+                        BoundaryResult.CONFIRMED
+                    } else BoundaryResult.UNKNOWN
+                }
+                val status = applied(visible)
                 if (status != BoundaryResult.DECLINED) return status
                 if (boundary.confirmOnly) return BoundaryResult.DETACHED
                 boundary.awaitingRead = false
@@ -108,12 +134,21 @@ class InputConnectionAdapter {
             // With no baseline or an identical suffix, only the new endpoint
             // distinguishes this write from a refused repeat of an older word.
             boundary.needsPosition = visible == null || matches
+            boundary.observedEnd = false
             boundary.awaitingRead = true
             if (!ic.commitText(expected, 1)) {
                 boundary.awaitingRead = false
                 return BoundaryResult.DECLINED
             }
-            val status = applied(ic.getTextBeforeCursor(expected.length, 0) ?: return BoundaryResult.UNKNOWN)
+            val written = ic.getTextBeforeCursor(expected.length, 0)
+            if (visible == null && written == null && boundary.end >= 0 &&
+                cursorOffset(ic, sensitive, expected) == boundary.end) {
+                return BoundaryResult.CONFIRMED
+            }
+            val status = written?.let { applied(it) } ?: BoundaryResult.UNKNOWN
+            if (status == BoundaryResult.UNKNOWN && boundary.end >= 0) {
+                boundary.observedEnd = cursorOffset(ic, sensitive) == boundary.end
+            }
             boundary.awaitingRead = status == BoundaryResult.UNKNOWN
             status
         } catch (_: Exception) {
