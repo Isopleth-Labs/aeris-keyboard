@@ -938,4 +938,119 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         assertEquals("", committedBuffer.toString())
         assertEquals("", composingText)
     }
+
+    @Test
+    fun canonicalBackspaceWaitsInOrderWhenReadbackIsStillUnavailable() {
+        loseSpaceReadback()
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        blockReads = false
+        typeWord("m")
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals("m", controller.rawLatinInput)
+    }
+
+    @Test
+    fun punctuationThatStartedARejectedBoundaryIsRetained() {
+        typeWord("gha")
+        rejectPreview = true
+        typeWord("r")
+        rejectCommit = true
+        typeWord(".")
+        assertEquals("", committedBuffer.toString())
+        rejectCommit = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर.", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun equalLengthExistingHindiSpanFinishesWithoutASecondInsertion() {
+        typeWord("bharat")
+        controller.executeCanonicalBackspace()
+        assertEquals("भार", composingText)
+        rejectPreview = true
+        controller.executeCanonicalBackspace()
+        assertEquals("bhar", controller.rawLatinInput)
+        controller.handleKeyAction(enterKey)
+        assertEquals("भार", committedBuffer.toString())
+        assertEquals(1, actions.size)
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun matchingPreviouslyCommittedWordCannotSatisfyNewDone() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        controller.executeCanonicalBackspace()
+        assertEquals("घर", committedBuffer.toString())
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("ghar")
+        rejectCommit = true
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        assertEquals("ghar", controller.rawLatinInput)
+        rejectCommit = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घरघर", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun missingBaselineCannotConfirmRefusedRepeatFromOldSuffix() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("ghar")
+        rejectCommit = true
+        blockReads = true
+        controller.handleKeyAction(spaceKey)
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        assertEquals("ghar", controller.rawLatinInput)
+        rejectCommit = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर घर ", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun predictedCursorAfterRefusalCannotRetargetTheRetry() {
+        typeWord("ghar")
+        acknowledgeDispatchOnly = true
+        rejectCommit = true
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        dropCommitReadback = false
+        rejectCommit = false
+        composingText = ""
+        committedBuffer.append("abc")
+        controller.onUpdateSelection(2, 2, 3, 3)
+        controller.handleKeyAction(enterKey)
+        assertEquals("abc", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    @Test
+    fun settingsResumeAfterBlockedBoundaryWithoutAnotherEmission() = kotlinx.coroutines.test.runTest {
+        controller.stopObservingSettings()
+        controller = InputSessionController(context = null, coroutineScope = backgroundScope)
+        controller.startSession({ connection }, createEditorInfo())
+        testScheduler.runCurrent()
+        loseSpaceReadback()
+        blockReads = true
+        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
+        testScheduler.runCurrent()
+        assertEquals(TransliterationMode.LOCKED_LANGUAGE, controller.transliterationEngine.activeMode)
+        blockReads = false
+        controller.handleKeyAction(spaceKey)
+        testScheduler.runCurrent()
+        assertEquals(TransliterationMode.AUTO, controller.transliterationEngine.activeMode)
+        assertEquals("घर ", committedBuffer.toString())
+    }
 }

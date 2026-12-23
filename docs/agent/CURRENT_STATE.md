@@ -4,7 +4,9 @@
 
 On 8729436, losing the read immediately after a successful Hindi Space and then pressing Done inserted the same word twice. Fourteen of the first sixteen new cases failed before the change. [Review and verification](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252).
 
-Reconcile the original word and separator before the next edit. A delayed preview cannot replace them. If the editor already ended in the same word, check cursor progress before accepting another occurrence. A real selection move or a new editor cancels pending work. Local verification passed 586 scoped tests including 50 commit-policy and five editor-precedence tests. See the PR for the latest physical, CI and human review status. Earlier A024 results do not verify this revision.
+Reconcile the original word and separator before the next edit. A delayed preview cannot replace them. If the editor already ended in the same word, check cursor progress before accepting another occurrence. A real selection move or a new editor cancels pending work. The A024 dispatch-only comparison passed 1/10 scenarios on 8729436 and 10/10 twice on b03f95b.
+
+[Follow-up review](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6482615215) reproduced seven additional cases. Use the start of the current composition to distinguish an equal-length replacement from an earlier identical word. Preserve blocked canonical Backspace and the triggering literal in edit order. Revisit blocked settings after confirmation. A predicted caret destination allows verification only. Local verification passed 593 scoped tests including 57 commit-policy and five editor-precedence tests. The follow-up APK passed seven lost-readback, four refusal and eight Hindi Space and Backspace scenarios through the A024 touchscreen injection harness. The separate Binder fixture passed 15/15. Restored the pre-test package, settings and selected IME. See the PR for the latest CI and human review status.
 
 ## 2026-12-22 | PR 31 Hindi commit and deletion
 

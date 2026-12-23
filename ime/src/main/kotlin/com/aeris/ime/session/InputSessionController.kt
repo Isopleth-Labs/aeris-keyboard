@@ -83,6 +83,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -330,12 +331,16 @@ class InputSessionController(
     internal var transliterationLastAcceptedSequence: Long = 0L
         private set
 
-    private var hindiPreviewRejected = false
     private var hindiSpanLength = 0
     // Cleared with the composition generation on editor change, cancellation or completion.
+    private sealed interface DeferredEdit {
+        data object Backspace : DeferredEdit
+        class Tap(val key: CompiledKey, val layer: LayerType) : DeferredEdit
+    }
+
     private class PendingHindi(val write: InputConnectionAdapter.HindiBoundary) {
         // Only accepted edits in this composition. Never defer an editor action.
-        val edits = ArrayDeque<Pair<CompiledKey, LayerType>>()
+        val edits = ArrayDeque<DeferredEdit>()
     }
     private var pendingHindiBoundary: PendingHindi? = null
     private var hindiDeletionRevision = -1L
@@ -380,13 +385,11 @@ class InputSessionController(
     private fun showTransliterationPreview(text: String) {
         if (isExplicitHindi()) {
             if (pendingHindiBoundary != null) return
-            hindiPreviewRejected = !inputConnectionAdapter.dispatchPreview(text)
-            if (!hindiPreviewRejected) {
+            if (inputConnectionAdapter.dispatchPreview(text)) {
                 if (expectedCursorPosition >= 0) expectedCursorPosition += text.length - hindiSpanLength
                 hindiSpanLength = text.length
             }
         } else {
-            hindiPreviewRejected = false
             inputConnectionAdapter.setComposingText(text)
         }
     }
@@ -397,8 +400,10 @@ class InputSessionController(
         // The original boundary has been recorded exactly once. Process blocked
         // edits in accepted order before the new action, without re-firing haptics.
         while (pending.edits.isNotEmpty()) {
-            val (key, layer) = pending.edits.removeFirst()
-            handleKeyAction(key, layer)
+            when (val edit = pending.edits.removeFirst()) {
+                DeferredEdit.Backspace -> executeCanonicalBackspace()
+                is DeferredEdit.Tap -> handleKeyAction(edit.key, edit.layer)
+            }
             pendingHindiBoundary?.let {
                 it.edits.addAll(pending.edits)
                 return false
@@ -441,8 +446,10 @@ class InputSessionController(
                     if (editor.layoutMode == EditorLayoutMode.PASSWORD || editor.layoutMode.isKeypad) return false
                     val generation = transliterationSessionGeneration
                     val revision = transliterationRevision
-                    val boundary = pending ?: InputConnectionAdapter.HindiBoundary(textToCommit, boundarySeparator)
-                    val result = inputConnectionAdapter.finishHindiPreview(boundary, !hindiPreviewRejected)
+                    val boundary = pending ?: InputConnectionAdapter.HindiBoundary(
+                        textToCommit, boundarySeparator, expectedCursorPosition - hindiSpanLength
+                    )
+                    val result = inputConnectionAdapter.finishHindiPreview(boundary)
                     if (generation != transliterationSessionGeneration || revision != transliterationRevision) return false
                     if (result == InputConnectionAdapter.BoundaryResult.DETACHED) {
                         abandonTransliteration()
@@ -451,7 +458,6 @@ class InputSessionController(
                     }
                     if (result != InputConnectionAdapter.BoundaryResult.CONFIRMED) {
                         if (pending == null) pendingHindiBoundary = PendingHindi(boundary)
-                        hindiPreviewRejected = true
                         return false
                     }
                     if (editor.isSensitive) {
@@ -542,10 +548,11 @@ class InputSessionController(
         transliterationRevision = 0L
         transliterationRequestSequence = 0L
         transliterationLastAcceptedSequence = 0L
-        hindiPreviewRejected = false
         hindiSpanLength = 0
+        val wasPending = pendingHindiBoundary != null
         pendingHindiBoundary = null
         hindiDeletionRevision = -1L
+        if (wasPending) boundarySettled.value = transliterationSessionGeneration
     }
 
     internal fun cancelTransliterationAndReset() {
@@ -720,6 +727,7 @@ class InputSessionController(
     }
 
     private val configJob: Job
+    private val boundarySettled = MutableStateFlow(0L)
 
     internal fun stopObservingSettings() {
         configJob.cancel()
@@ -732,7 +740,9 @@ class InputSessionController(
         gestureEngine.longPressTimeoutMs = lastSeenConfig.longPressDurationMs.toLong()
         val settingsContext = if (context != null) Dispatchers.Main.immediate else kotlin.coroutines.EmptyCoroutineContext
         configJob = coroutineScope.launch(settingsContext) {
-            RuntimeKeyboardConfigStore.config.collect { config ->
+            // Revisit settings that had to wait for a pending write, even
+            // when the store never emits another configuration.
+            RuntimeKeyboardConfigStore.config.combine(boundarySettled) { config, _ -> config }.collect { config ->
                 if (config == lastSeenConfig) return@collect
                 val currentOptions = _renderState.value.layoutOptions
                 val newOptions = resolveOptionsForContext(_renderState.value.editorContext)
@@ -1048,10 +1058,15 @@ class InputSessionController(
         if (newSelStart == newSelEnd) {
             val boundary = pendingHindiBoundary?.write
             if (boundary != null && expectedCursorPosition >= 0) {
-                val after = expectedCursorPosition - hindiSpanLength + boundary.word.length + boundary.separator.length
+                val after = boundary.end
                 // A move back FROM the new position is external even when it
                 // lands exactly at the previous preview offset.
-                if (newSelStart == after) return
+                if (newSelStart == after) {
+                    // An unrelated move can land at the predicted offset too.
+                    // Allow confirmation there, never a blind replacement.
+                    if (oldSelStart != after) boundary.confirmOnly = true
+                    return
+                }
                 if (oldSelStart == after && oldSelEnd == after) {
                     expectedCursorPosition = after
                     cursorCount = 0
@@ -2036,7 +2051,10 @@ class InputSessionController(
     }
 
     fun executeCanonicalBackspace() = runInternalEdit {
-        if (!reconcileHindiBoundary()) return@runInternalEdit
+        if (!reconcileHindiBoundary()) {
+            pendingHindiBoundary?.edits?.addLast(DeferredEdit.Backspace)
+            return@runInternalEdit
+        }
         lastSpaceTimestamp = 0L
 
         // Transliteration resolver-level undo: pop last Latin token, recompute Indic script
@@ -2103,7 +2121,6 @@ class InputSessionController(
                     expectedCursorPosition -= if (isExplicitHindi()) hindiSpanLength else previousLength
                 }
                 hindiSpanLength = 0
-                hindiPreviewRejected = false
             }
             return@runInternalEdit
         }
@@ -2160,6 +2177,12 @@ class InputSessionController(
 
     fun handleKeyAction(key: CompiledKey) = handleKeyAction(key, _renderState.value.layerType)
 
+    private fun finishBeforeCharacter(key: CompiledKey, layer: LayerType): Boolean {
+        if (finalizeTransliterationAndReset()) return true
+        pendingHindiBoundary?.edits?.addLast(DeferredEdit.Tap(key, layer))
+        return false
+    }
+
     // A queued switch can change the visible layer after a tap was accepted.
     private fun handleKeyAction(key: CompiledKey, acceptedLayer: LayerType) = runInternalEdit {
         val t0 = System.nanoTime()
@@ -2169,7 +2192,7 @@ class InputSessionController(
             if (!reconcileHindiBoundary()) {
                 if (key.type == KeyType.CHARACTER || key.type == KeyType.BACKSPACE ||
                     (key.type == KeyType.SPACE && !retrySpace)) {
-                    pendingHindiBoundary?.edits?.addLast(key to acceptedLayer)
+                    pendingHindiBoundary?.edits?.addLast(DeferredEdit.Tap(key, acceptedLayer))
                 }
                 return@runInternalEdit
             }
@@ -2199,7 +2222,7 @@ class InputSessionController(
                 val targetLang = translitPolicy.effectiveTargetLanguage
                 if (translitPolicy.enabled && targetLang != null) {
                     if (targetLang != transliterationEngine.activeLanguage) {
-                        if (!finalizeTransliterationAndReset()) return@runInternalEdit
+                        if (!finishBeforeCharacter(key, acceptedLayer)) return@runInternalEdit
                         transliterationEngine.setMode(config.transliterationMode, targetLang)
                     }
 
@@ -2207,7 +2230,7 @@ class InputSessionController(
 
                     // In symbol layers, type literal characters
                     if (isSymbolLayer) {
-                        if (transliterationEngine.isComposing && !finalizeTransliterationAndReset()) return@runInternalEdit
+                        if (transliterationEngine.isComposing && !finishBeforeCharacter(key, acceptedLayer)) return@runInternalEdit
                         if (expectedCursorPosition >= 0) expectedCursorPosition += rawText.length
                         inputConnectionAdapter.commitText(rawText)
                         val req = compositionSession.onCharacterTyped(rawText, latestTouchObservation)
@@ -2220,7 +2243,7 @@ class InputSessionController(
                     // Punctuation boundaries in alpha layer (e.g. '.', ',', '!', '?')
                     if (!char.isLetter()) {
                         if (transliterationEngine.isComposing) {
-                            if (!finalizeTransliterationAndReset()) return@runInternalEdit
+                            if (!finishBeforeCharacter(key, acceptedLayer)) return@runInternalEdit
                         }
                         if (expectedCursorPosition >= 0) expectedCursorPosition += rawText.length
                         inputConnectionAdapter.commitText(rawText)
