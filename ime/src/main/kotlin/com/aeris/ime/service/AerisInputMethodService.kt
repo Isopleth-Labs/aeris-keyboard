@@ -289,7 +289,7 @@ class AerisInputMethodService : InputMethodService() {
 
         val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         sessionController.updateTheme(isNightMode)
-        sessionController.startSession({ currentInputConnection }, info)
+        sessionController.startSession({ currentInputConnection }, info, restarting)
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {

@@ -1164,6 +1164,26 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     }
 
     @Test
+    fun restartingSameEditorFinishesRetainedCompositionBeforeNextPreview() {
+        typeWord("ghar")
+        assertEquals("घर", composingText)
+        controller.startSession({ connection }, createEditorInfo().apply {
+            initialSelStart = 2
+            initialSelEnd = 2
+        }, restarting = true)
+        typeWord("mera")
+        assertEquals("घरमेरा", committedBuffer.toString() + composingText)
+    }
+
+    @Test
+    fun restartCannotFinishAnotherConnectionsComposition() {
+        typeWord("ghar")
+        controller.startSession({ createTestInputConnection() }, createEditorInfo(), restarting = true)
+        assertEquals("", committedBuffer.toString())
+        assertEquals("घर", composingText)
+    }
+
+    @Test
     fun sensitiveBoundaryNeverRequestsLegacyExtraction() {
         startNoSuggestionsEditor()
         dropCommitReadback = true

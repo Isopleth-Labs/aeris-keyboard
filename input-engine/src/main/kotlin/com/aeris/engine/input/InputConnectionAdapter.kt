@@ -9,16 +9,19 @@ import com.aeris.core.model.session.ImeAction
 
 class InputConnectionAdapter {
 
+    private var previewConnection: InputConnection? = null
     private var inputConnectionProvider: (() -> InputConnection?)? = null
 
     private val inputConnection: InputConnection?
         get() = inputConnectionProvider?.invoke()
 
     fun setInputConnection(ic: InputConnection?) {
+        previewConnection = null
         this.inputConnectionProvider = { ic }
     }
 
     fun setInputConnectionProvider(provider: () -> InputConnection?) {
+        previewConnection = null
         this.inputConnectionProvider = provider
     }
 
@@ -35,9 +38,17 @@ class InputConnectionAdapter {
 
     // RemoteInputConnection acknowledges dispatch, not application by the editor.
     fun dispatchPreview(text: CharSequence): Boolean = try {
-        inputConnection?.setComposingText(text, 1) == true
+        val ic = inputConnection
+        (ic?.setComposingText(text, 1) == true).also { if (it) previewConnection = ic }
     } catch (_: Exception) {
         false
+    }
+
+    // A provider can already point to another editor during restart.
+    fun finishRetainedPreview(current: InputConnection?) {
+        if (current != null && current === previewConnection) {
+            runCatching { current.finishComposingText() }
+        }
     }
 
     enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN, DETACHED }

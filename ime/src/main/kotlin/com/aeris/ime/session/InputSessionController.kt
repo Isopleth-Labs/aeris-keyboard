@@ -879,7 +879,10 @@ class InputSessionController(
         )
     }
 
-    fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?) {
+    fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?, restarting: Boolean = false) {
+        if (restarting && hindiSpanLength > 0 && transliterationEngine.isComposing) {
+            inputConnectionAdapter.finishRetainedPreview(icProvider())
+        }
         clearContacts()
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         abandonTransliteration()
