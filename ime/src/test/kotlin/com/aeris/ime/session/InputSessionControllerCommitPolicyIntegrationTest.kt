@@ -54,6 +54,8 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     private var dropCommitReadback = false
     private var skipNextRead = false
     private var blockReads = false
+    private var trailingSpace = false
+    private var moveBeforePositionRead = false
     private var partialRead = false
     private var readLimit = Int.MAX_VALUE
     private var positionsAvailable = true
@@ -124,6 +126,12 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                 "commitText" -> {
                     writes++
                     skipNextRead = dropCommitReadback
+                    // Move independently of which reads the adapter elects to issue.
+                    if (moveBeforePositionRead && rejectCommit && trailingSpace) {
+                        committedBuffer.append(composingText).append(" ")
+                        composingText = ""
+                        trailingSpace = false
+                    }
                     if (rejectCommit) return@newProxyInstance acknowledgeDispatchOnly
                     val text = args[0] as CharSequence
                     composingText = ""
@@ -147,6 +155,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     val total = committedBuffer.toString() + composingText
                     total.takeLast(if (partialRead) 1 else minOf(n, readLimit))
                 }
+                "getTextAfterCursor" -> if (trailingSpace) " " else ""
                 "getExtractedText" -> {
                     extractCalls++
                     if (!positionsAvailable) return@newProxyInstance null
@@ -1251,5 +1260,104 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         positionsAvailable = true
         assertTrue(controller.commitEmoji("🙂"))
         assertEquals("घर🙂", committedBuffer.toString())
+    }
+
+    @Test
+    fun cappedDirectReadCanConfirmDoneWithCompleteSnapshot() {
+        typeWord("ghar")
+        readLimit = 1
+        extractSuffix = true
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    private fun restartAtBoundary(ic: InputConnection = connection, offset: Int = 3, field: Int = 0) {
+        controller.startSession({ ic }, createEditorInfo().apply {
+            initialSelStart = offset
+            initialSelEnd = offset
+            fieldId = field
+        }, restarting = true)
+    }
+
+    @Test
+    fun sameCaretRestartRecoversQueuedBackspace() {
+        loseSpaceReadback()
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        blockReads = false
+        restartAtBoundary()
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(1, writes)
+    }
+
+    @Test
+    fun sameCaretRestartKeepsLettersWhileReadbackStillUnavailable() {
+        loseSpaceReadback()
+        blockReads = true
+        typeWord("me")
+        restartAtBoundary()
+        blockReads = false
+        typeWord("ra")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर मेरा ", committedBuffer.toString())
+        assertEquals(2, writes)
+    }
+
+    @Test
+    fun restartAtAnotherFieldCannotReleaseQueuedBackspace() {
+        loseSpaceReadback()
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        blockReads = false
+        restartAtBoundary(field = 91)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+    }
+
+    @Test
+    fun restartAtDifferentCaretCannotReleaseQueuedBackspace() {
+        loseSpaceReadback()
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        blockReads = false
+        restartAtBoundary(offset = 1)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+    }
+
+    @Test
+    fun moveBeforePositionReadCannotReleaseBackspaceOrDone() {
+        typeWord("ghar")
+        trailingSpace = true
+        moveBeforePositionRead = true
+        rejectCommit = true
+        acknowledgeDispatchOnly = true
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        controller.onUpdateSelection(2, 2, 3, 3)
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+    }
+
+    @Test
+    fun delayedSelectionCallbackCannotSubmitAnOlderSuffix() {
+        typeWord("ghar")
+        trailingSpace = true
+        moveBeforePositionRead = true
+        rejectCommit = true
+        acknowledgeDispatchOnly = true
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
     }
 }

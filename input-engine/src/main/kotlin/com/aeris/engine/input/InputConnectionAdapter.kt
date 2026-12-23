@@ -60,6 +60,10 @@ class InputConnectionAdapter {
         internal var awaitingRead = false
         internal var needsPosition = false
         internal var observedEnd = false
+        internal var separatorAlreadyPresent = false
+        fun canResume(ic: InputConnection?, caret: Int): Boolean =
+            ic != null && ic === connection && observedEnd && caret == end
+
         var confirmOnly = false
         val end: Int get() = if (start < 0) -1 else start + word.length + separator.length
     }
@@ -107,9 +111,12 @@ class InputConnectionAdapter {
                 else -> BoundaryResult.DETACHED
             }
         }
+        fun snapshotConfirms() = boundary.end >= 0 && cursorOffset(ic, sensitive, expected) == boundary.end
         fun applied(visible: CharSequence): BoundaryResult {
             if (!expected.contentEquals(visible)) {
-                if (visible.isNotEmpty() && expected.endsWith(visible)) return BoundaryResult.UNKNOWN
+                if (visible.isNotEmpty() && expected.endsWith(visible)) {
+                    return if (snapshotConfirms()) BoundaryResult.CONFIRMED else BoundaryResult.UNKNOWN
+                }
                 return if (boundary.confirmOnly) BoundaryResult.DETACHED else BoundaryResult.DECLINED
             }
             return if (boundary.needsPosition) position() else BoundaryResult.CONFIRMED
@@ -120,10 +127,15 @@ class InputConnectionAdapter {
         return try {
             val visible = ic.getTextBeforeCursor(expected.length, 0)
             if (boundary.awaitingRead || boundary.confirmOnly) {
+                // An earlier identical suffix is ambiguous even if the editor
+                // has not delivered its selection callback yet.
+                if (boundary.separatorAlreadyPresent) {
+                    return if (visible == null) BoundaryResult.UNKNOWN else BoundaryResult.DETACHED
+                }
                 if (visible == null) {
                     // Some editors implement only the snapshot API. Require
                     // both text and position before releasing any queued edit.
-                    return if (boundary.end >= 0 && cursorOffset(ic, sensitive, expected) == boundary.end) {
+                    return if (snapshotConfirms()) {
                         BoundaryResult.CONFIRMED
                     } else BoundaryResult.UNKNOWN
                 }
@@ -145,6 +157,15 @@ class InputConnectionAdapter {
             // With no baseline or an identical suffix, only the new endpoint
             // distinguishes this write from a refused repeat of an older word.
             boundary.needsPosition = visible == null || matches
+            // A move may precede its callback AND our post-write cursor read.
+            // If the next character already matches the proposed separator,
+            // arriving there cannot establish that the write inserted it.
+            val following = if (boundary.separator.isNotEmpty() && visible?.endsWith(boundary.word) == true) {
+                runCatching { ic.getTextAfterCursor(1, 0) }.getOrNull()
+            } else null
+            boundary.separatorAlreadyPresent = following != null &&
+                following.firstOrNull() == boundary.separator.first()
+            val distinctEndpoint = following != null && !boundary.separatorAlreadyPresent
             boundary.observedEnd = false
             boundary.awaitingRead = true
             if (!ic.commitText(expected, 1)) {
@@ -152,13 +173,12 @@ class InputConnectionAdapter {
                 return BoundaryResult.DECLINED
             }
             val written = ic.getTextBeforeCursor(expected.length, 0)
-            if (visible == null && written == null && boundary.end >= 0 &&
-                cursorOffset(ic, sensitive, expected) == boundary.end) {
+            if (visible == null && written == null && snapshotConfirms()) {
                 return BoundaryResult.CONFIRMED
             }
             val status = written?.let { applied(it) } ?: BoundaryResult.UNKNOWN
             if (status == BoundaryResult.UNKNOWN && boundary.end >= 0) {
-                boundary.observedEnd = cursorOffset(ic, sensitive) == boundary.end
+                boundary.observedEnd = distinctEndpoint && cursorOffset(ic, sensitive) == boundary.end
             }
             boundary.awaitingRead = status == BoundaryResult.UNKNOWN
             status

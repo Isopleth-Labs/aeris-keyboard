@@ -332,6 +332,8 @@ class InputSessionController(
         private set
 
     private var hindiSpanLength = 0
+    private data class EditorOwner(val packageName: String, val fieldId: Int, val inputType: Int, val options: Int)
+    private var currentEditorOwner: EditorOwner? = null
     // Cleared with the composition generation on editor change, cancellation or completion.
     private sealed interface DeferredEdit {
         data object Backspace : DeferredEdit
@@ -880,12 +882,28 @@ class InputSessionController(
     }
 
     fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?, restarting: Boolean = false) {
-        if (restarting && hindiSpanLength > 0 && transliterationEngine.isComposing) {
+        val owner = editorInfo?.packageName?.let {
+            EditorOwner(it, editorInfo.fieldId, editorInfo.inputType, editorInfo.imeOptions)
+        }
+        val sameField = restarting && owner != null && owner == currentEditorOwner
+        val pending = pendingHindiBoundary
+        if (sameField && pending != null && editorInfo != null &&
+            editorInfo.initialSelStart == editorInfo.initialSelEnd &&
+            pending.write.canResume(icProvider(), editorInfo.initialSelEnd)) {
+            // Do not reset the queued edits or the composition they belong to.
+            // The same editor may still be unable to confirm the write.
+            clearContacts()
+            inputConnectionAdapter.setInputConnectionProvider(icProvider)
+            runInternalEdit { reconcileHindiBoundary() }
+            return
+        }
+        if (sameField && hindiSpanLength > 0 && transliterationEngine.isComposing) {
             inputConnectionAdapter.finishRetainedPreview(icProvider())
         }
         clearContacts()
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         abandonTransliteration()
+        currentEditorOwner = owner
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
         val context = EditorContextParser.parse(editorInfo)
@@ -962,6 +980,7 @@ class InputSessionController(
         clearContacts()
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         this.context?.let { ctx -> ContinuousTelemetryManager.onEditorSessionFinished(ctx) }
+        currentEditorOwner = null
         inputConnectionAdapter.setInputConnectionProvider { null }
         krutiDevResolver.reset()
         remingtonResolver.reset()
