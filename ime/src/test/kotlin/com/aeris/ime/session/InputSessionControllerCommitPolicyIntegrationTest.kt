@@ -1164,6 +1164,26 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     }
 
     @Test
+    fun blockedPasteReportsRetryAndDoesNotSaveThePayload() {
+        loseSpaceReadback()
+        blockReads = true
+        assertFalse(controller.commitClipboardText("sample"))
+        blockReads = false
+        assertTrue(controller.commitClipboardText("retry"))
+        assertEquals("घर retry", committedBuffer.toString())
+    }
+
+    @Test
+    fun blockedEmojiReportsRetryWhenItStartsTheBoundary() {
+        typeWord("ghar")
+        blockReads = true
+        assertFalse(controller.commitEmoji("🙂"))
+        blockReads = false
+        assertTrue(controller.commitEmoji("🙂"))
+        assertEquals("घर🙂", committedBuffer.toString())
+    }
+
+    @Test
     fun restartingSameEditorFinishesRetainedCompositionBeforeNextPreview() {
         typeWord("ghar")
         assertEquals("घर", composingText)
@@ -1221,4 +1241,15 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         assertFalse(controller.isTransliterationComposing)
     }
 
+    @Test
+    fun toolInsertionWaitsForPositionWhenPreviewAlreadyMatches() {
+        typeWord("ghar")
+        positionsAvailable = false
+        assertFalse(controller.commitEmoji("🙂"))
+        assertEquals("घर", composingText)
+        assertTrue(committedBuffer.isEmpty())
+        positionsAvailable = true
+        assertTrue(controller.commitEmoji("🙂"))
+        assertEquals("घर🙂", committedBuffer.toString())
+    }
 }

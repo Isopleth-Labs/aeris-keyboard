@@ -1000,12 +1000,12 @@ class InputSessionController(
 
     fun commitClipboardText(text: String) = insertToolText(text)
 
-    private fun insertToolText(text: String) = runInternalEdit {
-        if (text.isEmpty() || !reconcileHindiBoundary()) return@runInternalEdit
+    private fun insertToolText(text: String): Boolean = runInternalEdit {
+        if (text.isEmpty() || !reconcileHindiBoundary()) return@runInternalEdit false
         lastSpaceTimestamp = 0L
         if (transliterationEngine.isComposing) {
             // The finalizer accounts for replacement of the displayed span.
-            if (!finalizeTransliterationAndReset()) return@runInternalEdit
+            if (!finalizeTransliterationAndReset()) return@runInternalEdit false
         } else if (hindiItransResolver.isComposing) {
             val previous = hindiItransResolver.currentResolvedText.length
             val word = hindiItransResolver.onBoundaryAction(ResolverBoundaryAction.PUNCTUATION).textToCommit
@@ -1022,6 +1022,7 @@ class InputSessionController(
         inputConnectionAdapter.commitText(text)
         if (expectedCursorPosition >= 0) expectedCursorPosition += text.length
         recomputeShiftState()
+        true
     }
 
     fun onTextToolAction(action: com.aeris.core.model.session.TextEditAction) {

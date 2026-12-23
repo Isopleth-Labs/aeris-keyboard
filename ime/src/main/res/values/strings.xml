@@ -1,4 +1,5 @@
 <resources>
     <string name="subtype_english_us">English (US)</string>
     <string name="ime_name">Aeris Keyboard</string>
+    <string name="tool_insert_retry">Could not insert. Tap again to retry.</string>
 </resources>
