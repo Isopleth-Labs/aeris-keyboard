@@ -706,3 +706,7 @@ A queued UP can dispatch much later than the physical release. Evaluate the doub
 ### 2026-12-22 | DEC-031 | Explicit Hindi composition
 
 In locked Hindi, finish the preview already shown in the editor. Retain bilingual abstention in automatic mode. Treat committed Hindi as the chosen word so Backspace removes the separator without invoking spelling undo. Validate asynchronous updates against the active token and session before editing. The previous speed and haptic experiments remain outside [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31).
+
+### 2026-12-23 | DEC-032 | Reconcile the original Hindi boundary
+
+[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252) reproduced duplicate input when the next key differed from a Space with lost readback. Bind confirmation to the original edit and connection. Keep deferred edits within the composition and withhold Done until confirmation. Never replay across editors or retain surrounding text.

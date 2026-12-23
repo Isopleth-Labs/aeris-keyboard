@@ -47,11 +47,15 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     private lateinit var controller: InputSessionController
     private var composingText = ""
     private var performed = false
+    private val actions = mutableListOf<Int>()
     private var acknowledgeDispatchOnly = false
     private var rejectPreview = false
     private var rejectCommit = false
     private var dropCommitReadback = false
     private var skipNextRead = false
+    private var blockReads = false
+    private var partialRead = false
+    private var writes = 0
     private val committedBuffer = StringBuilder()
 
     private val spaceKey = CompiledKey(
@@ -92,6 +96,8 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         }
     }
 
+    private val connection by lazy { createTestInputConnection() }
+
     private fun createTestInputConnection(): InputConnection {
         return Proxy.newProxyInstance(
             InputConnection::class.java.classLoader,
@@ -112,11 +118,12 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     true
                 }
                 "commitText" -> {
+                    writes++
+                    skipNextRead = dropCommitReadback
                     if (rejectCommit) return@newProxyInstance acknowledgeDispatchOnly
                     val text = args[0] as CharSequence
                     composingText = ""
                     committedBuffer.append(text)
-                    skipNextRead = dropCommitReadback
                     true
                 }
                 "deleteSurroundingText" -> {
@@ -128,15 +135,15 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                     true
                 }
                 "getTextBeforeCursor" -> {
-                    if (skipNextRead) {
+                    if (skipNextRead || blockReads) {
                         skipNextRead = false
                         return@newProxyInstance null
                     }
                     val n = args[0] as Int
                     val total = committedBuffer.toString() + composingText
-                    total.takeLast(n)
+                    total.takeLast(if (partialRead) 1 else n)
                 }
-                "performEditorAction" -> { performed = true; true }
+                "performEditorAction" -> { actions.add(args[0] as Int); performed = true; true }
                 "beginBatchEdit" -> true
                 "endBatchEdit" -> true
                 "getSelectedText" -> null
@@ -157,7 +164,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         RuntimeKeyboardConfigStore.setTransliterationTargetLanguage(TransliterationLanguage.HINDI)
 
         controller = InputSessionController(context = null, keySoundPlayer = null)
-        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        controller.startSession({ connection }, createEditorInfo())
     }
 
     @After
@@ -592,7 +599,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     }
 
     private fun startNoSuggestionsEditor() {
-        controller.startSession({ createTestInputConnection() }, createEditorInfo().apply {
+        controller.startSession({ connection }, createEditorInfo().apply {
             inputType = inputType or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         })
         val editor = controller.renderState.value.editorContext
@@ -637,11 +644,298 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     fun passwordVariationsNeverEnterHindiComposition() {
         for (variation in listOf(InputType.TYPE_TEXT_VARIATION_PASSWORD,
             InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD)) {
-            controller.startSession({ createTestInputConnection() }, createEditorInfo().apply {
+            controller.startSession({ connection }, createEditorInfo().apply {
                 inputType = InputType.TYPE_CLASS_TEXT or variation
             })
             assertFalse(controller.resolveTransliterationPolicy().enabled)
             assertFalse(controller.isTransliterationComposing)
         }
+    }
+
+    private val enterKey = spaceKey.copy(id = KeyId("key_enter"), type = KeyType.ENTER)
+
+    private fun loseSpaceReadback() {
+        typeWord("ghar")
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        dropCommitReadback = false
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals("ghar", controller.rawLatinInput)
+    }
+
+    @Test
+    fun lostSpaceThenDoneCommitsOnce() {
+        loseSpaceReadback()
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
+    @Test
+    fun lostSpaceThenSendUsesOriginalBoundary() {
+        controller.startSession({ connection }, createEditorInfo().apply { imeOptions = EditorInfo.IME_ACTION_SEND })
+        loseSpaceReadback()
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(listOf(EditorInfo.IME_ACTION_SEND), actions)
+    }
+
+    @Test
+    fun lostSpaceThenMultilineEnterAddsOnlyNewline() {
+        controller.startSession({ connection }, createEditorInfo().apply {
+            inputType = inputType or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        })
+        loseSpaceReadback()
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर \n", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+    }
+
+    @Test
+    fun lostSpaceThenLettersBeginANewWord() {
+        loseSpaceReadback()
+        typeWord("mera")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर मेरा ", committedBuffer.toString())
+    }
+
+    @Test
+    fun lostSpaceThenBackspaceRemovesSeparator() {
+        loseSpaceReadback()
+        controller.executeCanonicalBackspace()
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals("", composingText)
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun lostSpaceThenPunctuationKeepsOriginalSeparator() {
+        loseSpaceReadback()
+        typeWord(".")
+        assertEquals("घर .", committedBuffer.toString())
+    }
+
+    @Test
+    fun lostSpaceThenSuggestionDoesNotReplacePreviousWord() {
+        loseSpaceReadback()
+        controller.onSuggestionCandidateClicked(PredictionCandidate(
+            displayText = "मेरा", commitText = "मेरा",
+            kind = com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION,
+            source = "test", score = 150, languageTag = "hi-IN"
+        ))
+        assertEquals("घर मेरा ", committedBuffer.toString())
+        assertEquals(listOf("घर", "मेरा"), controller.transliterationEngine.precedingCommittedWords.takeLast(2))
+    }
+
+    @Test
+    fun lostSpaceBlocksLateNeuralPreviewEvenIfRevisionMatches() {
+        loseSpaceReadback()
+        val late = NeuralCandidateResult(
+            sessionGeneration = controller.transliterationSessionGeneration,
+            compositionRevision = controller.transliterationRevision,
+            requestSequence = controller.transliterationRequestSequence,
+            targetLanguage = TransliterationLanguage.HINDI,
+            rawLatinInput = "ghar", candidates = listOf(NeuralCandidate("ghar", 95))
+        )
+        assertFalse(controller.applyNeuralCandidateResult(late))
+        assertEquals("", composingText)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun lostSpaceThenSwitchNeverRefinishesOldWord() {
+        loseSpaceReadback()
+        controller.switchToLanguage("en-US")
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals("", composingText)
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun lostSpaceSurvivesStationaryAndAcceptedCursorEcho() {
+        loseSpaceReadback()
+        controller.onUpdateSelection(2, 2, 2, 2)
+        controller.onUpdateSelection(2, 2, 3, 3)
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(listOf("घर"), controller.transliterationEngine.precedingCommittedWords.toList())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun lostSpaceExternalMoveDiscardsUnconfirmedWord() {
+        loseSpaceReadback()
+        controller.onUpdateSelection(3, 3, 0, 0)
+        assertFalse(controller.isTransliterationComposing)
+        controller.handleKeyAction(enterKey)
+        assertEquals(1, writes)
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+    }
+
+    @Test
+    fun lostSpaceSessionRestartCannotReplayIntoNewEditor() {
+        loseSpaceReadback()
+        committedBuffer.clear()
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        controller.handleKeyAction(enterKey)
+        assertEquals("", committedBuffer.toString())
+        assertEquals(1, writes)
+    }
+
+    @Test
+    fun repeatedReadFailuresNeverSubmitOrWriteTwice() {
+        loseSpaceReadback()
+        blockReads = true
+        repeat(3) { controller.handleKeyAction(enterKey) }
+        assertTrue(actions.isEmpty())
+        assertEquals("ghar", controller.rawLatinInput)
+        assertEquals(1, writes)
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(1, actions.size)
+        assertEquals(1, writes)
+    }
+
+    @Test
+    fun lostReadOfRejectedSpaceRetriesOriginalBoundaryBeforeDone() {
+        typeWord("ghar")
+        acknowledgeDispatchOnly = true
+        rejectCommit = true
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        assertEquals("", committedBuffer.toString())
+        dropCommitReadback = false
+        rejectCommit = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(2, writes)
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun repeatedWordCannotConfirmRefusedSecondWriteBySuffixAlone() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("ghar")
+        rejectCommit = true
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        dropCommitReadback = false
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        assertEquals("ghar", controller.rawLatinInput)
+        rejectCommit = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर घर ", committedBuffer.toString())
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun lostSpaceThenDoneInNoSuggestionsDoesNotRetainHistory() {
+        controller.startSession({ connection }, createEditorInfo().apply {
+            inputType = inputType or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        })
+        loseSpaceReadback()
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(1, actions.size)
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+    }
+
+    @Test
+    fun lostSpaceRejectsChangedConnectionWithoutSessionCallback() {
+        var current = connection
+        controller.startSession({ current }, createEditorInfo())
+        loseSpaceReadback()
+        current = createTestInputConnection()
+        committedBuffer.clear()
+        controller.handleKeyAction(enterKey)
+        assertEquals("", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun lostSpaceFollowedByMoveBackToOldPreviewOffsetIsExternal() {
+        loseSpaceReadback()
+        controller.onUpdateSelection(2, 2, 3, 3)
+        controller.onUpdateSelection(3, 3, 2, 2)
+        assertFalse(controller.isTransliterationComposing)
+        assertTrue(controller.transliterationEngine.precedingCommittedWords.isEmpty())
+    }
+
+    @Test
+    fun lostSpaceKeepsLettersInOrderDuringFurtherFailedReads() {
+        loseSpaceReadback()
+        blockReads = true
+        typeWord("me")
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals("", composingText)
+        blockReads = false
+        typeWord("ra")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर मेरा ", committedBuffer.toString())
+    }
+
+    @Test
+    fun initiallyUnavailableReadDoesNotPreventSingleWrite() {
+        typeWord("ghar")
+        blockReads = true
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals(1, actions.size)
+        assertEquals(1, writes)
+    }
+
+    @Test
+    fun repeatedWordWithRejectedPreviewAndAppliedWriteIsNotInsertedThreeTimes() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        acknowledgeDispatchOnly = true
+        rejectPreview = true
+        typeWord("ghar")
+        dropCommitReadback = true
+        controller.handleKeyAction(spaceKey)
+        dropCommitReadback = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर घर ", committedBuffer.toString())
+        assertEquals(2, writes)
+        assertEquals(1, actions.size)
+    }
+
+    @Test
+    fun shortReadIsNotProofOfARejectedWrite() {
+        loseSpaceReadback()
+        partialRead = true
+        controller.handleKeyAction(enterKey)
+        assertEquals(1, writes)
+        assertTrue(actions.isEmpty())
+        partialRead = false
+        controller.handleKeyAction(enterKey)
+        assertEquals(1, actions.size)
+        assertEquals("घर ", committedBuffer.toString())
+    }
+
+    @Test
+    fun deferredLettersNeverCrossEditorSessions() {
+        loseSpaceReadback()
+        blockReads = true
+        typeWord("me")
+        controller.finishSession()
+        blockReads = false
+        committedBuffer.clear()
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        controller.handleKeyAction(enterKey)
+        assertEquals("", committedBuffer.toString())
+        assertEquals("", composingText)
     }
 }

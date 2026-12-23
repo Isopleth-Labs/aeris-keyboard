@@ -1,10 +1,10 @@
 # Aeris Project Continuity — Next Executable Task
 
-## 2026-12-22 | Protected PR queue
+## 2026-12-23 | Protected PR queue
 
 Check [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) first. Verify its latest head, review threads, CodeRabbit review, required Build & Verify Core Engines result and independent human approval under the active main rules. If it is still open, resolve findings and verify the exact revision on the physical A024 before merging through the protected PR. Never substitute an old approval or grant one on behalf of the owner.
 
-Verify explicit Hindi preview, Space, two Backspaces, punctuation, editor action, Roman selection and stale callbacks. Use only a synthetic editor. Confirm the original APK and settings are preserved. Keep the automatic bilingual policy separate.
+Verify [lost readback](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252) in a separate dispatch-only editor. Drop the read after committing `घर ` and confirm Done fires once with that exact text. Check refusal, repeated words and no-suggestions fields. Verify explicit Hindi preview, Space, two Backspaces, punctuation, editor action, Roman selection and stale callbacks. Use only a synthetic editor. Confirm the original APK and settings are preserved. Keep the automatic bilingual policy separate.
 
 ~~~powershell
 gh pr view 31 --json state,headRefOid,reviewDecision,mergeStateStatus,statusCheckRollup

@@ -39,38 +39,73 @@ class InputConnectionAdapter {
         false
     }
 
-    enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN }
+    enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN, DETACHED }
 
-    /**
-     * Check only the pending token at an explicit Hindi boundary. Keep the same
-     * connection for the check, replacement and readback. Never cache editor text.
-     */
-    fun finishHindiPreview(
-        word: String,
-        separator: String,
-        previewDispatched: Boolean,
-        retryAfterLostRead: Boolean
-    ): BoundaryResult {
-        val ic = inputConnection ?: return BoundaryResult.DECLINED
-        val expected = word + separator
-        val visible = try {
-            ic.getTextBeforeCursor(expected.length, 0)
-        } catch (_: Exception) {
-            null
-        } ?: return if (retryAfterLostRead) BoundaryResult.UNKNOWN else BoundaryResult.DECLINED
+    // One attempt belongs to a single editor. Retain only IME-owned text and
+    // position evidence, never a copy of surrounding editor text.
+    class HindiBoundary(val word: String, val separator: String) {
+        internal var connection: InputConnection? = null
+        internal var awaitingRead = false
+        internal var matchedBefore = false
+        internal var cursorBefore: Int? = null
+    }
 
-        // Only deduplicate an uncertain write of this same boundary. A new
-        // occurrence of the same word still needs its own commit.
-        if (retryAfterLostRead && expected.contentEquals(visible)) return BoundaryResult.CONFIRMED
-        return try {
-            if (previewDispatched && separator.isEmpty() && word.contentEquals(visible)) {
-                if (ic.finishComposingText()) BoundaryResult.CONFIRMED else BoundaryResult.DECLINED
-            } else {
-                // commitText replaces the composing span, including a stale prefix.
-                if (!ic.commitText(expected, 1)) return BoundaryResult.DECLINED
-                val applied = ic.getTextBeforeCursor(expected.length, 0) ?: return BoundaryResult.UNKNOWN
-                if (expected.contentEquals(applied)) BoundaryResult.CONFIRMED else BoundaryResult.DECLINED
+    // A declined preview can leave the previous identical word at the cursor.
+    // In that case a matching suffix alone cannot establish a new insertion.
+    private fun cursorOffset(ic: InputConnection, length: Int): Int? {
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            val context = runCatching { ic.getSurroundingText(0, 0, 0) }.getOrNull()
+            if (context != null && context.offset >= 0 && context.selectionStart == context.selectionEnd) {
+                return context.offset + context.selectionEnd
             }
+        }
+        // Older editors have no offset API. A saturated window is ambiguous.
+        val limit = length * 2 + 1
+        return ic.getTextBeforeCursor(limit, 0)?.length?.takeIf { it < limit }
+    }
+
+    fun finishHindiPreview(boundary: HindiBoundary, previewDispatched: Boolean): BoundaryResult {
+        val ic = inputConnection ?: return BoundaryResult.UNKNOWN
+        if (boundary.connection != null && boundary.connection !== ic) return BoundaryResult.DETACHED
+        boundary.connection = ic
+        val expected = boundary.word + boundary.separator
+        fun applied(visible: CharSequence): BoundaryResult {
+            if (!expected.contentEquals(visible)) {
+                // Editors may return fewer characters than requested. A partial
+                // matching tail is not evidence that the write was rejected.
+                if (visible.isNotEmpty() && expected.endsWith(visible)) return BoundaryResult.UNKNOWN
+                return BoundaryResult.DECLINED
+            }
+            if (!boundary.matchedBefore) return BoundaryResult.CONFIRMED
+            val before = boundary.cursorBefore ?: return BoundaryResult.UNKNOWN
+            val after = cursorOffset(ic, expected.length) ?: return BoundaryResult.UNKNOWN
+            return when (after) {
+                before + expected.length -> BoundaryResult.CONFIRMED
+                before -> BoundaryResult.DECLINED
+                else -> BoundaryResult.UNKNOWN
+            }
+        }
+        return try {
+            val visible = ic.getTextBeforeCursor(expected.length, 0)
+            if (boundary.awaitingRead) {
+                val status = applied(visible ?: return BoundaryResult.UNKNOWN)
+                if (status != BoundaryResult.DECLINED) return status
+                boundary.awaitingRead = false
+            }
+            if (previewDispatched && boundary.separator.isEmpty() &&
+                visible != null && expected.contentEquals(visible)) {
+                return if (ic.finishComposingText()) BoundaryResult.CONFIRMED else BoundaryResult.DECLINED
+            }
+            boundary.matchedBefore = visible != null && expected.contentEquals(visible)
+            boundary.cursorBefore = if (boundary.matchedBefore) cursorOffset(ic, expected.length) else null
+            boundary.awaitingRead = true
+            if (!ic.commitText(expected, 1)) {
+                boundary.awaitingRead = false
+                return BoundaryResult.DECLINED
+            }
+            val status = applied(ic.getTextBeforeCursor(expected.length, 0) ?: return BoundaryResult.UNKNOWN)
+            boundary.awaitingRead = status == BoundaryResult.UNKNOWN
+            status
         } catch (_: Exception) {
             BoundaryResult.UNKNOWN
         }

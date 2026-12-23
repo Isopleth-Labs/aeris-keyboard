@@ -1,5 +1,11 @@
 # Aeris Project Continuity — Current State
 
+## 2026-12-23 | PR 31 lost Hindi boundary confirmation
+
+On 8729436, losing the read immediately after a successful Hindi Space and then pressing Done inserted the same word twice. Fourteen of the first sixteen new cases failed before the change. [Review and verification](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252).
+
+Reconcile the original word and separator before the next edit. A delayed preview cannot replace them. If the editor already ended in the same word, check cursor progress before accepting another occurrence. A real selection move or a new editor cancels pending work. Local verification passed 586 scoped tests including 50 commit-policy and five editor-precedence tests. See the PR for the latest physical, CI and human review status. Earlier A024 results do not verify this revision.
+
 ## 2026-12-22 | PR 31 Hindi commit and deletion
 
 [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) reconciles the dedicated Hindi preview with Backspace. The original head passed CI but failed six IME checks and one prediction check with the additional regression cases. The A024 external test editor accepted a prefix but declined the final preview. Android reported successful dispatch to the IME. Space kept the prefix and Done could submit it.
