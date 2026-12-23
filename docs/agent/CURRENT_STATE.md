@@ -1,5 +1,13 @@
 # Aeris Project Continuity — Current State
 
+## 2026-12-23 | PR 31 cursor confirmation and restart
+
+[Full review 6483811143](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6483811143) covered 1e7ed33. Nine new cases failed on that implementation. The extended two-process A024 baseline passed 16/21. Failures involved a long field, a capped repeated word, a move onto a matching suffix, a retained span on restart and an editor with only snapshot readback.
+
+Use explicit selection offsets for ambiguous commits, including legacy extract snapshots in non-sensitive fields. Check position evidence from before a cursor move. Only finish a retained preview on restart of its own connection. Prompt for explicit retry of a blocked clipboard or emoji choice. Do not retain tool content. Done can remain blocked when neither text nor position can be verified.
+
+Local results through cd033b9 recorded 607 scoped passes, no failures or skips. Includes 71 commit-policy, 43 rollover and five editor-precedence cases. The rollover fixture now reports its buffer cursor independently. A024 (API 37) passed the 21 repeated dispatch checks plus two additional cases. Legacy fallback was exercised by withholding the modern API in the fixture, without running Android 26–30. The installed BaseApp debug build passed 24 foreground synthetic checks, including all eight words, Space, two Backspaces, refused writes, lost reads and editor actions. No network permissions. The original app, settings digest and selected IME were restored. See GitHub for CI and independent approval. Physical typing comfort remains unapproved.
+
 ## 2026-12-23 | PR 31 lost Hindi boundary confirmation
 
 On 8729436, losing the read immediately after a successful Hindi Space and then pressing Done inserted the same word twice. Fourteen of the first sixteen new cases failed before the change. [Review and verification](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252).
