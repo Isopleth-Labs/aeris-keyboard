@@ -714,3 +714,7 @@ In locked Hindi, finish the preview already shown in the editor. Retain bilingua
 ### 2026-12-23 | DEC-033 | Require explicit selection evidence for ambiguous Hindi writes
 
 The [PR #31 review](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6483811143) exposed a stalled Done in a long document and an extra word after a capped read. Read length cannot establish an absolute cursor position. Use a collapsed selection and its document offset when confirmation depends on position. Do not request legacy extracted text in a sensitive field. A matching suffix after a move cannot release edits without evidence from before the move. A blocked clipboard or emoji insertion requires an explicit retry so the keyboard never retains the payload.
+
+### 2026-12-23 | DEC-034 | Respect editor span ownership and ambiguous caret changes
+
+The A024 dispatch replay showed that the engine can remain active after the editor finishes the span. Reattach a verified range on its original connection before replacing the preview. A matching endpoint after a missing read is insufficient when the separator already existed before dispatch. Resume deferred edits only on a restart with verified ownership and the same caret. A complete independent snapshot can confirm a capped suffix.

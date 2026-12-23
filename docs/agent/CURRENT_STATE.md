@@ -1,5 +1,13 @@
 # Aeris Project Continuity — Current State
 
+## 2026-12-24 | PR 31 editor span and late callback follow-up
+
+[Full review 6484691079](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6484691079) covered e6bd7ad. Six additional regressions failed there. A024 passed 23 of 27 dispatch cases. An additional test reproduced a delayed callback on the first iteration. The corrected fixture moves at rejection independently of any later position query.
+
+At 0f8f389 a Roman selection can reattach a verified preview after the editor ends its span, a complete snapshot can confirm a short direct read, and a verified same-caret restart can keep queued input. If a separator already existed and readback fails, avoid releasing pending edits on the strength of the same suffix. Ambiguous edits may need re-entry. The pre-write check can add one bounded editor read. No latency claim.
+
+616 scoped tests passed with zero skips including 80 commit-policy, 43 rollover and five editor-precedence cases. A024 passed 28/28 separate-process dispatch checks and all 24 synthetic foreground checks on BaseApp debug. Original APK, configuration digest and selected keyboard restored. No network permissions. Protected review still required. No work on issue #3.
+
 ## 2026-12-23 | PR 31 cursor confirmation and restart
 
 [Full review 6483811143](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6483811143) covered 1e7ed33. Nine new cases failed on that implementation. The extended two-process A024 baseline passed 16/21. Failures involved a long field, a capped repeated word, a move onto a matching suffix, a retained span on restart and an editor with only snapshot readback.
