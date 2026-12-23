@@ -51,6 +51,18 @@ class InputConnectionAdapter {
         }
     }
 
+    // A candidate callback can arrive after the editor has already removed
+    // its composing span. Reattach only the original, verified preview range.
+    fun reattachPreview(word: String, end: Int, sensitive: Boolean): Boolean {
+        val ic = inputConnection ?: return false
+        if (ic !== previewConnection || word.isEmpty() || end < word.length) return false
+        return runCatching {
+            cursorOffset(ic, sensitive) == end &&
+                word.contentEquals(ic.getTextBeforeCursor(word.length, 0)) &&
+                ic.setComposingRegion(end - word.length, end)
+        }.getOrDefault(false)
+    }
+
     enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN, DETACHED }
 
     // One attempt belongs to a single editor. Retain only IME-owned text and

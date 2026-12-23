@@ -307,7 +307,7 @@ class AerisInputMethodService : InputMethodService() {
         candidatesEnd: Int
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
-        sessionController.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd)
+        sessionController.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

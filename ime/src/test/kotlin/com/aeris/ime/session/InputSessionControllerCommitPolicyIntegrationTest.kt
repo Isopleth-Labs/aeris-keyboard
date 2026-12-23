@@ -110,6 +110,14 @@ class InputSessionControllerCommitPolicyIntegrationTest {
             arrayOf(InputConnection::class.java)
         ) { _, method, args ->
             when (method.name) {
+                "setComposingRegion" -> {
+                    val start = args[0] as Int
+                    val end = args[1] as Int
+                    if (end != committedBuffer.length || start !in 0..end) return@newProxyInstance false
+                    composingText = committedBuffer.substring(start, end)
+                    committedBuffer.delete(start, end)
+                    true
+                }
                 "setComposingText" -> {
                     if (rejectPreview) return@newProxyInstance acknowledgeDispatchOnly
                     val text = args[0] as CharSequence
@@ -1324,6 +1332,35 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         restartAtBoundary(offset = 1)
         controller.handleKeyAction(enterKey)
         assertEquals("घर ", committedBuffer.toString())
+    }
+
+    private fun selectRoman() {
+        controller.onSuggestionCandidateClicked(PredictionCandidate(
+            displayText = "ghar", commitText = "ghar",
+            kind = com.aeris.core.model.prediction.CandidateKind.COMPLETION,
+            source = "RAW_LATIN", score = 100, languageTag = "en"
+        ))
+    }
+
+    @Test
+    fun romanChoiceReplacesPreviouslyFinishedPreviewOnly() {
+        typeWord("ghar")
+        controller.handleKeyAction(spaceKey)
+        typeWord("ghar")
+        connection.finishComposingText()
+        controller.onUpdateSelection(5, 5, 5, 5, -1, -1)
+        selectRoman()
+        assertEquals("घर ghar ", committedBuffer.toString())
+    }
+
+    @Test
+    fun changedPreviewIsNotOverwrittenByStaleRomanChoice() {
+        typeWord("ghar")
+        composingText = ""
+        committedBuffer.append("ab")
+        controller.onUpdateSelection(2, 2, 2, 2, -1, -1)
+        selectRoman()
+        assertEquals("ab", committedBuffer.toString())
     }
 
     @Test

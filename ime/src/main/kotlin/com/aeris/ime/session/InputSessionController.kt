@@ -332,6 +332,7 @@ class InputSessionController(
         private set
 
     private var hindiSpanLength = 0
+    private var editorFinishedPreview = false
     private data class EditorOwner(val packageName: String, val fieldId: Int, val inputType: Int, val options: Int)
     private var currentEditorOwner: EditorOwner? = null
     // Cleared with the composition generation on editor change, cancellation or completion.
@@ -389,6 +390,7 @@ class InputSessionController(
             if (pendingHindiBoundary != null) return
             if (inputConnectionAdapter.dispatchPreview(text)) {
                 if (expectedCursorPosition >= 0) expectedCursorPosition += text.length - hindiSpanLength
+                editorFinishedPreview = false
                 hindiSpanLength = text.length
             }
         } else {
@@ -551,6 +553,7 @@ class InputSessionController(
         transliterationRequestSequence = 0L
         transliterationLastAcceptedSequence = 0L
         hindiSpanLength = 0
+        editorFinishedPreview = false
         val wasPending = pendingHindiBoundary != null
         pendingHindiBoundary = null
         hindiDeletionRevision = -1L
@@ -1072,13 +1075,20 @@ class InputSessionController(
         }
     }
 
-    fun onUpdateSelection(oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int) {
+    fun onUpdateSelection(
+        oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int,
+        candidatesStart: Int? = null, candidatesEnd: Int? = null
+    ) {
         if (internalEditBatchDepth > 0) {
             // Intermediate edit event inside batch -> do not invalidate
             return
         }
 
         if (newSelStart == newSelEnd) {
+            if (hindiSpanLength > 0 && newSelEnd == expectedCursorPosition &&
+                candidatesStart != null && candidatesEnd != null) {
+                editorFinishedPreview = candidatesStart == -1 && candidatesEnd == -1
+            }
             val boundary = pendingHindiBoundary?.write
             if (boundary != null && expectedCursorPosition >= 0) {
                 val after = boundary.end
@@ -2006,6 +2016,11 @@ class InputSessionController(
         if (!reconcileHindiBoundary()) return@runInternalEdit
         val policy = resolvePredictionPolicy(_renderState.value.editorContext)
         if (!policy.predictionsAllowed) return@runInternalEdit
+
+        if (editorFinishedPreview && transliterationEngine.isComposing &&
+            !inputConnectionAdapter.reattachPreview(
+                transliterationEngine.resolvedScriptText, expectedCursorPosition, _renderState.value.editorContext.isSensitive
+            )) return@runInternalEdit
 
         val curState = _renderState.value.suggestionState
         val indexInList = curState.candidates.indexOfFirst { it.commitText == candidate.commitText }
