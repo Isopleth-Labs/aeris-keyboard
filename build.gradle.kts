@@ -5,6 +5,9 @@ buildscript {
         classpath(platform("io.netty:netty-bom:4.1.142.Final"))
         // AGP signs and validates artifacts on the host. Keep all provider modules aligned.
         classpath(platform("org.bouncycastle:bc-jdk18on-bom:1.87"))
+        constraints {
+            add("classpath", "commons-io:commons-io:2.20.0")
+        }
     }
 }
 
