@@ -22,6 +22,7 @@ pytorch-jni = "2.7.1-0.36.0"
 onnxruntime = "1.30.0"
 
 [libraries]
+nettysecurity = { module = "io.netty:netty-bom", version = "4.1.142.Final" }
 # DJL Core + PyTorch Engine
 djl-api = { group = "ai.djl", name = "api", version.ref = "djl" }
 djl-pytorch-engine = { group = "ai.djl.pytorch", name = "pytorch-engine", version.ref = "djl" }

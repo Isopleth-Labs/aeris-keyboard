@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":prediction-engine"))
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
+    implementation(platform(libs.nettysecurity))
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
     implementation(libs.parquet.avro) {
