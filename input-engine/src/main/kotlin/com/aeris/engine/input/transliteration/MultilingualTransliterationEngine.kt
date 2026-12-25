@@ -193,7 +193,17 @@ class MultilingualTransliterationEngine(
             currentCandidateAlternatives = emptyList()
             return TransliterationOutput.empty(currentLanguage, revision)
         }
-        return evaluate()
+        val keepHindi = currentLanguage == TransliterationLanguage.HINDI &&
+            currentResolvedScriptText.any { it in '\u0900'..'\u097F' }
+        val output = evaluate()
+        if (!keepHindi || output.resolvedScriptText.any { it in '\u0900'..'\u097F' }) return output
+        // Keep Roman alternatives selectable without switching the editor back to Latin.
+        val native = output.candidateAlternatives.firstOrNull { c ->
+            c.commitText.any { it in '\u0900'..'\u097F' }
+        }?.commitText ?: modelRegistry[currentLanguage]?.transliteratePrefix(output.rawLatinInput)
+        if (native == null || native.none { it in '\u0900'..'\u097F' }) return output
+        currentResolvedScriptText = native
+        return output.copy(resolvedScriptText = native)
     }
 
     fun onBoundaryAction(separator: String = ""): TransliterationBoundaryResult {

@@ -2,22 +2,26 @@ package com.aeris.engine.input
 
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import com.aeris.core.model.session.EditorContext
 import com.aeris.core.model.session.ImeAction
 
 class InputConnectionAdapter {
 
+    private var previewConnection: InputConnection? = null
     private var inputConnectionProvider: (() -> InputConnection?)? = null
 
     private val inputConnection: InputConnection?
         get() = inputConnectionProvider?.invoke()
 
     fun setInputConnection(ic: InputConnection?) {
+        previewConnection = null
         this.inputConnectionProvider = { ic }
     }
 
     fun setInputConnectionProvider(provider: () -> InputConnection?) {
+        previewConnection = null
         this.inputConnectionProvider = provider
     }
 
@@ -29,6 +33,169 @@ class InputConnectionAdapter {
             ic.endBatchEdit()
         } catch (_: Exception) {
             // Null-safe, failure-resilient execution
+        }
+    }
+
+    // RemoteInputConnection acknowledges dispatch, not application by the editor.
+    fun dispatchPreview(text: CharSequence): Boolean = try {
+        val ic = inputConnection
+        (ic?.setComposingText(text, 1) == true).also { if (it) previewConnection = ic }
+    } catch (_: Exception) {
+        false
+    }
+
+    // A provider can already point to another editor during restart.
+    fun finishRetainedPreview(current: InputConnection?) {
+        if (current != null && current === previewConnection) {
+            runCatching { current.finishComposingText() }
+        }
+    }
+
+    // A candidate callback can arrive after the editor has already removed
+    // its composing span. Reattach only the original, verified preview range.
+    fun reattachPreview(word: String, end: Int, sensitive: Boolean): Boolean {
+        val ic = inputConnection ?: return false
+        if (ic !== previewConnection || word.isEmpty() || end < word.length) return false
+        return runCatching {
+            cursorOffset(ic, sensitive) == end &&
+                word.contentEquals(ic.getTextBeforeCursor(word.length, 0)) &&
+                ic.setComposingRegion(end - word.length, end)
+        }.getOrDefault(false)
+    }
+
+    enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN, DETACHED }
+
+    // One attempt belongs to a single editor. Retain only IME-owned text and
+    // position evidence, never a copy of surrounding editor text.
+    class HindiBoundary(val word: String, val separator: String, val start: Int) {
+        internal var connection: InputConnection? = null
+        internal var awaitingRead = false
+        internal var needsPosition = false
+        internal var observedEnd = false
+        internal var separatorAlreadyPresent = false
+        fun canResume(ic: InputConnection?, caret: Int): Boolean =
+            ic != null && ic === connection && observedEnd && caret == end
+
+        var confirmOnly = false
+        val end: Int get() = if (start < 0) -1 else start + word.length + separator.length
+    }
+
+    // A short read can be an editor-imposed cap, even with a large request.
+    // Only explicit selection metadata supplies an absolute position. Never
+    // retain editor text. Legacy extraction hints are advisory, so skip it in
+    // private fields even when we only need a position.
+    private fun cursorOffset(ic: InputConnection, sensitive: Boolean, suffix: String = ""): Int? {
+        fun checked(offset: Int, start: Int, end: Int, text: CharSequence?): Int? {
+            if (offset < 0 || start < 0 || start != end || offset > Int.MAX_VALUE - end) return null
+            if (suffix.isNotEmpty() && (text == null || end > text.length || end < suffix.length ||
+                    !text.regionMatches(end - suffix.length, suffix, 0, suffix.length))) return null
+            return offset + end
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            val context = runCatching { ic.getSurroundingText(suffix.length, 0, 0) }.getOrNull()
+            if (context != null && context.offset >= 0) {
+                return checked(context.offset, context.selectionStart, context.selectionEnd, context.text)
+            }
+        }
+        if (sensitive) return null
+        val request = ExtractedTextRequest().apply {
+            hintMaxChars = suffix.length.coerceAtLeast(1)
+            hintMaxLines = 1
+        }
+        val snapshot = runCatching { ic.getExtractedText(request, 0) }.getOrNull() ?: return null
+        if (snapshot.partialStartOffset >= 0) return null
+        return checked(snapshot.startOffset, snapshot.selectionStart, snapshot.selectionEnd, snapshot.text)
+    }
+
+    fun finishHindiPreview(boundary: HindiBoundary, sensitive: Boolean): BoundaryResult {
+        val ic = inputConnection ?: return BoundaryResult.UNKNOWN
+        if (boundary.connection != null && boundary.connection !== ic) return BoundaryResult.DETACHED
+        boundary.connection = ic
+        val expected = boundary.word + boundary.separator
+        fun position(): BoundaryResult {
+            if (boundary.start < 0) return BoundaryResult.UNKNOWN
+            // Replacement may leave the cursor stationary. Compare to the
+            // beginning of THIS composition, not to the pre-commit cursor.
+            return when (cursorOffset(ic, sensitive)) {
+                boundary.end -> BoundaryResult.CONFIRMED
+                boundary.start -> BoundaryResult.DECLINED
+                null -> BoundaryResult.UNKNOWN
+                else -> BoundaryResult.DETACHED
+            }
+        }
+        fun snapshotConfirms() = boundary.end >= 0 && cursorOffset(ic, sensitive, expected) == boundary.end
+        fun applied(visible: CharSequence): BoundaryResult {
+            if (!expected.contentEquals(visible)) {
+                if (visible.isNotEmpty() && expected.endsWith(visible)) {
+                    return if (snapshotConfirms()) BoundaryResult.CONFIRMED else BoundaryResult.UNKNOWN
+                }
+                return if (boundary.confirmOnly) BoundaryResult.DETACHED else BoundaryResult.DECLINED
+            }
+            return if (boundary.needsPosition) position() else BoundaryResult.CONFIRMED
+        }
+        // A move onto an existing matching word cannot prove the previous
+        // write. Only accept a cursor echo if we observed the endpoint first.
+        if (boundary.confirmOnly && !boundary.observedEnd) return BoundaryResult.DETACHED
+        return try {
+            val visible = ic.getTextBeforeCursor(expected.length, 0)
+            if (boundary.awaitingRead || boundary.confirmOnly) {
+                // An earlier identical suffix is ambiguous even if the editor
+                // has not delivered its selection callback yet.
+                if (boundary.separatorAlreadyPresent) {
+                    return if (visible == null) BoundaryResult.UNKNOWN else BoundaryResult.DETACHED
+                }
+                if (visible == null) {
+                    // Some editors implement only the snapshot API. Require
+                    // both text and position before releasing any queued edit.
+                    return if (snapshotConfirms()) {
+                        BoundaryResult.CONFIRMED
+                    } else BoundaryResult.UNKNOWN
+                }
+                val status = applied(visible)
+                if (status != BoundaryResult.DECLINED) return status
+                if (boundary.confirmOnly) return BoundaryResult.DETACHED
+                boundary.awaitingRead = false
+            }
+            val matches = visible != null && expected.contentEquals(visible)
+            if (matches && boundary.separator.isEmpty()) {
+                when (val at = position()) {
+                    BoundaryResult.CONFIRMED -> return if (ic.finishComposingText()) {
+                        BoundaryResult.CONFIRMED
+                    } else BoundaryResult.DECLINED
+                    BoundaryResult.DECLINED -> Unit // An older identical word is still at the cursor.
+                    else -> return at
+                }
+            }
+            // With no baseline or an identical suffix, only the new endpoint
+            // distinguishes this write from a refused repeat of an older word.
+            boundary.needsPosition = visible == null || matches
+            // A move may precede its callback AND our post-write cursor read.
+            // If the next character already matches the proposed separator,
+            // arriving there cannot establish that the write inserted it.
+            val following = if (boundary.separator.isNotEmpty() && visible?.endsWith(boundary.word) == true) {
+                runCatching { ic.getTextAfterCursor(1, 0) }.getOrNull()
+            } else null
+            boundary.separatorAlreadyPresent = following != null &&
+                following.firstOrNull() == boundary.separator.first()
+            val distinctEndpoint = following != null && !boundary.separatorAlreadyPresent
+            boundary.observedEnd = false
+            boundary.awaitingRead = true
+            if (!ic.commitText(expected, 1)) {
+                boundary.awaitingRead = false
+                return BoundaryResult.DECLINED
+            }
+            val written = ic.getTextBeforeCursor(expected.length, 0)
+            if (visible == null && written == null && snapshotConfirms()) {
+                return BoundaryResult.CONFIRMED
+            }
+            val status = written?.let { applied(it) } ?: BoundaryResult.UNKNOWN
+            if (status == BoundaryResult.UNKNOWN && boundary.end >= 0) {
+                boundary.observedEnd = distinctEndpoint && cursorOffset(ic, sensitive) == boundary.end
+            }
+            boundary.awaitingRead = status == BoundaryResult.UNKNOWN
+            status
+        } catch (_: Exception) {
+            BoundaryResult.UNKNOWN
         }
     }
 

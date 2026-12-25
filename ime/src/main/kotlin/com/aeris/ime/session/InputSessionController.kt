@@ -83,6 +83,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -330,6 +331,22 @@ class InputSessionController(
     internal var transliterationLastAcceptedSequence: Long = 0L
         private set
 
+    private var hindiSpanLength = 0
+    private var editorFinishedPreview = false
+    private data class EditorOwner(val packageName: String, val fieldId: Int, val inputType: Int, val options: Int)
+    private var currentEditorOwner: EditorOwner? = null
+    // Cleared with the composition generation on editor change, cancellation or completion.
+    private sealed interface DeferredEdit {
+        data object Backspace : DeferredEdit
+        class Tap(val key: CompiledKey, val layer: LayerType) : DeferredEdit
+    }
+
+    private class PendingHindi(val write: InputConnectionAdapter.HindiBoundary) {
+        // Only accepted edits in this composition. Never defer an editor action.
+        val edits = ArrayDeque<DeferredEdit>()
+    }
+    private var pendingHindiBoundary: PendingHindi? = null
+    private var hindiDeletionRevision = -1L
     var candidateGenerator: TransliterationCandidateGenerator? = null
     private var activeNeuralInferenceJob: Job? = null
     private var pendingTouchEvidenceJob: Job? = null
@@ -354,37 +371,116 @@ class InputSessionController(
             activeLanguageBinding = activeLanguageTag,
             editorLayoutMode = editorContext.layoutMode,
             transliterationEnabled = translitEnabled,
-            transliterationMode = TransliterationMode.LOCKED_LANGUAGE,
+            transliterationMode = config.transliterationMode,
             lockedTargetLanguage = targetLang
         )
         return TransliterationSessionPolicy.resolve(input)
     }
 
-    internal fun finalizeTransliterationAndReset(separator: String = "") {
+    // The dedicated locked preset is an explicit script choice. Only automatic or
+    // other sessions should reinterpret the preview via the bilingual commit policy.
+    private fun isExplicitHindi() =
+        activeLanguageTag == "hi-IN" && activePresetId == LayoutPresetId.HINDI_TRANSLITERATION &&
+            transliterationEngine.activeLanguage == TransliterationLanguage.HINDI &&
+            transliterationEngine.activeMode == TransliterationMode.LOCKED_LANGUAGE &&
+            RuntimeKeyboardConfigStore.config.value.transliterationMode == TransliterationMode.LOCKED_LANGUAGE
+
+    private fun showTransliterationPreview(text: String) {
+        if (isExplicitHindi()) {
+            if (pendingHindiBoundary != null) return
+            if (inputConnectionAdapter.dispatchPreview(text)) {
+                if (expectedCursorPosition >= 0) expectedCursorPosition += text.length - hindiSpanLength
+                editorFinishedPreview = false
+                hindiSpanLength = text.length
+            }
+        } else {
+            inputConnectionAdapter.setComposingText(text)
+        }
+    }
+
+    private fun reconcileHindiBoundary(): Boolean {
+        val pending = pendingHindiBoundary ?: return true
+        if (!finalizeTransliterationAndReset()) return false
+        // The original boundary has been recorded exactly once. Process blocked
+        // edits in accepted order before the new action, without re-firing haptics.
+        while (pending.edits.isNotEmpty()) {
+            when (val edit = pending.edits.removeFirst()) {
+                DeferredEdit.Backspace -> executeCanonicalBackspace()
+                is DeferredEdit.Tap -> handleKeyAction(edit.key, edit.layer)
+            }
+            pendingHindiBoundary?.let {
+                it.edits.addAll(pending.edits)
+                return false
+            }
+        }
+        return true
+    }
+
+    internal fun finalizeTransliterationAndReset(separator: String = ""): Boolean {
         synchronized(editLock) {
+            val pending = pendingHindiBoundary?.write
+            val boundarySeparator = pending?.separator ?: separator
             if (transliterationEngine.isComposing) {
+                val displayedLength = transliterationEngine.resolvedScriptText.length
                 val rawLatin = transliterationEngine.rawLatinInput
-                val candidates = transliterationEngine.candidateAlternatives
-                val history = transliterationEngine.precedingCommittedWords
-                val mode = transliterationEngine.activeMode.name
-                val scriptEvidence = codeSwitchModel.estimateScriptIntentEvidence(rawLatin, history)
-                val decision = commitPolicy.evaluateCommit(
-                    rankedCandidates = candidates,
-                    rawInput = rawLatin,
-                    mode = mode,
-                    causalContext = history,
-                    scriptIntentEvidence = scriptEvidence
-                )
-                val textToCommit = when (decision.action) {
-                    CommitAction.AUTOCOMMIT_TOP1 -> decision.selectedText
-                    CommitAction.ABSTAIN_PRESERVE_RAW -> rawLatin
+                val keepPreview = pending != null || (isExplicitHindi() && displayedLength > 0)
+                val textToCommit = if (keepPreview) {
+                    pending?.word ?: transliterationEngine.resolvedScriptText
+                } else {
+                    val candidates = transliterationEngine.candidateAlternatives
+                    val history = transliterationEngine.precedingCommittedWords
+                    val mode = transliterationEngine.activeMode.name
+                    val scriptEvidence = codeSwitchModel.estimateScriptIntentEvidence(rawLatin, history)
+                    val decision = commitPolicy.evaluateCommit(
+                        rankedCandidates = candidates,
+                        rawInput = rawLatin,
+                        mode = mode,
+                        causalContext = history,
+                        scriptIntentEvidence = scriptEvidence
+                    )
+                    when (decision.action) {
+                        CommitAction.AUTOCOMMIT_TOP1 -> decision.selectedText
+                        CommitAction.ABSTAIN_PRESERVE_RAW -> rawLatin
+                    }
+                }
+                if (keepPreview) {
+                    // NO_SUGGESTIONS can still be an explicit Hindi text field.
+                    // Never query a password or keypad even for a stale composition.
+                    val editor = _renderState.value.editorContext
+                    if (editor.layoutMode == EditorLayoutMode.PASSWORD || editor.layoutMode.isKeypad) return false
+                    val generation = transliterationSessionGeneration
+                    val revision = transliterationRevision
+                    val boundary = pending ?: InputConnectionAdapter.HindiBoundary(
+                        textToCommit, boundarySeparator, expectedCursorPosition - hindiSpanLength
+                    )
+                    val result = inputConnectionAdapter.finishHindiPreview(boundary, editor.isSensitive)
+                    if (generation != transliterationSessionGeneration || revision != transliterationRevision) return false
+                    if (result == InputConnectionAdapter.BoundaryResult.DETACHED) {
+                        abandonTransliteration()
+                        compositionSession.resetComposingState()
+                        return false
+                    }
+                    if (result != InputConnectionAdapter.BoundaryResult.CONFIRMED) {
+                        if (pending == null) pendingHindiBoundary = PendingHindi(boundary)
+                        return false
+                    }
+                    if (editor.isSensitive) {
+                        // No token history, suggestion request, telemetry or debug trace.
+                        if (expectedCursorPosition >= 0) {
+                            expectedCursorPosition += textToCommit.length + boundarySeparator.length - hindiSpanLength
+                        }
+                        abandonTransliteration()
+                        compositionSession.resetComposingState()
+                        predictionCoordinator.reset()
+                        return true
+                    }
                 }
                 AlphaObservationRecorder.onBoundaryCommit(
-                    separator = separator,
+                    separator = boundarySeparator,
                     tokenCommitted = textToCommit.isNotEmpty()
                 )
                 ContinuousTelemetryManager.onBoundaryCommit(
-                    separator = separator,
+                    separator = boundarySeparator,
                     tokenCommitted = textToCommit.isNotEmpty()
                 )
                 transliterationEngine.recordCommittedToken(textToCommit)
@@ -392,25 +488,27 @@ class InputSessionController(
                 currentTransliterationTouches.clear()
 
                 if (textToCommit.isNotEmpty()) {
-                    inputConnectionAdapter.setComposingText(textToCommit)
-                    inputConnectionAdapter.finishComposingText()
-                    if (separator.isNotEmpty()) {
-                        inputConnectionAdapter.commitText(separator)
+                    if (!keepPreview) {
+                        inputConnectionAdapter.setComposingText(textToCommit)
+                        inputConnectionAdapter.finishComposingText()
+                        if (boundarySeparator.isNotEmpty()) inputConnectionAdapter.commitText(boundarySeparator)
                     }
+                    // A transliterated word is already committed in its target script.
+                    // Registering it as an English typo makes Backspace restore Latin.
+                    val hindi = transliterationEngine.activeLanguage == TransliterationLanguage.HINDI
                     compositionSession.replaceActiveComposition(
-                        rawLatin, CompositionSource.TRANSLITERATION
+                        if (hindi) textToCommit else rawLatin, CompositionSource.TRANSLITERATION
                     )
-                    val correctionCandidate = if (decision.action == CommitAction.AUTOCOMMIT_TOP1 && textToCommit != rawLatin) {
-                        textToCommit
-                    } else null
-                    val plan = compositionSession.onWordSeparator(separator, correctionCandidate)
+                    val correction = textToCommit.takeIf { !hindi && it != rawLatin }
+                    val plan = compositionSession.onWordSeparator(boundarySeparator, correction)
                     predictionCoordinator.submitRequest(plan.postRequest)
                     if (expectedCursorPosition >= 0) {
-                        expectedCursorPosition += textToCommit.length + separator.length
+                        val previousSpan = if (keepPreview) hindiSpanLength else displayedLength
+                        expectedCursorPosition += textToCommit.length + boundarySeparator.length - previousSpan
                     }
 
                     if (TransliterationDebugTracer.isEnabled) {
-                        val boundaryType = if (separator == " ") TransliterationDebugTracer.BoundaryDecision.SPACE else TransliterationDebugTracer.BoundaryDecision.PUNCTUATION
+                        val boundaryType = if (boundarySeparator == " ") TransliterationDebugTracer.BoundaryDecision.SPACE else TransliterationDebugTracer.BoundaryDecision.PUNCTUATION
                         TransliterationDebugTracer.recordToken(
                             TransliterationDebugTracer.TokenTraceRecord(
                                 rawLatinInput = rawLatin,
@@ -434,11 +532,32 @@ class InputSessionController(
             }
             activeNeuralInferenceJob?.cancel()
             activeNeuralInferenceJob = null
-            transliterationSessionGeneration++
-            transliterationRevision = 0L
-            transliterationRequestSequence = 0L
-            transliterationLastAcceptedSequence = 0L
+            invalidateTransliterationRequests()
+            return true
         }
+    }
+
+    // A rejected preview belongs only to its original editor and cursor.
+    // Never replay it after an external selection change or into a new field.
+    private fun abandonTransliteration() = synchronized(editLock) {
+        activeNeuralInferenceJob?.cancel()
+        activeNeuralInferenceJob = null
+        transliterationEngine.resetEmptyState()
+        currentTransliterationTouches.clear()
+        invalidateTransliterationRequests()
+    }
+
+    private fun invalidateTransliterationRequests() {
+        transliterationSessionGeneration++
+        transliterationRevision = 0L
+        transliterationRequestSequence = 0L
+        transliterationLastAcceptedSequence = 0L
+        hindiSpanLength = 0
+        editorFinishedPreview = false
+        val wasPending = pendingHindiBoundary != null
+        pendingHindiBoundary = null
+        hindiDeletionRevision = -1L
+        if (wasPending) boundarySettled.value = transliterationSessionGeneration
     }
 
     internal fun cancelTransliterationAndReset() {
@@ -455,20 +574,33 @@ class InputSessionController(
                 transliterationEngine.resetEmptyState()
             }
             currentTransliterationTouches.clear()
-            transliterationSessionGeneration++
-            transliterationRevision = 0L
-            transliterationRequestSequence = 0L
-            transliterationLastAcceptedSequence = 0L
+            invalidateTransliterationRequests()
         }
     }
 
     fun isTransliterationResultValid(result: TransliterationResult): Boolean {
         val policy = resolveTransliterationPolicy()
-        return policy.enabled &&
+        return pendingHindiBoundary == null && policy.enabled &&
                 result.sessionGeneration == transliterationSessionGeneration &&
                 result.compositionRevision == transliterationRevision &&
                 result.requestSequence >= transliterationLastAcceptedSequence &&
                 result.targetLanguage == policy.effectiveTargetLanguage
+    }
+
+    private fun withRomanChoice(
+        candidates: List<PredictionCandidate>, raw: String, explicit: Boolean
+    ): List<PredictionCandidate> {
+        val roman = raw.trim()
+        if (roman.isEmpty() || candidates.firstOrNull()?.commitText == roman) return candidates
+        if (!explicit && candidates.any { it.commitText == roman }) return candidates
+        val choice = PredictionCandidate(
+            displayText = roman, commitText = roman,
+            kind = com.aeris.core.model.prediction.CandidateKind.COMPLETION,
+            source = "RAW_LATIN", score = 100, languageTag = "en", script = "Latn"
+        )
+        // Keep the displayed Hindi choice in the centre and the literal spelling on the left.
+        if (!explicit) return candidates + choice
+        return listOf(choice) + candidates.filterNot { it.commitText == roman }
     }
 
     fun applyTransliterationResult(result: TransliterationResult): Boolean {
@@ -479,7 +611,7 @@ class InputSessionController(
         transliterationLastAcceptedSequence = result.requestSequence
 
         if (result.isComposing) {
-            inputConnectionAdapter.setComposingText(result.resolvedScriptText)
+            showTransliterationPreview(result.resolvedScriptText)
             val candidates = result.candidateAlternatives.map { tc ->
                 PredictionCandidate(
                     displayText = tc.commitText,
@@ -493,7 +625,9 @@ class InputSessionController(
             }
             val req = compositionSession.replaceActiveComposition(
                 result.resolvedScriptText, CompositionSource.TRANSLITERATION
-            ).copy(explicitCandidates = candidates)
+            ).copy(explicitCandidates = if (isExplicitHindi()) {
+                withRomanChoice(candidates, result.rawLatinInput, explicit = true)
+            } else candidates)
             predictionCoordinator.submitRequest(req)
         } else {
             inputConnectionAdapter.setComposingText("")
@@ -506,14 +640,22 @@ class InputSessionController(
 
     fun isNeuralCandidateResultValid(result: NeuralCandidateResult): Boolean {
         val policy = resolveTransliterationPolicy()
-        return policy.enabled &&
+        return pendingHindiBoundary == null && policy.enabled && transliterationEngine.isComposing &&
+                result.rawLatinInput == transliterationEngine.rawLatinInput &&
                 result.sessionGeneration == transliterationSessionGeneration &&
                 result.compositionRevision == transliterationRevision &&
                 result.requestSequence >= transliterationLastAcceptedSequence &&
                 result.targetLanguage == policy.effectiveTargetLanguage
     }
 
-    fun applyNeuralCandidateResult(result: NeuralCandidateResult): Boolean {
+    private suspend fun deliverNeuralResult(result: NeuralCandidateResult) {
+        val dispatcher = if (context != null) mainDispatcher else kotlin.coroutines.EmptyCoroutineContext
+        kotlinx.coroutines.withContext(dispatcher) {
+            applyNeuralCandidateResult(result)
+        }
+    }
+
+    fun applyNeuralCandidateResult(result: NeuralCandidateResult): Boolean = runInternalEdit {
         if (!isNeuralCandidateResultValid(result)) {
             // Drop with zero UI side effects!
             return false
@@ -533,8 +675,16 @@ class InputSessionController(
                 hasNativeCandidate = hasNative
             )
             val topCandidate = result.candidates.first()
-            inputConnectionAdapter.setComposingText(topCandidate.text)
-            transliterationEngine.setComposingScriptText(topCandidate.text)
+            val previous = transliterationEngine.resolvedScriptText
+            val preview = if (result.targetLanguage == TransliterationLanguage.HINDI &&
+                result.compositionRevision == hindiDeletionRevision &&
+                previous.any { it in '\u0900'..'\u097F' } && topCandidate.text.none { it in '\u0900'..'\u097F' }
+            ) previous else topCandidate.text
+            if (preview != previous) {
+                showTransliterationPreview(preview)
+                transliterationEngine.setComposingScriptText(preview)
+                if (!isExplicitHindi() && expectedCursorPosition >= 0) expectedCursorPosition += preview.length - previous.length
+            }
             val candidates = result.candidates.map { nc ->
                 PredictionCandidate(
                     displayText = nc.text,
@@ -545,27 +695,19 @@ class InputSessionController(
                     languageTag = result.targetLanguage.languageTag,
                     script = result.targetLanguage.scriptTag
                 )
-            }.toMutableList()
-
-            // Smart Mode Hinglish Latin alternative
-            val rawLatin = result.rawLatinInput.trim()
-            if (rawLatin.isNotEmpty() && candidates.none { it.commitText == rawLatin }) {
-                candidates.add(
-                    PredictionCandidate(
-                        displayText = rawLatin,
-                        commitText = rawLatin,
-                        kind = com.aeris.core.model.prediction.CandidateKind.COMPLETION,
-                        source = "RAW_LATIN",
-                        score = 100,
-                        languageTag = "en",
-                        script = "Latn"
-                    )
-                )
             }
 
+            // A Roman rerank after deletion must leave the visible prefix selectable.
+            val explicit = isExplicitHindi()
+            val choices = if (explicit && preview != topCandidate.text) {
+                val retained = candidates.first().copy(
+                    displayText = preview, commitText = preview, source = "HINDI_PREVIEW"
+                )
+                listOf(retained) + candidates.filterNot { it.commitText == preview }
+            } else candidates
             val req = compositionSession.replaceActiveComposition(
-                topCandidate.text, CompositionSource.TRANSLITERATION
-            ).copy(explicitCandidates = candidates)
+                preview, CompositionSource.TRANSLITERATION
+            ).copy(explicitCandidates = withRomanChoice(choices, result.rawLatinInput, explicit))
             predictionCoordinator.submitRequest(req)
             return true
         }
@@ -590,6 +732,7 @@ class InputSessionController(
     }
 
     private val configJob: Job
+    private val boundarySettled = MutableStateFlow(0L)
 
     internal fun stopObservingSettings() {
         configJob.cancel()
@@ -602,10 +745,10 @@ class InputSessionController(
         gestureEngine.longPressTimeoutMs = lastSeenConfig.longPressDurationMs.toLong()
         val settingsContext = if (context != null) Dispatchers.Main.immediate else kotlin.coroutines.EmptyCoroutineContext
         configJob = coroutineScope.launch(settingsContext) {
-            RuntimeKeyboardConfigStore.config.collect { config ->
+            // Revisit settings that had to wait for a pending write, even
+            // when the store never emits another configuration.
+            RuntimeKeyboardConfigStore.config.combine(boundarySettled) { config, _ -> config }.collect { config ->
                 if (config == lastSeenConfig) return@collect
-                lastSeenConfig = config
-
                 val currentOptions = _renderState.value.layoutOptions
                 val newOptions = resolveOptionsForContext(_renderState.value.editorContext)
                 val layoutOptionsChanged = currentOptions != newOptions
@@ -614,13 +757,12 @@ class InputSessionController(
                 val targetChanged = transliterationEngine.activeLanguage != config.transliterationTargetLanguage ||
                         transliterationEngine.activeMode != config.transliterationMode
 
-                if (targetChanged) {
-                    finalizeTransliterationAndReset()
-                    transliterationEngine.setMode(config.transliterationMode, config.transliterationTargetLanguage)
-                } else if (presetChanged) {
-                    finalizeTransliterationAndReset()
+                if (targetChanged || presetChanged) {
+                    if (!reconcileHindiBoundary() || !finalizeTransliterationAndReset()) return@collect
+                    if (targetChanged) transliterationEngine.setMode(config.transliterationMode, config.transliterationTargetLanguage)
                 }
 
+                lastSeenConfig = config
                 activePresetId = config.presetId
                 activeThemeMode = config.themeMode
                 activeDynamicPalette = config.dynamicPalette
@@ -742,9 +884,29 @@ class InputSessionController(
         )
     }
 
-    fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?) {
+    fun startSession(icProvider: () -> InputConnection?, editorInfo: EditorInfo?, restarting: Boolean = false) {
+        val owner = editorInfo?.packageName?.let {
+            EditorOwner(it, editorInfo.fieldId, editorInfo.inputType, editorInfo.imeOptions)
+        }
+        val sameField = restarting && owner != null && owner == currentEditorOwner
+        val pending = pendingHindiBoundary
+        if (sameField && pending != null && editorInfo != null &&
+            editorInfo.initialSelStart == editorInfo.initialSelEnd &&
+            pending.write.canResume(icProvider(), editorInfo.initialSelEnd)) {
+            // Do not reset the queued edits or the composition they belong to.
+            // The same editor may still be unable to confirm the write.
+            clearContacts()
+            inputConnectionAdapter.setInputConnectionProvider(icProvider)
+            runInternalEdit { reconcileHindiBoundary() }
+            return
+        }
+        if (sameField && hindiSpanLength > 0 && transliterationEngine.isComposing) {
+            inputConnectionAdapter.finishRetainedPreview(icProvider())
+        }
         clearContacts()
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
+        abandonTransliteration()
+        currentEditorOwner = owner
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
         val context = EditorContextParser.parse(editorInfo)
@@ -794,7 +956,6 @@ class InputSessionController(
         krutiDevResolver.reset()
         remingtonResolver.reset()
         hindiItransResolver.reset()
-        finalizeTransliterationAndReset()
         transliterationEngine.clearTokenHistory()
 
         val effectivePopup = if (context.isSensitive || isKeypad) false else RuntimeKeyboardConfigStore.config.value.keyPopupOnPress
@@ -822,11 +983,12 @@ class InputSessionController(
         clearContacts()
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         this.context?.let { ctx -> ContinuousTelemetryManager.onEditorSessionFinished(ctx) }
+        currentEditorOwner = null
         inputConnectionAdapter.setInputConnectionProvider { null }
         krutiDevResolver.reset()
         remingtonResolver.reset()
         hindiItransResolver.reset()
-        finalizeTransliterationAndReset()
+        abandonTransliteration()
         cancelBackspaceRepeat(clearHoldState = true)
         hasRepeatedDuringCurrentHold = false
         hasTransferredToSwipeDelete = false
@@ -860,14 +1022,12 @@ class InputSessionController(
 
     fun commitClipboardText(text: String) = insertToolText(text)
 
-    private fun insertToolText(text: String) = runInternalEdit {
-        if (text.isEmpty()) return@runInternalEdit
+    private fun insertToolText(text: String): Boolean = runInternalEdit {
+        if (text.isEmpty() || !reconcileHindiBoundary()) return@runInternalEdit false
         lastSpaceTimestamp = 0L
         if (transliterationEngine.isComposing) {
-            val displayedLength = transliterationEngine.resolvedScriptText.length
-            finalizeTransliterationAndReset()
-            // The composing span was already counted as each character arrived.
-            if (expectedCursorPosition >= 0) expectedCursorPosition -= displayedLength
+            // The finalizer accounts for replacement of the displayed span.
+            if (!finalizeTransliterationAndReset()) return@runInternalEdit false
         } else if (hindiItransResolver.isComposing) {
             val previous = hindiItransResolver.currentResolvedText.length
             val word = hindiItransResolver.onBoundaryAction(ResolverBoundaryAction.PUNCTUATION).textToCommit
@@ -884,9 +1044,11 @@ class InputSessionController(
         inputConnectionAdapter.commitText(text)
         if (expectedCursorPosition >= 0) expectedCursorPosition += text.length
         recomputeShiftState()
+        true
     }
 
     fun onTextToolAction(action: com.aeris.core.model.session.TextEditAction) {
+        if (!reconcileHindiBoundary()) return
         when (action) {
             com.aeris.core.model.session.TextEditAction.MOVE_LEFT -> inputConnectionAdapter.sendKeyEvent(android.view.KeyEvent.KEYCODE_DPAD_LEFT)
             com.aeris.core.model.session.TextEditAction.MOVE_RIGHT -> inputConnectionAdapter.sendKeyEvent(android.view.KeyEvent.KEYCODE_DPAD_RIGHT)
@@ -903,13 +1065,50 @@ class InputSessionController(
         }
     }
 
-    fun onUpdateSelection(oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int) {
+    private fun releaseCompositionAfterCursorMove() {
+        // Never query or replace the pending token at an unrelated cursor.
+        if (pendingHindiBoundary != null || (transliterationEngine.isComposing && isExplicitHindi())) {
+            inputConnectionAdapter.finishComposingText()
+            abandonTransliteration()
+        } else {
+            finalizeTransliterationAndReset()
+        }
+    }
+
+    fun onUpdateSelection(
+        oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int,
+        candidatesStart: Int? = null, candidatesEnd: Int? = null
+    ) {
         if (internalEditBatchDepth > 0) {
             // Intermediate edit event inside batch -> do not invalidate
             return
         }
 
         if (newSelStart == newSelEnd) {
+            if (hindiSpanLength > 0 && newSelEnd == expectedCursorPosition &&
+                candidatesStart != null && candidatesEnd != null) {
+                editorFinishedPreview = candidatesStart == -1 && candidatesEnd == -1
+            }
+            val boundary = pendingHindiBoundary?.write
+            if (boundary != null && expectedCursorPosition >= 0) {
+                val after = boundary.end
+                // A move back FROM the new position is external even when it
+                // lands exactly at the previous preview offset.
+                if (newSelStart == after) {
+                    // An unrelated move can land at the predicted offset too.
+                    // Allow confirmation there, never a blind replacement.
+                    if (oldSelStart != after) boundary.confirmOnly = true
+                    return
+                }
+                if (oldSelStart == after && oldSelEnd == after) {
+                    expectedCursorPosition = after
+                    cursorCount = 0
+                }
+            }
+            // A remote editor may decline a length-changing preview and echo
+            // its unchanged cursor. Only an actual move invalidates that retry.
+            if (oldSelStart == newSelStart && oldSelEnd == newSelEnd &&
+                transliterationEngine.isComposing && isExplicitHindi()) return
             if (expectedCursorPosition >= 0 && newSelStart == expectedCursorPosition) {
                 cursorCount = 0
                 return
@@ -935,12 +1134,13 @@ class InputSessionController(
                 activePresetId == LayoutPresetId.HINDI_PHONETIC) {
                 hindiItransResolver.reset()
             }
-            finalizeTransliterationAndReset()
+            releaseCompositionAfterCursorMove()
             recomputeShiftState()
             return
         }
 
-        if (expectedCursorPosition >= 0 && newSelStart != expectedCursorPosition) {
+        if ((expectedCursorPosition >= 0 && newSelStart != expectedCursorPosition) ||
+            (pendingHindiBoundary != null && moved && !firstCursorSync)) {
             // External cursor movement or touch jump -> finalize composing session
             expectedCursorPosition = newSelStart
             compositionSession.onExternalCursorOrSelectionChange()
@@ -948,7 +1148,7 @@ class InputSessionController(
                 activePresetId == LayoutPresetId.HINDI_PHONETIC) {
                 hindiItransResolver.reset()
             }
-            finalizeTransliterationAndReset()
+            releaseCompositionAfterCursorMove()
             recomputeShiftState()
         } else {
             // Internal edit cursor advance -> sync tracked cursor position
@@ -1813,8 +2013,14 @@ class InputSessionController(
     }
 
     fun onSuggestionCandidateClicked(candidate: PredictionCandidate) = runInternalEdit {
+        if (!reconcileHindiBoundary()) return@runInternalEdit
         val policy = resolvePredictionPolicy(_renderState.value.editorContext)
         if (!policy.predictionsAllowed) return@runInternalEdit
+
+        if (editorFinishedPreview && transliterationEngine.isComposing &&
+            !inputConnectionAdapter.reattachPreview(
+                transliterationEngine.resolvedScriptText, expectedCursorPosition, _renderState.value.editorContext.isSensitive
+            )) return@runInternalEdit
 
         val curState = _renderState.value.suggestionState
         val indexInList = curState.candidates.indexOfFirst { it.commitText == candidate.commitText }
@@ -1827,7 +2033,8 @@ class InputSessionController(
         }
         inputConnectionAdapter.acceptComposingCandidate(
             text = plan.textToCommit,
-            fallbackReplacementLength = plan.charsToDeleteBeforeCursor
+            // Android excludes the composing span from deleteSurroundingText.
+            fallbackReplacementLength = if (transliterationEngine.isComposing) 0 else plan.charsToDeleteBeforeCursor
         )
         if (policy.learningAllowed && candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
             predictionEngine.learnWord(candidate.commitText, policy)
@@ -1838,12 +2045,12 @@ class InputSessionController(
         }
         val translitPolicy = resolveTransliterationPolicy()
         if (translitPolicy.enabled) {
+            activeNeuralInferenceJob?.cancel()
+            activeNeuralInferenceJob = null
+            currentTransliterationTouches.clear()
             transliterationEngine.recordCommittedToken(candidate.commitText)
             transliterationEngine.resetEmptyState()
-            transliterationSessionGeneration++
-            transliterationRevision = 0L
-            transliterationRequestSequence = 0L
-            transliterationLastAcceptedSequence = 0L
+            invalidateTransliterationRequests()
         }
         predictionCoordinator.submitRequest(plan.postAcceptanceRequest)
         AerisHaptics.performHaptic(
@@ -1882,6 +2089,10 @@ class InputSessionController(
     }
 
     fun executeCanonicalBackspace() = runInternalEdit {
+        if (!reconcileHindiBoundary()) {
+            pendingHindiBoundary?.edits?.addLast(DeferredEdit.Backspace)
+            return@runInternalEdit
+        }
         lastSpaceTimestamp = 0L
 
         // Transliteration resolver-level undo: pop last Latin token, recompute Indic script
@@ -1892,6 +2103,7 @@ class InputSessionController(
             val previousLength = transliterationEngine.resolvedScriptText.length
             transliterationRevision++
             transliterationRequestSequence++
+            hindiDeletionRevision = transliterationRevision
             val output = transliterationEngine.onBackspace()
             if (output.isComposing) {
                 if (currentTransliterationTouches.isNotEmpty()) {
@@ -1908,7 +2120,7 @@ class InputSessionController(
                     isComposing = true
                 )
                 applyTransliterationResult(result)
-                if (expectedCursorPosition >= 0) {
+                if (!isExplicitHindi() && expectedCursorPosition >= 0) {
                     expectedCursorPosition += (output.resolvedScriptText.length - previousLength)
                 }
 
@@ -1931,7 +2143,7 @@ class InputSessionController(
                     activeNeuralInferenceJob = coroutineScope.launch {
                         delay(15)
                         val neuralResult = generator.generateCandidates(inferenceReq)
-                        applyNeuralCandidateResult(neuralResult)
+                        deliverNeuralResult(neuralResult)
                     }
                 }
             } else {
@@ -1944,8 +2156,9 @@ class InputSessionController(
                 transliterationEngine.resetEmptyState()
                 currentTransliterationTouches.clear()
                 if (expectedCursorPosition >= 0) {
-                    expectedCursorPosition -= previousLength
+                    expectedCursorPosition -= if (isExplicitHindi()) hindiSpanLength else previousLength
                 }
+                hindiSpanLength = 0
             }
             return@runInternalEdit
         }
@@ -2002,9 +2215,27 @@ class InputSessionController(
 
     fun handleKeyAction(key: CompiledKey) = handleKeyAction(key, _renderState.value.layerType)
 
+    private fun finishBeforeCharacter(key: CompiledKey, layer: LayerType): Boolean {
+        if (finalizeTransliterationAndReset()) return true
+        pendingHindiBoundary?.edits?.addLast(DeferredEdit.Tap(key, layer))
+        return false
+    }
+
     // A queued switch can change the visible layer after a tap was accepted.
     private fun handleKeyAction(key: CompiledKey, acceptedLayer: LayerType) = runInternalEdit {
         val t0 = System.nanoTime()
+        val pending = pendingHindiBoundary
+        if (pending != null) {
+            val retrySpace = key.type == KeyType.SPACE && pending.write.separator == " " && pending.edits.isEmpty()
+            if (!reconcileHindiBoundary()) {
+                if (key.type == KeyType.CHARACTER || key.type == KeyType.BACKSPACE ||
+                    (key.type == KeyType.SPACE && !retrySpace)) {
+                    pendingHindiBoundary?.edits?.addLast(DeferredEdit.Tap(key, acceptedLayer))
+                }
+                return@runInternalEdit
+            }
+            if (retrySpace) return@runInternalEdit
+        }
         val isBackspace = key.type == KeyType.BACKSPACE
         val isCharacter = key.type == KeyType.CHARACTER
         try {
@@ -2029,7 +2260,7 @@ class InputSessionController(
                 val targetLang = translitPolicy.effectiveTargetLanguage
                 if (translitPolicy.enabled && targetLang != null) {
                     if (targetLang != transliterationEngine.activeLanguage) {
-                        finalizeTransliterationAndReset()
+                        if (!finishBeforeCharacter(key, acceptedLayer)) return@runInternalEdit
                         transliterationEngine.setMode(config.transliterationMode, targetLang)
                     }
 
@@ -2037,10 +2268,8 @@ class InputSessionController(
 
                     // In symbol layers, type literal characters
                     if (isSymbolLayer) {
+                        if (transliterationEngine.isComposing && !finishBeforeCharacter(key, acceptedLayer)) return@runInternalEdit
                         if (expectedCursorPosition >= 0) expectedCursorPosition += rawText.length
-                        if (transliterationEngine.isComposing) {
-                            finalizeTransliterationAndReset(separator = "")
-                        }
                         inputConnectionAdapter.commitText(rawText)
                         val req = compositionSession.onCharacterTyped(rawText, latestTouchObservation)
                         predictionCoordinator.submitRequest(req)
@@ -2052,7 +2281,7 @@ class InputSessionController(
                     // Punctuation boundaries in alpha layer (e.g. '.', ',', '!', '?')
                     if (!char.isLetter()) {
                         if (transliterationEngine.isComposing) {
-                            finalizeTransliterationAndReset(separator = "")
+                            if (!finishBeforeCharacter(key, acceptedLayer)) return@runInternalEdit
                         }
                         if (expectedCursorPosition >= 0) expectedCursorPosition += rawText.length
                         inputConnectionAdapter.commitText(rawText)
@@ -2064,6 +2293,7 @@ class InputSessionController(
                     transliterationRevision++
                     transliterationRequestSequence++
                     val previousLength = transliterationEngine.resolvedScriptText.length
+                    hindiDeletionRevision = -1L
                     val nextLatin = transliterationEngine.rawLatinInput + char
                     latestTouchObservation?.let { currentTransliterationTouches.add(it) }
                     val request = TransliterationRequest(
@@ -2077,7 +2307,9 @@ class InputSessionController(
                     val result = transliterationEngine.evaluateRequest(request)
                     if (applyTransliterationResult(result)) {
                         transliterationEngine.onCharacterInput(char)
-                        if (expectedCursorPosition >= 0) {
+                        // Preserve the exact touch-aware preview sent to the editor.
+                        if (isExplicitHindi()) transliterationEngine.setComposingScriptText(result.resolvedScriptText)
+                        else if (expectedCursorPosition >= 0) {
                             expectedCursorPosition += (result.resolvedScriptText.length - previousLength)
                         }
                     }
@@ -2102,7 +2334,7 @@ class InputSessionController(
                         activeNeuralInferenceJob = coroutineScope.launch {
                             delay(15) // Short debounce
                             val neuralResult = generator.generateCandidates(inferenceReq)
-                            applyNeuralCandidateResult(neuralResult)
+                            deliverNeuralResult(neuralResult)
                         }
                     }
 
@@ -2306,7 +2538,7 @@ class InputSessionController(
                 // Transliteration boundary flush on SPACE
                 val translitPolicy = resolveTransliterationPolicy()
                 if (translitPolicy.enabled && transliterationEngine.isComposing) {
-                    finalizeTransliterationAndReset(separator = " ")
+                    if (!finalizeTransliterationAndReset(separator = " ")) return@runInternalEdit
                     lastSpaceTimestamp = now
                     return@runInternalEdit
                 }
@@ -2418,7 +2650,7 @@ class InputSessionController(
                 // Transliteration boundary flush on ENTER
                 val translitPolicy = resolveTransliterationPolicy()
                 if (translitPolicy.enabled && transliterationEngine.isComposing) {
-                    finalizeTransliterationAndReset(separator = "")
+                    if (!finalizeTransliterationAndReset()) return@runInternalEdit
                     inputConnectionAdapter.handleEnter(editorContext)
                     recomputeShiftState()
                     return@runInternalEdit
@@ -2746,6 +2978,8 @@ class InputSessionController(
             return
         }
 
+        if (!reconcileHindiBoundary()) return
+
         // 1. Cancel/invalidate old-language inference immediately
         activeNeuralInferenceJob?.cancel()
         activeNeuralInferenceJob = null
@@ -2754,10 +2988,7 @@ class InputSessionController(
         cancelBackspaceRepeat(clearHoldState = true)
         hasRepeatedDuringCurrentHold = false
         hasTransferredToSwipeDelete = false
-        transliterationSessionGeneration++
-        transliterationRevision = 0L
-        transliterationRequestSequence = 0L
-        transliterationLastAcceptedSequence = 0L
+        invalidateTransliterationRequests()
         currentLayoutSessionId = System.currentTimeMillis()
 
         // 3. Finish active composing state EXACTLY ONCE

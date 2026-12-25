@@ -702,3 +702,19 @@ Use physical key identity to exclude the owner from spatial alternatives. Permit
 ### 2026-12-21 | DEC-029 | PR 29 input timing and lifecycle
 
 A queued UP can dispatch much later than the physical release. Evaluate the double-space window from the saved monotonic release event while retaining DOWN ordering. Keep panel state scoped to each editor, persisted settings scoped to the application and diagnostics restricted to privileged senders in debug builds. [Review evidence](PR29_REVIEW.md).
+
+### 2026-12-22 | DEC-031 | Explicit Hindi composition
+
+In locked Hindi, finish the preview already shown in the editor. Retain bilingual abstention in automatic mode. Treat committed Hindi as the chosen word so Backspace removes the separator without invoking spelling undo. Validate asynchronous updates against the active token and session before editing. The previous speed and haptic experiments remain outside [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31).
+
+### 2026-12-23 | DEC-032 | Reconcile the original Hindi boundary
+
+[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252) reproduced duplicate input when the next key differed from a Space with lost readback. Bind confirmation to the original edit and connection. Keep deferred edits within the composition and withhold Done until confirmation. Never replay across editors or retain surrounding text.
+
+### 2026-12-23 | DEC-033 | Require explicit selection evidence for ambiguous Hindi writes
+
+The [PR #31 review](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6483811143) exposed a stalled Done in a long document and an extra word after a capped read. Read length cannot establish an absolute cursor position. Use a collapsed selection and its document offset when confirmation depends on position. Do not request legacy extracted text in a sensitive field. A matching suffix after a move cannot release edits without evidence from before the move. A blocked clipboard or emoji insertion requires an explicit retry so the keyboard never retains the payload.
+
+### 2026-12-23 | DEC-034 | Respect editor span ownership and ambiguous caret changes
+
+The A024 dispatch replay showed that the engine can remain active after the editor finishes the span. Reattach a verified range on its original connection before replacing the preview. A matching endpoint after a missing read is insufficient when the separator already existed before dispatch. Resume deferred edits only on a restart with verified ownership and the same caret. A complete independent snapshot can confirm a capped suffix.

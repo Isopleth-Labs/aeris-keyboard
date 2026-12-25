@@ -129,6 +129,12 @@ class HindiTransliterationTypingTest {
         } as InputConnection
     }
 
+    // Preserve F1.2 raw-abstention coverage for automatic bilingual decisions.
+    private fun useAutomaticMode() {
+        controller.transliterationEngine.setMode(TransliterationMode.AUTO)
+        RuntimeKeyboardConfigStore.setTransliterationMode(TransliterationMode.AUTO)
+    }
+
     private fun typeKey(char: Char) {
         val key = CompiledKey(
             id = KeyId("key_$char"),
@@ -166,6 +172,7 @@ class HindiTransliterationTypingTest {
 
     @Test
     fun testFullSentenceTypingFlow() {
+        useAutomaticMode()
         // With F1.2 calibrated policy (MS183), Space preserves raw Latin.
         // The composing text shows Devanagari live preview, but commit preserves raw.
         val sentence = "main tumse pyar karta hu "
@@ -183,6 +190,7 @@ class HindiTransliterationTypingTest {
 
     @Test
     fun testLiveComposingDoesNotExposeLatinBuffer() {
+        useAutomaticMode()
         // Typing "bharat" step by step
         typeKey('b')
         assertEquals("ब", composingText)
@@ -214,6 +222,7 @@ class HindiTransliterationTypingTest {
 
     @Test
     fun testEnglishLoanwordTransliteration() {
+        useAutomaticMode()
         // F1.2 MS183 policy: raw Latin preserved on Space.
         // Composing text still shows Devanagari live preview.
         for (ch in "love") typeKey(ch)
@@ -234,6 +243,7 @@ class HindiTransliterationTypingTest {
 
     @Test
     fun testBoundaryMatrixVerification() {
+        useAutomaticMode()
         // Concern C: BOUNDARY TEST — Each boundary must have one exact expected result.
 
         // 1. SPACE boundary — F1.2 MS183 preserves raw Latin
@@ -305,6 +315,7 @@ class HindiTransliterationTypingTest {
 
     @Test
     fun testLateRankingUpdateAuthoritativeDisplayInvariance() {
+        useAutomaticMode()
         // Requirement 6: Displayed resolvedScriptText is authoritative on boundary
         committedBuffer.clear()
         for (ch in "bharat") typeKey(ch)
