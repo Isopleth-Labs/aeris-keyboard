@@ -10,6 +10,7 @@ buildscript {
             add("classpath", "org.jdom:jdom2:2.0.6.1")
             add("classpath", "org.bitbucket.b_c:jose4j:0.9.6")
             add("classpath", "org.apache.commons:commons-compress:1.28.0")
+            add("classpath", "com.google.guava:guava:33.7.2-jre")
         }
     }
 }
