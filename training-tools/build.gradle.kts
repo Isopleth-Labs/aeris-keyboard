@@ -35,6 +35,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(platform(libs.nettysecurity))
     implementation(platform(libs.jacksonsecurity))
+    implementation(platform(libs.kerbysecurity))
     // Hadoop, Arrow and Parquet are host tools. Do not add their dependencies to Android.
     constraints {
         implementation(libs.snappysecurity)
