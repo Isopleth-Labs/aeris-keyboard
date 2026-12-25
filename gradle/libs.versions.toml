@@ -10,7 +10,7 @@ coroutines = "1.10.1"
 serialization = "1.8.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
-espressoCore = "3.6.1"
+espressoCore = "3.7.0"
 
 arrow = "18.1.0"
 parquet = "1.14.4"
