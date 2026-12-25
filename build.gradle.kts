@@ -7,6 +7,7 @@ buildscript {
         classpath(platform("org.bouncycastle:bc-jdk18on-bom:1.87"))
         constraints {
             add("classpath", "commons-io:commons-io:2.20.0")
+            add("classpath", "org.jdom:jdom2:2.0.6.1")
         }
     }
 }
