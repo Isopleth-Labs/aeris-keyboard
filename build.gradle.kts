@@ -8,6 +8,7 @@ buildscript {
         constraints {
             add("classpath", "commons-io:commons-io:2.20.0")
             add("classpath", "org.jdom:jdom2:2.0.6.1")
+            add("classpath", "org.bitbucket.b_c:jose4j:0.9.6")
         }
     }
 }
