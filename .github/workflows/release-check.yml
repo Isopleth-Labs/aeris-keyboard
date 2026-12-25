@@ -25,7 +25,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-        with:
           fetch-depth: 0
 
       - name: Set up JDK 21
@@ -41,12 +40,13 @@ jobs:
         run: chmod +x gradlew
 
       - name: Verify Version and Changelog Consistency
+        env:
+          VERSION_INPUT: ${{ inputs.target_tag || github.ref_name }}
         run: |
-          VERSION_INPUT="${{ github.event.inputs.target_tag || github.ref_name }}"
           CLEAN_VERSION="${VERSION_INPUT#v}"
           echo "Target Release Version: $CLEAN_VERSION"
           
-          if ! grep -q "## \[$CLEAN_VERSION\]" CHANGELOG.md; then
+          if ! grep -Fq "## [$CLEAN_VERSION]" CHANGELOG.md; then
             echo "ERROR: CHANGELOG.md does not contain an entry for version $CLEAN_VERSION!"
             exit 1
           fi
@@ -83,5 +83,5 @@ jobs:
 
       - name: Verify Release Build Capability
         run: |
-          ./gradlew assembleBaseAppDebug --console=plain --no-daemon
+          ./gradlew :app:assembleBaseAppRelease --console=plain --no-daemon
           echo "Release check passed successfully. No artifacts published in this step."
