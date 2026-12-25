@@ -11,6 +11,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   validate-and-test:
     name: Build & Verify Core Engines
@@ -20,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up JDK 21
         uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
@@ -32,7 +37,6 @@ jobs:
 
       - name: Verify Gradle Wrapper
         uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        continue-on-error: true
 
       - name: Make Gradle Wrapper Executable
         run: chmod +x gradlew
@@ -48,18 +52,20 @@ jobs:
                     :ime:testBaseAppDebugUnitTest \
                     --max-workers=1 --console=plain --no-daemon
 
-      - name: Verify No Internet Permission in Manifest
+      - name: Assemble debug and unsigned release
         run: |
-          if grep -qi "android.permission.INTERNET" app/src/main/AndroidManifest.xml; then
-            if grep -qi 'remove=".*INTERNET.*"' app/src/main/AndroidManifest.xml || grep -qi 'node="remove"' app/src/main/AndroidManifest.xml; then
-              echo "INTERNET permission explicitly stripped via tools:node='remove'. Verification PASS."
-            else
-              echo "ERROR: android.permission.INTERNET declared in shipping manifest without tools:node='remove'!"
+          ./gradlew :app:assembleBaseAppDebug :app:assembleBaseAppRelease --console=plain --no-daemon --max-workers=2
+          test -s app/build/outputs/apk/baseApp/release/app-baseApp-release-unsigned.apk
+
+      - name: Inspect packaged permissions
+        run: |
+          set -euo pipefail
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          for apk in app/build/outputs/apk/baseApp/{debug,release}/*.apk; do
+            permissions=$("$aapt2" dump permissions "$apk")
+            echo "$permissions"
+            if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE)' <<< "$permissions"; then
+              echo "::error::Network permission found in $apk"
               exit 1
             fi
-          else
-            echo "INTERNET permission absent. Verification PASS."
-          fi
-
-      - name: Assemble Debug APK
-        run: ./gradlew assembleBaseAppDebug --console=plain --no-daemon
+          done

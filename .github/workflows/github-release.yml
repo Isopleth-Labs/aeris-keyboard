@@ -11,15 +11,27 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 jobs:
-  build-and-publish-release:
-    name: Build Artifacts & Publish GitHub Release
+  build-release:
+    env:
+      TAG: ${{ inputs.tag_name || github.ref_name }}
+    name: Build signed release artifacts
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
     steps:
+      - name: Validate release tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+([.][0-9]+)*([-+][A-Za-z0-9.-]+)?$ ]] || exit 1
+          [[ "$GITHUB_REF" == "refs/tags/$TAG" ]] || exit 1
+
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up JDK 21
         uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
@@ -43,26 +55,42 @@ jobs:
                     --console=plain --no-daemon
 
       - name: Build Release APK & Bundle
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.RELEASE_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.RELEASE_UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_UPLOAD_KEY_PASSWORD }}
         run: |
-          ./gradlew :app:assembleBaseAppDebug :app:bundleBaseAppDebug --console=plain --no-daemon
+          set -euo pipefail
+          : "${SIGNING_KEYSTORE_BASE64:?Missing release signing configuration}"
+          : "${KEYSTORE_PASSWORD:?Missing store password}" "${KEY_PASSWORD:?Missing key password}" "${KEY_ALIAS:?Missing key alias}"
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/upload.XXXXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          ./gradlew :app:assembleBaseAppRelease :app:bundleBaseAppRelease \
+            -Pandroid.injected.signing.store.file="$keystore" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
+            --console=plain --no-daemon
+          jarsigner -verify -strict -keystore "$keystore" -storepass:env KEYSTORE_PASSWORD \
+            app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab "$KEY_ALIAS"
 
       - name: Package Release Assets
         run: |
           mkdir -p release-assets
-          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
           VERSION="${TAG#v}"
 
-          # Collect APK
-          APK_SRC=$(find app/build/outputs/apk -name "*debug.apk" | head -n 1)
-          if [ -f "$APK_SRC" ]; then
-            cp "$APK_SRC" "release-assets/aeris-keyboard-${VERSION}.apk"
-          fi
-
-          # Collect AAB (for developers/archival)
-          AAB_SRC=$(find app/build/outputs/bundle -name "*.aab" | head -n 1)
-          if [ -f "$AAB_SRC" ]; then
-            cp "$AAB_SRC" "release-assets/aeris-keyboard-${VERSION}-bundle.aab"
-          fi
+          apk=app/build/outputs/apk/baseApp/release/app-baseApp-release.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          cert=$("$signer" verify --print-certs "$apk")
+          if grep -qi 'CN=Android Debug' <<< "$cert"; then exit 1; fi
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          permissions=$("$aapt2" dump permissions "$apk")
+          if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE)' <<< "$permissions"; then exit 1; fi
+          cp "$apk" "release-assets/aeris-keyboard-${VERSION}.apk"
+          cp app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab "release-assets/aeris-keyboard-${VERSION}-bundle.aab"
 
           # Generate SHA256 checksums
           cd release-assets
@@ -72,16 +100,36 @@ jobs:
       - name: Extract Release Notes from CHANGELOG
         id: notes
         run: |
-          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
           VERSION="${TAG#v}"
-          awk -v ver="[$VERSION]" '
-            $0 ~ "^## \\[" ver "\\]" { found=1; next }
+          awk -v ver="## [$VERSION]" '
+            index($0, ver) == 1 { found=1; next }
             $0 ~ "^## \\[" { if (found) exit }
             found { print }
           ' CHANGELOG.md > RELEASE_NOTES.md
           if [ ! -s RELEASE_NOTES.md ]; then
             echo "Aeris Keyboard Release $TAG" > RELEASE_NOTES.md
           fi
+
+      - name: Stage signed release
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: signed-release
+          path: |
+            release-assets/
+            RELEASE_NOTES.md
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build-release
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve signed release
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: signed-release
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
