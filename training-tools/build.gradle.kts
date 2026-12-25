@@ -37,6 +37,7 @@ dependencies {
     constraints { implementation(libs.snappysecurity) }
     implementation(platform(libs.jacksonsecurity))
     constraints { implementation(libs.aircompressorsecurity) }
+    constraints { implementation("org.bouncycastle:bcprov-jdk18on:1.87") }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
     implementation(libs.parquet.avro) {
