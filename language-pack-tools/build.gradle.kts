@@ -16,6 +16,7 @@ dependencies {
     implementation(platform(libs.nettysecurity))
     constraints { implementation(libs.snappysecurity) }
     implementation(platform(libs.jacksonsecurity))
+    constraints { implementation(libs.aircompressorsecurity) }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
     implementation(libs.parquet.avro) {
