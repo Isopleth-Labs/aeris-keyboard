@@ -1,5 +1,7 @@
 buildscript {
     dependencies {
+        // Keep AGP's gRPC transport on the patched Netty 4.1 family.
+        classpath(platform("io.netty:netty-bom:4.1.142.Final"))
         // AGP signs and validates artifacts on the host. Keep all provider modules aligned.
         classpath(platform("org.bouncycastle:bc-jdk18on-bom:1.87"))
     }
