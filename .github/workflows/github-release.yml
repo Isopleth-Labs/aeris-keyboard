@@ -63,6 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           : "${SIGNING_KEYSTORE_BASE64:?Missing release signing configuration}"
+          : "${KEYSTORE_PASSWORD:?Missing store password}" "${KEY_PASSWORD:?Missing key password}" "${KEY_ALIAS:?Missing key alias}"
           umask 077
           keystore=$(mktemp "$RUNNER_TEMP/upload.XXXXXXXX")
           trap 'rm -f "$keystore"' EXIT
@@ -73,6 +74,8 @@ jobs:
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
             --console=plain --no-daemon
+          jarsigner -verify -strict -keystore "$keystore" -storepass:env KEYSTORE_PASSWORD \
+            app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab "$KEY_ALIAS"
 
       - name: Package Release Assets
         run: |
@@ -98,8 +101,8 @@ jobs:
         id: notes
         run: |
           VERSION="${TAG#v}"
-          awk -v ver="[$VERSION]" '
-            $0 ~ "^## \\[" ver "\\]" { found=1; next }
+          awk -v ver="## [$VERSION]" '
+            index($0, ver) == 1 { found=1; next }
             $0 ~ "^## \\[" { if (found) exit }
             found { print }
           ' CHANGELOG.md > RELEASE_NOTES.md

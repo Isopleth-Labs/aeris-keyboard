@@ -92,6 +92,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
         run: |
           if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            : "${KEYSTORE_PASSWORD:?Missing store password}" "${KEY_PASSWORD:?Missing key password}" "${KEY_ALIAS:?Missing key alias}"
             umask 077
             keystore=$(mktemp "$RUNNER_TEMP/upload.XXXXXXXX")
             trap 'rm -f "$keystore"' EXIT
@@ -102,6 +103,8 @@ jobs:
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
               -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
               --console=plain --no-daemon
+            jarsigner -verify -strict -keystore "$keystore" -storepass:env KEYSTORE_PASSWORD \
+              app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab "$KEY_ALIAS"
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Building unsigned AAB for review only"
@@ -111,7 +114,7 @@ jobs:
       - name: Compute Artifact Cryptographic Hash
         run: |
           mkdir -p distribution/output
-          AAB_FILE=$(find app/build/outputs/bundle -name "*.aab" | head -n 1)
+          AAB_FILE=app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab
           if [ -f "$AAB_FILE" ]; then
             sha256sum "$AAB_FILE" | tee distribution/output/AAB_SHA256.txt
             cp "$AAB_FILE" distribution/output/
