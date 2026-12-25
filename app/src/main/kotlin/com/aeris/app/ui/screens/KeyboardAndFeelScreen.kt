@@ -212,31 +212,7 @@ fun KeyboardAndFeelScreen(
                 onCheckedChange = { RuntimeKeyboardConfigStore.setKeyPopupOnPress(it) }
             )
 
-            HorizontalDivider(
-                color = AerisThemeRef.colors.outlineSubtle,
-                thickness = 0.5.dp
-            )
 
-            AerisSettingRow(
-                title = "Contact Response (F2.15R5)",
-                supportingText = when (currentConfig.coreVisualMode) {
-                    com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> "Candidate 2"
-                    com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3 -> "Candidate 3"
-                    else -> "Candidate 0"
-                },
-                onClick = {
-                    val nextMode = when (currentConfig.coreVisualMode) {
-                        com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2
-                        com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 -> com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V3
-                        else -> com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
-                    }
-                    RuntimeKeyboardConfigStore.setCoreVisualMode(nextMode)
-                    context.sendBroadcast(android.content.Intent("com.aeris.keyboard.action.SET_CORE_VISUAL_MODE").apply {
-                        setPackage(context.packageName)
-                        putExtra("mode", nextMode.name)
-                    })
-                }
-            )
 
             AerisSliderRow(
                 title = "Touch-and-hold duration",

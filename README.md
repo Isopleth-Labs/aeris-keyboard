@@ -63,7 +63,7 @@ All product screenshots feature fictional demo text only and contain zero person
 ## Installation & Release Channels
 
 ### Release Downloads
-Pre-compiled releases are published on the [Releases](https://github.com/amitkumar-bit/aeris-keyboard/releases) page.
+Pre-compiled releases are published on the [Releases](https://github.com/Isopleth-Labs/aeris-keyboard/releases) page.
 
 > **Security Notice**: Install only releases published by the official Aeris repository. Verify release artifact SHA256 checksums before installation.
 

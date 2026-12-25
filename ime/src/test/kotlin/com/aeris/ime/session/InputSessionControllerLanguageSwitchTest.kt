@@ -6,12 +6,27 @@ import com.aeris.core.model.key.CompiledKey
 import com.aeris.core.model.key.KeyId
 import com.aeris.core.model.key.KeyType
 import com.aeris.core.model.layout.LayoutPresetId
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class InputSessionControllerLanguageSwitchTest {
+    // Like the IME main dispatcher, deliver settings on the same thread as globe taps.
+    private val dispatcher = UnconfinedTestDispatcher()
+    private val sessionScope = CoroutineScope(dispatcher)
+
+    @After
+    fun tearDown() {
+        sessionScope.cancel()
+        RuntimeKeyboardConfigStore.resetToDefaults()
+    }
 
     @Before
     fun setUp() {
@@ -20,7 +35,7 @@ class InputSessionControllerLanguageSwitchTest {
 
     @Test
     fun testLanguageSwitchTogglesLayoutPresetAndLanguageProfile() {
-        val controller = InputSessionController(context = null)
+        val controller = InputSessionController(context = null, coroutineScope = sessionScope, mainDispatcher = dispatcher)
         assertEquals(LayoutPresetId.AERIS_DEFAULT, controller.renderState.value.presetId)
 
         // Globe key definition
@@ -54,7 +69,7 @@ class InputSessionControllerLanguageSwitchTest {
     @Test
     fun testLanguageSwitchWithConfiguredEnhancedInscript() {
         RuntimeKeyboardConfigStore.setActiveHindiPreset(LayoutPresetId.HINDI_ENHANCED_INSCRIPT)
-        val controller = InputSessionController(context = null)
+        val controller = InputSessionController(context = null, coroutineScope = sessionScope, mainDispatcher = dispatcher)
 
         val globeKey = CompiledKey(
             id = KeyId("key_globe"),
@@ -66,8 +81,11 @@ class InputSessionControllerLanguageSwitchTest {
 
         controller.handleKeyAction(globeKey)
         assertEquals(LayoutPresetId.HINDI_ENHANCED_INSCRIPT, controller.renderState.value.presetId)
+        assertEquals(LayoutPresetId.HINDI_ENHANCED_INSCRIPT, RuntimeKeyboardConfigStore.config.value.presetId)
 
         controller.handleKeyAction(globeKey)
         assertEquals(LayoutPresetId.AERIS_DEFAULT, controller.renderState.value.presetId)
+        assertEquals(LayoutPresetId.AERIS_DEFAULT, RuntimeKeyboardConfigStore.config.value.presetId)
+        assertEquals("en-US", RuntimeKeyboardConfigStore.config.value.currentLanguageTag)
     }
 }

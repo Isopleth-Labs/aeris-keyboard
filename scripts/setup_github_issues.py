@@ -8,7 +8,7 @@ import subprocess
 import json
 import sys
 
-REPO = "amitkumar-bit/aeris-keyboard"
+REPO = "Isopleth-Labs/aeris-keyboard"
 
 LABELS = [
     ("performance", "Touch and actuation latency, frame budget", "b60205"),

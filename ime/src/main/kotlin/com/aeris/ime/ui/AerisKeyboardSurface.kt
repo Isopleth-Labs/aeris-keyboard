@@ -85,7 +85,8 @@ fun AerisKeyboardSurface(
     bubbleFadeDurationMs: Int = sessionController?.renderState?.value?.bubbleFadeDurationMs ?: 16,
     activeTouchX: Float = sessionController?.renderState?.value?.activeTouchX ?: 0f,
     activeTouchY: Float = sessionController?.renderState?.value?.activeTouchY ?: 0f,
-    isDark: Boolean = sessionController?.renderState?.value?.theme?.isDark ?: false,
+    // User-selected dark mode may differ from the device's night setting.
+    isDark: Boolean = colors.keySurface == com.aeris.ime.theme.AerisThemeTokens.DARK.keySurface,
     touchDeliveryMode: TouchDeliveryMode = sessionController?.renderState?.value?.touchDeliveryMode ?: TouchDeliveryMode.COMPOSE_POINTER_INPUT,
     coreVisualMode: com.aeris.core.model.config.CoreVisualMode = sessionController?.renderState?.value?.coreVisualMode ?: com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF,
     onKeyTouchDown: (CompiledKey) -> Unit = {},
@@ -130,18 +131,18 @@ fun AerisKeyboardSurface(
         }
     }
 
-    val releaseAlpha by animateFloatAsState(
-        targetValue = releaseAlphaTarget,
-        animationSpec = if (releaseDurationMs <= 0) {
-            snap()
-        } else {
-            tween(
+    val releaseAlpha by if (releaseDurationMs > 0) {
+        animateFloatAsState(
+            targetValue = releaseAlphaTarget,
+            animationSpec = tween(
                 durationMillis = releaseDurationMs,
                 easing = FastOutSlowInEasing
-            )
-        },
-        label = "KeyReleaseDecay"
-    )
+            ),
+            label = "KeyReleaseDecay"
+        )
+    } else {
+        remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    }
 
     // Reusable paint instances cached to avoid per-frame Paint allocations during canvas redraws
     val paintCache = remember { KeyboardPaintCache() }
@@ -186,6 +187,54 @@ fun AerisKeyboardSurface(
     val longPressRunnables = remember { arrayOfNulls<Runnable>(10) }
     val touchSlopPx = remember(density) { 10f * density }
 
+    fun cancelTimer(slot: Int) {
+        if (slot !in longPressRunnables.indices) return
+        longPressRunnables[slot]?.let { longPressHandler.removeCallbacks(it) }
+        longPressRunnables[slot] = null
+    }
+
+    fun afterDown(controller: InputSessionController, slot: Int) {
+        if (slot !in longPressRunnables.indices) return
+        val track = controller.getPointerTrack(slot)
+        val key = track.downKey ?: return
+        val sequence = track.sequence
+        cancelTimer(slot)
+        if (key.longPressVariants.isNotEmpty()) {
+            val runnable = Runnable {
+                longPressRunnables[slot] = null
+                if (track.isActive && track.sequence == sequence) {
+                    controller.onTimeTick(System.currentTimeMillis(), slot)
+                }
+            }
+            longPressRunnables[slot] = runnable
+            longPressHandler.postDelayed(runnable, controller.gestureEngine.longPressTimeoutMs)
+        }
+        val singleFrame = coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK
+        if (!singleFrame && !ContactVisualHotState.isContactAckMode(coreVisualMode)) return
+        if (!singleFrame && !com.aeris.core.model.config.RuntimeKeyboardConfigStore.config.value.internalAlphaDiagnostics) return
+        // Snapshot this contact now. The slot can already be reused at callback time.
+        val eventNs = track.downHardwareNs
+        val callbackNs = track.downCallbackNs
+        val hapticNs = track.hapticNs
+        val metrics = com.aeris.ime.observation.ContinuousTelemetryManager
+        val token = metrics.sessionToken
+        android.view.Choreographer.getInstance().postFrameCallback {
+            if (token !== metrics.sessionToken) return@postFrameCallback
+            val sampleNs = System.nanoTime()
+            val waitNs = (sampleNs - callbackNs).coerceAtLeast(0L)
+            metrics.recordFrameWait(waitNs)
+            metrics.recordFrameCallback(waitNs, if (hapticNs > 0) kotlin.math.abs(sampleNs - hapticNs) else -1L)
+            if (hapticNs > 0L) {
+                metrics.recordVisualHapticPhase(hapticNs - eventNs, sampleNs - eventNs, kotlin.math.abs(sampleNs - hapticNs))
+            }
+            if (singleFrame && sequence == track.sequence) controller.onFrameAcknowledged(key.id)
+        }
+    }
+
+    androidx.compose.runtime.DisposableEffect(sessionController, touchDeliveryMode) {
+        onDispose { for (i in longPressRunnables.indices) cancelTimer(i) }
+    }
+
     val canvasModifier = if (isInteractive) {
         if (sessionController != null) {
             val baseMod = modifier
@@ -209,17 +258,6 @@ fun AerisKeyboardSurface(
                     when (motionEvent.actionMasked) {
                         MotionEvent.ACTION_DOWN -> {
                             val pId = motionEvent.getPointerId(0)
-                            if (pId in 0 until 10) {
-                                longPressRunnables[pId]?.let { longPressHandler.removeCallbacks(it) }
-                                val timeout = sessionController.gestureEngine.longPressTimeoutMs
-                                val runnable = Runnable {
-                                    longPressRunnables[pId] = null
-                                    sessionController.onTimeTick(System.currentTimeMillis(), pId)
-                                }
-                                longPressRunnables[pId] = runnable
-                                longPressHandler.postDelayed(runnable, timeout)
-                            }
-
                             val surfW = if (surfaceWidthPx > 0f) surfaceWidthPx else compiledLayout.bounds.width
                             val surfH = if (surfaceHeightPx > 0f) surfaceHeightPx else compiledLayout.bounds.height
                             view.getLocationOnScreen(screenLocation)
@@ -241,33 +279,7 @@ fun AerisKeyboardSurface(
                                 deliveryMode = "DIRECT_MOTION_EVENT"
                             )
 
-                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK || ContactVisualHotState.isContactAckMode(coreVisualMode)) {
-                                val activeKeyId = sessionController.renderState.value.pressedKeyId
-                                android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
-                                    val inputToPresentedNs = frameTimeNanos - cbTimeNs
-                                    val latestObs = sessionController.latestTouchObservation
-                                    val hapticSkewNs = if (latestObs != null) {
-                                        kotlin.math.abs(frameTimeNanos - (cbTimeNs + latestObs.resolutionLatencyNs))
-                                    } else 0L
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFramePresentation(
-                                        inputToPresentedNs = inputToPresentedNs.coerceAtLeast(0L),
-                                        hapticPixelSkewNs = hapticSkewNs.coerceAtLeast(0L)
-                                    )
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
-                                        eventToHapticNs = (sessionController.hapticRequestNs - evTimeNs).coerceAtLeast(0L),
-                                        eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
-                                        skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
-                                    )
-                                    val framePeriodNs = 8_333_333L
-                                    val timeSinceVsync = (cbTimeNs - frameTimeNanos) % framePeriodNs
-                                    val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
-
-                                    if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK && activeKeyId != null) {
-                                        sessionController.onFrameAcknowledged(activeKeyId)
-                                    }
-                                }
-                            }
+                            afterDown(sessionController, pId)
                             true
                         }
                         MotionEvent.ACTION_POINTER_DOWN -> {
@@ -275,16 +287,6 @@ fun AerisKeyboardSurface(
                             val pId = motionEvent.getPointerId(idx)
                             val px = motionEvent.getX(idx)
                             val py = motionEvent.getY(idx)
-                            if (pId in 0 until 10) {
-                                longPressRunnables[pId]?.let { longPressHandler.removeCallbacks(it) }
-                                val timeout = sessionController.gestureEngine.longPressTimeoutMs
-                                val runnable = Runnable {
-                                    longPressRunnables[pId] = null
-                                    sessionController.onTimeTick(System.currentTimeMillis(), pId)
-                                }
-                                longPressRunnables[pId] = runnable
-                                longPressHandler.postDelayed(runnable, timeout)
-                            }
                             val surfW = if (surfaceWidthPx > 0f) surfaceWidthPx else compiledLayout.bounds.width
                             val surfH = if (surfaceHeightPx > 0f) surfaceHeightPx else compiledLayout.bounds.height
                             view.getLocationOnScreen(screenLocation)
@@ -302,19 +304,7 @@ fun AerisKeyboardSurface(
                                 callbackEntryNs = cbTimeNs,
                                 deliveryMode = "DIRECT_MOTION_EVENT"
                             )
-                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK || ContactVisualHotState.isContactAckMode(coreVisualMode)) {
-                                val activeKeyId = sessionController.renderState.value.pressedKeyId
-                                android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
-                                        eventToHapticNs = (sessionController.hapticRequestNs - evTimeNs).coerceAtLeast(0L),
-                                        eventToRenderNs = (frameTimeNanos - evTimeNs).coerceAtLeast(0L),
-                                        skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
-                                    )
-                                    if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK && activeKeyId != null) {
-                                        sessionController.onFrameAcknowledged(activeKeyId)
-                                    }
-                                }
-                            }
+                            afterDown(sessionController, pId)
                             true
                         }
                         MotionEvent.ACTION_MOVE -> {
@@ -399,8 +389,10 @@ fun AerisKeyboardSurface(
                     }
                 }
             } else {
-                baseMod.pointerInput(compiledLayout, layoutSessionId) {
+                baseMod.pointerInput(sessionController.renderState.value.layoutOptions, layoutSessionId, coreVisualMode) {
+                    val slots = PointerSlots()
                     awaitEachGesture {
+                        var gestureStarted = false
                         var gestureCompleted = false
                         try {
                             val down = awaitFirstDown(requireUnconsumed = false)
@@ -408,7 +400,8 @@ fun AerisKeyboardSurface(
                             val surfHeight = size.height.toFloat()
                             val actionDownNs = System.nanoTime()
                             val eventDownNs = down.uptimeMillis * 1_000_000L
-                            val pId = down.id.value.toInt()
+                            val pId = slots.acquire(down.id.value)
+                            gestureStarted = true
 
                             view.getLocationOnScreen(screenLocation)
                             val screenDownX = screenLocation[0] + down.position.x
@@ -429,109 +422,55 @@ fun AerisKeyboardSurface(
                                 deliveryMode = "COMPOSE_POINTER_INPUT"
                             )
 
-                            if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK || ContactVisualHotState.isContactAckMode(coreVisualMode)) {
-                                val activeKeyId = sessionController.renderState.value.pressedKeyId
-                                // F2.13 Tactile & Visual Synchronization Measurement
-                                android.view.Choreographer.getInstance().postFrameCallback { frameTimeNanos ->
-                                    val inputToPresentedNs = frameTimeNanos - actionDownNs
-                                    val latestObs = sessionController.latestTouchObservation
-                                    val hapticSkewNs = if (latestObs != null) {
-                                        kotlin.math.abs(frameTimeNanos - (actionDownNs + latestObs.resolutionLatencyNs))
-                                    } else 0L
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFramePresentation(
-                                        inputToPresentedNs = inputToPresentedNs.coerceAtLeast(0L),
-                                        hapticPixelSkewNs = hapticSkewNs.coerceAtLeast(0L)
-                                    )
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordVisualHapticPhase(
-                                        eventToHapticNs = (sessionController.hapticRequestNs - eventDownNs).coerceAtLeast(0L),
-                                        eventToRenderNs = (frameTimeNanos - eventDownNs).coerceAtLeast(0L),
-                                        skewNs = kotlin.math.abs(frameTimeNanos - sessionController.hapticRequestNs)
-                                    )
-                                    val framePeriodNs = 8_333_333L
-                                    val timeSinceVsync = (actionDownNs - frameTimeNanos) % framePeriodNs
-                                    val waitToNextFrame = (framePeriodNs - (timeSinceVsync % framePeriodNs)).coerceAtLeast(0L)
-                                    com.aeris.ime.observation.ContinuousTelemetryManager.recordFrameWait(waitToNextFrame)
+                            afterDown(sessionController, pId)
 
-                                    if (coreVisualMode == com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK && activeKeyId != null) {
-                                        sessionController.onFrameAcknowledged(activeKeyId)
+                            // The first thumb may lift before the second. Continue delivering
+                            // each remaining contact until its own UP or the gesture is cancelled.
+                            do {
+                                val changes = awaitPointerEvent(PointerEventPass.Main).changes
+                                for (i in changes.indices) {
+                                    val change = changes[i]
+                                    val newContact = !change.previousPressed && change.pressed
+                                    val slot = if (newContact) slots.acquire(change.id.value) else slots.find(change.id.value)
+                                    if (slot < 0) continue
+                                    val x = change.position.x
+                                    val y = change.position.y
+                                    when {
+                                        newContact -> {
+                                            sessionController.onTouchDown(
+                                                x = x, y = y, width = surfWidth, height = surfHeight,
+                                                density = density, pointerId = slot, pressure = change.pressure,
+                                                screenX = screenLocation[0] + x, screenY = screenLocation[1] + y,
+                                                motionEventDownTimeNs = change.uptimeMillis * 1_000_000L,
+                                                callbackEntryNs = System.nanoTime(),
+                                                deliveryMode = "COMPOSE_POINTER_INPUT"
+                                            )
+                                            afterDown(sessionController, slot)
+                                        }
+                                        !change.pressed -> {
+                                            cancelTimer(slot)
+                                            sessionController.onTouchUp(
+                                                x = x, y = y, density = density, pointerId = slot,
+                                                motionEventUpTimeNs = change.uptimeMillis * 1_000_000L,
+                                                callbackEntryNs = System.nanoTime()
+                                            )
+                                            slots.release(slot)
+                                        }
+                                        change.position != change.previousPosition -> {
+                                            val track = sessionController.getPointerTrack(slot)
+                                            if (longPressRunnables[slot] != null &&
+                                                kotlin.math.hypot(x - track.downX, y - track.downY) > touchSlopPx
+                                            ) cancelTimer(slot)
+                                            sessionController.onTouchMove(x, y, density, slot)
+                                        }
                                     }
                                 }
-                            }
-
-                            var pointerUp = false
-                            var lastChange = down
-
-                            while (!pointerUp) {
-                                val event = awaitPointerEvent(PointerEventPass.Main)
-                                // Multi-touch rollover: check other pointers
-                                for (change in event.changes) {
-                                    if (change.id != down.id && !change.previousPressed && change.pressed) {
-                                        val otherPId = change.id.value.toInt()
-                                        sessionController.onTouchDown(
-                                            x = change.position.x,
-                                            y = change.position.y,
-                                            width = surfWidth,
-                                            height = surfHeight,
-                                            density = density,
-                                            pointerId = otherPId,
-                                            pressure = change.pressure,
-                                            screenX = screenLocation[0] + change.position.x,
-                                            screenY = screenLocation[1] + change.position.y,
-                                            motionEventDownTimeNs = change.uptimeMillis * 1_000_000L,
-                                            callbackEntryNs = System.nanoTime(),
-                                            deliveryMode = "COMPOSE_POINTER_INPUT"
-                                        )
-                                    } else if (change.id != down.id && change.previousPressed && !change.pressed) {
-                                        val otherPId = change.id.value.toInt()
-                                        sessionController.onTouchUp(
-                                            x = change.position.x,
-                                            y = change.position.y,
-                                            density = density,
-                                            motionEventUpTimeNs = change.uptimeMillis * 1_000_000L,
-                                            callbackEntryNs = System.nanoTime(),
-                                            pointerId = otherPId
-                                        )
-                                    } else if (change.id != down.id && change.pressed) {
-                                        val otherPId = change.id.value.toInt()
-                                        sessionController.onTouchMove(
-                                            x = change.position.x,
-                                            y = change.position.y,
-                                            density = density,
-                                            pointerId = otherPId
-                                        )
-                                    }
-                                }
-
-                                val current = event.changes.firstOrNull { it.id == down.id }
-                                if (current != null && current.pressed) {
-                                    lastChange = current
-                                    sessionController.onTouchMove(
-                                        x = current.position.x,
-                                        y = current.position.y,
-                                        density = density,
-                                        pointerId = pId
-                                    )
-                                } else {
-                                    pointerUp = true
-                                    if (current != null) {
-                                        lastChange = current
-                                    }
-                                }
-                            }
-
-                            val upCallbackNs = System.nanoTime()
-                            val upEventNs = lastChange.uptimeMillis * 1_000_000L
-                            sessionController.onTouchUp(
-                                x = lastChange.position.x,
-                                y = lastChange.position.y,
-                                density = density,
-                                motionEventUpTimeNs = upEventNs,
-                                callbackEntryNs = upCallbackNs,
-                                pointerId = pId
-                            )
+                            } while (changes.any { it.pressed })
                             gestureCompleted = true
                         } finally {
-                            if (!gestureCompleted) {
+                            for (i in longPressRunnables.indices) cancelTimer(i)
+                            slots.clear()
+                            if (gestureStarted && !gestureCompleted) {
                                 sessionController.onTouchCancel()
                             }
                         }
@@ -603,7 +542,9 @@ fun AerisKeyboardSurface(
                 pressBubbleRenderer = pressBubbleRenderer,
                 pressBubbleStyle = pressBubbleStyle,
                 pressIntensity = pressIntensity,
-                coreVisualMode = coreVisualMode
+                coreVisualMode = coreVisualMode,
+                activeTouchX = activeTouchX,
+                activeTouchY = activeTouchY
             )
 
             // Drive continued invalidation for bubble fade without Compose recomposition
@@ -669,19 +610,18 @@ private class KeyboardPaintCache {
     val shiftPath = Path()
     val sansMedium: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
     val sansRegular: Typeface = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
-        Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), 450, false)
+        Typeface.create(Typeface.create("sans-serif", Typeface.NORMAL), 430, false)
     } else {
         Typeface.create("sans-serif", Typeface.NORMAL)
     }
 }
 
 private class KeyboardBaseBitmapCache {
-    private var baseBitmap: android.graphics.Bitmap? = null
-    private var baseCanvas: Canvas? = null
+    private var cached: Pair<android.graphics.Bitmap, Canvas>? = null
     private var isDirty: Boolean = true
     private var lastWidth: Int = 0
     private var lastHeight: Int = 0
-    private var lastLayoutHash: Int = 0
+    private var lastLayout: CompiledLayout? = null
     private var lastColorsHash: Int = 0
     private var lastShiftState: ShiftState? = null
     private var lastActionLabel: String? = null
@@ -695,19 +635,16 @@ private class KeyboardBaseBitmapCache {
 
     fun getOrCreateBitmap(width: Int, height: Int): Pair<android.graphics.Bitmap, Canvas>? {
         if (width <= 0 || height <= 0) return null
-        val currentBitmap = baseBitmap
+        val currentBitmap = cached?.first
         if (currentBitmap == null || lastWidth != width || lastHeight != height || currentBitmap.isRecycled) {
             currentBitmap?.recycle()
             val newBitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
-            baseBitmap = newBitmap
-            baseCanvas = Canvas(newBitmap)
+            cached = newBitmap to Canvas(newBitmap)
             lastWidth = width
             lastHeight = height
             isDirty = true
         }
-        val bmp = baseBitmap ?: return null
-        val cvs = baseCanvas ?: return null
-        return Pair(bmp, cvs)
+        return cached
     }
 
     fun isUpToDate(
@@ -722,8 +659,8 @@ private class KeyboardBaseBitmapCache {
         isDark: Boolean
     ): Boolean {
         if (isDirty) return false
-        if (baseBitmap == null || lastWidth != width || lastHeight != height) return false
-        if (lastLayoutHash != compiledLayout.hashCode()) return false
+        if (cached == null || lastWidth != width || lastHeight != height) return false
+        if (lastLayout !== compiledLayout) return false
         if (lastColorsHash != colors.hashCode()) return false
         if (lastShiftState != shiftState) return false
         if (lastActionLabel != actionLabel) return false
@@ -747,7 +684,7 @@ private class KeyboardBaseBitmapCache {
         isDirty = false
         lastWidth = width
         lastHeight = height
-        lastLayoutHash = compiledLayout.hashCode()
+        lastLayout = compiledLayout
         lastColorsHash = colors.hashCode()
         lastShiftState = shiftState
         lastActionLabel = actionLabel
@@ -868,7 +805,8 @@ private fun drawSingleKey(
     isDark: Boolean,
     highlightedKeyId: KeyId? = null,
     pressTonalProfile: PressTonalProfile = PressTonalProfile.VERY_SUBTLE,
-    keyPopupOnPress: Boolean = false
+    keyPopupOnPress: Boolean = false,
+    cornerRadiusDp: Float = 8.5f
 ) {
     if (key.type == KeyType.SPACER) return
     val bounds = key.visualBounds
@@ -892,9 +830,8 @@ private fun drawSingleKey(
     val textPaint = paintCache.textPaint
     val globeRect = paintCache.globeRect
 
-    strokePaint.color = colors.keyBorderColor.toInt()
-    strokePaint.strokeWidth = (0.5f * density * scaleFactor).coerceAtLeast(0.5f)
-    val cornerRadius = com.aeris.ime.theme.AerisThemeTokens.KEY_CORNER_RADIUS_DP * density * scaleFactor
+    val strokeColor = colors.keyBorderColor.toInt()
+    val cornerRadius = cornerRadiusDp * density * scaleFactor
 
     val restingColor = when {
         isAction -> colors.actionKeySurface.toInt()
@@ -903,14 +840,17 @@ private fun drawSingleKey(
         else -> colors.keySurface.toInt()
     }
 
-    fillPaint.color = if (isContacted) {
-        colors.resolveContactAckSurface(key, isDark, coreVisualMode).toInt()
-    } else {
-        restingColor
+    fillPaint.color = when {
+        !isContacted -> restingColor
+        !isDark && coreVisualMode == com.aeris.core.model.config.CoreVisualMode.CONTACT_ACK_V2 ->
+            blendColors(restingColor, colors.labelColor.toInt(), 0.10f)
+        else -> colors.resolveContactAckSurface(key, isDark, coreVisualMode).toInt()
     }
 
     canvas.drawRoundRect(rect, cornerRadius, cornerRadius, fillPaint)
-    if (!isAction) {
+    if (!isAction && strokeColor != 0) {
+        strokePaint.color = strokeColor
+        strokePaint.strokeWidth = (0.5f * density * scaleFactor).coerceAtLeast(0.5f)
         canvas.drawRoundRect(rect, cornerRadius, cornerRadius, strokePaint)
     }
     if (key.id == highlightedKeyId) {
@@ -1018,11 +958,11 @@ private fun drawSingleKey(
         val p = paintCache.backspacePath
         p.reset()
 
-        val noseX = cx - 8.0f * density * scaleFactor
+        val noseX = cx - 9.5f * density * scaleFactor
         val shoulderX = cx - 2.8f * density * scaleFactor
-        val backX = cx + 8.0f * density * scaleFactor
-        val topY = cy - 5.8f * density * scaleFactor
-        val bottomY = cy + 5.8f * density * scaleFactor
+        val backX = cx + 9.5f * density * scaleFactor
+        val topY = cy - 6.5f * density * scaleFactor
+        val bottomY = cy + 6.5f * density * scaleFactor
         val r = 2.0f * density * scaleFactor
 
         p.moveTo(noseX + 0.8f * density * scaleFactor, cy)
@@ -1055,11 +995,11 @@ private fun drawSingleKey(
         p.reset()
 
         val tipX = cx
-        val tipY = cy - 6.8f * density * scaleFactor
-        val wingW = 6.0f * density * scaleFactor
+        val tipY = cy - 7.8f * density * scaleFactor
+        val wingW = 7.2f * density * scaleFactor
         val wingY = cy - 0.5f * density * scaleFactor
         val stemW = 2.8f * density * scaleFactor
-        val stemBottomY = if (shiftState == ShiftState.CAPS_LOCKED) cy + 3.5f * density * scaleFactor else cy + 6.2f * density * scaleFactor
+        val stemBottomY = if (shiftState == ShiftState.CAPS_LOCKED) cy + 3.5f * density * scaleFactor else cy + 7.6f * density * scaleFactor
 
         p.moveTo(tipX, tipY)
         p.lineTo(cx + wingW, wingY)
@@ -1091,26 +1031,13 @@ private fun drawSingleKey(
         return
     }
 
-    // 6. Render Language Switch Key Icon
+    // 6. Render Language Switch Key (Quiet Text Abbreviation - No Duplicate Globe)
     if (isLanguage) {
-        iconStrokePaint.color = colors.secondaryLabelColor.toInt()
-        iconStrokePaint.strokeWidth = com.aeris.ime.theme.AerisIconTokens.STROKE_STANDARD_DP * density * scaleFactor
-        iconStrokePaint.strokeCap = Paint.Cap.ROUND
-        iconStrokePaint.strokeJoin = Paint.Join.ROUND
-
-        val globeRadius = 6.5f * density * scaleFactor
-        val globeCenterY = cy - 3.2f * density * scaleFactor
-        canvas.drawCircle(cx, globeCenterY, globeRadius, iconStrokePaint)
-        canvas.drawLine(cx - globeRadius, globeCenterY, cx + globeRadius, globeCenterY, iconStrokePaint)
-        canvas.drawLine(cx, globeCenterY - globeRadius, cx, globeCenterY + globeRadius, iconStrokePaint)
-        globeRect.set(cx - globeRadius * 0.50f, globeCenterY - globeRadius, cx + globeRadius * 0.50f, globeCenterY + globeRadius)
-        canvas.drawOval(globeRect, iconStrokePaint)
-
         val shortTag = com.aeris.core.model.language.LanguageDefinitions.getByTag(key.secondaryLabel ?: activeLanguageTag)?.shortLabel ?: "EN"
-        textPaint.textSize = 8.5f * density * scaleFactor
+        textPaint.textSize = 14.0f * density * scaleFactor
         textPaint.typeface = paintCache.sansMedium
         textPaint.color = colors.secondaryLabelColor.toInt()
-        val textY = cy + 9.0f * density * scaleFactor - ((textPaint.descent() + textPaint.ascent()) / 2f)
+        val textY = cy - ((textPaint.descent() + textPaint.ascent()) / 2f)
         canvas.drawText(shortTag, cx, textY, textPaint)
         return
     }
@@ -1143,8 +1070,10 @@ private fun drawSingleKey(
     val rawLabel = if (isAction && actionLabel != null) actionLabel else key.primaryLabel
     val label = if (isSpace && rawLabel == "English (US)") "English" else rawLabel
 
+    val isBottomPunctuation = key.id.value == "key_comma" || key.id.value == "key_period"
     textPaint.color = when {
         isAction -> colors.textAccent.toInt()
+        isBottomPunctuation -> colors.labelColor.toInt()
         key.type == KeyType.CHARACTER -> colors.labelColor.toInt()
         else -> colors.secondaryLabelColor.toInt()
     }
@@ -1186,6 +1115,7 @@ private fun drawSingleKey(
             }
         }
         key.type == KeyType.CHARACTER && label.length == 1 && label[0].isLetter() -> {
+            // Letter sizing is independent of the corner radius and digit-row switch.
             textPaint.textSize = com.aeris.ime.theme.AerisThemeTokens.LETTER_TEXT_SIZE_SP * density * scaleFactor
             textPaint.typeface = paintCache.sansRegular
         }
@@ -1196,6 +1126,10 @@ private fun drawSingleKey(
         isKeypadDigit -> {
             textPaint.textSize = (if (hasSecondary) 20.0f else 22.0f) * density * scaleFactor
             textPaint.typeface = paintCache.sansRegular
+        }
+        isBottomPunctuation -> {
+            textPaint.textSize = 20f * density * scaleFactor
+            textPaint.typeface = paintCache.sansMedium
         }
         isSpace -> {
             textPaint.textSize = 13.0f * density * scaleFactor
@@ -1260,19 +1194,23 @@ private fun drawSingleKey(
             )
 
             val secText = key.secondaryLabel ?: ""
-            textPaint.textSize = 8.5f * density * scaleFactor
+            textPaint.textSize = 8f * density * scaleFactor
             textPaint.typeface = paintCache.sansMedium
             textPaint.color = colors.secondaryLabelColor.toInt()
             val oldAlign = textPaint.textAlign
             textPaint.textAlign = Paint.Align.RIGHT
-            val secRightX = (bounds.right * scaleX) - (4.0f * density * scaleFactor)
-            val secY = (bounds.top * scaleY) + (7.0f * density * scaleFactor)
+            // Inset corner hints from the curve on the narrower trial faces.
+            val hintInset = if (key.type == KeyType.CHARACTER) {
+                ((cornerRadiusDp - 8f) / 2f).coerceIn(0f, 1f)
+            } else 0f
+            val secRightX = (bounds.right * scaleX) - ((4f + hintInset) * density * scaleFactor)
+            val secY = (bounds.top * scaleY) + ((7f + 2f * hintInset) * density * scaleFactor)
             canvas.drawText(secText, secRightX, secY, textPaint)
             textPaint.textAlign = oldAlign
         }
     } else {
         val isSingleLetter = key.type == KeyType.CHARACTER && label.length == 1 && label[0].isLetter()
-        val opticalLift = if (isSingleLetter) 0.6f * density * scaleFactor else 0f
+        val opticalLift = if (isSingleLetter) 0.4f * density * scaleFactor else 0f
         val textY = (cy - opticalLift) - ((textPaint.descent() + textPaint.ascent()) / 2f)
         drawKeyLabel(
             canvas = canvas,
@@ -1367,16 +1305,17 @@ private fun drawBaseRestingKeyboard(
     val layoutH = compiledLayout.bounds.height.coerceAtLeast(1f)
     val scaleX = canvasSize.width / layoutW
     val scaleY = canvasSize.height / layoutH
-    val scaleFactor = scaleY
+    val scaleFactor = if (compiledLayout.fixedKeypad) scaleY else 1f
 
     val rect = paintCache.rectF
     val fillPaint = paintCache.fillPaint
     val bedCornerRadius = com.aeris.ime.theme.AerisThemeTokens.BED_CORNER_RADIUS_DP * density * scaleFactor
 
-    fillPaint.color = colors.keyBedSurface.toInt()
+    val bed = colors.keyBedSurface.toInt()
+    fillPaint.color = if (isDark || compiledLayout.fixedKeypad) bed else
+        blendColors(bed, colors.labelColor.toInt(), 0.075f)
     val bedInsetH = com.aeris.ime.theme.AerisThemeTokens.SIDE_PADDING_DP * density * scaleFactor
-    val bedInsetV = 2.0f * density * scaleFactor
-    rect.set(bedInsetH, bedInsetV, canvasSize.width - bedInsetH, canvasSize.height - bedInsetV)
+    rect.set(bedInsetH, 0f, canvasSize.width - bedInsetH, canvasSize.height)
     canvas.drawRoundRect(rect, bedCornerRadius, bedCornerRadius, fillPaint)
 
     for ((keyIndex, key) in compiledLayout.allKeys.withIndex()) {
@@ -1398,7 +1337,8 @@ private fun drawBaseRestingKeyboard(
             coreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF,
             isDark = isDark,
             highlightedKeyId = highlightedKeyId,
-            pressTonalProfile = pressTonalProfile
+            pressTonalProfile = pressTonalProfile,
+            cornerRadiusDp = compiledLayout.cornerRadiusDp
         )
     }
 }
@@ -1426,7 +1366,9 @@ private fun drawKeyboard(
     pressBubbleRenderer: PressBubbleRenderer? = null,
     pressBubbleStyle: PressBubbleStyle = PressBubbleStyle.GLASS,
     pressIntensity: PressIntensity = PressIntensity.BALANCED,
-    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
+    coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF,
+    activeTouchX: Float = 0f,
+    activeTouchY: Float = 0f
 ) {
     val drawStartNs = System.nanoTime()
     val widthInt = canvasSize.width.toInt()
@@ -1435,7 +1377,7 @@ private fun drawKeyboard(
     val layoutH = compiledLayout.bounds.height.coerceAtLeast(1f)
     val scaleX = canvasSize.width / layoutW
     val scaleY = canvasSize.height / layoutH
-    val scaleFactor = scaleY
+    val scaleFactor = if (compiledLayout.fixedKeypad) scaleY else 1f
 
     val isContactAck = ContactVisualHotState.isContactAckMode(coreVisualMode)
     val isVisualOff = coreVisualMode == com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF
@@ -1514,7 +1456,8 @@ private fun drawKeyboard(
                             isDark = isDark,
                             highlightedKeyId = highlightedKeyId,
                             pressTonalProfile = pressTonalProfile,
-                            keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle
+                            keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle,
+                            cornerRadiusDp = compiledLayout.cornerRadiusDp
                         )
                     }
                 }
@@ -1559,7 +1502,8 @@ private fun drawKeyboard(
                     isDark = isDark,
                     highlightedKeyId = highlightedKeyId,
                     pressTonalProfile = pressTonalProfile,
-                    keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle
+                    keyPopupOnPress = keyPopupOnPress && gestureVisualState is GestureVisualState.Idle,
+                    cornerRadiusDp = compiledLayout.cornerRadiusDp
                 )
             }
         }
@@ -1715,6 +1659,20 @@ private fun drawKeyboard(
         }
 
         GestureVisualState.Idle -> {}
+    }
+
+    if (DebugHitMapConfig.isEnabled) {
+        DebugHitMapRenderer.render(
+            canvas = canvas,
+            canvasSize = canvasSize,
+            compiledLayout = compiledLayout,
+            scaleX = scaleX,
+            scaleY = scaleY,
+            density = density,
+            activeTouchX = activeTouchX,
+            activeTouchY = activeTouchY,
+            activePointerKey = activePointerKey
+        )
     }
 
     val drawDurationNs = System.nanoTime() - drawStartNs

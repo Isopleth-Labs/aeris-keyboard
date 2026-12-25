@@ -1,0 +1,17 @@
+--- a/Trial.java
++++ b/Trial.java
+@@ -117,6 +117,14 @@
+             case "margin":
+                 tap("a",-90,0,80,0);SystemClock.sleep(90);tap("l",90,0,80,0);SystemClock.sleep(100);
+                 tap("q",-65,0,90,0);SystemClock.sleep(70);tap("p",65,0,90,0);break;
++            case "left":
++            case "right":
++            case "recover":
++                burst("helo");
++                SystemClock.sleep(650);
++                runOnMainSync(()->out.putBoolean("literal",TextUtils.equals("helo",a.e.getText())));
++                tap("y",mode.equals("left")?-375:mode.equals("right")?380:-63,-150,70,0);
++                expected="hello ";raw="helo";break;
+             case "error":
+                 burst("teh ");SystemClock.sleep(490);
+                 burst("hell"); tap("p",-58,0,83,8);SystemClock.sleep(180);tap(" ",0,0,63,0);

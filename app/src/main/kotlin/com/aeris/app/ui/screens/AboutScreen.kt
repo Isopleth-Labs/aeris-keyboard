@@ -4,39 +4,43 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.aeris.app.ui.components.AerisSettingRow
 import com.aeris.app.ui.components.AerisSettingsSection
 import com.aeris.app.ui.components.AerisSubScreenScaffold
 import com.aeris.app.ui.theme.AerisTheme
 
+/**
+ * F2.17.2 — PRODUCTION ABOUT SCREEN
+ * Human product copy, factual release versioning, open-source licenses.
+ */
 @Composable
 fun AboutScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     AerisSubScreenScaffold(
-        title = "About Aeris",
-        subtitle = "Version, design authority, and open specifications",
+        title = "About",
+        subtitle = "Version, licenses, and product information",
         onBackClick = onBackClick,
         modifier = modifier
     ) {
         AerisSettingsSection(
-            title = "Product Info"
+            title = "Aeris Keyboard"
         ) {
             AerisSettingRow(
-                title = "Aeris Keyboard",
-                supportingText = "Android-first, Pixel-calm keyboard and productivity experience",
+                title = "Version",
+                supportingText = "Private multilingual typing for Android",
                 icon = Icons.Rounded.Info,
                 trailingContent = {
                     Text(
-                        text = "1.0.0",
+                        text = "0.1.0",
                         style = MaterialTheme.typography.bodyMedium,
                         color = AerisTheme.colors.textSecondary
                     )
@@ -49,8 +53,9 @@ fun AboutScreen(
             )
 
             AerisSettingRow(
-                title = "Design Identity",
-                supportingText = "Pixel-grade calm hierarchy + Xperia-inspired compact precision",
+                title = "Privacy policy",
+                supportingText = "Processing stays on your device. Zero internet permissions requested.",
+                icon = Icons.Rounded.Policy,
                 enabled = true
             )
 
@@ -60,8 +65,8 @@ fun AboutScreen(
             )
 
             AerisSettingRow(
-                title = "Open Source Licenses",
-                supportingText = "Apache 2.0 and Kotlin multiplatform libraries",
+                title = "Open-source licenses",
+                supportingText = "Open-source software, models, and third-party notices",
                 enabled = true
             )
         }

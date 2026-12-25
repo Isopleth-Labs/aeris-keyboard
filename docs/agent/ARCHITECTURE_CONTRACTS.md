@@ -89,11 +89,17 @@ AUTOMATIC_LEARNED_WORD_DISK_PERSISTENCE = ZERO
 $$\text{contactResponse} \neq \text{semanticCommit}$$
 - Touch visual/haptic acknowledgement operates on an isolated `ACTION_DOWN` fast path ($\le 0.05\text{ms}$ draw CPU via base bitmap cache; $< 0.1\text{ms}$ handler CPU).
 - Semantic character commit resolves strictly on `ACTION_UP` (or gesture completion), decoupled from visual rendering.
+- Each pointer clears its own feedback on release. Quick letters, Space and ordinary text Backspace taps keep DOWN order when releases overlap. A Space gesture or repeating delete must stop blocking queued taps. Cancellation must release the ordering dependency without committing the cancelled key.
+- An intervening character ends the previous double-space window. Only consecutive spaces may trigger the period shortcut.
+- Measure visible response using the presented IME or editor frame. A callback or accepted haptic request alone cannot establish visible or tactile timing.
 
 ### Invariant 13: Top-K Evidence is Decoder-Only Spatial Evidence
 - `Top-K` touch spatial distributions (`topKSpatial`) serve exclusively as candidate evidence for the language model decoder.
 - `Top-K` spatial evidence is strictly prohibited from mutating or re-routing the physical key owned on `ACTION_DOWN`.
 - Centroid overrides ($\vec{x}_{\text{centroid}}$) are permanently eliminated.
+- Exclude the primary key by identity. A different key can have zero relative spatial cost when likelihoods tie or the cost is clamped.
+- The English decoder may offer a dictionary-backed repeated letter for an unknown short token with aligned touch evidence and corrections enabled. This offer requires explicit selection. The separator policy remains independent.
+- A newer prediction revision may displace an older pending revision. This overflow policy applies only to prediction work. Every accepted physical tap still follows the input session's ordering and cancellation rules.
 
 ### Invariant 14: Press FX Non-Interference Contract
 - Visual press feedback (contact overlays, popups, bubbles) may not mutate input semantics, alter event order, or delay `InputConnection` calls.

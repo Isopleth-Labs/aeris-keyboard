@@ -127,7 +127,7 @@ object AerisHaptics {
 
     /**
      * Executes crisp, low-latency haptic feedback using platform system semantics.
-     * Uses FLAG_IGNORE_VIEW_SETTING to respect in-app keyboard settings consistently across devices.
+     * Regular typing always respects platform and view haptic settings.
      *
      * INVARIANT: This must be called ONLY on ACTION_DOWN. Never on ACTION_UP.
      */
@@ -137,18 +137,16 @@ object AerisHaptics {
         intensity: HapticIntensity = HapticIntensity.BALANCED,
         isEnabled: Boolean = true,
         forceIgnoreViewSetting: Boolean = false
-    ) {
-        if (!isEnabled || view == null || intensity == HapticIntensity.OFF) return
-        try {
+    ): Boolean {
+        if (!isEnabled || view == null || intensity == HapticIntensity.OFF || !isSystemHapticEnabled(view.context)) return false
+        return try {
             val constant = when (type) {
                 HapticFeedbackType.TAP -> {
                     when (intensity) {
-                        HapticIntensity.OFF -> return
+                        HapticIntensity.OFF -> return false
                         HapticIntensity.LIGHT -> {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                                HapticFeedbackConstants.KEYBOARD_RELEASE
-                            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                                HapticFeedbackConstants.TEXT_HANDLE_MOVE
+                                HapticFeedbackConstants.SEGMENT_FREQUENT_TICK
                             } else {
                                 HapticFeedbackConstants.CLOCK_TICK
                             }
@@ -205,8 +203,12 @@ object AerisHaptics {
             }
             val flags = if (forceIgnoreViewSetting) HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING else 0
             view.performHapticFeedback(constant, flags)
-        } catch (_: Exception) {}
+        } catch (_: Exception) { false }
     }
+
+    // Android 15+ stores the keyboard toggle separately. A segment tick is
+    // classified as TOUCH, so it must also honor this IME preference.
+    private const val KEYBOARD_VIBRATION = "keyboard_vibration_enabled"
 
     @Volatile
     private var isSystemHapticEnabledCached: Boolean = true
@@ -234,6 +236,11 @@ object AerisHaptics {
                     }
                 }
                 resolver.registerContentObserver(uri, false, observer)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                    resolver.registerContentObserver(
+                        android.provider.Settings.System.getUriFor(KEYBOARD_VIBRATION), false, observer
+                    )
+                }
                 hasRegisteredObserver = true
             } catch (_: Exception) {
                 isSystemHapticEnabledCached = true
@@ -243,11 +250,13 @@ object AerisHaptics {
 
     private fun readSystemHapticDirect(context: Context): Boolean {
         return try {
-            android.provider.Settings.System.getInt(
+            val touchEnabled = android.provider.Settings.System.getInt(
                 context.contentResolver,
                 android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED,
                 1
             ) != 0
+            touchEnabled && (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM ||
+                android.provider.Settings.System.getInt(context.contentResolver, KEYBOARD_VIBRATION, 1) != 0)
         } catch (_: Exception) {
             true
         }
@@ -287,7 +296,6 @@ object AerisHaptics {
                             HapticFeedbackConstants.KEYBOARD_TAP
                         }
                         view.performHapticFeedback(constant, 0)
-                        true
                     } else false
                 }
                 com.aeris.core.model.config.HapticCandidateV3.B -> {

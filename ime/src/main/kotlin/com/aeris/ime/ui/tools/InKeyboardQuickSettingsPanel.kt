@@ -114,6 +114,60 @@ fun InKeyboardQuickSettingsPanel(
                 .weight(1f)
                 .fillMaxWidth()
         ) {
+            // 0. Keyboard Geometry Candidates (F2.16 Hand-Feel Evaluation)
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(colors.keySurface), shape = RoundedCornerShape(10.dp))
+                        .padding(12.dp)
+                ) {
+                    Text(
+                        text = "Keyboard Geometry (F2.16)",
+                        color = Color(colors.labelColor),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = "Evaluate G0 baseline vs G1 balanced dense vs G2 ergo dense",
+                        color = Color(colors.secondaryLabelColor),
+                        fontSize = 11.sp
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        com.aeris.core.model.layout.GeometryProfile.values().forEach { profile ->
+                            val isSelected = config.geometryProfile == profile
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(36.dp)
+                                    .background(
+                                        color = if (isSelected) Color(colors.actionKeySurface) else Color(colors.keyboardBackground),
+                                        shape = RoundedCornerShape(8.dp)
+                                    )
+                                    .clickable { RuntimeKeyboardConfigStore.setGeometryProfile(profile) }
+                            ) {
+                                Text(
+                                    text = when (profile) {
+                                        com.aeris.core.model.layout.GeometryProfile.G0_CURRENT -> "Base"
+                                        com.aeris.core.model.layout.GeometryProfile.G1_BALANCED_DENSE -> "Profile X"
+                                        com.aeris.core.model.layout.GeometryProfile.G2_ERGO_DENSE -> "Profile Y"
+                                    },
+                                    color = if (isSelected) Color.White else Color(colors.labelColor),
+                                    fontSize = 11.5.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             // 1. Number Row Toggle
             item {
                 QuickToggleItem(

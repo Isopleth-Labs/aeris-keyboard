@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: true
+reviews:
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "ime/**/*.kt"
+      instructions: |
+        Check overlapping taps, cancellation, Space and Backspace ordering.
+        Flag shortcuts that can replace a letter after an intervening tap.
+        Preserve the Canvas renderer and editor-specific keypad precedence.
+        Flag logging of typed text and prediction or learning in sensitive fields.
+    - path: "{touch-engine,gesture-engine,layout-engine}/**/*.kt"
+      instructions: |
+        Check pointer isolation, edge taps and gesture cancellation.
+        Keep visual bounds separate from touch targets. Check that ordinary
+        taps keep their DOWN target and inactive margins stay inactive.
+    - path: "{prediction-engine,input-engine}/**/*.kt"
+      instructions: |
+        Check that rapid submissions retain the newest request and stale
+        results cannot reach another editor. Flag blocking work on the
+        input thread. Look for regression tests using synthetic text.
+    - path: "**/AndroidManifest.xml"
+      instructions: |
+        Flag new network permissions or components that expose keyboard data.

@@ -1,6 +1,6 @@
 # Marketing Claims & Capabilities Audit
 
-This document audits all public-facing product claims against actual, current production codebase implementations in Aeris Keyboard (`amitkumar-bit/aeris-keyboard`).
+This document audits all public-facing product claims against actual, current production codebase implementations in Aeris Keyboard (`Isopleth-Labs/aeris-keyboard`, formerly `amitkumar-bit/aeris-keyboard`).
 
 Classification Legend:
 - `VERIFIED_SHIPPING`: Implemented, tested, and active in current production build.

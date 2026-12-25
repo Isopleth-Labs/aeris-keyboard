@@ -82,7 +82,7 @@ fun AerisSettingRow(
                     imageVector = icon,
                     contentDescription = null, // Parent row has full description
                     tint = resolvedIconTint,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(AerisTheme.spacing.md))
             }

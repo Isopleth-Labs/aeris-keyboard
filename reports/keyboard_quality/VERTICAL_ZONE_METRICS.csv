@@ -1,0 +1,9 @@
+profile,zone_id,zone_name,height_dp,height_px,local_top_dp,local_bottom_dp,screen_top_px,screen_bottom_px,width_dp,width_px,percentage_of_ime_window,collapsible_behavior,editor_mode_notes
+G1_BALANCED_DENSE,Z0_CANDIDATE_RAIL,Top Suggestion / Candidate Rail,44.00,132.0,2.00,46.00,1834.0,1966.0,420.00,1260.0,13.6%,True,"Always 0dp in PHONE, NUMBER, NUMERIC_PASSWORD; 44dp in standard text"
+G1_BALANCED_DENSE,Z1_KEYBED,Interactive Keybed Matrix,230.00,690.0,0.00,230.00,1966.0,2656.0,420.00,1260.0,71.0%,False,Active alpha/numeric matrix; 230dp
+G1_BALANCED_DENSE,Z2_SYSTEM_INSET,System Safe Inset / Gesture Bar,48.00,144.0,276.00,324.00,2656.0,2800.0,420.00,1260.0,14.8%,False,Bottom safe navigation inset; 48dp
+G1_BALANCED_DENSE,TOTAL_IME_SURFACE,Full Aeris Keyboard Window,324.00,972.0,0.00,324.00,1828.0,2800.0,420.00,1260.0,100.0%,False,Total IME Canvas Surface; 324dp
+G2_ERGO_DENSE,Z0_CANDIDATE_RAIL,Top Suggestion / Candidate Rail,44.00,132.0,2.00,46.00,1834.0,1966.0,420.00,1260.0,13.6%,True,"Always 0dp in PHONE, NUMBER, NUMERIC_PASSWORD; 44dp in standard text"
+G2_ERGO_DENSE,Z1_KEYBED,Interactive Keybed Matrix,230.00,690.0,0.00,230.00,1966.0,2656.0,420.00,1260.0,71.0%,False,Active alpha/numeric matrix; 230dp
+G2_ERGO_DENSE,Z2_SYSTEM_INSET,System Safe Inset / Gesture Bar,48.00,144.0,276.00,324.00,2656.0,2800.0,420.00,1260.0,14.8%,False,Bottom safe navigation inset; 48dp
+G2_ERGO_DENSE,TOTAL_IME_SURFACE,Full Aeris Keyboard Window,324.00,972.0,0.00,324.00,1828.0,2800.0,420.00,1260.0,100.0%,False,Total IME Canvas Surface; 324dp

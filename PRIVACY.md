@@ -70,7 +70,7 @@ Because Aeris is engineered for verifiable privacy, you can audit its behavior:
 ## 7. Contact & Questions
 
 If you have questions about Aeris privacy practices or wish to review our source code:
-- **Repository**: [https://github.com/amitkumar-bit/aeris-keyboard](https://github.com/amitkumar-bit/aeris-keyboard)
+- **Repository**: [https://github.com/Isopleth-Labs/aeris-keyboard](https://github.com/Isopleth-Labs/aeris-keyboard)
 - **Security & Privacy Issues**: Open an issue on GitHub or email `privacy@aeriskeyboard.org`.
 
 > *Legal Notice: This privacy policy describes the actual technical behavior of Aeris Keyboard. While written to meet Google Play and regulatory transparency requirements, formal legal counsel review may be conducted prior to commercial distribution.*

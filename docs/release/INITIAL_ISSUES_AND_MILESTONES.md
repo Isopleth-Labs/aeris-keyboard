@@ -1,6 +1,6 @@
 # Aeris GitHub Issues & Milestones Authority
 
-This document defines the authoritative, initial issue backlog and milestone structure for Aeris Keyboard (`amitkumar-bit/aeris-keyboard`).
+This document defines the authoritative, initial issue backlog and milestone structure for Aeris Keyboard (`Isopleth-Labs/aeris-keyboard`, formerly `amitkumar-bit/aeris-keyboard`).
 
 ---
 

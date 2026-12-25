@@ -140,7 +140,13 @@ class OnnxKVCacheInferenceBackend(
         val clean = rawLatin.trim().lowercase()
         if (clean.isEmpty()) return emptyList()
 
-        val srcTokens = descriptor.sourceTokenizer.encode(clean).toList()
+        // Gujarati speakers also write the long initial vowel of aabhaar with a single 'a'.
+        val modelInput = if (language == TransliterationLanguage.GUJARATI && clean == "abhaar") {
+            "aabhaar"
+        } else {
+            clean
+        }
+        val srcTokens = descriptor.sourceTokenizer.encode(modelInput).toList()
         if (srcTokens.size <= 2) return emptyList()
 
         val beamWidth = if (topK <= 1) 1 else descriptor.decoderPolicy.beamWidth

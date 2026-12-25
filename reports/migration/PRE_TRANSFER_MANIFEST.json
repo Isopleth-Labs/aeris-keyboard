@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-10-08T10:42:00Z",
+  "source_repository": "amitkumar-bit/aeris-keyboard",
+  "target_repository": "Isopleth-Labs/aeris-keyboard",
+  "visibility": "PRIVATE",
+  "head_sha": "3156a473255c4ed8a29c11c96314fcc2a286b629",
+  "default_branch": "main",
+  "ci_check_status": "success",
+  "branch_count": 21,
+  "branches": [
+    {
+      "name": "bisect-a",
+      "sha": "549d8c9c35b94a776183639854725b87af1d7dcc"
+    },
+    {
+      "name": "bisect-b",
+      "sha": "6868fd8ee1d8d437f36c780c5aa4f1ea2b5814ab"
+    },
+    {
+      "name": "bisect-c",
+      "sha": "e3071477fe4620ddc68751f07fd069572d601b68"
+    },
+    {
+      "name": "dependabot/github_actions/actions/checkout-7.0.1",
+      "sha": "d917b8e41b793cdca19608137340b0031914d5e1"
+    },
+    {
+      "name": "dependabot/github_actions/actions/setup-java-6.0.1",
+      "sha": "81abf23a31ace61c8e2fd40f00f6f35773b5d1d2"
+    },
+    {
+      "name": "dependabot/github_actions/actions/upload-artifact-7.0.1",
+      "sha": "f4bed9f9f1dd437159b99693eb0b5ebfb68cb173"
+    },
+    {
+      "name": "dependabot/github_actions/gradle/actions/setup-gradle-6.4.0",
+      "sha": "908475ed87729cfa0472158b316b79bb13246dae"
+    },
+    {
+      "name": "dependabot/github_actions/softprops/action-gh-release-3.0.3",
+      "sha": "cde8cf2d79467d29f3f25df2906885f9206bab0a"
+    },
+    {
+      "name": "dependabot/gradle/agp-9.4.1",
+      "sha": "aa6b10f4f5cfa1559ed5e4d26e9a47cd94f1948c"
+    },
+    {
+      "name": "dependabot/gradle/ai.djl.pytorch-pytorch-jni-2.7.1-0.38.0",
+      "sha": "89cb4535346ab7b0205dc5cebf4356a02ea309ca"
+    },
+    {
+      "name": "dependabot/gradle/androidx.core-core-ktx-1.19.1",
+      "sha": "f8154749dd85ae2714e399f5f6b40aafda65e3e5"
+    },
+    {
+      "name": "dependabot/gradle/androidx.test.espresso-espresso-core-3.7.0",
+      "sha": "8d0d915da2fcce506f07e0095983cd216499c27b"
+    },
+    {
+      "name": "dependabot/gradle/androidx.test.ext-junit-1.3.0",
+      "sha": "9634e9fa61346ec8d75cc583113a715ad2fe4667"
+    },
+    {
+      "name": "dependabot/gradle/androidx.test-runner-1.7.0",
+      "sha": "76fc64862314a0cc47daad900ed0b32b37efd0d4"
+    },
+    {
+      "name": "dependabot/gradle/arrow-19.0.0",
+      "sha": "8f1582b8ab882717dbf06ca366c7a4f9bd0512f9"
+    },
+    {
+      "name": "dependabot/gradle/coroutines-1.11.0",
+      "sha": "930453fb7dba04995123535d1ed708ddabfa5e6b"
+    },
+    {
+      "name": "dependabot/gradle/hadoop-3.5.0",
+      "sha": "9af0affd522ebfaf8c9fc5bcb23157ab48ab21fd"
+    },
+    {
+      "name": "dependabot/gradle/org.json-json-20260814",
+      "sha": "d0bbeff8ce94a0345efffd57c7aae8539159acac"
+    },
+    {
+      "name": "main",
+      "sha": "3156a473255c4ed8a29c11c96314fcc2a286b629"
+    },
+    {
+      "name": "master",
+      "sha": "9f5ed4c95c96cf299a79d6ba79d4fa620cfcd0d5"
+    },
+    {
+      "name": "migration/account-handoff-2026-10",
+      "sha": "8a9ff50a24a76ebcd72ee52654490081fb5bca53"
+    }
+  ],
+  "tag_count": 1,
+  "tags": [
+    {
+      "name": "milestone-1-gesture-engine",
+      "sha": "ceb33d673b7524d96ed467123666ae3d331a7498"
+    }
+  ],
+  "open_pr_count": 16,
+  "open_prs": [
+    {
+      "createdAt": "2026-10-07T18:37:31Z",
+      "headRefName": "dependabot/github_actions/actions/upload-artifact-7.0.1",
+      "number": 27,
+      "title": "build(deps): bump actions/upload-artifact from 4.4.3 to 7.0.1"
+    },
+    {
+      "createdAt": "2026-10-07T18:37:27Z",
+      "headRefName": "dependabot/github_actions/actions/checkout-7.0.1",
+      "number": 26,
+      "title": "build(deps): bump actions/checkout from 4.2.2 to 7.0.1"
+    },
+    {
+      "createdAt": "2026-10-07T18:37:23Z",
+      "headRefName": "dependabot/github_actions/softprops/action-gh-release-3.0.3",
+      "number": 25,
+      "title": "build(deps): bump softprops/action-gh-release from 2.0.8 to 3.0.3"
+    },
+    {
+      "createdAt": "2026-10-07T18:37:10Z",
+      "headRefName": "dependabot/github_actions/actions/setup-java-6.0.1",
+      "number": 24,
+      "title": "build(deps): bump actions/setup-java from 4.5.0 to 6.0.1"
+    },
+    {
+      "createdAt": "2026-10-07T18:36:20Z",
+      "headRefName": "dependabot/github_actions/gradle/actions/setup-gradle-6.4.0",
+      "number": 23,
+      "title": "build(deps): bump gradle/actions/setup-gradle from 3.5.0 to 6.4.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:29Z",
+      "headRefName": "dependabot/gradle/ai.djl.pytorch-pytorch-jni-2.7.1-0.38.0",
+      "number": 21,
+      "title": "chore(deps): bump ai.djl.pytorch:pytorch-jni from 2.7.1-0.36.0 to 2.7.1-0.38.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:28Z",
+      "headRefName": "dependabot/gradle/agp-9.4.1",
+      "number": 19,
+      "title": "chore(deps): bump agp from 8.8.0 to 9.4.1"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:24Z",
+      "headRefName": "dependabot/gradle/coroutines-1.11.0",
+      "number": 16,
+      "title": "chore(deps): bump coroutines from 1.10.1 to 1.11.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:23Z",
+      "headRefName": "dependabot/gradle/androidx.core-core-ktx-1.19.1",
+      "number": 15,
+      "title": "chore(deps): bump androidx.core:core-ktx from 1.15.0 to 1.19.1"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:22Z",
+      "headRefName": "dependabot/gradle/androidx.test.ext-junit-1.3.0",
+      "number": 14,
+      "title": "chore(deps): bump androidx.test.ext:junit from 1.2.1 to 1.3.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:21Z",
+      "headRefName": "dependabot/gradle/org.json-json-20260814",
+      "number": 13,
+      "title": "chore(deps): bump org.json:json from 20240303 to 20260814"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:20Z",
+      "headRefName": "dependabot/gradle/hadoop-3.5.0",
+      "number": 11,
+      "title": "chore(deps): bump hadoop from 3.4.1 to 3.5.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:19Z",
+      "headRefName": "dependabot/gradle/arrow-19.0.0",
+      "number": 10,
+      "title": "chore(deps): bump arrow from 18.1.0 to 19.0.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:13Z",
+      "headRefName": "dependabot/gradle/androidx.test.espresso-espresso-core-3.7.0",
+      "number": 9,
+      "title": "chore(deps): bump androidx.test.espresso:espresso-core from 3.6.1 to 3.7.0"
+    },
+    {
+      "createdAt": "2026-10-07T15:34:13Z",
+      "headRefName": "dependabot/gradle/androidx.test-runner-1.7.0",
+      "number": 8,
+      "title": "chore(deps): bump androidx.test:runner from 1.6.2 to 1.7.0"
+    },
+    {
+      "createdAt": "2026-10-07T14:18:32Z",
+      "headRefName": "bisect-b",
+      "number": 1,
+      "title": "feat(bisect-b): baseline be837c1 with forced VISUAL_OFF zero-visual b\u00e2\u20ac\u00a6"
+    }
+  ],
+  "open_issue_count": 6,
+  "open_issues": [
+    {
+      "createdAt": "2026-10-07T15:18:15Z",
+      "number": 7,
+      "title": "Release \u00e2\u20ac\u201d Play Store launch readiness"
+    },
+    {
+      "createdAt": "2026-10-07T15:18:12Z",
+      "number": 6,
+      "title": "P1 \u00e2\u20ac\u201d Prediction / word quality"
+    },
+    {
+      "createdAt": "2026-10-07T15:18:10Z",
+      "number": 5,
+      "title": "P1 \u00e2\u20ac\u201d Haptic physical quality"
+    },
+    {
+      "createdAt": "2026-10-07T15:18:07Z",
+      "number": 4,
+      "title": "P1 \u00e2\u20ac\u201d Key geometry / optical target sizing"
+    },
+    {
+      "createdAt": "2026-10-07T15:18:04Z",
+      "number": 3,
+      "title": "P0 \u00e2\u20ac\u201d Two-thumb semantic ordering"
+    },
+    {
+      "createdAt": "2026-10-07T15:18:02Z",
+      "number": 2,
+      "title": "P0 \u00e2\u20ac\u201d Contact response coherence"
+    }
+  ],
+  "release_count": 0,
+  "releases": [],
+  "backup_bundle": "aeris-pre-transfer-2026-10-08.bundle",
+  "backup_bundle_sha256": "8a99c89995ee07639c195c6eb64be61e92e7c91ffdf4c78ad6b6e634aab0adf1"
+}

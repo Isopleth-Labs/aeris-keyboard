@@ -15,7 +15,7 @@ object AerisIconTokens {
 
     // Standard optical stroke weights in dp (scales with density * scaleFactor)
     const val STROKE_LIGHT_DP = 1.40f
-    const val STROKE_STANDARD_DP = 1.65f
-    const val STROKE_ACTION_DP = 1.65f    // Matched exactly with STROKE_STANDARD_DP for unified optical weight
+    const val STROKE_STANDARD_DP = 1.667f
+    const val STROKE_ACTION_DP = 1.667f    // Matched exactly with STROKE_STANDARD_DP for unified optical weight
     const val STROKE_HEAVY_DP = 1.90f
 }

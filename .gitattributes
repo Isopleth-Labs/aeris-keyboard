@@ -1,0 +1,9 @@
+# Set default behavior to automatically normalize text files
+* text=auto
+
+# Enforce CRLF on cryptographic mapping artifacts whose SHA-256 hashes are pinned
+language-packs/**/mapping/*.json text eol=crlf
+
+# Shell scripts and wrapper must maintain LF
+*.sh text eol=lf
+gradlew text eol=lf

@@ -191,10 +191,20 @@ data class KeyboardRenderState(
     val pressIntensity: PressIntensity = PressIntensity.SOFT,
     val bubbleFadeDurationMs: Int = 0,
     val touchDeliveryMode: com.aeris.core.model.config.TouchDeliveryMode = com.aeris.core.model.config.TouchDeliveryMode.COMPOSE_POINTER_INPUT,
-    val coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.ONE_FRAME_ACK,
+    val coreVisualMode: com.aeris.core.model.config.CoreVisualMode = com.aeris.core.model.config.CoreVisualMode.VISUAL_OFF,
     val hapticCandidateV3: com.aeris.core.model.config.HapticCandidateV3 = com.aeris.core.model.config.HapticCandidateV3.A,
     val hapticTimingPoint: com.aeris.core.model.config.HapticTimingPoint = com.aeris.core.model.config.HapticTimingPoint.AFTER_HIT_TEST,
     // Raw surface-pixel touch coordinate for glass bubble origin (not serialized)
     @Transient val activeTouchX: Float = 0f,
-    @Transient val activeTouchY: Float = 0f
-)
+    @Transient val activeTouchY: Float = 0f,
+    val showSuggestionStrip: Boolean = true
+) {
+    val railHeightDp: Float
+        get() = when {
+            editorContext.layoutMode.isKeypad -> 0f
+            benchmarkActive -> suggestionMetrics.expandedHeightDp
+            !showSuggestionStrip -> 0f
+            suggestionState.isVisible -> suggestionMetrics.expandedHeightDp
+            else -> suggestionMetrics.collapsedHeightDp
+        }
+}

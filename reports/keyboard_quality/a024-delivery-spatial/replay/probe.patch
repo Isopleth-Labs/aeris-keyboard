@@ -1,0 +1,254 @@
+--- a/ime/src/main/kotlin/com/aeris/ime/session/InputSessionController.kt
++++ b/ime/src/main/kotlin/com/aeris/ime/session/InputSessionController.kt
+@@ -1,5 +1,6 @@
+ package com.aeris.ime.session
+ 
++import com.aeris.ime.ui.FrameProbe
+ import android.content.Context
+ import android.text.InputType
+ import android.view.View
+@@ -636,6 +637,8 @@
+         // Forward candidate list and metrics changes to UI render state
+         coroutineScope.launch {
+             predictionCoordinator.suggestionState.collect { suggestions ->
++                FrameProbe.mark("published")
++                if (suggestions.candidates.any { it.source == "spatial_touch" }) FrameProbe.mark("spatial")
+                 _renderState.update { it.copy(suggestionState = suggestions) }
+             }
+         }
+@@ -1044,6 +1047,7 @@
+         track.downTouchMajorPx = touchMajorPx
+         track.downTouchMinorPx = touchMinorPx
+ 
++        FrameProbe.mark("D$pointerId")
+         val tDown = System.nanoTime()
+         track.downNs = tDown
+ 
+@@ -1058,6 +1062,7 @@
+         val currentLayout = _renderState.value.layout
+         val key = touchTargetEngine.hitTestKey(x, y, width, height, currentLayout)
+         if (key == null) {
++            FrameProbe.mark("nohit")
+             track.reset()
+             return
+         }
+@@ -1065,6 +1070,7 @@
+         track.resolvedNs = tLogicalKey
+ 
+         track.downKey = key
++        FrameProbe.mark("accepted/"+track.sequence)
+         TwoThumbRolloverTracer.recordDown(pointerId, hwDown, key.id, x, y)
+ 
+         val config = RuntimeKeyboardConfigStore.config.value
+@@ -1097,11 +1103,13 @@
+ 
+         // Keep the physical owner unchanged through release.
+         // One request per normal DOWN. Lab selections never replace the user's intensity.
++        FrameProbe.mark("on$pointerId/"+FrameProbe.mask())
+         val requestStart = System.nanoTime()
+         val accepted = AerisHaptics.performHaptic(
+             hostView, HapticFeedbackType.TAP, config.hapticIntensity, config.vibrateOnKeypress
+         )
+         val requestNs = if (accepted) requestStart else 0L
++        FrameProbe.mark(if (accepted) "tick" else "noTick")
+         track.hapticNs = requestNs
+ 
+         // F2.13 Visual Core Mode: ONE_FRAME_ACK vs VISUAL_OFF
+@@ -1161,7 +1169,7 @@
+             initialVariantIndex = initialVariantIdx,
+             pointerId = pointerId
+         )
+-        if (action != GestureAction.None) handleGestureAction(action)
++        if (action != GestureAction.None) { FrameProbe.mark("move/"+action.javaClass.simpleName); handleGestureAction(action) }
+ 
+         val downCpuNs = System.nanoTime() - tDown
+         ContinuousTelemetryManager.recordDownHandlerCpu(downCpuNs)
+@@ -1220,6 +1228,7 @@
+         val evidence = touchEvidence.copy(
+             keyId = key.id, pointerId = track.pointerId, x = x, y = y, timestampNs = track.downHardwareNs
+         )
++        if (evidence.candidateKeys.size > 1) FrameProbe.mark("alt")
+         predictionCoordinator.onProvisionalTouchEvidence(evidence)
+         return TouchObservation(
+             evidence = evidence, downTimestampMs = track.downTimeMs, resolutionLatencyNs = tLogicalKey - tDown,
+@@ -1291,6 +1300,7 @@
+             track.reset()
+             return
+         }
++        FrameProbe.mark("U$pointerId")
+         val tUp = System.nanoTime()
+ 
+         val hwUp = if (motionEventUpTimeNs > 0L) motionEventUpTimeNs else tUp
+@@ -1318,6 +1328,7 @@
+                 _renderState.update { it.copy(pressedKeyId = remainingKey?.id) }
+             }
+         }
++        FrameProbe.mark("off$pointerId/"+FrameProbe.mask())
+         val tVisualClear = System.nanoTime()
+         if (dirtyRect != null) onContactInvalidate?.invoke(dirtyRect)
+         val ownsDelete = pointerId == activeBackspacePointerId
+@@ -1387,6 +1398,7 @@
+             return
+         }
+ 
++        FrameProbe.mark("act/"+action.javaClass.simpleName)
+         val isTap = action is GestureAction.TapKey || action is GestureAction.DoubleTapKey
+         val releasedId = when (action) {
+             is GestureAction.TapKey -> action.keyId
+@@ -1450,11 +1462,14 @@
+         dispatchTimeline = tap.timeline
+         commitKeyNs = 0L
+         inputConnectionMutationNs = 0L
++        FrameProbe.mark("dispatch/"+tap.sequence)
++        android.os.Trace.beginSection("AR:handle")
+         val handleNs = System.nanoTime()
+         try {
+             handleGestureAction(tap.action, tap.repeated, tap.transferred)
+         } finally {
+             dispatchTimeline = null
++            android.os.Trace.endSection()
+         }
+         val event = tap.timeline.copy(
+             handleKeyActionNs = handleNs, commitKeyNs = commitKeyNs,
+@@ -1471,6 +1486,7 @@
+     }
+ 
+     fun onTouchCancel(pointerId: Int = -1) {
++        FrameProbe.mark("cancel")
+         if (pointerId >= MAX_POINTER_TRACKS) return
+         val config = RuntimeKeyboardConfigStore.config.value
+         if (com.aeris.ime.ui.ContactVisualHotState.isContactAckMode(config.coreVisualMode)) {
+@@ -2225,6 +2241,7 @@
+ 
+                 val timeSinceLastSpace = now - lastSpaceTimestamp
+                 if (config.doubleSpacePeriod && isAllowedForPeriod && timeSinceLastSpace in 50..450) {
++                    FrameProbe.mark("period")
+                     // Replace previous space with period + space
+                     if (expectedCursorPosition >= 0) expectedCursorPosition = (expectedCursorPosition - 1 + 2).coerceAtLeast(0)
+                     inputConnectionAdapter.replaceTextBeforeCursor(1, ". ")
+@@ -2249,6 +2266,7 @@
+                         ContinuousTelemetryManager.onBoundaryCommit(" ", tokenCommitted = true)
+                     }
+ 
++                    if (correction != null) FrameProbe.mark("correct")
+                     val plan = compositionSession.onWordSeparator(" ", correction)
+                     if (expectedCursorPosition >= 0) {
+                         expectedCursorPosition = (expectedCursorPosition - plan.charsToDeleteBeforeCursor + plan.textToCommit.length).coerceAtLeast(0)
+--- a/ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardSurface.kt
++++ b/ime/src/main/kotlin/com/aeris/ime/ui/AerisKeyboardSurface.kt
+@@ -514,6 +514,7 @@
+         drawIntoCanvas { composeCanvas ->
+             val _trigger = drawInvalidationTrigger.intValue // Zero-recomposition Draw phase dependency
+             val canvas = composeCanvas.nativeCanvas
++            FrameProbe.mark("bed/"+FrameProbe.mask())
+ 
+             // Tick bubble animations and request continued invalidation if needed (experimental only)
+             val isBubbleActive = pressBubbleStyle == PressBubbleStyle.GLASS || pressBubbleStyle == PressBubbleStyle.PRISM
+--- a/ime/src/main/kotlin/com/aeris/ime/ui/AerisSuggestionStrip.kt
++++ b/ime/src/main/kotlin/com/aeris/ime/ui/AerisSuggestionStrip.kt
+@@ -1,5 +1,6 @@
+ package com.aeris.ime.ui
+ 
++import androidx.compose.ui.draw.drawWithContent
+ import androidx.compose.foundation.Canvas
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.clickable
+@@ -72,6 +73,7 @@
+     // animations while prediction results switch between empty and populated.
+     Row(
+         modifier = modifier
++            .drawWithContent { FrameProbe.mark("rail"); drawContent() }
+             .fillMaxWidth()
+             .height(railHeightDp)
+             .background(Color(colors.keyboardBackground))
+@@ -178,6 +180,7 @@
+     ) {
+         Text(
+             text = candidate.displayText,
++            modifier = Modifier.drawWithContent { FrameProbe.mark("candidate"); drawContent() },
+             fontSize = 15.5.sp,
+             fontWeight = if (isCenter) FontWeight.Medium else FontWeight.Normal,
+             color = if (isCenter) Color(colors.labelColor) else Color(colors.secondaryLabelColor),
+--- /dev/null
++++ b/ime/src/main/kotlin/com/aeris/ime/ui/FrameProbe.kt
+@@ -0,0 +1,13 @@
++package com.aeris.ime.ui
++internal object FrameProbe {
++    fun mark(name: String) {
++        android.os.Trace.beginSection("AR:"+name)
++        android.os.Trace.endSection()
++    }
++    fun mask(): Int {
++        var mask = 0
++        for (i in ContactVisualHotState.pressedPointerSlots.indices)
++            if (ContactVisualHotState.pressedPointerSlots[i] >= 0) mask = mask or (1 shl i)
++        return mask
++    }
++}
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -10,7 +10,7 @@
+     compileSdk = 35
+ 
+     defaultConfig {
+-        applicationId = "com.aeris.keyboard"
++        applicationId = "com.aeris.frameb"
+         minSdk = 26
+         targetSdk = 35
+         versionCode = 1
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -7,7 +7,7 @@
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+ 
+     <application
+-        android:allowBackup="true"
++        android:allowBackup="false"
+         android:icon="@android:drawable/sym_def_app_icon"
+         android:label="@string/app_name"
+         android:roundIcon="@android:drawable/sym_def_app_icon"
+@@ -19,6 +19,7 @@
+             android:name="ai.onnxruntime.TelemetryInitializer"
+             tools:node="remove" />
+ 
++        <profileable android:shell="true" />
+         <activity
+             android:name=".MainActivity"
+             android:exported="true"
+--- a/core-model/src/main/kotlin/com/aeris/core/model/config/RuntimeKeyboardConfigStore.kt
++++ b/core-model/src/main/kotlin/com/aeris/core/model/config/RuntimeKeyboardConfigStore.kt
+@@ -69,26 +69,26 @@
+     val transliterationEnabled: Boolean = false,
+     val transliterationTargetLanguage: TransliterationLanguage = TransliterationLanguage.HINDI,
+     val transliterationMode: TransliterationMode = TransliterationMode.LOCKED_LANGUAGE,
+-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+-    val dynamicPalette: DynamicPalette = DynamicPalette.SAGE,
+-    val showNumberRow: Boolean = true,
++    val themeMode: ThemeMode = ThemeMode.DYNAMIC,
++    val dynamicPalette: DynamicPalette = DynamicPalette.PEACH,
++    val showNumberRow: Boolean = false,
+     val heightPreset: KeyboardHeightPreset = KeyboardHeightPreset.STANDARD,
+     val showNumberRowForPasswords: Boolean = true,
+-    val showEmojiKey: Boolean = true,
+-    val showLanguageSwitchKey: Boolean = false,
++    val showEmojiKey: Boolean = false,
++    val showLanguageSwitchKey: Boolean = true,
+     val showCommaKey: Boolean = true,
+     val showPeriodKey: Boolean = true,
+     val doubleSpacePeriod: Boolean = true,
+-    val autoSpaceAfterPunctuation: Boolean = false,
++    val autoSpaceAfterPunctuation: Boolean = true,
+     val autoSwitchAfterApostrophes: Boolean = true,
+     val autoCapitalization: Boolean = true,
+     val showSuggestionStrip: Boolean = true,
+     val vibrateOnKeypress: Boolean = true,
+     val hapticIntensity: HapticIntensity = HapticIntensity.LIGHT,
+-    val soundOnKeypress: Boolean = false,
++    val soundOnKeypress: Boolean = true,
+     val keyPopupOnPress: Boolean = false,
+     val longPressDurationMs: Float = 300f,
+-    val internalAlphaDiagnostics: Boolean = true,
++    val internalAlphaDiagnostics: Boolean = false,
+     val pressTonalProfile: PressTonalProfile = PressTonalProfile.VERY_SUBTLE,
+     val releaseDurationMs: Int = 0,
+     val boundedHysteresisEnabled: Boolean = false,
