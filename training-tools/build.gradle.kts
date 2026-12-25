@@ -35,6 +35,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(platform(libs.nettysecurity))
     constraints { implementation(libs.snappysecurity) }
+    implementation(platform(libs.jacksonsecurity))
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
     implementation(libs.parquet.avro) {
