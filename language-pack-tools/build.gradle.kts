@@ -14,10 +14,14 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
     implementation(platform(libs.nettysecurity))
-    constraints { implementation(libs.snappysecurity) }
     implementation(platform(libs.jacksonsecurity))
-    constraints { implementation(libs.aircompressorsecurity) }
-    constraints { implementation("org.bouncycastle:bcprov-jdk18on:1.87") }
+    // Hadoop, Arrow and Parquet are host tools. Do not add their dependencies to Android.
+    constraints {
+        implementation(libs.snappysecurity)
+        implementation(libs.aircompressorsecurity)
+        implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+        implementation(libs.beanutilssecurity)
+    }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
     implementation(libs.parquet.avro) {
