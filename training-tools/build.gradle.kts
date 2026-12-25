@@ -36,6 +36,7 @@ dependencies {
     implementation(platform(libs.nettysecurity))
     implementation(platform(libs.jacksonsecurity))
     implementation(platform(libs.kerbysecurity))
+    implementation(platform(libs.jettysecurity))
     // Hadoop, Arrow and Parquet are host tools. Do not add their dependencies to Android.
     constraints {
         implementation(libs.snappysecurity)
