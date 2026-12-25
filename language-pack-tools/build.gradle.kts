@@ -24,6 +24,7 @@ dependencies {
         implementation(libs.zookeepersecurity)
         implementation(libs.guavasecurity)
         implementation(libs.configurationsecurity)
+        implementation(libs.nimbussecurity)
     }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
