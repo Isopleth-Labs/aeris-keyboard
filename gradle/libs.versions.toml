@@ -29,6 +29,7 @@ nettysecurity = { module = "io.netty:netty-bom", version = "4.1.142.Final" }
 beanutilssecurity = { module = "commons-beanutils:commons-beanutils", version = "1.11.0" }
 zookeepersecurity = { module = "org.apache.zookeeper:zookeeper", version = "3.8.6" }
 guavasecurity = { module = "com.google.guava:guava", version = "33.7.2-jre" }
+configurationsecurity = { module = "org.apache.commons:commons-configuration2", version = "2.15.0" }
 # DJL Core + PyTorch Engine
 djl-api = { group = "ai.djl", name = "api", version.ref = "djl" }
 djl-pytorch-engine = { group = "ai.djl.pytorch", name = "pytorch-engine", version.ref = "djl" }

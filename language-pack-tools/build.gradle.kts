@@ -23,6 +23,7 @@ dependencies {
         implementation(libs.beanutilssecurity)
         implementation(libs.zookeepersecurity)
         implementation(libs.guavasecurity)
+        implementation(libs.configurationsecurity)
     }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
