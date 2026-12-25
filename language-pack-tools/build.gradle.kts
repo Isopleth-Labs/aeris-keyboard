@@ -22,6 +22,7 @@ dependencies {
         implementation("org.bouncycastle:bcprov-jdk18on:1.87")
         implementation(libs.beanutilssecurity)
         implementation(libs.zookeepersecurity)
+        implementation(libs.guavasecurity)
     }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
