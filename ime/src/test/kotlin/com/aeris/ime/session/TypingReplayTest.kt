@@ -1,0 +1,137 @@
+package com.aeris.ime.session
+
+import com.aeris.core.model.prediction.CandidateKind
+import com.aeris.core.model.prediction.PredictionCandidate
+import com.aeris.core.model.prediction.PredictionPolicy
+import com.aeris.core.model.prediction.PredictionRequest
+import com.aeris.engine.input.transliteration.HindiTransliterationModel
+import com.aeris.engine.prediction.DefaultPredictionEngine
+import com.aeris.engine.prediction.PredictionEngine
+import com.aeris.engine.prediction.lexicon.EnglishLexiconPipeline
+import com.aeris.engine.prediction.model.EnglishPredictionModel
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Test
+import java.io.File
+import java.text.Normalizer
+
+/**
+ * A repeatable developer diagnostic. Only bundled fixtures, no editor, user
+ * history or network. The sentence set is not an independent blind corpus.
+ */
+class TypingReplayTest {
+    private val whitespace = Regex("\\s+")
+    private val policy = PredictionPolicy(true, false, false, "hi-IN")
+
+    private class Counts {
+        var tokens = 0
+        var shown = 0
+        var visible = 0
+        var native = 0
+        var nativeShown = 0
+        var nativeVisible = 0
+        var literal = 0
+        val elapsedUs = mutableListOf<Long>()
+
+        fun report(variant: String) {
+            elapsedUs.sort()
+            println("Aeris replay $variant tokens=$tokens preview=$shown visible=$visible native=$native " +
+                "nativePreview=$nativeShown nativeVisible=$nativeVisible literal=$literal " +
+                "hostMedianUs=" + elapsedUs[elapsedUs.size / 2] + " hostP95Us=" + elapsedUs[elapsedUs.size * 95 / 100])
+        }
+    }
+
+    private fun nfc(s: String) = Normalizer.normalize(s, Normalizer.Form.NFC)
+    private suspend fun runSentence(
+        inputs: List<String>, targets: List<String>, model: HindiTransliterationModel,
+        rail: PredictionEngine, keepRoman: Boolean, counts: Counts
+    ) {
+        val history = mutableListOf<String>()
+        for ((i, raw) in inputs.withIndex()) {
+            val start = System.nanoTime()
+            val ranked = model.transliterate(raw, history)
+            val shown = ranked.firstOrNull()?.commitText ?: model.transliteratePrefix(raw)
+            val explicit = ranked.map {
+                PredictionCandidate(it.commitText, it.commitText, CandidateKind.TRANSLITERATION,
+                    it.source, it.transliterationScore, "hi-IN", "Deva")
+            }.toMutableList()
+            if (keepRoman && explicit.none { it.commitText == raw }) {
+                explicit.add(PredictionCandidate(raw, raw, CandidateKind.COMPLETION, "RAW_LATIN", 100, "en", "Latn"))
+            }
+            val request = PredictionRequest(1, i.toLong(), i.toLong(), shown, history.toList(), policy, explicit)
+            val result = rail.predict(request)
+            counts.elapsedUs.add((System.nanoTime() - start) / 1000)
+
+            // No reference script or previous correct word enters the request.
+            history.add(shown)
+            if (history.size > 5) history.removeAt(0)
+            val target = nfc(targets[i])
+            val visible = result.candidates.map { nfc(it.commitText) }
+            assertTrue(visible.size <= 3)
+            counts.tokens++
+            if (nfc(shown) == target) counts.shown++
+            if (target in visible) counts.visible++
+            if (nfc(raw) in visible) counts.literal++
+            if (target.any { it in '\u0900'..'\u097F' }) {
+                counts.native++
+                if (nfc(shown) == target) counts.nativeShown++
+                if (target in visible) counts.nativeVisible++
+            }
+        }
+    }
+
+    @Test fun compareOfflinePreviewsAndVisibleChoices() = runBlocking {
+        val path = "input-engine/src/test/resources/com/aeris/engine/input/transliteration/hi_sentence_benchmark.tsv"
+        val fixture = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, path) }.first { it.isFile }
+        val rows = fixture.readLines().drop(1).filter { it.isNotBlank() }
+        assertEquals(200, rows.size)
+        val baseline = HindiTransliterationModel()
+        val updated = HindiTransliterationModel(useCuratedFallback = true)
+        val delegate = DefaultPredictionEngine()
+        val bridge = HindiRailPredictionEngine(delegate, updated)
+        val before = Counts()
+        val after = Counts()
+        for ((index, line) in rows.withIndex()) {
+            val fields = line.split('\t')
+            val roman = fields[2].trim().split(whitespace)
+            val native = fields[3].trim().split(whitespace)
+            assertEquals(roman.size, native.size)
+            // Alternate order. These are host diagnostics, never a frame-time gate.
+            if (index % 2 == 0) runSentence(roman, native, baseline, delegate, false, before)
+            runSentence(roman, native, updated, bridge, true, after)
+            if (index % 2 != 0) runSentence(roman, native, baseline, delegate, false, before)
+        }
+        before.report("reference")
+        after.report("updated")
+        assertEquals(843, after.tokens)
+        assertEquals(after.tokens, after.literal)
+        assertTrue(after.nativeShown >= before.nativeShown)
+        assertTrue(after.nativeVisible >= before.nativeVisible)
+    }
+
+    @Test fun syntheticEnglishEdits() {
+        val model = EnglishPredictionModel()
+        val words = EnglishLexiconPipeline.RawVocabulary.map { it.first.lowercase() }
+            .filter { it.length in 5..10 && it.all { c -> c in 'a'..'z' } }.distinct().sorted()
+        var edits = 0
+        var before = 0
+        var after = 0
+        for (word in words) {
+            val i = word.length / 2
+            val swapped = word.replaceRange(i, i + 2, word.substring(i, i + 2).reversed())
+            for (mistake in listOf(word.removeRange(i, i + 1), word.replaceRange(i, i, "x"), swapped)) {
+                if (mistake == word) continue
+                edits++
+                val choices = model.predictCompletions(mistake, emptyList(), PredictionPolicy.Default).take(3)
+                // In this isolated no-context, no-touch case the fallback only
+                // runs when the original model has zero results.
+                if (choices.any { it.commitText == word && it.source != "typing_edit" }) before++
+                if (choices.any { it.commitText == word }) after++
+            }
+        }
+        println("Aeris replay english words=" + words.size + " edits=$edits reference=$before updated=$after")
+        assertTrue(edits > 0)
+        assertTrue(after > before)
+    }
+}

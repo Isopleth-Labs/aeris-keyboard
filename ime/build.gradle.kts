@@ -72,6 +72,15 @@ dependencies {
 }
 
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    // Only fixed-schema counts from bundled replay fixtures. Leave other test
+    // output hidden, including editor mocks, candidate strings and touch traces.
+    val aggregate = Regex("""Aeris replay (reference|updated|english)( [a-zA-Z]+=[0-9]+)+""")
+    addTestOutputListener { descriptor, event ->
+        if (descriptor.className == "com.aeris.ime.session.TypingReplayTest") {
+            val line = event.message.trim()
+            if (aggregate.matches(line)) logger.lifecycle(line)
+        }
+    }
     testLogging {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
