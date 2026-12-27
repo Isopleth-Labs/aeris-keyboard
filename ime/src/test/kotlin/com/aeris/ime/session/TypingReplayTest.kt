@@ -41,12 +41,15 @@ class TypingReplayTest {
         var nativeShown = 0
         var nativeVisible = 0
         var literal = 0
+        var analogyOffered = 0
+        var analogyCorrect = 0
         val elapsedUs = mutableListOf<Long>()
 
         fun report(variant: String) {
             elapsedUs.sort()
             println("Aeris replay $variant tokens=$tokens preview=$shown visible=$visible native=$native " +
                 "nativePreview=$nativeShown nativeVisible=$nativeVisible literal=$literal " +
+                "analogyOffered=$analogyOffered analogyCorrect=$analogyCorrect " +
                 "hostMedianUs=" + elapsedUs[elapsedUs.size / 2] + " hostP95Us=" + elapsedUs[elapsedUs.size * 95 / 100])
         }
     }
@@ -82,6 +85,10 @@ class TypingReplayTest {
             if (nfc(shown) == target) counts.shown++
             if (target in visible) counts.visible++
             if (nfc(raw) in visible) counts.literal++
+            result.candidates.firstOrNull { it.source == "native_analogy" }?.let {
+                counts.analogyOffered++
+                if (nfc(it.commitText) == target) counts.analogyCorrect++
+            }
             if (target.any { it in '\u0900'..'\u097F' }) {
                 counts.native++
                 if (nfc(shown) == target) counts.nativeShown++

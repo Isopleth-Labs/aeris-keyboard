@@ -23,6 +23,10 @@ internal class HindiRailPredictionEngine(
     private val delegate: PredictionEngine,
     private val hindi: HindiTransliterationModel
 ) : PredictionEngine by delegate {
+    private companion object {
+        val STRONG_MATCHES = setOf("roman_exact", "roman_repeat", "roman_chat", "roman_variant")
+    }
+
     private val native by lazy { HindiPredictionModel() }
 
     override suspend fun predict(request: PredictionRequest): PredictionResult {
@@ -56,9 +60,19 @@ internal class HindiRailPredictionEngine(
                 PredictionCandidate(it.text, it.text, CandidateKind.TRANSLITERATION,
                     it.source, it.score, preview.languageTag, "Deva")
             }
+            // Only the algorithmic fallback may need a native spelling repair.
+            // Exact, packed, neural and explicit chat choices retain precedence.
+            val nativeWord = if (preview.source == "PLATFORM_ADAPTATION" &&
+                explicitAlternative == null && (recovered == null || recovered.source !in STRONG_MATCHES)) {
+                HindiPreviewAlternatives.find(roman.commitText, shown, context)
+            } else null
             val alternative = when {
                 recovered?.source == "roman_exact" -> recovered
                 explicitAlternative != null && explicitAlternative.source != "PLATFORM_ADAPTATION" -> explicitAlternative
+                nativeWord != null && valid(nativeWord) -> PredictionCandidate(
+                    nativeWord, nativeWord, CandidateKind.TRANSLITERATION, "native_analogy",
+                    0, preview.languageTag, "Deva"
+                )
                 recovered != null -> recovered
                 explicitAlternative != null -> explicitAlternative
                 else -> native.predictCompletions(shown, request.precedingWords,

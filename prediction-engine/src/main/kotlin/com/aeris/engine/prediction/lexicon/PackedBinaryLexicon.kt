@@ -191,9 +191,12 @@ class PackedBinaryLexicon(
         return false
     }
 
-    fun getWordFrequency(word: String): Int {
-        if (word.isEmpty()) return 0
-        val searchWord = if (languageTag.startsWith("hi")) word else word.lowercase()
+    fun getWordFrequency(word: String): Int =
+        exactFrequency(if (languageTag.startsWith("hi")) word else word.lowercase())
+
+    /** Reads a pre-normalized key synchronously. Does not retain the caller's buffer. */
+    fun exactFrequency(searchWord: CharSequence): Int {
+        if (searchWord.isEmpty()) return 0
         var currentOffset = rootOffset
 
         for (i in searchWord.indices) {
