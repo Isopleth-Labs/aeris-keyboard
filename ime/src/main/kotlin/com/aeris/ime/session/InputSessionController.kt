@@ -178,8 +178,9 @@ class InputSessionController(
     private val krutiDevResolver = com.aeris.engine.input.indic.KrutiDevUnicodeResolver()
     private val remingtonResolver = com.aeris.engine.input.indic.RemingtonUnicodeResolver()
     internal val hindiItransResolver = HindiItransResolver()
+    private val hindiModel = HindiTransliterationModel(useCuratedFallback = true)
     internal val transliterationEngine = MultilingualTransliterationEngine(
-        initialModels = listOf(HindiTransliterationModel()),
+        initialModels = listOf(hindiModel),
         initialLanguage = TransliterationLanguage.HINDI,
         initialMode = TransliterationMode.LOCKED_LANGUAGE
     )
@@ -189,7 +190,9 @@ class InputSessionController(
 
     internal val compositionSession = CompositionSession()
     internal val predictionEngine = DefaultPredictionEngine()
-    internal val predictionCoordinator = PredictionCoordinator(predictionEngine, coroutineScope)
+    internal val predictionCoordinator = PredictionCoordinator(
+        HindiRailPredictionEngine(predictionEngine, hindiModel), coroutineScope
+    )
 
     private var activePresetId = RuntimeKeyboardConfigStore.config.value.presetId
     private var activeLanguageTag: String = RuntimeKeyboardConfigStore.config.value.currentLanguageTag
@@ -480,7 +483,7 @@ class InputSessionController(
 
         if (result.isComposing) {
             inputConnectionAdapter.setComposingText(result.resolvedScriptText)
-            val candidates = result.candidateAlternatives.map { tc ->
+            val candidates = result.candidateAlternatives.mapTo(ArrayList<PredictionCandidate>()) { tc ->
                 PredictionCandidate(
                     displayText = tc.commitText,
                     commitText = tc.commitText,
@@ -490,6 +493,14 @@ class InputSessionController(
                     languageTag = result.targetLanguage.languageTag,
                     script = result.targetLanguage.scriptTag
                 )
+            }
+            // Preserve exact spelling and casing even without the optional neural model.
+            if (result.targetLanguage == TransliterationLanguage.HINDI &&
+                result.rawLatinInput.isNotBlank() && candidates.none { it.commitText == result.rawLatinInput }) {
+                candidates.add(PredictionCandidate(
+                    result.rawLatinInput, result.rawLatinInput,
+                    com.aeris.core.model.prediction.CandidateKind.COMPLETION, "RAW_LATIN", 100, "en", "Latn"
+                ))
             }
             val req = compositionSession.replaceActiveComposition(
                 result.resolvedScriptText, CompositionSource.TRANSLITERATION
@@ -1812,6 +1823,16 @@ class InputSessionController(
         }
     }
 
+    /** UI taps must still belong to the live composition when the finger lifts. */
+    internal fun acceptVisibleSuggestion(candidate: PredictionCandidate) = synchronized(editLock) {
+        val state = predictionCoordinator.suggestionState.value
+        if (!state.isVisible || state !== _renderState.value.suggestionState ||
+            state.sessionGeneration != compositionSession.currentGeneration ||
+            state.compositionRevision != compositionSession.currentRevision ||
+            candidate !in state.candidates) return@synchronized
+        onSuggestionCandidateClicked(candidate)
+    }
+
     fun onSuggestionCandidateClicked(candidate: PredictionCandidate) = runInternalEdit {
         val policy = resolvePredictionPolicy(_renderState.value.editorContext)
         if (!policy.predictionsAllowed) return@runInternalEdit
@@ -1827,7 +1848,7 @@ class InputSessionController(
         }
         inputConnectionAdapter.acceptComposingCandidate(
             text = plan.textToCommit,
-            fallbackReplacementLength = plan.charsToDeleteBeforeCursor
+            fallbackReplacementLength = if (transliterationEngine.isComposing) 0 else plan.charsToDeleteBeforeCursor
         )
         if (policy.learningAllowed && candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
             predictionEngine.learnWord(candidate.commitText, policy)
@@ -2076,7 +2097,7 @@ class InputSessionController(
                     )
                     val result = transliterationEngine.evaluateRequest(request)
                     if (applyTransliterationResult(result)) {
-                        transliterationEngine.onCharacterInput(char)
+                        transliterationEngine.adoptCharacter(char, result)
                         if (expectedCursorPosition >= 0) {
                             expectedCursorPosition += (result.resolvedScriptText.length - previousLength)
                         }

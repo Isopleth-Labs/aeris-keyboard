@@ -23,7 +23,8 @@ class HindiTransliterationModel(
     private val properNameLexicon: ProperNameLexicon? = null,
     private val phonologicalGenerator: RomanPhonologicalCandidateGenerator? = null,
     private val neuralCandidateProvider: ((String) -> List<NeuralCandidate>)? = null,
-    private val unknownNameGenerator: UnknownNamePhoneticGenerator = UnknownNamePhoneticGenerator()
+    private val unknownNameGenerator: UnknownNamePhoneticGenerator = UnknownNamePhoneticGenerator(),
+    private val useCuratedFallback: Boolean = false
 ) : TransliterationModel {
 
     override val language: TransliterationLanguage = TransliterationLanguage.HINDI
@@ -31,6 +32,8 @@ class HindiTransliterationModel(
     private val lexicon: PackedTransliterationLexicon? = customLexicon ?: loadDefaultLexicon()
     private val curatedLexicon: AerisCuratedLexicon? = loadDefaultCuratedLexicon()
     private val spatialHypothesisGenerator = SpatialRomanHypothesisGenerator()
+    // Index creation is deferred until the prediction worker asks for an alternative.
+    val romanSuggestions by lazy { curatedLexicon?.let { RomanHindiSuggestions(it) } }
 
     override fun transliterate(rawLatinInput: String): List<TransliterationCandidate> {
         return transliterate(rawLatinInput, emptyList())
@@ -66,6 +69,21 @@ class HindiTransliterationModel(
         // Tier 1: Packed Lexicon Lookup
         val lexiconMatches = lexicon?.findCandidates(normalized) ?: emptyList()
         results.addAll(lexiconMatches)
+
+        // Fill holes in the IME bootstrap path only. Neither trained ranker nor
+        // the packed lexicon can be displaced by a curated or approximate hit.
+        if (useCuratedFallback && results.isEmpty() && normalized.length in 3..24 &&
+            rawLatinInput.drop(1).all { it in 'a'..'z' }) {
+            val exact = curatedLexicon?.findEntries(normalized)?.singleOrNull()
+            if (exact != null && exact.confidence >= 90 &&
+                exact.classification == com.aeris.core.model.transliteration.LexiconClassification.VERIFIED_UNAMBIGUOUS_BONUS
+            ) {
+                results.add(TransliterationCandidate(
+                    exact.nativeText, language, language.scriptTag, exact.confidence, exact.provenance
+                ))
+                return results
+            }
+        }
 
         // Tier 2: Akshara State Machine Algorithmic Candidate
         val algorithmic = transliteratePrefix(normalized)

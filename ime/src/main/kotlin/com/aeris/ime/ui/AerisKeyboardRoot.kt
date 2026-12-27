@@ -120,7 +120,7 @@ fun AerisKeyboardRoot(
                     railHeightDp = railHeightDp.dp,
                     snapshot = snapshot,
                     onCandidateClick = { candidate ->
-                        sessionController.onSuggestionCandidateClicked(candidate)
+                        sessionController.acceptVisibleSuggestion(candidate)
                     },
                     onOpenMore = {
                         if (toolsVisible) sessionController.closeToolPanel()

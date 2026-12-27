@@ -37,6 +37,8 @@ class AerisCuratedLexicon(
         return entriesByLatin[clean] ?: emptyList()
     }
 
+    internal fun sortedKeys(): List<String> = entriesByLatin.keys.sorted()
+
     val size: Int get() = entriesByLatin.values.sumOf { it.size }
     val uniqueLatinTokens: Int get() = entriesByLatin.size
 

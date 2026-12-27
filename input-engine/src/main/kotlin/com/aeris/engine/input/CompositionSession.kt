@@ -186,6 +186,8 @@ class CompositionSession(
     }
 
     fun onExternalCursorOrSelectionChange() {
+        // The old suffix no longer describes the new insertion point.
+        precedingWordsHistory.clear()
         compositionRevision++
         currentComposingBuffer.clear()
         currentComposingTouches.clear()

@@ -17,6 +17,7 @@ import com.aeris.core.model.transliteration.TransliterationMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -162,6 +163,36 @@ class HindiTransliterationTypingTest {
         controllerScope.cancel()
         controller.finishSession()
         RuntimeKeyboardConfigStore.resetToDefaults()
+    }
+
+    @Test
+    fun choosingAfterAPreviousWordPreservesItsSeparatorAndIgnoresAStaleTap() = kotlinx.coroutines.runBlocking {
+        suspend fun preview(): PredictionCandidate {
+            val generation = controller.compositionSession.currentGeneration
+            val revision = controller.compositionSession.currentRevision
+            val rendered = kotlinx.coroutines.withTimeout(5000L) {
+                controller.renderState.first {
+                    it.suggestionState.sessionGeneration == generation &&
+                        it.suggestionState.compositionRevision == revision && it.suggestionState.isVisible
+                }
+            }
+            val choices = rendered.suggestionState.candidates
+            assertEquals(controller.rawLatinInput, choices[0].commitText)
+            assertEquals(composingText, choices[1].commitText)
+            return choices[1]
+        }
+        for (ch in "muje") typeKey(ch)
+        val firstWord = preview()
+        assertEquals("मुझे", firstWord.commitText)
+        controller.acceptVisibleSuggestion(firstWord)
+        assertEquals("मुझे ", committedBuffer.toString())
+        for (ch in "nhi") typeKey(ch)
+        val secondWord = preview()
+        controller.acceptVisibleSuggestion(firstWord)
+        assertEquals("मुझे नहीं", fullText)
+        controller.acceptVisibleSuggestion(secondWord)
+        assertEquals("मुझे नहीं ", committedBuffer.toString())
+        assertFalse(controller.isTransliterationComposing)
     }
 
     @Test
