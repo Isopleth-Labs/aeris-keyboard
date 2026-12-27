@@ -44,23 +44,22 @@ class InMemoryPersonalVocabularyStore(
 
     @Synchronized
     override fun findCandidates(prefix: String, limit: Int): List<PredictionCandidate> {
-        if (prefix.isBlank()) return emptyList()
-        val lowerPrefix = prefix.lowercase()
-
-        return wordFrequencies.entries
-            .filter { (word, _) -> word.lowercase().startsWith(lowerPrefix) && !word.equals(prefix, ignoreCase = true) }
-            .sortedByDescending { it.value }
-            .take(limit)
-            .map { (word, freq) ->
-                PredictionCandidate(
-                    displayText = word,
-                    commitText = word,
-                    kind = CandidateKind.PERSONAL,
-                    source = "personal_vocab",
-                    score = 200 + freq.coerceAtMost(55),
-                    languageTag = "en"
-                )
-            }
+        if (prefix.isBlank() || limit <= 0) return emptyList()
+        // Only retain the requested winners. Equal counts keep the original
+        // stable iteration order. Do not reorder the access-order map on read.
+        val best = ArrayList<Map.Entry<String, Int>>(minOf(limit, wordFrequencies.size))
+        for (entry in wordFrequencies.entries) {
+            if (entry.key.length <= prefix.length || !entry.key.startsWith(prefix, ignoreCase = true)) continue
+            if (best.size == limit && entry.value <= best.last().value) continue
+            if (best.size == limit) best.removeAt(best.lastIndex)
+            var at = best.size
+            while (at > 0 && entry.value > best[at - 1].value) at--
+            best.add(at, entry)
+        }
+        return best.map { (word, freq) ->
+            PredictionCandidate(word, word, CandidateKind.PERSONAL,
+                "personal_vocab", 200 + freq.coerceAtMost(55), "en")
+        }
     }
 
     @Synchronized

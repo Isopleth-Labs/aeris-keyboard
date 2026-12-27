@@ -73,7 +73,7 @@ class HindiTransliterationModel(
         // Fill holes in the IME bootstrap path only. Neither trained ranker nor
         // the packed lexicon can be displaced by a curated or approximate hit.
         if (useCuratedFallback && results.isEmpty() && normalized.length in 3..24 &&
-            rawLatinInput.drop(1).all { it in 'a'..'z' }) {
+            rawLatinInput.indices.all { rawLatinInput[it] in 'a'..'z' || (it == 0 && rawLatinInput[it] in 'A'..'Z') }) {
             val exact = curatedLexicon?.findEntries(normalized)?.singleOrNull()
             if (exact != null && exact.confidence >= 90 &&
                 exact.classification == com.aeris.core.model.transliteration.LexiconClassification.VERIFIED_UNAMBIGUOUS_BONUS

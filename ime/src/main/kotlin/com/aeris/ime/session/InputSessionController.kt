@@ -483,7 +483,8 @@ class InputSessionController(
 
         if (result.isComposing) {
             inputConnectionAdapter.setComposingText(result.resolvedScriptText)
-            val candidates = result.candidateAlternatives.mapTo(ArrayList<PredictionCandidate>()) { tc ->
+            val candidates = ArrayList<PredictionCandidate>(result.candidateAlternatives.size + 1)
+            result.candidateAlternatives.mapTo(candidates) { tc ->
                 PredictionCandidate(
                     displayText = tc.commitText,
                     commitText = tc.commitText,
@@ -547,6 +548,13 @@ class InputSessionController(
             inputConnectionAdapter.setComposingText(topCandidate.text)
             transliterationEngine.setComposingScriptText(topCandidate.text)
             val candidates = result.candidates.map { nc ->
+                if (result.targetLanguage == TransliterationLanguage.HINDI &&
+                    nc.text == result.rawLatinInput && topCandidate.text != nc.text) {
+                    return@map PredictionCandidate(
+                        nc.text, nc.text, com.aeris.core.model.prediction.CandidateKind.COMPLETION,
+                        "RAW_LATIN", 100, "en", "Latn"
+                    )
+                }
                 PredictionCandidate(
                     displayText = nc.text,
                     commitText = nc.text,
@@ -684,7 +692,10 @@ class InputSessionController(
         // Forward candidate list and metrics changes to UI render state
         coroutineScope.launch {
             predictionCoordinator.suggestionState.collect { suggestions ->
-                _renderState.update { it.copy(suggestionState = suggestions) }
+                _renderState.update {
+                    if (suggestions === predictionCoordinator.suggestionState.value) it.copy(suggestionState = suggestions)
+                    else it
+                }
             }
         }
     }
@@ -936,6 +947,7 @@ class InputSessionController(
         if (moved && !firstCursorSync) {
             lastSpaceTimestamp = 0L
             if (waitingTaps.isNotEmpty()) onTouchCancel()
+            predictionCoordinator.reset()
         }
 
         if (newSelStart != newSelEnd) {
@@ -1848,6 +1860,7 @@ class InputSessionController(
         }
         inputConnectionAdapter.acceptComposingCandidate(
             text = plan.textToCommit,
+            // Android excludes the composing span from deleteSurroundingText.
             fallbackReplacementLength = if (transliterationEngine.isComposing) 0 else plan.charsToDeleteBeforeCursor
         )
         if (policy.learningAllowed && candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
@@ -1859,6 +1872,9 @@ class InputSessionController(
         }
         val translitPolicy = resolveTransliterationPolicy()
         if (translitPolicy.enabled) {
+            activeNeuralInferenceJob?.cancel()
+            activeNeuralInferenceJob = null
+            currentTransliterationTouches.clear()
             transliterationEngine.recordCommittedToken(candidate.commitText)
             transliterationEngine.resetEmptyState()
             transliterationSessionGeneration++

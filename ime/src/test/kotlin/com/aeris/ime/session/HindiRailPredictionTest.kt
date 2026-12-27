@@ -90,6 +90,26 @@ class HindiRailPredictionTest {
         assertEquals("k", input.onBackspace().rawLatinInput)
     }
 
+    @Test fun aMissingInitialLetterIsRecoveredFromTheDictionaryIndex() {
+        val index = checkNotNull(hindi.romanSuggestions)
+        val recovered = checkNotNull(index.alternative("ujhe", "उझे", emptyList()))
+        assertEquals("roman_missing", recovered.source)
+        assertEquals("मुझे", recovered.text)
+        assertNull(index.alternative("m1je", "क", emptyList()))
+        assertNull(index.alternative("x".repeat(1000), "क", emptyList()))
+    }
+
+    @Test fun packedKeysKeepCaseFoldingAndUnicodeFallback() {
+        val lookup = com.aeris.engine.input.transliteration.PackedTransliterationLexicon.fromInputStream(
+            checkNotNull(javaClass.getResourceAsStream("/com/aeris/engine/input/transliteration/hi_translit.aerx"))
+        )
+        assertEquals("भारत", lookup.findCandidates("Bharat").first().commitText)
+        assertEquals(lookup.findCandidates("kaise"), lookup.findCandidates(" KAISE "))
+        assertTrue(lookup.findCandidates("kāise").isEmpty())
+        assertTrue(lookup.findCandidates("kaiseX").isEmpty())
+        assertTrue(lookup.findCandidates("नमस्ते").isEmpty())
+    }
+
     @Test fun cursorMoveInvalidatesHistory() {
         val s = CompositionSession()
         s.startNewSession(policy)

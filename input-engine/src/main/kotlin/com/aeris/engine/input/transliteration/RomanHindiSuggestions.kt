@@ -12,7 +12,7 @@ class RomanHindiSuggestions(private val entries: AerisCuratedLexicon) {
     // Only dictionary spellings enter this index. A missed letter can be
     // recovered without a 26-way search at every position.
     private val deletions = buildMap<String, MutableList<String>> {
-        for (key in keys) {
+        for (key in this@RomanHindiSuggestions.keys) {
             if (key.length !in 5..18) continue
             for (i in key.indices) {
                 if (i > 0 && key[i] == key[i - 1]) continue

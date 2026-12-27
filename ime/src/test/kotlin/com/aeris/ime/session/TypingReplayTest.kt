@@ -9,6 +9,13 @@ import com.aeris.engine.prediction.DefaultPredictionEngine
 import com.aeris.engine.prediction.PredictionEngine
 import com.aeris.engine.prediction.lexicon.EnglishLexiconPipeline
 import com.aeris.engine.prediction.model.EnglishPredictionModel
+import com.aeris.engine.prediction.model.HindiPredictionModel
+import com.aeris.engine.prediction.lexicon.hindi.HindiLexiconData
+import com.aeris.engine.prediction.lm.HindiBigramData
+import com.aeris.engine.prediction.indic.IndicUnicodeNormalizer
+import com.aeris.engine.prediction.indic.IndicTokenType
+import com.aeris.engine.prediction.lexicon.PackedBinaryLexicon
+import com.aeris.engine.prediction.token.UnicodeWordTokenizer
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -108,6 +115,45 @@ class TypingReplayTest {
         assertEquals(after.tokens, after.literal)
         assertTrue(after.nativeShown >= before.nativeShown)
         assertTrue(after.nativeVisible >= before.nativeVisible)
+    }
+
+    @Test fun independentHindiPrefixReplay() {
+        val path = "prediction-engine/src/test/resources/com/aeris/engine/prediction/quality/hindi_independent_held_out_corpus.txt"
+        val fixture = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, path) }.first { it.isFile }
+        val model = HindiPredictionModel()
+        val lexicon = HindiLexiconData.getPackedLexicon()
+        val bigrams = HindiBigramData.getBigramModel()
+        var trials = 0
+        var firstBefore = 0
+        var firstAfter = 0
+        var visibleBefore = 0
+        var visibleAfter = 0
+        for (line in fixture.readLines()) {
+            if (line.isBlank() || line.trimStart().startsWith("#")) continue
+            val words = UnicodeWordTokenizer.tokenize(line)
+                .filter { it.type == IndicTokenType.DEVANAGARI_WORD }
+                .map { IndicUnicodeNormalizer.normalizeForLookup(it.text) }
+            for ((previous, target) in words.zipWithNext()) {
+                if (target.length < 2 || !IndicUnicodeNormalizer.isDevanagariBase(target.first())) continue
+                val prefix = target.take(1)
+                // Reproduce the original top-six shortlist and flat context bonus.
+                val next = bigrams.predictNextWords(previous, limit = 5).map { it.commitText }
+                val prior = lexicon.findTopCompletions(prefix, 6)
+                    .sortedWith(compareByDescending<PackedBinaryLexicon.WordEntry> {
+                        it.frequency + (if (it.word == prefix) 30 else 0) + (if (it.word in next) 40 else 0)
+                    }.thenBy { it.word }).take(3).map { nfc(it.word) }
+                val updated = model.predictCompletions(prefix, listOf(previous), policy, 6).take(3).map { it.commitText }
+                trials++
+                if (prior.firstOrNull() == target) firstBefore++
+                if (updated.firstOrNull() == target) firstAfter++
+                if (target in prior) visibleBefore++
+                if (target in updated) visibleAfter++
+            }
+        }
+        println("Aeris replay prefix trials=$trials oldFirst=$firstBefore newFirst=$firstAfter " +
+            "oldVisible=$visibleBefore newVisible=$visibleAfter")
+        assertTrue(trials > 0)
     }
 
     @Test fun syntheticEnglishEdits() {

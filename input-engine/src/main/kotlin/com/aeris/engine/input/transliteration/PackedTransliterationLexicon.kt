@@ -108,12 +108,7 @@ class PackedTransliterationLexicon(
             val off = buffer.getInt(idxPos + 4)
             val entryPos = productionDataOffset + off
             val rLen = buffer.get(entryPos).toInt() and 0xFF
-            val slice = buffer.duplicate()
-            slice.position(entryPos + 1)
-            val bytes = ByteArray(rLen)
-            slice.get(bytes)
-            val key = String(bytes, Charsets.UTF_8)
-            val cmp = key.compareTo(target)
+            val cmp = compareKey(entryPos + 1, rLen, target)
             when {
                 cmp < 0 -> low = mid + 1
                 cmp > 0 -> high = mid - 1
@@ -196,8 +191,8 @@ class PackedTransliterationLexicon(
         while (low <= high) {
             val mid = (low + high) ushr 1
             val keyOffset = getKeyOffset(mid)
-            val key = readStringAt(keyOffset)
-            val cmp = key.compareTo(target)
+            val len = buffer.getShort(keyOffset).toInt() and 0xFFFF
+            val cmp = compareKey(keyOffset + 2, len, target)
             when {
                 cmp < 0 -> low = mid + 1
                 cmp > 0 -> high = mid - 1
@@ -217,13 +212,23 @@ class PackedTransliterationLexicon(
         return buffer.getInt(pos)
     }
 
-    private fun readStringAt(offset: Int): String {
-        val len = buffer.getShort(offset).toInt() and 0xFFFF
-        val bytes = ByteArray(len)
-        val slice = buffer.duplicate()
-        slice.position(offset + 2)
-        slice.get(bytes)
-        return String(bytes, Charsets.UTF_8)
+    // ASCII Roman lookup needs no byte arrays, temporary strings or buffer
+    // copies per binary-search probe. For any non-ASCII comparison preserve
+    // the exact UTF-16 ordering of the compiler and the old reader.
+    private fun compareKey(offset: Int, length: Int, target: String): Int {
+        for (i in 0 until minOf(length, target.length)) {
+            val byte = buffer.get(offset + i).toInt() and 0xff
+            val char = target[i].code
+            if (byte > 127 || char > 127) {
+                val bytes = ByteArray(length)
+                val slice = buffer.duplicate()
+                slice.position(offset)
+                slice.get(bytes)
+                return String(bytes, Charsets.UTF_8).compareTo(target)
+            }
+            if (byte != char) return byte - char
+        }
+        return length - target.length
     }
 
     private fun readCandidatesAt(offset: Int): List<TransliterationCandidate> {
