@@ -5,6 +5,9 @@ import com.aeris.core.model.prediction.PredictionCandidate
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.engine.input.transliteration.HindiTransliterationModel
+import com.aeris.engine.input.transliteration.MultilingualTransliterationEngine
+import com.aeris.core.model.transliteration.TransliterationRequest
+import com.aeris.core.model.transliteration.TransliterationLanguage
 import com.aeris.engine.prediction.DefaultPredictionEngine
 import com.aeris.engine.prediction.PredictionEngine
 import com.aeris.engine.prediction.lexicon.EnglishLexiconPipeline
@@ -115,6 +118,50 @@ class TypingReplayTest {
         assertEquals(after.tokens, after.literal)
         assertTrue(after.nativeShown >= before.nativeShown)
         assertTrue(after.nativeVisible >= before.nativeVisible)
+    }
+
+    @Test fun compareSynchronousCharacterWork() {
+        val fixture = "input-engine/src/test/resources/com/aeris/engine/input/transliteration/hi_sentence_benchmark.tsv"
+        val words = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, fixture) }.first { it.isFile }.readLines().drop(1)
+            .flatMap { it.split('\t')[2].trim().split(whitespace) }
+        val ref = MultilingualTransliterationEngine(listOf(HindiTransliterationModel()))
+        val current = MultilingualTransliterationEngine(listOf(HindiTransliterationModel(useCuratedFallback = true)))
+        val before = ArrayList<Long>()
+        val after = ArrayList<Long>()
+        fun replay(word: String, engine: MultilingualTransliterationEngine, reuse: Boolean, times: MutableList<Long>) {
+            engine.resetEmptyState()
+            for ((i, letter) in word.withIndex()) {
+                val step = TransliterationRequest(1, i.toLong(), i.toLong(), TransliterationLanguage.HINDI,
+                    engine.rawLatinInput + letter)
+                val start = System.nanoTime()
+                val result = engine.evaluateRequest(step)
+                if (reuse) check(engine.adoptCharacter(letter, result))
+                else engine.onCharacterInput(letter)
+                times.add(System.nanoTime() - start)
+            }
+            assertEquals(word, engine.rawLatinInput)
+        }
+        // Both sides share the optimized reader and lazy fallback. This isolates
+        // the old double evaluation versus adoption with curated misses enabled.
+        for (round in 0..2) {
+            if (round == 1) {
+                before.clear()
+                after.clear()
+            }
+            for ((i, word) in words.withIndex()) {
+                if ((i + round) % 2 == 0) replay(word, ref, false, before)
+                replay(word, current, true, after)
+                if ((i + round) % 2 != 0) replay(word, ref, false, before)
+            }
+        }
+        before.sort()
+        after.sort()
+        val n = after.size
+        assertEquals(before.size, n)
+        println("Aeris replay character samples=$n referenceMedianNs=" + before[n / 2] +
+            " updatedMedianNs=" + after[n / 2] + " referenceP95Ns=" + before[n * 95 / 100] +
+            " updatedP95Ns=" + after[n * 95 / 100])
     }
 
     @Test fun independentHindiPrefixReplay() {

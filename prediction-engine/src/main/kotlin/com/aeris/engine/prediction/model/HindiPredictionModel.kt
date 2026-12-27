@@ -51,11 +51,19 @@ class HindiPredictionModel(
                 score, policy.languageTag, "Deva"
             )
         }
+        // Most bootstrap transitions were observed only once. Do not let one
+        // observation eject a common completion after just one base letter.
+        // Keep the original frequency bonus inside that shortlist. A repeated
+        // link or a longer prefix can retrieve a word outside it.
         for ((rank, c) in context.withIndex()) {
-            complete(c.commitText, lexicon.getWordFrequency(c.commitText), rank)
+            if (normalizedPrefix.length > 1 || c.score > 1) {
+                complete(c.commitText, lexicon.getWordFrequency(c.commitText), rank)
+            }
         }
+        val useWeakBonus = normalizedPrefix.length == 1 && context.none { it.score > 1 }
         for (entry in lexicon.findTopCompletions(normalizedPrefix, limit)) {
-            complete(entry.word, entry.frequency, -1)
+            val bonus = if (useWeakBonus && context.any { it.commitText == entry.word }) 40 else 0
+            complete(entry.word, entry.frequency + bonus, -1)
         }
 
         // Sort descending by score, deterministic tie-break by Unicode display text

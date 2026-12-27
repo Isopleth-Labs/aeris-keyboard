@@ -68,13 +68,13 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.onnxruntime.jvm)
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260814")
 }
 
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
     // Only fixed-schema counts from bundled replay fixtures. Leave other test
     // output hidden, including editor mocks, candidate strings and touch traces.
-    val aggregate = Regex("""Aeris replay (reference|updated|english|prefix)( [a-zA-Z][a-zA-Z0-9]*=[0-9]+)+""")
+    val aggregate = Regex("""Aeris replay (reference|updated|english|prefix|character)( [a-zA-Z][a-zA-Z0-9]*=[0-9]+)+""")
     addTestOutputListener { descriptor, event ->
         if (descriptor.className == "com.aeris.ime.session.TypingReplayTest") {
             val line = event.message.trim()

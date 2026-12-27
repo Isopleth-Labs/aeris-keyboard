@@ -9,6 +9,7 @@ import com.aeris.engine.input.transliteration.HindiTransliterationModel
 import com.aeris.engine.prediction.PredictionEngine
 import com.aeris.engine.prediction.indic.IndicUnicodeNormalizer
 import com.aeris.engine.prediction.lm.HindiBigramData
+import com.aeris.engine.prediction.model.HindiPredictionModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -22,6 +23,8 @@ internal class HindiRailPredictionEngine(
     private val delegate: PredictionEngine,
     private val hindi: HindiTransliterationModel
 ) : PredictionEngine by delegate {
+    private val native by lazy { HindiPredictionModel() }
+
     override suspend fun predict(request: PredictionRequest): PredictionResult {
         if (!request.policy.predictionsAllowed) return PredictionResult.empty(
             request.sessionGeneration, request.compositionRevision, request.requestSequence
@@ -40,8 +43,8 @@ internal class HindiRailPredictionEngine(
             val context = HindiBigramData.getBigramModel()
                 .continuations(request.precedingWords, limit = 5).map { it.commitText }
             val shown = IndicUnicodeNormalizer.normalizeForCommitString(preview.commitText)
-            fun valid(text: String): Boolean = text.isNotBlank() &&
-                text != roman.commitText && IndicUnicodeNormalizer.isCleanDevanagariWord(text) &&
+            fun valid(text: String): Boolean = text != shown && text != roman.commitText &&
+                text.isNotBlank() && IndicUnicodeNormalizer.isCleanDevanagariWord(text) &&
                 IndicUnicodeNormalizer.normalizeForCommitString(text) != shown
 
             val explicitAlternative = explicit.firstOrNull {
@@ -58,8 +61,10 @@ internal class HindiRailPredictionEngine(
                 explicitAlternative != null && explicitAlternative.source != "PLATFORM_ADAPTATION" -> explicitAlternative
                 recovered != null -> recovered
                 explicitAlternative != null -> explicitAlternative
-                else -> delegate.predict(request.copy(explicitCandidates = emptyList()))
-                    .candidates.firstOrNull { valid(it.commitText) }
+                else -> native.predictCompletions(shown, request.precedingWords,
+                    request.policy.copy(languageTag = preview.languageTag,
+                        predictionLanguage = native.language, correctionsAllowed = false, learningAllowed = false),
+                    limit = 3).firstOrNull { valid(it.commitText) }
             }
             PredictionResult(request.sessionGeneration, request.compositionRevision, request.requestSequence,
                 listOfNotNull(roman, preview, alternative))

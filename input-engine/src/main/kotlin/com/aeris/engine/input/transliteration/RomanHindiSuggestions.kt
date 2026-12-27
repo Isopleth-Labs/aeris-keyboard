@@ -44,7 +44,7 @@ class RomanHindiSuggestions(private val entries: AerisCuratedLexicon) {
         }
 
         consider(input, "roman_exact", 400)
-        if (best != null || raw.drop(1).any { it.isUpperCase() }) return best
+        if (best != null || (1 until raw.length).any { raw[it].isUpperCase() }) return best
 
         // Search a small sorted range, never scan the whole dictionary per tap.
         val at = keys.binarySearch(input)
@@ -55,18 +55,26 @@ class RomanHindiSuggestions(private val entries: AerisCuratedLexicon) {
             val extra = key.length - input.length
             if (extra <= 6) consider(key, "roman_prefix", 180 - extra * 5)
         }
-        if (at >= 0) return best
+        if (at >= 0 || best != null) return best
 
-        for (h in RomanInputNormalizer.normalize(input).hypotheses) {
-            if (h.normalizedRoman != input) consider(h.normalizedRoman, "roman_repeat", 300)
+        val stretched = (2 until input.length).any {
+            input[it] == input[it - 1] && input[it] == input[it - 2]
+        }
+        if (stretched) {
+            for (h in RomanInputNormalizer.normalize(input).hypotheses) {
+                if (h.normalizedRoman != input) consider(h.normalizedRoman, "roman_repeat", 300)
+            }
+            if (best != null) return best
         }
         for (h in ChatAbbreviationGenerator.generate(input)) {
             if (h.category == ChatAbbreviationGenerator.SemanticCategory.HINDI_CHAT_COMPRESSION) {
                 consider(h.variantRoman, "roman_chat", 280)
             }
         }
-        for (h in ColloquialVariantGenerator.generate(input)) {
-            consider(h.variantRoman, "roman_variant", 230 - (h.cost * 50).toInt())
+        // The full colloquial generator also runs a series of regex passes.
+        // Only the existing, attested shortening table belongs in this path.
+        ColloquialVariantGenerator.visitShortenings(input) { spelling, cost ->
+            consider(spelling, "roman_variant", 230 - (cost * 50).toInt())
         }
         if (best != null || input.length !in 4..18) return best
 
