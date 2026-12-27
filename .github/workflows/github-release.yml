@@ -2,26 +2,37 @@ name: GitHub Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag name to release (e.g. v0.1.0)'
+        description: 'Select the matching tag under Use workflow from and enter that tag here (e.g. v0.1.0)'
+        required: true
+        type: string
+      signed_asset_id:
+        description: 'Numeric asset ID of the offline-signed APK in a separate staging draft'
+        required: true
+        type: string
+      signed_sha256:
+        description: 'SHA-256 of that APK from the offline signing workstation'
         required: true
         type: string
 
 permissions:
   contents: read
 
+concurrency:
+  group: github-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag_name || github.ref_name }}
+
 jobs:
   build-release:
-    env:
-      TAG: ${{ inputs.tag_name || github.ref_name }}
-    name: Build signed release artifacts
+    name: Test and prepare unsigned APK for offline signing
     runs-on: ubuntu-latest
     timeout-minutes: 40
-
     steps:
       - name: Validate release tag
         run: |
@@ -54,92 +65,67 @@ jobs:
                     :ime:testBaseAppDebugUnitTest \
                     --console=plain --no-daemon
 
-      - name: Build Release APK & Bundle
-        env:
-          SIGNING_KEYSTORE_BASE64: ${{ secrets.RELEASE_UPLOAD_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.RELEASE_UPLOAD_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.RELEASE_UPLOAD_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.RELEASE_UPLOAD_KEY_PASSWORD }}
+      - name: Build unsigned release
         run: |
-          set -euo pipefail
-          : "${SIGNING_KEYSTORE_BASE64:?Missing release signing configuration}"
-          : "${KEYSTORE_PASSWORD:?Missing store password}" "${KEY_PASSWORD:?Missing key password}" "${KEY_ALIAS:?Missing key alias}"
-          umask 077
-          keystore=$(mktemp "$RUNNER_TEMP/upload.XXXXXXXX")
-          trap 'rm -f "$keystore"' EXIT
-          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$keystore"
-          ./gradlew :app:assembleBaseAppRelease :app:bundleBaseAppRelease \
-            -Pandroid.injected.signing.store.file="$keystore" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD" \
-            --console=plain --no-daemon
-          jarsigner -verify -strict -keystore "$keystore" -storepass:env KEYSTORE_PASSWORD \
-            app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab "$KEY_ALIAS"
+          ./gradlew :app:assembleBaseAppRelease --console=plain --no-daemon
+          test -s app/build/outputs/apk/baseApp/release/app-baseApp-release-unsigned.apk
 
-      - name: Package Release Assets
-        run: |
-          mkdir -p release-assets
-          VERSION="${TAG#v}"
-
-          apk=app/build/outputs/apk/baseApp/release/app-baseApp-release.apk
-          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
-          cert=$("$signer" verify --print-certs "$apk")
-          if grep -qi 'CN=Android Debug' <<< "$cert"; then exit 1; fi
-          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
-          permissions=$("$aapt2" dump permissions "$apk")
-          if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE)' <<< "$permissions"; then exit 1; fi
-          cp "$apk" "release-assets/aeris-keyboard-${VERSION}.apk"
-          cp app/build/outputs/bundle/baseAppRelease/app-baseApp-release.aab "release-assets/aeris-keyboard-${VERSION}-bundle.aab"
-
-          # Generate SHA256 checksums
-          cd release-assets
-          sha256sum * > SHA256SUMS.txt
-          cd ..
-
-      - name: Extract Release Notes from CHANGELOG
-        id: notes
-        run: |
-          VERSION="${TAG#v}"
-          awk -v ver="## [$VERSION]" '
-            index($0, ver) == 1 { found=1; next }
-            $0 ~ "^## \\[" { if (found) exit }
-            found { print }
-          ' CHANGELOG.md > RELEASE_NOTES.md
-          if [ ! -s RELEASE_NOTES.md ]; then
-            echo "Aeris Keyboard Release $TAG" > RELEASE_NOTES.md
-          fi
-
-      - name: Stage signed release
+      - name: Stage unsigned candidate for offline signing
+        if: github.event_name == 'push'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: signed-release
-          path: |
-            release-assets/
-            RELEASE_NOTES.md
+          name: unsigned-apk-${{ github.sha }}
+          path: app/build/outputs/apk/baseApp/release/app-baseApp-release-unsigned.apk
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
 
   publish:
+    if: github.event_name == 'workflow_dispatch'
     needs: build-release
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Retrieve signed release
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
-        with:
-          name: signed-release
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
-        with:
-          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
-          name: Aeris Keyboard ${{ github.event.inputs.tag_name || github.ref_name }}
-          body_path: RELEASE_NOTES.md
-          files: |
-            release-assets/*
-          draft: false
-          prerelease: false
+      - name: Retrieve staged APK from this repository
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          ASSET_ID: ${{ inputs.signed_asset_id }}
+        run: |
+          set -euo pipefail
+          [[ "$ASSET_ID" =~ ^[1-9][0-9]*$ ]] || exit 1
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET_ID" \
+            -H 'Accept: application/octet-stream' > candidate.apk
+
+      - name: Verify offline release
+        env:
+          EXPECTED_SHA: ${{ inputs.signed_sha256 }}
+          EXPECTED_CERT: ${{ vars.AERIS_APP_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[[:xdigit:]]{64}$ ]] || exit 1
+          [[ "$EXPECTED_CERT" =~ ^[[:xdigit:]]{64}$ ]] || exit 1
+          printf '%s  candidate.apk\n' "$EXPECTED_SHA" | sha256sum --check -
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          cert=$("$signer" verify --print-certs candidate.apk)
+          if grep -qi 'CN=Android Debug' <<< "$cert"; then exit 1; fi
+          actual=$(awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}' <<< "$cert")
+          [[ "${actual,,}" == "${EXPECTED_CERT,,}" ]] || exit 1
+          aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
+          manifest=$("$aapt2" dump badging candidate.apk)
+          grep -q "^package: name='com\.aeris\.keyboard' " <<< "$manifest"
+          version=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<< "$manifest")
+          [[ "v$version" == "$TAG" ]] || exit 1
+          if grep -q '^application-debuggable' <<< "$manifest"; then exit 1; fi
+          permissions=$("$aapt2" dump permissions candidate.apk)
+          if grep -Eq 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|CHANGE_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_STATE)' <<< "$permissions"; then exit 1; fi
+          mv candidate.apk "aeris-keyboard-${TAG#v}.apk"
+          sha256sum "aeris-keyboard-${TAG#v}.apk" > SHA256SUMS.txt
+
+      - name: Publish only the verified APK and its digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Aeris Keyboard $TAG" --generate-notes \
+            "aeris-keyboard-${TAG#v}.apk" SHA256SUMS.txt
