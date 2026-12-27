@@ -703,6 +703,6 @@ Use physical key identity to exclude the owner from spatial alternatives. Permit
 
 A queued UP can dispatch much later than the physical release. Evaluate the double-space window from the saved monotonic release event while retaining DOWN ordering. Keep panel state scoped to each editor, persisted settings scoped to the application and diagnostics restricted to privileged senders in debug builds. [Review evidence](PR29_REVIEW.md).
 
-## 2026-12-27 | Isolate local dataset processing from Android
+### 2026-12-27 | DEC-030 | Isolate local dataset processing from Android
 
-Apply security constraints to the Gradle host and offline modules only. Local Parquet readers do not use Hadoop web services. Removing the optional server and YARN WebSocket dependencies preserved real storage round trips and removed unneeded HTTP classes from both tool runtimes. Keep those classpath checks in CI and verify packaged permissions independently.
+Apply security constraints to the Gradle host and offline modules only. Local Parquet readers do not use Hadoop web services. Removing the optional server and YARN WebSocket dependencies preserved real storage round trips and removed unneeded HTTP classes from both tool runtimes. Keep those classpath checks in CI and verify packaged permissions independently. [Verification report](OFFLINE_STORAGE_VERIFICATION.md).
