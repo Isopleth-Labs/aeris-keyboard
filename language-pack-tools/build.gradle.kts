@@ -33,16 +33,18 @@ dependencies {
     implementation(libs.parquet.avro) {
         exclude(group = "org.slf4j")
     }
-    implementation(libs.hadoop.common) {
+    // Local Parquet files need Hadoop's file APIs, never cluster web or YARN socket clients.
+    fun ExternalModuleDependency.localFilesOnly() {
         exclude(group = "org.slf4j")
         exclude(group = "log4j")
         exclude(group = "ch.qos.reload4j")
+        exclude(group = "org.eclipse.jetty", module = "jetty-server")
+        exclude(group = "org.eclipse.jetty", module = "jetty-servlet")
+        exclude(group = "org.eclipse.jetty", module = "jetty-webapp")
+        exclude(group = "org.eclipse.jetty.websocket", module = "websocket-client")
     }
-    implementation(libs.hadoop.mapreduce.client.core) {
-        exclude(group = "org.slf4j")
-        exclude(group = "log4j")
-        exclude(group = "ch.qos.reload4j")
-    }
+    implementation(libs.hadoop.common) { localFilesOnly() }
+    implementation(libs.hadoop.mapreduce.client.core) { localFilesOnly() }
     testImplementation(libs.junit)
 }
 
