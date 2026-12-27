@@ -6,7 +6,7 @@ Six new tests failed on 5b71174. An external cursor move or a detached write lef
 
 Abandoning the caret now resets predictions and rejects stale clicks. An acknowledged dispatch with no initial position can release queued edits only with independent evidence at the correct endpoint and no pre-existing separator. An ambiguous write holds the queue and blocks submission. Unsafe detachment signals the need to check the edit without copying editor text. Same-field AUTO restarts finish the original preview on the owning connection only.
 
-The 616 previous scoped cases and 13 new cases passed, including all five editor precedence cases. BaseApp debug and the separate 31-case dispatch harness built. The A024 was unavailable for a new run. The older device evidence below applies to earlier revisions only. Independent approval and integration with the security-updated main remain pending.
+The 616 previous scoped cases and 13 new cases passed, including all five editor precedence cases. BaseApp debug and the separate 31-case dispatch harness built. At 86a6c6e the physical A024 passed all 31 synthetic dispatch cases with a separate editor process, including the three new cases for deferred letters, deferred Backspace and an AUTO restart. A local rehearsal on the four security heads also passed the identical 629 scoped tests and 31 dispatch cases with Kotlin 2.4.21. These harness runs exercise controller and editor behavior. They do not measure physical typing comfort or display of the recovery notice. Independent approval and integration with the security-updated main remain pending.
 
 ## 2026-12-24 | PR 31 editor span and late callback follow-up
 
