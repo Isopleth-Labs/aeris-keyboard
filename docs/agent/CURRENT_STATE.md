@@ -1,5 +1,13 @@
 # Aeris Project Continuity — Current State
 
+## 2026-12-27 | PR 31 delayed acknowledgement and suggestion invalidation
+
+Six new tests failed on 5b71174. An external cursor move or a detached write left predictions active, a delayed Space callback could discard queued letters or Backspace, and an AUTO restart could replace a retained token. An additional test caught a queued deletion waiting for another tap even when a complete snapshot had become available.
+
+Abandoning the caret now resets predictions and rejects stale clicks. An acknowledged dispatch with no initial position can release queued edits only with independent evidence at the correct endpoint and no pre-existing separator. An ambiguous write holds the queue and blocks submission. Unsafe detachment signals the need to check the edit without copying editor text. Same-field AUTO restarts finish the original preview on the owning connection only.
+
+The 616 previous scoped cases and 13 new cases passed, including all five editor precedence cases. BaseApp debug and the separate 31-case dispatch harness built. The A024 was unavailable for a new run. The older device evidence below applies to earlier revisions only. Independent approval and integration with the security-updated main remain pending.
+
 ## 2026-12-24 | PR 31 editor span and late callback follow-up
 
 [Full review 6484691079](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6484691079) covered e6bd7ad. Six additional regressions failed there. A024 passed 23 of 27 dispatch cases. An additional test reproduced a delayed callback on the first iteration. The corrected fixture moves at rejection independently of any later position query.

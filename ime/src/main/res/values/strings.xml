@@ -2,4 +2,5 @@
     <string name="subtype_english_us">English (US)</string>
     <string name="ime_name">Aeris Keyboard</string>
     <string name="tool_insert_retry">Could not insert. Tap again to retry.</string>
+    <string name="edit_recovery">Edits could not be confirmed. Check the text before sending.</string>
 </resources>

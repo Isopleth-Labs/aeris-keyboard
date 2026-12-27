@@ -344,8 +344,30 @@ class InputSessionController(
     private class PendingHindi(val write: InputConnectionAdapter.HindiBoundary) {
         // Only accepted edits in this composition. Never defer an editor action.
         val edits = ArrayDeque<DeferredEdit>()
+        var ambiguous = false
     }
     private var pendingHindiBoundary: PendingHindi? = null
+    private var detachedSuggestions = false
+    internal var needsEditRecovery = false
+        private set
+
+    // No editor content in the signal. Do not replay a queue after losing ownership.
+    private fun signalEditRecovery() {
+        if (needsEditRecovery) return
+        needsEditRecovery = true
+        val ctx = context ?: return
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            android.widget.Toast.makeText(ctx, com.aeris.ime.R.string.edit_recovery, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun abandonAtDetachedCaret() {
+        if (pendingHindiBoundary?.edits?.isNotEmpty() == true) signalEditRecovery()
+        abandonTransliteration()
+        detachedSuggestions = true
+        predictionCoordinator.reset()
+        _renderState.update { it.copy(suggestionState = SuggestionState.Idle) }
+    }
     private var hindiDeletionRevision = -1L
     var candidateGenerator: TransliterationCandidateGenerator? = null
     private var activeNeuralInferenceJob: Job? = null
@@ -455,8 +477,15 @@ class InputSessionController(
                     )
                     val result = inputConnectionAdapter.finishHindiPreview(boundary, editor.isSensitive)
                     if (generation != transliterationSessionGeneration || revision != transliterationRevision) return false
+                    if (result == InputConnectionAdapter.BoundaryResult.AMBIGUOUS) {
+                        // The edit that caused this retry may itself need queueing.
+                        pendingHindiBoundary?.ambiguous = true
+                        signalEditRecovery()
+                        return false
+                    }
                     if (result == InputConnectionAdapter.BoundaryResult.DETACHED) {
-                        abandonTransliteration()
+                        signalEditRecovery()
+                        abandonAtDetachedCaret()
                         compositionSession.resetComposingState()
                         return false
                     }
@@ -464,6 +493,7 @@ class InputSessionController(
                         if (pending == null) pendingHindiBoundary = PendingHindi(boundary)
                         return false
                     }
+                    needsEditRecovery = false
                     if (editor.isSensitive) {
                         // No token history, suggestion request, telemetry or debug trace.
                         if (expectedCursorPosition >= 0) {
@@ -815,7 +845,10 @@ class InputSessionController(
         // Forward candidate list and metrics changes to UI render state
         coroutineScope.launch {
             predictionCoordinator.suggestionState.collect { suggestions ->
-                _renderState.update { it.copy(suggestionState = suggestions) }
+                _renderState.update {
+                    if (suggestions === predictionCoordinator.suggestionState.value) it.copy(suggestionState = suggestions)
+                    else it
+                }
             }
         }
     }
@@ -890,7 +923,7 @@ class InputSessionController(
         }
         val sameField = restarting && owner != null && owner == currentEditorOwner
         val pending = pendingHindiBoundary
-        if (sameField && pending != null && editorInfo != null &&
+        if (sameField && pending != null &&
             editorInfo.initialSelStart == editorInfo.initialSelEnd &&
             pending.write.canResume(icProvider(), editorInfo.initialSelEnd)) {
             // Do not reset the queued edits or the composition they belong to.
@@ -900,13 +933,16 @@ class InputSessionController(
             runInternalEdit { reconcileHindiBoundary() }
             return
         }
-        if (sameField && hindiSpanLength > 0 && transliterationEngine.isComposing) {
+        if (sameField && pending != null && pending.edits.isNotEmpty()) signalEditRecovery()
+        if (sameField && transliterationEngine.isComposing) {
             inputConnectionAdapter.finishRetainedPreview(icProvider())
         }
         clearContacts()
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         abandonTransliteration()
         currentEditorOwner = owner
+        needsEditRecovery = false
+        detachedSuggestions = false
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
         val context = EditorContextParser.parse(editorInfo)
@@ -1068,8 +1104,8 @@ class InputSessionController(
     private fun releaseCompositionAfterCursorMove() {
         // Never query or replace the pending token at an unrelated cursor.
         if (pendingHindiBoundary != null || (transliterationEngine.isComposing && isExplicitHindi())) {
-            inputConnectionAdapter.finishComposingText()
-            abandonTransliteration()
+            inputConnectionAdapter.finishRetainedPreview()
+            abandonAtDetachedCaret()
         } else {
             finalizeTransliterationAndReset()
         }
@@ -1098,6 +1134,11 @@ class InputSessionController(
                     // An unrelated move can land at the predicted offset too.
                     // Allow confirmation there, never a blind replacement.
                     if (oldSelStart != after) boundary.confirmOnly = true
+                    // An editor may recover before the next tap. Only a verified
+                    // read can release accepted edits, never the callback itself.
+                    if (boundary.confirmOnly && pendingHindiBoundary?.edits?.isNotEmpty() == true) {
+                        runInternalEdit { reconcileHindiBoundary() }
+                    }
                     return
                 }
                 if (oldSelStart == after && oldSelEnd == after) {
@@ -2013,6 +2054,9 @@ class InputSessionController(
     }
 
     fun onSuggestionCandidateClicked(candidate: PredictionCandidate) = runInternalEdit {
+        if (detachedSuggestions && candidate !in predictionCoordinator.suggestionState.value.candidates) {
+            return@runInternalEdit
+        }
         if (!reconcileHindiBoundary()) return@runInternalEdit
         val policy = resolvePredictionPolicy(_renderState.value.editorContext)
         if (!policy.predictionsAllowed) return@runInternalEdit
@@ -2225,9 +2269,20 @@ class InputSessionController(
     private fun handleKeyAction(key: CompiledKey, acceptedLayer: LayerType) = runInternalEdit {
         val t0 = System.nanoTime()
         val pending = pendingHindiBoundary
+        if (pending == null && needsEditRecovery) {
+            needsEditRecovery = false
+            if (key.type == KeyType.ENTER) return@runInternalEdit
+        }
         if (pending != null) {
             val retrySpace = key.type == KeyType.SPACE && pending.write.separator == " " && pending.edits.isEmpty()
             if (!reconcileHindiBoundary()) {
+                if (key.type == KeyType.ENTER && pendingHindiBoundary === pending) {
+                    if (pending.edits.isNotEmpty()) signalEditRecovery()
+                    if (pending.ambiguous && pending.edits.isEmpty()) {
+                        abandonAtDetachedCaret()
+                        compositionSession.resetComposingState()
+                    }
+                }
                 if (key.type == KeyType.CHARACTER || key.type == KeyType.BACKSPACE ||
                     (key.type == KeyType.SPACE && !retrySpace)) {
                     pendingHindiBoundary?.edits?.addLast(DeferredEdit.Tap(key, acceptedLayer))

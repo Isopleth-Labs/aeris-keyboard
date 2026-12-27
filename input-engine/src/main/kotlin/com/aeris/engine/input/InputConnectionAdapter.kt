@@ -45,7 +45,7 @@ class InputConnectionAdapter {
     }
 
     // A provider can already point to another editor during restart.
-    fun finishRetainedPreview(current: InputConnection?) {
+    fun finishRetainedPreview(current: InputConnection? = inputConnection) {
         if (current != null && current === previewConnection) {
             runCatching { current.finishComposingText() }
         }
@@ -63,7 +63,7 @@ class InputConnectionAdapter {
         }.getOrDefault(false)
     }
 
-    enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN, DETACHED }
+    enum class BoundaryResult { CONFIRMED, DECLINED, UNKNOWN, AMBIGUOUS, DETACHED }
 
     // One attempt belongs to a single editor. Retain only IME-owned text and
     // position evidence, never a copy of surrounding editor text.
@@ -72,9 +72,11 @@ class InputConnectionAdapter {
         internal var awaitingRead = false
         internal var needsPosition = false
         internal var observedEnd = false
+        internal var mayConfirmLate = false
         internal var separatorAlreadyPresent = false
         fun canResume(ic: InputConnection?, caret: Int): Boolean =
-            ic != null && ic === connection && observedEnd && caret == end
+            ic != null && ic === connection && caret == end &&
+                (observedEnd || (confirmOnly && awaitingRead && mayConfirmLate))
 
         var confirmOnly = false
         val end: Int get() = if (start < 0) -1 else start + word.length + separator.length
@@ -133,9 +135,16 @@ class InputConnectionAdapter {
             }
             return if (boundary.needsPosition) position() else BoundaryResult.CONFIRMED
         }
-        // A move onto an existing matching word cannot prove the previous
-        // write. Only accept a cursor echo if we observed the endpoint first.
-        if (boundary.confirmOnly && !boundary.observedEnd) return BoundaryResult.DETACHED
+        // A callback alone cannot prove the write. If the original read had
+        // no position, accept a later atomic text + position snapshot only
+        // when the separator was known absent before successful dispatch.
+        if (boundary.confirmOnly && !boundary.observedEnd) {
+            if (!boundary.awaitingRead || !boundary.mayConfirmLate) return BoundaryResult.DETACHED
+            if (snapshotConfirms()) return BoundaryResult.CONFIRMED
+            val caret = cursorOffset(ic, sensitive)
+            return if (caret != null && caret != boundary.end) BoundaryResult.DETACHED
+            else BoundaryResult.AMBIGUOUS
+        }
         return try {
             val visible = ic.getTextBeforeCursor(expected.length, 0)
             if (boundary.awaitingRead || boundary.confirmOnly) {
@@ -179,6 +188,7 @@ class InputConnectionAdapter {
                 following.firstOrNull() == boundary.separator.first()
             val distinctEndpoint = following != null && !boundary.separatorAlreadyPresent
             boundary.observedEnd = false
+            boundary.mayConfirmLate = false
             boundary.awaitingRead = true
             if (!ic.commitText(expected, 1)) {
                 boundary.awaitingRead = false
@@ -189,8 +199,10 @@ class InputConnectionAdapter {
                 return BoundaryResult.CONFIRMED
             }
             val status = written?.let { applied(it) } ?: BoundaryResult.UNKNOWN
-            if (status == BoundaryResult.UNKNOWN && boundary.end >= 0) {
-                boundary.observedEnd = distinctEndpoint && cursorOffset(ic, sensitive) == boundary.end
+            if (status == BoundaryResult.UNKNOWN && boundary.end >= 0 && distinctEndpoint) {
+                val endpoint = cursorOffset(ic, sensitive)
+                boundary.observedEnd = endpoint == boundary.end
+                boundary.mayConfirmLate = endpoint == null
             }
             boundary.awaitingRead = status == BoundaryResult.UNKNOWN
             status
@@ -202,7 +214,7 @@ class InputConnectionAdapter {
     fun setComposingText(text: CharSequence) {
         val ic = inputConnection ?: return
         try {
-            ic.setComposingText(text, 1)
+            if (ic.setComposingText(text, 1)) previewConnection = ic
         } catch (_: Exception) {
             commitText(text)
         }

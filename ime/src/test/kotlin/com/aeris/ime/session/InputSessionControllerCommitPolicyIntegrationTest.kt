@@ -27,6 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.lang.reflect.Proxy
+import kotlinx.coroutines.flow.first
 
 /**
  * Fast Track F1.2 Production IME Commit Policy Integration Test Suite.
@@ -1396,5 +1397,183 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         controller.handleKeyAction(enterKey)
         assertEquals("घर ", committedBuffer.toString())
         assertTrue(actions.isEmpty())
+    }
+
+    @Test
+    fun autoRestartPreservesOwnedPreview() {
+        useAutomaticMode()
+        typeWord("ghar")
+        val original = composingText
+        assertTrue(original.isNotEmpty())
+        restartAtBoundary(offset = original.length)
+        typeWord("mera")
+        assertEquals(original, committedBuffer.toString())
+        assertTrue(composingText.isNotEmpty())
+        assertEquals(0, writes)
+    }
+
+    @Test
+    fun autoRestartNeverFinishesDifferentConnection() {
+        useAutomaticMode()
+        typeWord("ghar")
+        val original = composingText
+        restartAtBoundary(createTestInputConnection(), offset = original.length)
+        assertEquals("", committedBuffer.toString())
+        assertEquals(original, composingText)
+        assertEquals(0, writes)
+    }
+
+    private fun queueBeforeDelayedEcho(edit: () -> Unit) {
+        positionsAvailable = false
+        acknowledgeDispatchOnly = true
+        loseSpaceReadback()
+        blockReads = true
+        edit()
+        controller.onUpdateSelection(2, 2, 3, 3, -1, -1)
+        assertTrue(actions.isEmpty())
+        assertEquals(1, writes)
+    }
+
+    @Test
+    fun confirmedCallbackDrainsQueuedDeletionWithoutAnotherKey() {
+        positionsAvailable = false
+        acknowledgeDispatchOnly = true
+        loseSpaceReadback()
+        blockReads = true
+        controller.executeCanonicalBackspace()
+        blockReads = false
+        positionsAvailable = true
+        extractSuffix = true
+        controller.onUpdateSelection(2, 2, 3, 3, -1, -1)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(1, writes)
+        assertTrue(actions.isEmpty())
+        assertFalse(controller.needsEditRecovery)
+    }
+
+    @Test
+    fun delayedSpaceEchoReplaysLettersBeforeDone() {
+        queueBeforeDelayedEcho { typeWord("mera") }
+        extractSuffix = true
+        positionsAvailable = true
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर मेरा", committedBuffer.toString())
+        // Done finishes the already visible second span without another commitText.
+        assertEquals(1, writes)
+        assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
+    @Test
+    fun delayedSpaceEchoReplaysDeletionExactlyOnce() {
+        queueBeforeDelayedEcho { controller.executeCanonicalBackspace() }
+        extractSuffix = true
+        positionsAvailable = true
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(1, writes)
+        assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
+    @Test
+    fun delayedEchoDoesNotReleaseEditsFromSuffixAlone() {
+        queueBeforeDelayedEcho { typeWord("me") }
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        assertTrue(controller.needsEditRecovery)
+        assertEquals("घर ", committedBuffer.toString())
+        extractSuffix = true
+        positionsAvailable = true
+        typeWord("ra")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर मेरा ", committedBuffer.toString())
+    }
+
+    @Test
+    fun delayedEchoCannotConfirmPreExistingSeparatorEvenWithSnapshot() {
+        trailingSpace = true
+        queueBeforeDelayedEcho { controller.executeCanonicalBackspace() }
+        positionsAvailable = true
+        extractSuffix = true
+        blockReads = false
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+    }
+
+    @Test
+    fun staleCandidateCannotCommitAfterExternalMove() = kotlinx.coroutines.test.runTest {
+        controller.stopObservingSettings()
+        controller = InputSessionController(context = null, coroutineScope = backgroundScope)
+        controller.startSession({ connection }, createEditorInfo())
+        testScheduler.runCurrent()
+        typeWord("ghar")
+        testScheduler.runCurrent()
+        val before = controller.predictionCoordinator.suggestionState.first { it.candidates.isNotEmpty() }
+        controller.onUpdateSelection(2, 2, 0, 0)
+        controller.onSuggestionCandidateClicked(before.candidates.first())
+        testScheduler.runCurrent()
+        assertTrue(controller.predictionCoordinator.suggestionState.value.candidates.isEmpty())
+        assertTrue(controller.renderState.value.suggestionState.candidates.isEmpty())
+        assertEquals(0, writes)
+        assertEquals("घर", committedBuffer.toString())
+    }
+
+    @Test
+    fun detachedWriteInvalidatesSuggestions() = kotlinx.coroutines.test.runTest {
+        controller.stopObservingSettings()
+        controller = InputSessionController(context = null, coroutineScope = backgroundScope)
+        var current = connection
+        controller.startSession({ current }, createEditorInfo())
+        testScheduler.runCurrent()
+        loseSpaceReadback()
+        testScheduler.runCurrent()
+        controller.predictionCoordinator.suggestionState.first { it.candidates.isNotEmpty() }
+        current = createTestInputConnection()
+        controller.handleKeyAction(enterKey)
+        testScheduler.runCurrent()
+        assertTrue(controller.predictionCoordinator.suggestionState.value.candidates.isEmpty())
+        assertTrue(controller.renderState.value.suggestionState.candidates.isEmpty())
+        assertTrue(actions.isEmpty())
+        assertEquals(1, writes)
+    }
+
+    @Test
+    fun firstLetterAfterAmbiguousEchoSurvivesUntilSnapshot() {
+        queueBeforeDelayedEcho { }
+        blockReads = false
+        typeWord("me")
+        assertTrue(controller.needsEditRecovery)
+        positionsAvailable = true
+        extractSuffix = true
+        typeWord("ra")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर मेरा ", committedBuffer.toString())
+        assertFalse(controller.needsEditRecovery)
+    }
+
+    @Test
+    fun delayedSnapshotCanConfirmQueuedBackspaceAfterSameConnectionRestart() {
+        queueBeforeDelayedEcho { controller.executeCanonicalBackspace() }
+        restartAtBoundary()
+        blockReads = false
+        positionsAvailable = true
+        extractSuffix = true
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
+    @Test
+    fun abandonedQueuedEditSignalsRecoveryAndGuardsSubmission() {
+        queueBeforeDelayedEcho { typeWord("me") }
+        controller.onUpdateSelection(3, 3, 0, 0)
+        assertTrue(controller.needsEditRecovery)
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        assertEquals("घर ", committedBuffer.toString())
+        assertEquals(1, writes)
     }
 }

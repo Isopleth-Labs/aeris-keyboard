@@ -1,5 +1,11 @@
 # Aeris Project Continuity — Next Executable Task
 
+## 2026-12-27 | PR 31 delayed acknowledgement verification
+
+Finish the protected security queue in order, #13, #34, #35 and #36. Recheck the dependency graph and live alerts after integration. Bring the resulting main into #31 while preserving both handoffs and DEC-030 through DEC-034. Re-run the 629 scoped cases and the A024 dispatch suite, including delayed acknowledgement of letters and Backspace and a retained AUTO span. Verify the recovery notice and no stale suggestion insertion. Require fresh review, CI, conversation resolution and independent approval before protected merge. Keep the issue backlog paused.
+
+The earlier queue below is historical.
+
 ## 2026-12-23 | Protected PR queue
 
 Check [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) first. Verify its latest head, review threads, CodeRabbit review, required Build & Verify Core Engines result and independent human approval under the active main rules. If it is still open, resolve findings and verify the exact revision on the physical A024 before merging through the protected PR. Never substitute an old approval or grant one on behalf of the owner.
