@@ -89,6 +89,9 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         }
     }
 
+    private fun pluralAddress(state: Context): Boolean =
+        state.native.lastOrNull { it in subjects }?.let { it in pluralSubjects } == true
+
     private fun next(state: Context): List<String> {
         if (!state.active && !state.loan) return emptyList()
         val last = state.last
@@ -106,9 +109,16 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             recent?.category == "ASPECT" -> copula(state, last).forEach(::offer)
             last in dative -> prefer("लगता", "पता", "नहीं")
             last == "कैसे" || last == "कहाँ" -> when {
-                "आप" in state.native -> prefer("हैं")
-                "तुम" in state.native -> prefer("हो")
+                "आप" in state.native -> prefer("हैं", "थे")
+                "तुम" in state.native -> prefer("हो", "थे")
+                else -> prefer("हो", "है", "हैं")
             }
+            last == "क्या" && state.previous in subjects -> prefer("कर", "करना", "चाहते")
+            last == "कर" && state.previous == "क्या" -> {
+                if (pluralAddress(state)) prefer("रहे", "रही", "रहा")
+                else prefer("रहा", "रही", "रहे")
+            }
+            recent?.category == "NEGATION" && state.previous in dative -> prefer("लगता", "पता", "चाहिए")
             recent?.category == "NEGATION" -> prefer("है", "हो", "करना")
             last == "हो" -> prefer("गया", "गई", "रहा")
             last == "कर" -> prefer("दो", "रहा", "लो")
@@ -119,7 +129,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         }
         for (word in conversation.nextInConversation(state.previous, last)) offer(word)
         if (recent?.category == "VERB" && words.roman(recent.roman + "na")?.category == "VERB") {
-            if ("आप" in state.native || "तुम" in state.native || "हम" in state.native) {
+            if (pluralAddress(state)) {
                 prefer("रहे", "रही", "रहा")
             } else {
                 prefer("रहा", "रही", "रहे")
@@ -202,11 +212,16 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             if (key.length >= 3 && key.endsWith('r') && !currentEnglish) {
                 words.expand(key + "a")?.takeIf { ' ' in it }?.let(::add)
             }
-            if (state.active && exact?.category == "VERB" &&
-                words.roman(exact.roman + "na")?.category == "VERB") {
-                val aspect = if (state.last == "आप" || state.last == "तुम") "rahe" else "raha"
-                val full = words.expand(key + aspect)
-                if (full != null && ' ' in full) add(full)
+            if (state.active && key.length >= 2) {
+                // A confirmed stem can also be recovered from a contextual
+                // habitual form. This lets a short prefix complete a phrase.
+                val habitual = context.firstOrNull { it.startsWith(key) && it.endsWith("ta") }
+                val stem = if (exact?.category == "VERB") exact.roman else habitual?.dropLast(2)
+                if (stem != null && stem.startsWith(key) && words.roman(stem)?.category == "VERB" &&
+                    words.roman(stem + "na")?.category == "VERB") {
+                    val aspect = if (pluralAddress(state)) "rahe" else "raha"
+                    words.expand(stem + aspect)?.takeIf { ' ' in it }?.let(::add)
+                }
             }
             for (word in words.prefix(key)) {
                 if (word.category == "LOANWORD") continue
@@ -246,9 +261,12 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             .firstOrNull { it.length > key.length && it.startsWith(key) } else null
         if (options.isEmpty() && borrowed == null) return base
         if (key.length == 2 && expansion == null && !contextualMatch && original.size >= 3) {
-            if (borrowed != null && original.any { it.commitText.lowercase() in switch.contentWords }) return base
-            if ((!state.active || borrowed != null) &&
-                options.firstOrNull()?.let { words.roman(it)?.category } !in highSignal) return base
+            val leading = options.firstOrNull()?.let { words.roman(it) }
+            // A common personal pronoun deserves a slot even alongside an
+            // English content word ("mu" can introduce both music and mujhe).
+            if ((leading == null || (leading.native !in dative && leading.native !in subjects)) &&
+                borrowed != null && original.any { it.commitText.lowercase() in switch.contentWords }) return base
+            if ((!state.active || borrowed != null) && leading?.category !in highSignal) return base
         }
         val kind = if (key.isEmpty()) CandidateKind.NEXT_WORD else CandidateKind.COMPLETION
         val candidates = ArrayList<PredictionCandidate>(3)
@@ -314,6 +332,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             "review", "delete", "select", "click", "copy", "paste", "search", "type", "join", "test"
         )
         val highSignal = setOf<String?>("ASPECT", "AUXILIARY", "NEGATION", "PRONOUN", "QUESTION")
+        val pluralSubjects = setOf("आप", "तुम", "हम")
         val subjects = setOf("मैं", "तुम", "आप", "हम", "वह", "यह")
         val dative = setOf("मुझे", "तुम्हें", "उसे", "हमें", "आपको", "मुझको")
     }

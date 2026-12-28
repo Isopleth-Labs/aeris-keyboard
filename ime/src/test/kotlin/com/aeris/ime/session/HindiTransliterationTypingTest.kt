@@ -223,6 +223,19 @@ class HindiTransliterationTypingTest {
         assertEquals("muje lag raha ", fullText)
         controller.acceptVisibleSuggestion(visible("hai"))
         assertEquals("muje lag raha hai ", fullText)
+
+        // Run the same flow with no expansion tap. Keep the chat spelling.
+        controller.finishSession()
+        committedBuffer.clear()
+        composingText = ""
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        for (word in listOf("muje", "lagra")) {
+            for (letter in word) typeKey(letter)
+            controller.handleKeyAction(spaceKey)
+        }
+        assertEquals("muje lagra ", fullText)
+        controller.acceptVisibleSuggestion(visible("hai"))
+        assertEquals("muje lagra hai ", fullText)
     }
 
     @Test

@@ -40,6 +40,7 @@ class HinglishPredictionTest {
     }
 
     @Test fun shortJoinedAndSpacedVersionsShareTheSameContext() = runBlocking {
+        assertTrue("mujhe" in words("mu"))
         assertTrue("mujhe" in words("muj"))
         assertTrue("Mujhe" in words("Muje"))
         assertTrue("lagta" in words("", "muje"))
@@ -57,14 +58,25 @@ class HinglishPredictionTest {
         assertTrue("kaise" in words("kse"))
         assertTrue("kar raha" in words("karra", "main"))
         val joined = words("krra", "main")
-        assertTrue("Joined krra options $joined, expansion " + HinglishIndex(hindi).expand("krra"),
-            "kar raha" in joined)
+        assertTrue("kar raha" in joined)
         assertTrue("ja raha" in words("jarha"))
         assertTrue("bol raha" in words("bolra"))
         assertTrue("ho gaya" in words("hogya"))
         assertTrue("kaise" in words("", "aap"))
         assertTrue("hain" in words("", "aap kaise"))
         assertTrue("nahi" in words("", "koi baat"))
+    }
+
+    @Test fun useTheSubjectAndNegationAcrossWordBoundaries() = runBlocking {
+        assertTrue("lag raha" in words("la", "muje"))
+        assertTrue("lagta" in words("", "muje nhi"))
+        assertTrue("lagta" in words("lgta", "muje nhi"))
+        assertTrue("hai" in words("", "muje nhi lgta"))
+        assertTrue("kar rahe" in words("kar", "aap kya"))
+        assertTrue("kar raha" in words("kar", "main kya"))
+        assertTrue("rahe" in words("", "aap kya kar"))
+        assertTrue("hain" in words("", "aap kya kar rhe"))
+        assertTrue("hun" in words("", "main kya kar rha"))
     }
 
     @Test fun switchLanguagesAndRecoverOneEditWithoutAutocorrect() = runBlocking {

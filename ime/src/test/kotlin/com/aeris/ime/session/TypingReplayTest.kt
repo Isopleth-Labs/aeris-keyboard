@@ -303,8 +303,12 @@ class TypingReplayTest {
             unfinished.track(expected, before, after)
         }
         unfinished.log("romanWord")
+        assertTrue(unfinished.now > unfinished.prior)
+        assertTrue(english.now >= english.prior)
         assertTrue(prefix.now > prefix.prior)
+        assertTrue(prefix.newEmpty < prefix.oldEmpty)
         assertTrue(next.now > next.prior)
+        assertTrue(next.newEmpty < next.oldEmpty)
         assertTrue(partial.newEmpty < partial.oldEmpty)
         assertEquals(0, rail.personalVocabularySize)
     }
