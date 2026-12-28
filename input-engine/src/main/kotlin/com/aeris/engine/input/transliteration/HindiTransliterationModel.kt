@@ -35,6 +35,16 @@ class HindiTransliterationModel(
     // Index creation is deferred until the prediction worker asks for an alternative.
     val romanSuggestions by lazy { curatedLexicon?.let { RomanHindiSuggestions(it) } }
 
+    /** Dictionary content only. No editor, neural or personal candidates. */
+    fun visitRomanSpellings(emit: (String, String, String, String) -> Unit) {
+        val dictionary = curatedLexicon
+        if (dictionary != null) for (key in dictionary.sortedKeys()) {
+            val best = dictionary.findEntries(key).firstOrNull() ?: continue
+            emit(key, best.nativeText, best.variantGroup.lowercase(), best.category)
+        }
+        lexicon?.visitBootstrap { raw, native -> emit(raw, native, raw, "") }
+    }
+
     override fun transliterate(rawLatinInput: String): List<TransliterationCandidate> {
         return transliterate(rawLatinInput, emptyList())
     }

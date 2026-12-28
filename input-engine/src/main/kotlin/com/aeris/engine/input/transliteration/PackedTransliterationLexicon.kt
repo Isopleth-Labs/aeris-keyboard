@@ -184,6 +184,23 @@ class PackedTransliterationLexicon(
         return result
     }
 
+    /** Enumerate only the small bundled bootstrap dictionary on a worker.
+     * Never walk the production dictionary or treat it as a source of aliases. */
+    internal fun visitBootstrap(emit: (String, String) -> Unit) {
+        if (isProductionFormat || entryCount !in 1..4096) return
+        val slice = buffer.duplicate()
+        for (i in 0 until entryCount) {
+            val offset = getKeyOffset(i)
+            val n = buffer.getShort(offset).toInt() and 0xffff
+            if (n !in 2..24) continue
+            val bytes = ByteArray(n)
+            slice.position(offset + 2)
+            slice.get(bytes)
+            val word = readCandidatesAt(getDataOffset(i)).firstOrNull() ?: continue
+            emit(String(bytes, Charsets.UTF_8), word.commitText)
+        }
+    }
+
     private fun binarySearchKey(target: String): Int {
         var low = 0
         var high = entryCount - 1

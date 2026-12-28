@@ -260,6 +260,28 @@ class PackedBinaryLexicon(
         return 0
     }
 
+    /** Worker-only traversal for building a secondary spelling index once. */
+    fun visitWords(emit: (String, Int) -> Unit) {
+        val path = StringBuilder()
+        fun walk(start: Int) {
+            var node = start
+            while (node != 0) {
+                path.append(getNodeChar(node))
+                val flags = getNodeFlags(node)
+                if ((flags and FLAG_IS_TERMINAL) != 0) {
+                    emit(path.toString(), buffer.get(getFrequencyPos(node)).toInt() and 0xff)
+                }
+                if ((flags and FLAG_HAS_CHILDREN) != 0) {
+                    walk(buffer.getInt(calculateChildPointerPos(node, flags)))
+                }
+                path.setLength(path.length - 1)
+                if ((flags and FLAG_HAS_SIBLING) == 0) break
+                node = buffer.getInt(calculateSiblingPointerPos(node, flags))
+            }
+        }
+        walk(rootOffset)
+    }
+
     private fun collectSubtree(
         nodeOffset: Int,
         currentWord: StringBuilder,

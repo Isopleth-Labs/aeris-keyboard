@@ -196,6 +196,36 @@ class HindiTransliterationTypingTest {
     }
 
     @Test
+    fun latinRailKeepsTypedWordsOnSpaceAndReplacesOnlyTheTappedToken() = kotlinx.coroutines.runBlocking {
+        controller.finishSession()
+        RuntimeKeyboardConfigStore.resetToDefaults()
+        controller = InputSessionController(coroutineScope = controllerScope)
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        suspend fun visible(word: String): PredictionCandidate {
+            val current = controller.compositionSession
+            return kotlinx.coroutines.withTimeout(5000L) {
+                controller.renderState.first { frame ->
+                    val s = frame.suggestionState
+                    s.isVisible && s.sessionGeneration == current.currentGeneration &&
+                        s.compositionRevision == current.currentRevision && s.candidates.any { it.commitText == word }
+                }.suggestionState.candidates.first { it.commitText == word }
+            }
+        }
+        for (letter in "muje") typeKey(letter)
+        visible("mujhe")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("muje ", fullText)
+        visible("lagta")
+        for (letter in "lagra") typeKey(letter)
+        val phrase = visible("lag raha")
+        assertEquals("muje lagra", fullText)
+        controller.acceptVisibleSuggestion(phrase)
+        assertEquals("muje lag raha ", fullText)
+        controller.acceptVisibleSuggestion(visible("hai"))
+        assertEquals("muje lag raha hai ", fullText)
+    }
+
+    @Test
     fun testFullSentenceTypingFlow() {
         // With F1.2 calibrated policy (MS183), Space preserves raw Latin.
         // The composing text shows Devanagari live preview, but commit preserves raw.

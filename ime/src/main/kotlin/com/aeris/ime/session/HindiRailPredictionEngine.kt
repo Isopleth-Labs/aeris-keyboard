@@ -21,19 +21,36 @@ import kotlinx.coroutines.withContext
  */
 internal class HindiRailPredictionEngine(
     private val delegate: PredictionEngine,
-    private val hindi: HindiTransliterationModel
+    private val hindi: HindiTransliterationModel,
+    private val romanEnabled: () -> Boolean = { true }
 ) : PredictionEngine by delegate {
     private companion object {
         val STRONG_MATCHES = setOf("roman_exact", "roman_repeat", "roman_chat", "roman_variant")
     }
 
     private val native by lazy { HindiPredictionModel() }
+    private val hinglish by lazy { HinglishPredictor(hindi) }
+
+    /** Optional work on a worker. Never build a spelling index on the input thread. */
+    suspend fun prepareRoman() = withContext(Dispatchers.Default) {
+        if (romanEnabled()) hinglish.spellingCount
+        Unit
+    }
 
     override suspend fun predict(request: PredictionRequest): PredictionResult {
         if (!request.policy.predictionsAllowed) return PredictionResult.empty(
             request.sessionGeneration, request.compositionRevision, request.requestSequence
         )
         val explicit = request.explicitCandidates
+        if (explicit.isEmpty()) {
+            val tag = request.policy.languageTag.lowercase().replace('_', '-')
+            val latin = tag == "en" || tag.startsWith("en-") || tag == "hi-latn" || tag.startsWith("hi-latn-")
+            if (!latin || !romanEnabled()) return delegate.predict(request)
+            return withContext(Dispatchers.Default) {
+                val english = delegate.predict(request)
+                if (romanEnabled()) hinglish.blend(request, english) else english
+            }
+        }
         val roman = explicit.firstOrNull { it.source == "RAW_LATIN" }
             ?: return delegate.predict(request)
         val preview = explicit.firstOrNull {
@@ -66,7 +83,13 @@ internal class HindiRailPredictionEngine(
                 explicitAlternative == null && (recovered == null || recovered.source !in STRONG_MATCHES)) {
                 HindiPreviewAlternatives.find(roman.commitText, shown, context)
             } else null
+            val phrase = if (preview.source == "PLATFORM_ADAPTATION" && explicitAlternative == null &&
+                recovered?.source != "roman_exact") hinglish.nativePhrase(roman.commitText) else null
             val alternative = when {
+                phrase != null && valid(phrase) -> PredictionCandidate(
+                    phrase, phrase, CandidateKind.TRANSLITERATION, "roman_phrase",
+                    0, preview.languageTag, "Deva"
+                )
                 recovered?.source == "roman_exact" -> recovered
                 explicitAlternative != null && explicitAlternative.source != "PLATFORM_ADAPTATION" -> explicitAlternative
                 nativeWord != null && valid(nativeWord) -> PredictionCandidate(

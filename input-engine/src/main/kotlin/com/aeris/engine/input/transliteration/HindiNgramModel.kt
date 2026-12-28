@@ -84,6 +84,24 @@ class HindiNgramModel private constructor(
     val bigramCount: Int get() = bigramFreqs.size
     val trigramCount: Int get() = trigramFreqs.size
 
+    /** Indexed reverse lookup of the existing conversational rows, with no
+     * rescaling of the model used by the transliteration ranker. */
+    private val followers by lazy {
+        (bigramFreqs.asSequence() + trigramFreqs.asSequence())
+            .groupBy({ it.key.substringBeforeLast('\t') },
+                { it.key.substringAfterLast('\t') to it.value })
+            .mapValues { (_, row) ->
+                row.sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first })
+                    .map { it.first }
+            }
+    }
+
+    fun nextInConversation(previous: String, last: String): List<String> {
+        val longer = followers[previous + "\t" + last]
+        val shorter = followers[last].orEmpty()
+        return if (longer == null) shorter else (longer + shorter).distinct()
+    }
+
     private fun normalizeForLookup(word: String): String {
         return Normalizer.normalize(word.trim(), Normalizer.Form.NFC)
     }

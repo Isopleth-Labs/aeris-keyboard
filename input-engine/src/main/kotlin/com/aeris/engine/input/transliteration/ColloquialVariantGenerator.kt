@@ -148,7 +148,7 @@ object ColloquialVariantGenerator {
         Pair("sh", "s")
     )
 
-    internal fun visitShortenings(input: String, emit: (String, Float) -> Unit) {
+    fun visitShortenings(input: String, emit: (String, Float) -> Unit) {
         for (entry in SHORTENING_EXPANSIONS[input].orEmpty()) emit(entry.expanded, entry.cost)
     }
 

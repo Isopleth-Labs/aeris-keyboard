@@ -233,9 +233,12 @@ class CompositionSession(
         compositionRevision++
         currentComposingBuffer.clear()
         currentComposingTouches.clear()
-        precedingWordsHistory.add(candidate.commitText.trim())
-        if (precedingWordsHistory.size > 5) {
-            precedingWordsHistory.removeAt(0)
+        // An accepted phrase has multiple real words. A following prediction
+        // must see the last component, not a single synthetic phrase token.
+        for (word in candidate.commitText.trim().split(' ')) {
+            if (word.isEmpty()) continue
+            precedingWordsHistory.add(word)
+            if (precedingWordsHistory.size > 5) precedingWordsHistory.removeAt(0)
         }
         requestSequence++
 

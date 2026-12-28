@@ -13,6 +13,17 @@ class RuntimeKeyboardConfigPersistenceTest {
     }
 
     @Test
+    fun romanHindiChoiceIsIndependentOfScriptConversion() {
+        val legacy = RuntimeKeyboardConfigStore.deserializeConfig("{}")
+        assertTrue(legacy.hinglishSuggestions)
+        RuntimeKeyboardConfigStore.setHinglishSuggestions(false)
+        val saved = RuntimeKeyboardConfigStore.deserializeConfig(RuntimeKeyboardConfigStore.serializeConfig())
+        assertEquals(false, saved.hinglishSuggestions)
+        assertEquals(false, saved.transliterationEnabled)
+        assertEquals("en-US", saved.currentLanguageTag)
+    }
+
+    @Test
     fun testProductionDefaultEnabledLanguagesAndCurrentLanguage() {
         val config = RuntimeKeyboardConfigStore.config.value
         assertEquals(listOf("en-US", "hi-IN"), config.enabledLanguageTags)

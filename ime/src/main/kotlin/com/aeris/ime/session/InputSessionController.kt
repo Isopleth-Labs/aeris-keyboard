@@ -190,9 +190,11 @@ class InputSessionController(
 
     internal val compositionSession = CompositionSession()
     internal val predictionEngine = DefaultPredictionEngine()
-    internal val predictionCoordinator = PredictionCoordinator(
-        HindiRailPredictionEngine(predictionEngine, hindiModel), coroutineScope
-    )
+    private val railEngine = HindiRailPredictionEngine(predictionEngine, hindiModel) {
+        val config = RuntimeKeyboardConfigStore.config.value
+        config.hinglishSuggestions && !config.transliterationEnabled
+    }
+    internal val predictionCoordinator = PredictionCoordinator(railEngine, coroutineScope)
 
     private var activePresetId = RuntimeKeyboardConfigStore.config.value.presetId
     private var activeLanguageTag: String = RuntimeKeyboardConfigStore.config.value.currentLanguageTag
@@ -623,7 +625,13 @@ class InputSessionController(
         configJob = coroutineScope.launch(settingsContext) {
             RuntimeKeyboardConfigStore.config.collect { config ->
                 if (config == lastSeenConfig) return@collect
+                val romanChanged = lastSeenConfig.hinglishSuggestions != config.hinglishSuggestions
                 lastSeenConfig = config
+                if (romanChanged && !config.transliterationEnabled &&
+                    activeLanguageTag == "en-US" && !_renderState.value.editorContext.layoutMode.isKeypad) {
+                    predictionCoordinator.reset()
+                    predictionCoordinator.submitRequest(compositionSession.getCurrentPredictionRequest())
+                }
 
                 val currentOptions = _renderState.value.layoutOptions
                 val newOptions = resolveOptionsForContext(_renderState.value.editorContext)
@@ -812,6 +820,9 @@ class InputSessionController(
 
         val policy = resolvePredictionPolicy(context)
         compositionSession.startNewSession(policy)
+        if (policy.predictionsAllowed && activeLanguageTag == "en-US") {
+            coroutineScope.launch(Dispatchers.Default) { railEngine.prepareRoman() }
+        }
         predictionCoordinator.reset()
         krutiDevResolver.reset()
         remingtonResolver.reset()
@@ -1863,7 +1874,8 @@ class InputSessionController(
             // Android excludes the composing span from deleteSurroundingText.
             fallbackReplacementLength = if (transliterationEngine.isComposing) 0 else plan.charsToDeleteBeforeCursor
         )
-        if (policy.learningAllowed && candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
+        if (policy.learningAllowed && ' ' !in candidate.commitText &&
+            candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
             predictionEngine.learnWord(candidate.commitText, policy)
         }
         if (activePresetId == LayoutPresetId.HINDI_PHONETIC_ITRANS ||

@@ -210,6 +210,88 @@ class TypingReplayTest {
         assertTrue(trials > 0)
     }
 
+    /**
+     * Latin QWERTY only. Replay the same already typed Roman words on both
+     * paths, with no personal learning. Neither side sees a target script.
+     * A hit must be the exact case-folded spelling before its last letter.
+     */
+    @Test fun measureRomanHinglishBeforeTheFinalLetter() = runBlocking {
+        val path = "input-engine/src/test/resources/com/aeris/engine/input/transliteration/hi_sentence_benchmark.tsv"
+        val rows = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, path) }.first { it.isFile }.readLines().drop(1).filter { it.isNotBlank() }
+        val baseline = DefaultPredictionEngine()
+        val model = HindiTransliterationModel(useCuratedFallback = true)
+        val rail = HindiRailPredictionEngine(baseline, model)
+        rail.prepareRoman()
+        class Stats {
+            var trials = 0
+            var prior = 0
+            var now = 0
+            var oldEmpty = 0
+            var newEmpty = 0
+            var lost = 0
+            var oldTop = 0
+            var newTop = 0
+            fun track(expected: String, a: List<String>, b: List<String>) {
+                trials++
+                if (a.isEmpty()) oldEmpty++
+                if (b.isEmpty()) newEmpty++
+                if (expected in a) prior++
+                if (expected in b) now++
+                if (expected in a && expected !in b) lost++
+                if (expected == a.firstOrNull()) oldTop++
+                if (expected == b.firstOrNull()) newTop++
+            }
+            fun log(label: String) {
+                println("Aeris replay $label trials=$trials oldHits=$prior hits=$now oldEmpty=$oldEmpty " +
+                    "empty=$newEmpty oldTop=$oldTop top=$newTop lost=$lost")
+            }
+        }
+        val prefix = Stats()
+        val next = Stats()
+        val english = Stats()
+        val partial = Stats()
+        val times = ArrayList<Long>()
+        var seq = 0L
+        for (line in rows) {
+            val fields = line.split('\t')
+            val inputs = fields[2].trim().split(whitespace)
+            val targets = fields[3].trim().split(whitespace)
+            val history = mutableListOf<String>()
+            for ((i, word) in inputs.withIndex()) {
+                val expected = word.lowercase()
+                for (j in 0 until word.length) {
+                    if (j == 0 && history.isEmpty()) continue
+                    seq++
+                    val request = PredictionRequest(1, seq, seq, word.take(j), history.takeLast(5),
+                        PredictionPolicy(languageTag = "en-US", learningAllowed = false))
+                    val a = baseline.predict(request).candidates.map { it.commitText.lowercase() }
+                    val start = System.nanoTime()
+                    val predicted = rail.predict(request)
+                    times.add(System.nanoTime() - start)
+                    val b = predicted.candidates.map { it.commitText.lowercase() }
+                    val isHindi = targets[i].any { it in '\u0900'..'\u097f' }
+                    if (isHindi && j == 0) next.track(expected, a, b)
+                    if (isHindi && j > 0) partial.track(expected, a, b)
+                    if (j == 2) (if (isHindi) prefix else english).track(expected, a, b)
+                }
+                history.add(word)
+            }
+        }
+        prefix.log("romanTwo")
+        next.log("romanNext")
+        english.log("mixedEnglish")
+        partial.log("romanAll")
+        times.sort()
+        println("Aeris replay romanTime samples=" + times.size + " keys=" +
+            HinglishIndex(model).spellingCount + " medianNs=" + times[times.size / 2] +
+            " p95Ns=" + times[times.size * 95 / 100])
+        assertTrue(prefix.now > prefix.prior)
+        assertTrue(next.now > next.prior)
+        assertTrue(partial.newEmpty < partial.oldEmpty)
+        assertEquals(0, rail.personalVocabularySize)
+    }
+
     @Test fun syntheticEnglishEdits() {
         val model = EnglishPredictionModel()
         val words = EnglishLexiconPipeline.RawVocabulary.map { it.first.lowercase() }
