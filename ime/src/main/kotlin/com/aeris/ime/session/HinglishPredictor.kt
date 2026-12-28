@@ -7,6 +7,7 @@ import com.aeris.core.model.prediction.PredictionResult
 import com.aeris.engine.input.transliteration.CodeSwitchModel
 import com.aeris.engine.input.transliteration.HindiNgramModel
 import com.aeris.engine.input.transliteration.HindiTransliterationModel
+import com.aeris.engine.input.transliteration.SpatialRomanHypothesisGenerator
 import com.aeris.engine.prediction.lexicon.EnglishLexiconData
 import com.aeris.engine.prediction.lm.HindiBigramData
 
@@ -23,6 +24,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         .filter { it.length > 2 }
         .sortedWith(compareByDescending<String> { english.getWordFrequency(it) }.thenBy { it.length }.thenBy { it })
         .groupBy { it.take(2) }
+    private val touch = SpatialRomanHypothesisGenerator()
     private val pairs = HindiBigramData.getBigramModel()
     val spellingCount get() = words.spellingCount
 
@@ -58,8 +60,9 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             // After a borrowed noun or verb mixed text often continues with
             // a Hindi light verb. Exclude function words and homographs.
             state.action = key in actions
+            val borrowedNoun = words.roman(key)?.category == "LOANWORD" && key !in nonNouns
             state.loan = key in switch.contentWords && !switch.isAmbiguousCrossScript(key) &&
-                (state.active || (state.native.isEmpty() && state.action))
+                (state.active || (state.native.isEmpty() && (state.action || borrowedNoun)))
             val expanded = if (!englishWord || state.active) words.expand(key) else null
             val phrase = expanded ?: key
             for (part in phrase.split(' ')) {
@@ -147,17 +150,40 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         return left.native + " " + right.native
     }
 
+    // The physical primary keys must still spell this revision of the buffer.
+    // A backspace, cursor move or shortcut can otherwise reuse unrelated taps.
+    private fun nearKey(key: String, request: PredictionRequest): String? {
+        val taps = request.touchSequence
+        if (taps.size != key.length || taps.none { it.isAmbiguous } ||
+            taps.indices.any { !taps[it].primaryLabel.equals(key[it].toString(), true) }) return null
+        for (hypothesis in touch.generateHypotheses(taps.map { it.evidence })) {
+            val pos = hypothesis.changedPositions.singleOrNull() ?: continue
+            if (!taps[pos].isAmbiguous || taps[pos].isCleanTap) continue
+            val alternate = hypothesis.hypothesisRoman.lowercase()
+            if (alternate.length != key.length || alternate == key) continue
+            val mapped = words.roman(alternate) ?: continue
+            if (mapped.attested && mapped.category != "LOANWORD") return mapped.roman
+        }
+        return null
+    }
+
     fun blend(request: PredictionRequest, base: PredictionResult): PredictionResult {
         val raw = request.composingPrefix
         if (raw.isNotEmpty() && !plain(raw)) return base
         val key = raw.lowercase()
         val state = history(request.precedingWords)
         val original = base.candidates
-        val strongEnglish = original.any { it.score >= 300 || it.source == "phrase" || it.source == "context_prefix" }
+        // Spatial scores have their own offset. A high-scoring neighbor is
+        // still a guess, unlike a direct dictionary hit on the typed letters.
+        val strongEnglish = original.any {
+            it.source == "phrase" || it.source == "context_prefix" ||
+                (it.score >= 300 && it.source !in spatialSources)
+        }
         val currentEnglish = key.isNotEmpty() && isEnglish(key)
         val mixed = state.active || state.loan
         if (!mixed && (key.length < 2 || currentEnglish || strongEnglish)) return base
-        if (!state.active && state.loan && original.isNotEmpty() && (strongEnglish || key.isEmpty())) return base
+        if (!state.active && state.loan && original.isNotEmpty() &&
+            (strongEnglish || key.isEmpty() || (!state.action && key.length < 2))) return base
 
         var expansion = if (currentEnglish) null else words.expand(key)
         val exact = words.roman(key)
@@ -188,6 +214,15 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
                 add(word.roman)
             }
         }
+        var near: String? = null
+        if (key.length in 4..18 && options.isEmpty() && exact == null && !currentEnglish &&
+            !strongEnglish && request.policy.correctionsAllowed && request.touchSequence.isNotEmpty()) {
+            near = nearKey(key, request)
+            near?.let {
+                expansion = it
+                add(it)
+            }
+        }
         // Recovery only when an ordinary completion would otherwise be missing.
         // Reuse the bounded native index, then require an attested Latin mapping.
         if (key.length in 4..18 && options.isEmpty() && exact == null && !currentEnglish &&
@@ -202,6 +237,8 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             }
         }
         val contextualMatch = context.any { it.startsWith(key) && it != key }
+        if (state.loan && !state.active && !state.action && !contextualMatch &&
+            original.isNotEmpty() && expansion == null) return base
         // A two-letter prefix can belong to either script. Do not crowd out a
         // full English shortlist on weak evidence. Domain terms can be missing
         // from the smaller English trie, but present in the code-switch lexicon.
@@ -225,6 +262,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
                 value.replaceFirstChar { it.titlecase() }
             } else value
             val source = when {
+                value == near -> "hinglish_touch"
                 value == expansion -> "hinglish_expansion"
                 value in context -> "hinglish_context"
                 else -> "hinglish_prefix"
@@ -265,9 +303,11 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
     }
 
     private companion object {
+        val spatialSources = setOf("spatial_touch", "spatial_completion", "repeated_letter")
         val editSources = setOf("roman_repeat", "roman_missing", "roman_extra", "roman_swap")
         // AERIS_EXTENSION. Restrict cold light-verb backoff to actions, a
         // subset of CodeSwitchModel.contentWords. Greetings are not actions.
+        val nonNouns = setOf("hello", "love", "ready", "online", "offline", "thanks", "welcome", "yes", "sorry")
         val actions = setOf(
             "check", "verify", "call", "send", "update", "share", "save", "book", "pay", "upload",
             "download", "install", "start", "stop", "fix", "help", "connect", "open", "cancel", "confirm",

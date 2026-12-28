@@ -144,28 +144,28 @@ internal class HinglishIndex(
         }
         if (chat != null) return chat.variantRoman
         if (entry != null) return null
-        compressed[key]?.let { return it.roman }
-        if (key.length < 4) return null
+        if (key.length < 4) return compressed[key]?.roman
 
         // AERIS_EXTENSION. Split only a recognized verb stem plus a compact
         // progressive ending. Both output words must have dictionary evidence.
         for ((ending, aspect) in aspects) {
             if (key.length < ending.length + 2 || !key.endsWith(ending)) continue
             val left = key.dropLast(ending.length)
-            var stem = byKey[left] ?: shortStems[left]
-            if (stem == null) {
-                ColloquialVariantGenerator.visitShortenings(left) { form, _ ->
-                    if (stem == null) stem = byKey[form]
-                }
+            // A known contraction wins over a synthetic search key. E.g.
+            // kr + ra has a verified expansion even if "kr" is also indexed.
+            var shortened: Word? = null
+            ColloquialVariantGenerator.visitShortenings(left) { form, _ ->
+                val word = byKey[form]
+                if (shortened == null && word?.category == "VERB") shortened = word
             }
-            val head = stem ?: continue
+            val head = shortened ?: byKey[left] ?: shortStems[left] ?: continue
             val tail = byKey[aspect] ?: continue
             if (head.category == "VERB" && tail.category == "ASPECT" &&
                 byKey[head.roman + "na"]?.category == "VERB") {
                 return head.roman + " " + tail.roman
             }
         }
-        return null
+        return compressed[key]?.roman
     }
 
     companion object {

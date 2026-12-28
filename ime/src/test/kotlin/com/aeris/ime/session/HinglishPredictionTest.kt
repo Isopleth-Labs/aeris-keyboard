@@ -1,5 +1,13 @@
 package com.aeris.ime.session
 
+import com.aeris.core.model.geometry.AerisPoint
+import com.aeris.core.model.geometry.AerisRect
+import com.aeris.core.model.key.CompiledKey
+import com.aeris.core.model.key.KeyId
+import com.aeris.core.model.key.KeyType
+import com.aeris.core.model.touch.TouchObservation
+import com.aeris.core.model.touch.KeySpatialLikelihood
+import com.aeris.core.model.touch.TouchEvidence
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
@@ -48,7 +56,9 @@ class HinglishPredictionTest {
         assertTrue("nahi" in words("nhi"))
         assertTrue("kaise" in words("kse"))
         assertTrue("kar raha" in words("karra", "main"))
-        assertTrue("kar raha" in words("krra", "main"))
+        val joined = words("krra", "main")
+        assertTrue("Joined krra options $joined, expansion " + HinglishIndex(hindi).expand("krra"),
+            "kar raha" in joined)
         assertTrue("ja raha" in words("jarha"))
         assertTrue("bol raha" in words("bolra"))
         assertTrue("ho gaya" in words("hogya"))
@@ -67,6 +77,40 @@ class HinglishPredictionTest {
             val q = req(typo, "aap").copy(policy = PredictionPolicy.Default.copy(correctionsAllowed = false))
             assertFalse(engine.predict(q).candidates.any { it.commitText == "mujhe" })
         }
+    }
+
+    private fun edgeTap(raw: String, index: Int, neighbor: Char): List<TouchObservation> {
+        fun key(c: Char, x: Float = 0f) = CompiledKey(
+            id = KeyId("tap_$c"), type = KeyType.CHARACTER,
+            primaryLabel = c.toString(), commitText = c.toString(),
+            visualBounds = AerisRect(x, 0f, x + 40f, 40f), touchBounds = AerisRect(x, 0f, x + 40f, 40f)
+        )
+        return raw.mapIndexed { i, c ->
+            val primary = key(c)
+            val point = AerisPoint(if (i == index) 39f else 20f, 20f)
+            val candidates = if (i != index) listOf(KeySpatialLikelihood(primary, 0f, 1f, 0f))
+                else listOf(KeySpatialLikelihood(primary, 0f, 0.55f, 0f),
+                    KeySpatialLikelihood(key(neighbor, 40f), -0.2f, 0.45f, 0.2f))
+            TouchObservation(TouchEvidence(primary, point, candidates), i * 80L, 1L, point.x, point.y)
+        }
+    }
+
+    @Test fun onlyAnAlignedEdgeTapCanSubstituteALetter() = runBlocking {
+        val raw = "mukhe"
+        val q = req(raw, "aap").copy(touchSequence = edgeTap(raw, 2, 'j'))
+        val visible = engine.predict(q).candidates
+        assertTrue(visible.any { it.commitText == "mujhe" && it.source == "hinglish_touch" })
+        assertTrue(visible.any { it.commitText == raw })
+        for (other in listOf(q.copy(touchSequence = emptyList()),
+            q.copy(touchSequence = edgeTap("tukhe", 2, 'j')),
+            q.copy(policy = q.policy.copy(correctionsAllowed = false)))) {
+            assertFalse(engine.predict(other).candidates.any { it.source == "hinglish_touch" })
+        }
+        // A near-boundary U is a plausible English "use" but must not evict
+        // the attested Hindi abbreviation on the physical keys.
+        val ambiguous = req("kse").copy(touchSequence = edgeTap("kse", 0, 'u'))
+        assertTrue(engine.predict(ambiguous).candidates.any { it.commitText == "kaise" })
+        assertTrue(engine.predict(ambiguous).candidates.any { it.commitText == "use" })
     }
 
     @Test fun acceptingAPhraseKeepsTwoContextWords() = runBlocking {
