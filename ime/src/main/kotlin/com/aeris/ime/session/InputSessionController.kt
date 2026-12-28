@@ -777,6 +777,11 @@ class InputSessionController(
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
+        // Settings can switch the language while the IME service stays alive.
+        // Bind the next editor's layout and prediction policy to the same snapshot.
+        val currentConfig = RuntimeKeyboardConfigStore.config.value
+        activeLanguageTag = currentConfig.currentLanguageTag
+        activePresetId = currentConfig.presetId
         val context = EditorContextParser.parse(editorInfo)
         AlphaObservationRecorder.onEditorSessionStarted(context)
         this.context?.let { ctx -> ContinuousTelemetryManager.onEditorSessionStarted(ctx, context) }

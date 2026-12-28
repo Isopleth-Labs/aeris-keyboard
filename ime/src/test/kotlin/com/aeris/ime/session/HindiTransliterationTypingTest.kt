@@ -198,9 +198,9 @@ class HindiTransliterationTypingTest {
     @Test
     fun latinRailKeepsTypedWordsOnSpaceAndReplacesOnlyTheTappedToken() = kotlinx.coroutines.runBlocking {
         controller.finishSession()
-        RuntimeKeyboardConfigStore.resetToDefaults()
-        controller = InputSessionController(coroutineScope = controllerScope)
+        RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
         controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        assertEquals("en-US", controller.compositionSession.getCurrentPredictionRequest().policy.languageTag)
         suspend fun visible(word: String): PredictionCandidate {
             val current = controller.compositionSession
             return kotlinx.coroutines.withTimeout(5000L) {

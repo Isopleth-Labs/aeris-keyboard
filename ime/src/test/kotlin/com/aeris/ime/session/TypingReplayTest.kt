@@ -286,6 +286,23 @@ class TypingReplayTest {
         println("Aeris replay romanTime samples=" + times.size + " keys=" +
             HinglishIndex(model).spellingCount + " medianNs=" + times[times.size / 2] +
             " p95Ns=" + times[times.size * 95 / 100])
+        // Independent vocabulary diagnostic. Only the Roman spelling column
+        // is read. One vote per distinct spelling and no previous-word hints.
+        val vocabularyFile = "language-packs/hindi/transliteration/AERIS_DEV_ROMAN_HINDI.tsv"
+        val vocabulary = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, vocabularyFile) }.first { it.isFile }
+            .readLines().filterNot { it.startsWith("#") }.map { it.substringBefore('\t').lowercase() }
+            .filter { it.length in 4..24 && it.all { ch -> ch in 'a'..'z' } }.distinct()
+        val unfinished = Stats()
+        for (expected in vocabulary) {
+            seq++
+            val request = PredictionRequest(1, seq, seq, expected.dropLast(1), emptyList(),
+                PredictionPolicy(languageTag = "en-US", learningAllowed = false))
+            val before = baseline.predict(request).candidates.map { it.commitText.lowercase() }
+            val after = rail.predict(request).candidates.map { it.commitText.lowercase() }
+            unfinished.track(expected, before, after)
+        }
+        unfinished.log("romanWord")
         assertTrue(prefix.now > prefix.prior)
         assertTrue(next.now > next.prior)
         assertTrue(partial.newEmpty < partial.oldEmpty)

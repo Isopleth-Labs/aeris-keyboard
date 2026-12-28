@@ -14,11 +14,15 @@ import com.aeris.engine.prediction.lm.HindiBigramData
  * Roman Hindi suggestions on ordinary Latin QWERTY. All input belongs to this
  * request. Only dictionary data survives. No path from here to evaluateWordCommit.
  */
-internal class HinglishPredictor(hindi: HindiTransliterationModel) {
-    private val words = HinglishIndex(hindi)
+internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
+    private val conversation = HindiNgramModel.bootstrapConversational()
+    private val words = HinglishIndex(hindi, conversation)
     private val english = EnglishLexiconData.createPackedLexicon()
     private val switch = CodeSwitchModel.default()
-    private val conversation = HindiNgramModel.bootstrapConversational()
+    private val contentPrefixes = switch.contentWords
+        .filter { it.length > 2 }
+        .sortedWith(compareByDescending<String> { english.getWordFrequency(it) }.thenBy { it.length }.thenBy { it })
+        .groupBy { it.take(2) }
     private val pairs = HindiBigramData.getBigramModel()
     val spellingCount get() = words.spellingCount
 
@@ -32,6 +36,8 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
     private class Context {
         val native = ArrayList<String>(6)
         var lastSignal = -10
+        var loan = false
+        var action = false
         val active get() = native.size - lastSignal <= 2
         val last get() = native.lastOrNull().orEmpty()
         val previous get() = native.getOrNull(native.size - 2).orEmpty()
@@ -40,6 +46,8 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
     private fun history(previous: List<String>): Context {
         val state = Context()
         for (token in previous.takeLast(4)) {
+            state.loan = false
+            state.action = false
             if (!plain(token)) {
                 state.native.clear()
                 state.lastSignal = -10
@@ -47,6 +55,11 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
             }
             val key = token.lowercase()
             val englishWord = isEnglish(key)
+            // After a borrowed noun or verb mixed text often continues with
+            // a Hindi light verb. Exclude function words and homographs.
+            state.action = key in actions
+            state.loan = key in switch.contentWords && !switch.isAmbiguousCrossScript(key) &&
+                (state.active || (state.native.isEmpty() && state.action))
             val expanded = if (!englishWord || state.active) words.expand(key) else null
             val phrase = expanded ?: key
             for (part in phrase.split(' ')) {
@@ -74,7 +87,7 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
     }
 
     private fun next(state: Context): List<String> {
-        if (!state.active || state.last.isEmpty()) return emptyList()
+        if (!state.active && !state.loan) return emptyList()
         val last = state.last
         val recent = words.native(last)
         val result = linkedSetOf<String>()
@@ -84,6 +97,9 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
         }
         fun prefer(vararg native: String) = native.forEach(::offer)
         when {
+            state.loan && state.action -> prefer("कर", "करो", "करना", "किया", "करने")
+            state.loan || recent?.category == "LOANWORD" -> prefer("है", "का", "में", "को", "कर")
+            last.isEmpty() -> prefer("है", "का", "को")
             recent?.category == "ASPECT" -> copula(state, last).forEach(::offer)
             last in dative -> prefer("लगता", "पता", "नहीं")
             last == "कैसे" || last == "कहाँ" -> when {
@@ -91,7 +107,9 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
                 "तुम" in state.native -> prefer("हो")
             }
             recent?.category == "NEGATION" -> prefer("है", "हो", "करना")
-            recent?.category == "LOANWORD" -> prefer("कर", "का", "में")
+            last == "हो" -> prefer("गया", "गई", "रहा")
+            last == "कर" -> prefer("दो", "रहा", "लो")
+            last == "है" -> prefer("कि", "क्या", "ना")
             last.endsWith("ता") || last.endsWith("ती") || last.endsWith("ते") -> {
                 if (words.native(last.dropLast(2) + "ना") != null) copula(state, last).forEach(::offer)
             }
@@ -109,6 +127,12 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
             "ADJECTIVE", "NOUN", "TIME", "PLACE" -> prefer("है", "में", "का")
             "PRONOUN", "QUESTION" -> prefer("क्या", "नहीं", "भी")
             "VERB", "MODAL" -> prefer("है", "था", "हैं")
+            "POSTPOSITION" -> prefer("साथ", "बाद", "भी")
+        }
+        if (result.size < 3 && last.isNotEmpty() && recent != null) {
+            // Grammatical backoff only when the previous word was recognized.
+            // Avoid repeating arbitrary English fallback text on an empty rail.
+            prefer("है", "भी", "का")
         }
         return result.toList()
     }
@@ -131,9 +155,11 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
         val original = base.candidates
         val strongEnglish = original.any { it.score >= 300 || it.source == "phrase" || it.source == "context_prefix" }
         val currentEnglish = key.isNotEmpty() && isEnglish(key)
-        if (!state.active && (key.length < 2 || currentEnglish || strongEnglish)) return base
+        val mixed = state.active || state.loan
+        if (!mixed && (key.length < 2 || currentEnglish || strongEnglish)) return base
+        if (!state.active && state.loan && original.isNotEmpty() && (strongEnglish || key.isEmpty())) return base
 
-        val expansion = if (currentEnglish) null else words.expand(key)
+        var expansion = if (currentEnglish) null else words.expand(key)
         val exact = words.roman(key)
         val context = next(state)
         val options = linkedSetOf<String>()
@@ -144,10 +170,10 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
         if (key.isEmpty()) {
             for (word in context) add(word)
         } else {
-            if (expansion != null && !currentEnglish) add(expansion)
+            expansion?.let(::add)
             for (word in context) if (word.startsWith(key)) add(word)
             // Complete a progressive form when part of the ending is already present.
-            if (state.active && key.length >= 3 && key.endsWith('r')) {
+            if (key.length >= 3 && key.endsWith('r') && !currentEnglish) {
                 words.expand(key + "a")?.takeIf { ' ' in it }?.let(::add)
             }
             if (state.active && exact?.category == "VERB" &&
@@ -162,7 +188,31 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
                 add(word.roman)
             }
         }
-        if (options.isEmpty()) return base
+        // Recovery only when an ordinary completion would otherwise be missing.
+        // Reuse the bounded native index, then require an attested Latin mapping.
+        if (key.length in 4..18 && options.isEmpty() && exact == null && !currentEnglish &&
+            !strongEnglish && request.policy.correctionsAllowed &&
+            (state.active || original.all { it.source == "typing_edit" })) {
+            val match = hindi.romanSuggestions?.alternative(key, "", emptyList())
+            if (match != null && match.source in editSources) {
+                words.native(match.text)?.takeIf { it.attested && it.category != "LOANWORD" }?.let {
+                    expansion = it.roman
+                    add(it.roman)
+                }
+            }
+        }
+        val contextualMatch = context.any { it.startsWith(key) && it != key }
+        // A two-letter prefix can belong to either script. Do not crowd out a
+        // full English shortlist on weak evidence. Domain terms can be missing
+        // from the smaller English trie, but present in the code-switch lexicon.
+        val borrowed = if (key.length >= 2) contentPrefixes[key.take(2)].orEmpty()
+            .firstOrNull { it.length > key.length && it.startsWith(key) } else null
+        if (options.isEmpty() && borrowed == null) return base
+        if (key.length == 2 && expansion == null && !contextualMatch && original.size >= 3) {
+            if (borrowed != null && original.any { it.commitText.lowercase() in switch.contentWords }) return base
+            if ((!state.active || borrowed != null) &&
+                options.firstOrNull()?.let { words.roman(it)?.category } !in highSignal) return base
+        }
         val kind = if (key.isEmpty()) CandidateKind.NEXT_WORD else CandidateKind.COMPLETION
         val candidates = ArrayList<PredictionCandidate>(3)
         fun place(c: PredictionCandidate) {
@@ -182,6 +232,12 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
             place(PredictionCandidate(text, text, kind, source, 250 - candidates.size, "hi-Latn-IN", "Latn"))
         }
 
+        fun loanword(word: String) {
+            val text = if (raw.firstOrNull()?.isUpperCase() == true) word.replaceFirstChar { it.titlecase() } else word
+            place(PredictionCandidate(text, text, CandidateKind.COMPLETION, "code_switch_english",
+                210, request.policy.languageTag, "Latn"))
+        }
+
         // Retain clear English choices. In ambiguous two-letter starts, reserve
         // only one slot for Roman Hindi until the user provides more evidence.
         val keepEnglish = strongEnglish || currentEnglish ||
@@ -189,8 +245,13 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
             (!state.active && original.any { it.kind == CandidateKind.COMPLETION }) ||
             (key.isEmpty() && original.isNotEmpty())
         if (keepEnglish) original.firstOrNull()?.let(::place)
-        if (!state.active && key.length == 2 && expansion == null) original.getOrNull(1)?.let(::place)
-        roman(options.first())
+        if (!state.active && key.length == 2 && expansion == null && !contextualMatch) {
+            original.getOrNull(1)?.let(::place)
+        }
+        if (borrowed != null && !contextualMatch && expansion == null && !currentEnglish) {
+            if (state.active || original.size < 3) loanword(borrowed)
+        }
+        options.firstOrNull()?.let(::roman)
         if (expansion != null && !currentEnglish && expansion != key) {
             place(PredictionCandidate(raw, raw, CandidateKind.COMPLETION, "RAW_LATIN", 100, "hi-Latn-IN", "Latn"))
         } else if (state.active && original.isNotEmpty() && key.isNotEmpty() && !keepEnglish) {
@@ -204,6 +265,15 @@ internal class HinglishPredictor(hindi: HindiTransliterationModel) {
     }
 
     private companion object {
+        val editSources = setOf("roman_repeat", "roman_missing", "roman_extra", "roman_swap")
+        // AERIS_EXTENSION. Restrict cold light-verb backoff to actions, a
+        // subset of CodeSwitchModel.contentWords. Greetings are not actions.
+        val actions = setOf(
+            "check", "verify", "call", "send", "update", "share", "save", "book", "pay", "upload",
+            "download", "install", "start", "stop", "fix", "help", "connect", "open", "cancel", "confirm",
+            "review", "delete", "select", "click", "copy", "paste", "search", "type", "join", "test"
+        )
+        val highSignal = setOf<String?>("ASPECT", "AUXILIARY", "NEGATION", "PRONOUN", "QUESTION")
         val subjects = setOf("मैं", "तुम", "आप", "हम", "वह", "यह")
         val dative = setOf("मुझे", "तुम्हें", "उसे", "हमें", "आपको", "मुझको")
     }

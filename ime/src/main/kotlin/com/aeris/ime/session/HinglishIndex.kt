@@ -3,13 +3,17 @@ package com.aeris.ime.session
 import com.aeris.engine.input.transliteration.ChatAbbreviationGenerator
 import com.aeris.engine.input.transliteration.ColloquialVariantGenerator
 import com.aeris.engine.input.transliteration.HindiTransliterationModel
+import com.aeris.engine.input.transliteration.HindiNgramModel
 import com.aeris.engine.prediction.lexicon.hindi.HindiLexiconData
 
 /**
  * Immutable spelling index for the Latin rail. Build only on a prediction worker.
  * No test examples, input strings or user history enter the index.
  */
-internal class HinglishIndex(hindi: HindiTransliterationModel) {
+internal class HinglishIndex(
+    hindi: HindiTransliterationModel,
+    conversation: HindiNgramModel = HindiNgramModel.bootstrapConversational()
+) {
     data class Word(
         val roman: String,
         val native: String,
@@ -21,18 +25,27 @@ internal class HinglishIndex(hindi: HindiTransliterationModel) {
     private val byNative = HashMap<String, Word>()
     private val byKey = HashMap<String, Word>()
     private val sorted: List<String>
+    private val compressed: Map<String, Word>
+    private val shortStems: Map<String, Word>
     private val shortLists: Map<String, List<Word>>
-    private val order = compareByDescending<Word> { it.attested }
-        .thenByDescending { it.frequency }.thenBy { it.roman.length }.thenBy { it.roman }
+    private val order = compareByDescending<Word> { it.frequency }
+        .thenByDescending { it.attested }.thenBy { it.roman.length }.thenBy { it.roman }
 
     init {
         val lexicon = HindiLexiconData.getPackedLexicon()
+        // The native word list omits some very common bare verbs. Combine its
+        // ordering with the independent conversational prior only at index time.
+        fun priority(native: String, frequency: Int, attested: Boolean): Int {
+            val conversational = conversation.unigramScore(native).toInt()
+            val value = maxOf(frequency, conversational * 3)
+            return value + conversational / 2 + if (attested) 18 else 0
+        }
         // Accept a preferred form only if that spelling maps to the same native word.
         // Variant group identifiers themselves are never user-facing words.
         val preferred = mutableMapOf<String, String>()
         hindi.visitRomanSpellings { raw, native, group, category ->
             if (raw.length in 2..24 && raw.all { it in 'a'..'z' } && raw !in byKey) {
-                val word = Word(raw, native, category, lexicon.getWordFrequency(native), true)
+                val word = Word(raw, native, category, priority(native, lexicon.getWordFrequency(native), true), true)
                 byKey[raw] = word
                 byNative.putIfAbsent(native, word)
                 if (category.isNotBlank()) preferred[raw] = group
@@ -51,15 +64,34 @@ internal class HinglishIndex(hindi: HindiTransliterationModel) {
             if (native !in byNative) {
                 val spelling = RomanSearchKey.of(native)
                 if (spelling != null) {
-                    val word = Word(spelling, native, "", frequency, false)
+                    val word = Word(spelling, native, "", priority(native, frequency, false), false)
                     byNative[native] = word
                     val previous = byKey[spelling]
-                    if (previous == null || (!previous.attested && previous.frequency < frequency)) {
+                    if (previous == null || (!previous.attested && previous.frequency < word.frequency)) {
                         byKey[spelling] = word
                     }
                 }
             }
         }
+        // Preserve only unambiguous reductions. E.g. two different spellings
+        // of one native word are fine, two different words suppress the key.
+        fun compactIndex(rootsOnly: Boolean): Map<String, Word> {
+            val entries = HashMap<String, Word>()
+            val ambiguous = HashSet<String>()
+            for (word in byKey.values) {
+                val key = word.roman
+                if (key.length !in 3..18) continue
+                if (rootsOnly && (word.category != "VERB" || byKey[key + "na"]?.category != "VERB")) continue
+                val short = key.first() + key.substring(1, key.lastIndex).replace("a", "") + key.last()
+                if (short == key || short.length < (if (rootsOnly) 2 else 3) || short in byKey) continue
+                val existing = entries.putIfAbsent(short, word)
+                if (existing != null && existing.native != word.native) ambiguous.add(short)
+            }
+            for (key in ambiguous) entries.remove(key)
+            return entries
+        }
+        compressed = compactIndex(false)
+        shortStems = compactIndex(true)
         sorted = byKey.keys.sorted()
         // Bound the large one- and two-letter ranges. A longer prefix uses binary search.
         val lists = mutableMapOf<String, MutableList<Word>>()
@@ -111,14 +143,16 @@ internal class HinglishIndex(hindi: HindiTransliterationModel) {
                 it.variantRoman in byKey
         }
         if (chat != null) return chat.variantRoman
-        if (entry != null || key.length < 4) return null
+        if (entry != null) return null
+        compressed[key]?.let { return it.roman }
+        if (key.length < 4) return null
 
         // AERIS_EXTENSION. Split only a recognized verb stem plus a compact
         // progressive ending. Both output words must have dictionary evidence.
         for ((ending, aspect) in aspects) {
             if (key.length < ending.length + 2 || !key.endsWith(ending)) continue
             val left = key.dropLast(ending.length)
-            var stem = byKey[left]
+            var stem = byKey[left] ?: shortStems[left]
             if (stem == null) {
                 ColloquialVariantGenerator.visitShortenings(left) { form, _ ->
                     if (stem == null) stem = byKey[form]

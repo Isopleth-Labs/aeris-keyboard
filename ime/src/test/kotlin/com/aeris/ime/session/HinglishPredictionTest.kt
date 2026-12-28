@@ -37,7 +37,7 @@ class HinglishPredictionTest {
         assertTrue("lagta" in words("", "muje"))
         assertTrue("lagta" in words("la", "muje"))
         assertTrue("lag raha" in words("lag", "muje"))
-        for (input in listOf("lagra", "lagrha", "lagraha")) {
+        for (input in listOf("lagra", "lagrha", "lagraha", "lgra")) {
             assertEquals("lag raha", words(input, "muje").first())
             assertTrue(input in words(input, "muje"))
             assertNull(engine.evaluateWordCommit(input, PredictionPolicy.Default))
@@ -48,12 +48,25 @@ class HinglishPredictionTest {
         assertTrue("nahi" in words("nhi"))
         assertTrue("kaise" in words("kse"))
         assertTrue("kar raha" in words("karra", "main"))
+        assertTrue("kar raha" in words("krra", "main"))
         assertTrue("ja raha" in words("jarha"))
         assertTrue("bol raha" in words("bolra"))
         assertTrue("ho gaya" in words("hogya"))
         assertTrue("kaise" in words("", "aap"))
         assertTrue("hain" in words("", "aap kaise"))
         assertTrue("nahi" in words("", "koi baat"))
+    }
+
+    @Test fun switchLanguagesAndRecoverOneEditWithoutAutocorrect() = runBlocking {
+        assertTrue("kar" in words("", "check"))
+        assertTrue("karo" in words("ka", "check"))
+        for (typo in listOf("muhje", "mujhhe")) {
+            val suggestions = words(typo, "aap")
+            assertTrue(typo, "mujhe" in suggestions)
+            assertTrue(typo, typo in suggestions)
+            val q = req(typo, "aap").copy(policy = PredictionPolicy.Default.copy(correctionsAllowed = false))
+            assertFalse(engine.predict(q).candidates.any { it.commitText == "mujhe" })
+        }
     }
 
     @Test fun acceptingAPhraseKeepsTwoContextWords() = runBlocking {
@@ -74,7 +87,7 @@ class HinglishPredictionTest {
 
     @Test fun noIntrusionIntoEnglishAndSensitiveInputs() = runBlocking {
         val off = HindiRailPredictionEngine(english, hindi) { false }
-        for (q in listOf(req("", "how are"), req("m", "good"), req("road", "main"),
+        for (q in listOf(req("", "hello"), req("", "please check"), req("", "how are"), req("m", "good"), req("road", "main"),
             req("is", "this"), req("teh"), req("NASA"), req("MujHe"), req("lagra8"),
             req("u@domain", "mujhe"), req("lagra", "muje").copy(policy = PredictionPolicy.Suppressed))) {
             assertEquals(q.composingPrefix, english.predict(q), engine.predict(q))
