@@ -190,40 +190,44 @@ object HindiRomanTargetAmbiguityAuditor {
 
         for ((poolName, f) in files) {
             var pCount = 0
-            f.forEachLine { rawLine ->
-                val line = rawLine.trim()
-                if (line.isNotEmpty() && !line.startsWith("#")) {
-                    val parts = line.split("\t")
-                    if (parts.size >= 2) {
-                        val roman = parts[0].trim().lowercase()
-                        val target = Normalizer.normalize(parts[1].trim(), Normalizer.Form.NFC)
-                        if (roman.isNotEmpty() && target.isNotEmpty()) {
-                            val targets = corpusMap.getOrPut(roman) { mutableMapOf() }
-                            targets[target] = (targets[target] ?: 0) + 1
-                            totalCorpusRows++
-                            pCount++
+            acronymCount += f.useLines { lines ->
+                var acronymsInPool = 0
+                for (rawLine in lines) {
+                    val line = rawLine.trim()
+                    if (line.isNotEmpty() && !line.startsWith("#")) {
+                        val parts = line.split("\t")
+                        if (parts.size >= 2) {
+                            val roman = parts[0].trim().lowercase()
+                            val target = Normalizer.normalize(parts[1].trim(), Normalizer.Form.NFC)
+                            if (roman.isNotEmpty() && target.isNotEmpty()) {
+                                val targets = corpusMap.getOrPut(roman) { mutableMapOf() }
+                                targets[target] = (targets[target] ?: 0) + 1
+                                totalCorpusRows++
+                                pCount++
 
-                            // Classify style
-                            val style = classifyTargetStyle(roman, target)
-                            when (style) {
-                                "malformed/word-initial virama" -> {
-                                    malformedCount++
-                                    if (repMalformed.size < 20) repMalformed.add(roman to target)
+                                // Classify style
+                                val style = classifyTargetStyle(roman, target)
+                                when (style) {
+                                    "malformed/word-initial virama" -> {
+                                        malformedCount++
+                                        if (repMalformed.size < 20) repMalformed.add(roman to target)
+                                    }
+                                    "Latin-letter-name/acronym transliteration such as एच, यू, एम" -> {
+                                        acronymsInPool++
+                                        if (repAcronyms.size < 20) repAcronyms.add(roman to target)
+                                    }
+                                    "alternate legitimate spelling" -> alternateCount++
+                                    "probable noisy/inconsistent label" -> {
+                                        noisyCount++
+                                        if (repNoisy.size < 20) repNoisy.add(roman to target)
+                                    }
+                                    else -> normalCount++
                                 }
-                                "Latin-letter-name/acronym transliteration such as एच, यू, एम" -> {
-                                    acronymCount++
-                                    if (repAcronyms.size < 20) repAcronyms.add(roman to target)
-                                }
-                                "alternate legitimate spelling" -> alternateCount++
-                                "probable noisy/inconsistent label" -> {
-                                    noisyCount++
-                                    if (repNoisy.size < 20) repNoisy.add(roman to target)
-                                }
-                                else -> normalCount++
                             }
                         }
                     }
                 }
+                acronymsInPool
             }
             poolCounts[poolName] = pCount
             println("  Loaded $poolName: $pCount rows")

@@ -121,7 +121,7 @@ class RomanPhonologicalAnalyzer {
 
             // Detect chandrabindu contexts: aan, oon, aaon at word boundary or before consonant
             if (i + 2 < len && c == 'a' && input[i + 1] == 'a') {
-                if (i + 2 < len && input[i + 2] == 'n') {
+                if (input[i + 2] == 'n') {
                     val afterN = if (i + 3 < len) input[i + 3] else null
                     if (afterN == null || afterN in STOP_CONSONANTS || afterN in VOWELS) {
                         hasChandrabindu = true

@@ -69,8 +69,6 @@ object HardcaseLeakageAudit {
         )
 
         var exactOverlap = 0
-        var normOverlap = 0
-        var caseOverlap = 0
         val countsMap = mutableMapOf<String, Int>()
 
         for ((name, file) in benchmarks) {
@@ -111,7 +109,6 @@ object HardcaseLeakageAudit {
     @JvmStatic
     fun main(args: Array<String>) {
         val baseDir = if (args.isNotEmpty()) File(args[0]) else File("language-packs/hindi/transliteration")
-        val hardcaseTsv = File(baseDir, "AERIS_HARDCASE_TRAIN_ROMAN_HINDI.tsv")
         val outputAuditJson = File(baseDir, "HARDCASE_TRAIN_LEAKAGE_STRENGTHENED_AUDIT.json")
         println("Running HardcaseLeakageAudit on ${baseDir.absolutePath}...")
         val report = executeAudit(baseDir, outputAuditJson)

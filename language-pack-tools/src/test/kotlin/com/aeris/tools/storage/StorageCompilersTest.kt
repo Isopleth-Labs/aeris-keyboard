@@ -1,6 +1,7 @@
 package com.aeris.tools.storage
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -68,6 +69,23 @@ class StorageCompilersTest {
             assertEquals(4L, result.canonicalRowCount)
             assertEquals(4L, result.parquetRowCount)
             assertEquals(4L, result.arrowRowCount)
+            assertEquals(4L, result.sampleVerifiedCount)
+
+            // A successful read of one valid shard must still fail the whole-dataset count.
+            val oneShard = arrowDir.listFiles()!!.filter { it.extension == "arrow" }.minBy { it.name }
+            val partial = TrainingStorageIntegrityVerifier.verifyDataset(
+                datasetClass = "GENERAL",
+                canonicalTsv = tsvFile,
+                parquetFile = parquetFile,
+                arrowDirOrFile = oneShard,
+                fullScan = true,
+                expectedCount = 4L
+            )
+            assertTrue(partial.canonicalParquetIdentityVerified)
+            assertFalse(partial.parquetArrowIdentityVerified)
+            assertTrue(partial.errors.any { it.contains("Arrow count") })
+            assertEquals(2L, partial.arrowRowCount)
+            assertEquals(2L, partial.sampleVerifiedCount)
 
         } finally {
             tempDir.deleteRecursively()

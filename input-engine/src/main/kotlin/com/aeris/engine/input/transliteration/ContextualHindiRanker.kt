@@ -207,7 +207,7 @@ class ContextualHindiRanker(
                     1 -> Weights.NEURAL_RANK_BOOST_TOP2
                     else -> 0f
                 }
-                candidate.neuralScore * Weights.NEURAL_SCORE_SCALE + rankBoost
+                (candidate.neuralScore * Weights.NEURAL_SCORE_SCALE) + rankBoost
             } else 0f
 
             // 7. Roman variant bonus (input normalization or error channel found this)

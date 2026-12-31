@@ -38,9 +38,6 @@ open class DefaultNeuralInferenceBackend(
         val srcTokens = descriptor.sourceTokenizer.encode(clean)
         if (srcTokens.size <= 2) return emptyList()
 
-        // Resolve virama dynamically from target tokenizer
-        val viramaId = descriptor.resolvedViramaTokenId
-
         // Execute real FP32 neural forward pass through the production model weights
         val eval = evaluator
         val neuralCandidates = if (eval != null) {

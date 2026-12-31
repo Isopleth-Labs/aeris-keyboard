@@ -190,7 +190,7 @@ object AmdMarathiTransferPilotRunner {
                 validTokens += t.length
             }
 
-            manager.newSubManager().use { subManager ->
+            val batchLoss = manager.newSubManager().use { subManager ->
                 val srcND = subManager.create(srcBuf, Shape(bSize.toLong(), maxSrc.toLong()))
                 val tgtInND = subManager.create(tgtInBuf, Shape(bSize.toLong(), maxTgt.toLong()))
                 val tgtLblND = subManager.create(tgtLabelBuf, Shape(bSize.toLong(), maxTgt.toLong()))
@@ -199,9 +199,10 @@ object AmdMarathiTransferPilotRunner {
 
                 val out = backend.activeTrainer.evaluate(NDList(srcND, tgtInND, sMaskND, tMaskND))
                 val lossResult = AmdOptimizedExecutionPlumbing.computeLoss(out.head(), tgtLblND, validTokens, 0)
-                totalLoss += lossResult.loss.getFloat()
-                lossBatches++
+                lossResult.loss.getFloat()
             }
+            totalLoss += batchLoss
+            lossBatches++
         }
         val devLoss = if (lossBatches > 0) (totalLoss / lossBatches).toFloat() else 0.0f
 

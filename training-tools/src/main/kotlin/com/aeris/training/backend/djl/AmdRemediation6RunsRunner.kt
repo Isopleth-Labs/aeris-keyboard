@@ -414,7 +414,6 @@ object AmdRemediation6RunsRunner {
 
         try {
             for (update in START_UPDATE..END_UPDATE) {
-                val bIdx = update - START_UPDATE // 0 to 999
                 val syncThisStep = (update == START_UPDATE) || (update % 50 == 0) || CADENCE_UPDATES.contains(update)
 
                 val prepared = queue.poll(10, TimeUnit.SECONDS)
@@ -606,7 +605,6 @@ object AmdRemediation6RunsRunner {
         val targetMap = targetVocab.mapIndexed { idx, tok -> tok to idx }.toMap()
         val matraChars = setOf('ा', 'ि', 'ी', 'ु', 'ू', 'ृ', 'े', 'ै', 'ो', 'ौ')
         val matraTokenIds = matraChars.mapNotNull { targetMap[it.toString()] }.toSet()
-        val viramaId = targetMap["्"] ?: 77
 
         fun isDevanagariConsonant(c: Char): Boolean = c in '\u0915'..'\u0939'
         fun isDevanagariConsonantStr(s: String): Boolean = s.length == 1 && isDevanagariConsonant(s[0])

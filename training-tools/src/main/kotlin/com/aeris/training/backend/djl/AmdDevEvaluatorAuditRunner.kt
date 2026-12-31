@@ -297,11 +297,13 @@ object AmdDevEvaluatorAuditRunner {
         val total = devExamples.size
         val manager = backend.rootManager
 
+        var rawTop1Count = 0
         var rawRank1 = 0
         var rawRank2 = 0
         var rawRank3 = 0
         var rawNotInTop3 = 0
 
+        var dedupTop1Count = 0
         var dedupRank1 = 0
         var dedupRank2 = 0
         var dedupRank3 = 0
@@ -330,6 +332,7 @@ object AmdDevEvaluatorAuditRunner {
             if (isDuplicate) duplicateBeamCount++
 
             // Raw evaluation (without candidate deduplication)
+            if (rawCands.firstOrNull() == expected) rawTop1Count++
             val rawRank = rawCands.take(BEAM_WIDTH).indexOfFirst { it == expected }
             when (rawRank) {
                 0 -> rawRank1++
@@ -340,6 +343,7 @@ object AmdDevEvaluatorAuditRunner {
 
             // Governed Deduplicated evaluation
             val dedupCands = rawCands.distinct()
+            if (dedupCands.firstOrNull() == expected) dedupTop1Count++
             val dedupRank = dedupCands.take(BEAM_WIDTH).indexOfFirst { it == expected }
             when (dedupRank) {
                 0 -> dedupRank1++
@@ -380,7 +384,6 @@ object AmdDevEvaluatorAuditRunner {
         }
 
         // Deduplicated metrics
-        val dedupTop1Count = dedupRank1
         val dedupTop3Count = dedupRank1 + dedupRank2 + dedupRank3
         val dedupNum = (dedupRank1 * 1.0) + (dedupRank2 * 0.5) + (dedupRank3 * (1.0 / 3.0))
         val dedupMrr = dedupNum / total.toDouble()
@@ -405,7 +408,6 @@ object AmdDevEvaluatorAuditRunner {
         )
 
         // Raw metrics
-        val rawTop1Count = rawRank1
         val rawTop3Count = rawRank1 + rawRank2 + rawRank3
         val rawNum = (rawRank1 * 1.0) + (rawRank2 * 0.5) + (rawRank3 * (1.0 / 3.0))
         val rawMrr = rawNum / total.toDouble()
@@ -510,7 +512,6 @@ object AmdDevEvaluatorAuditRunner {
 
         val devSha = AmdPilotSamplePlanGenerator.computeFileSha256(devFile)
         val devLines = devFile.readLines()
-        val devDataRows = devLines.filter { it.trim().isNotEmpty() && !it.startsWith("#") }
         val devExamples = AmdDevEvaluator.loadDevSet(devFile)
 
         println("Auditing DEV Dataset:")
@@ -625,7 +626,6 @@ object AmdDevEvaluatorAuditRunner {
         recordMap: Map<String, TrainingRecord>,
         existingCheckDir: File
     ): ModelAuditResult {
-        val stepsToAudit = listOf(0, 50, 100, 150, 200, 250)
         val checkpointRecords = mutableListOf<CheckpointAuditRecord>()
 
         // 1. Evaluate Step 0 (deterministic fresh initialization with seed 42)

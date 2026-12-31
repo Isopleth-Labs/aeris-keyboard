@@ -218,7 +218,7 @@ class DjlPytorchTrainingBackend : TrainingBackend {
                 }
                 lossMs = (System.nanoTime() - lossT0) / 1_000_000L
 
-                val lossVal = lossResult.loss.getFloat()
+                lossResult.loss.getFloat()
                 // Backward pass
                 val bwdT0 = System.nanoTime()
                 gc.backward(lossResult.loss)

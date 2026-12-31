@@ -600,10 +600,6 @@ object AmdBranchBReproducibilityAuditor {
         val recordMap = AmdB1B2ContinuationRunner.buildRecordMap(samplePlan, arrowDir, 1000, 2000)
 
         val sourceCpPrefix = File(rootDir, "training-tools/training/checkpoints/aeris_hindi_student_m/step_1000_checkpoint")
-        val baseModelParams = File(sourceCpPrefix.parentFile, "${sourceCpPrefix.nameWithoutExtension}_model/model-0000.params")
-        val baseOptMan = File(sourceCpPrefix.parentFile, "${sourceCpPrefix.nameWithoutExtension}_optimizer_manifest.json")
-        val baseOptTen = File(sourceCpPrefix.parentFile, "${sourceCpPrefix.nameWithoutExtension}_optimizer_tensors.ndlist")
-        val baseMeta = File(sourceCpPrefix.parentFile, "${sourceCpPrefix.nameWithoutExtension}_meta.json")
 
         // Precursor executions for R3 and R5
         if (runId == "R3") {
@@ -813,7 +809,6 @@ object AmdBranchBReproducibilityAuditor {
         val fileContent = if (ablationRunnerFile.exists()) ablationRunnerFile.readText() else ""
 
         val hasNewBackendPerBranch = fileContent.contains("val backend = DjlPytorchTrainingBackend()")
-        val hasBackendClose = fileContent.contains("backend.close()")
         val hasCadenceLoop = fileContent.contains("if (updateNum in CADENCE_UPDATES)")
         val hasBeamEval = fileContent.contains("val beamSummary = AmdGeneralizationFailureAuditor.evaluateDecoding")
         val hasDevLoss = fileContent.contains("val devLoss = AmdGeneralizationFailureAuditor.computeDevLoss")

@@ -329,24 +329,17 @@ object HindiDatasetV2Curator {
         val trainDevV2Overlap = trainV2RomanKeys.intersect(devV2RomanKeys).size
         val trainHoldoutOverlap = trainV2RomanKeys.intersect(holdoutV2RomanKeys).size
 
-        var wordInitialViramaInTrain = 0
-        naturalTrainV2File.forEachLine { line ->
-            if (line.isNotBlank() && !line.startsWith("#")) {
+        val (wordInitialViramaInTrain, acronymRowsInTrain) = naturalTrainV2File.useLines { lines ->
+            var viramas = 0
+            var acronyms = 0
+            for (line in lines) {
+                if (line.isBlank() || line.startsWith("#")) continue
                 val parts = line.split("\t")
-                if (parts.size >= 2 && parts[1].startsWith("\u094D")) {
-                    wordInitialViramaInTrain++
-                }
+                if (parts.size < 2) continue
+                if (parts[1].startsWith("\u094D")) viramas++
+                if (checkAcronym(parts[0], parts[1])) acronyms++
             }
-        }
-
-        var acronymRowsInTrain = 0
-        naturalTrainV2File.forEachLine { line ->
-            if (line.isNotBlank() && !line.startsWith("#")) {
-                val parts = line.split("\t")
-                if (parts.size >= 2 && checkAcronym(parts[0], parts[1])) {
-                    acronymRowsInTrain++
-                }
-            }
+            viramas to acronyms
         }
 
         val allHardAssertionsPass = (trainDevV2Overlap == 0) &&

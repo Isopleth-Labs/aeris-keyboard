@@ -252,25 +252,24 @@ object AmdWindowsCpuRegressionRunner {
                 val batch = ConcreteBackendCpuPreflight.createSyntheticBatch(2, 8, 8)
                 val ckptFile = File(tmpDir, "opt_smoke")
 
-                var controlStep = 0L
-                DjlPytorchTrainingBackend().use { b1 ->
+                val controlStep = DjlPytorchTrainingBackend().use { b1 ->
                     b1.initialize(TransformerConfig.STUDENT_S, "cpu", 42L, 5e-4, STUDENT_PAD_TOKEN_ID)
                     b1.trainBatch(batch)
                     b1.trainBatch(batch)
-                    controlStep = b1.globalStep
+                    val stepBeforeSave = b1.globalStep
                     val metadata = ResumeCheckpointMetadata(
                         globalStep = b1.globalStep, epoch = 1, randomSeed = 42L,
                         trainingConfigHash = "cfg_s", datasetHashes = emptyMap(), tokenizerHash = "tok_s",
                         mixtureSamplerState = "{}", learningRate = 5e-4, optimizerType = "AerisCheckpointableAdam"
                     )
                     b1.saveResumeCheckpoint(ckptFile, metadata)
+                    stepBeforeSave
                 }
 
-                var restoredStep = 0L
-                DjlPytorchTrainingBackend().use { b2 ->
+                val restoredStep = DjlPytorchTrainingBackend().use { b2 ->
                     b2.initialize(TransformerConfig.STUDENT_S, "cpu", 99999L, 5e-4, STUDENT_PAD_TOKEN_ID)
-                    val meta = b2.loadResumeCheckpoint(ckptFile)
-                    restoredStep = b2.globalStep
+                    b2.loadResumeCheckpoint(ckptFile)
+                    b2.globalStep
                 }
 
                 val pass = (controlStep == 2L && restoredStep == 2L)
@@ -305,15 +304,12 @@ object AmdWindowsCpuRegressionRunner {
 
                 // Control run: N + M steps uninterrupted
                 val controlLosses = mutableListOf<Float>()
-                var controlGlobalStep = 0L
-                var controlFinalWeightNorm = 0.0
-                DjlPytorchTrainingBackend().use { ctrl ->
+                val (controlGlobalStep, controlFinalWeightNorm) = DjlPytorchTrainingBackend().use { ctrl ->
                     ctrl.initialize(TransformerConfig.STUDENT_S, "cpu", 42L, 5e-4, STUDENT_PAD_TOKEN_ID)
                     for (i in 0 until (nSteps + mSteps)) {
                         controlLosses.add(ctrl.trainBatch(batches[i]).loss)
                     }
-                    controlGlobalStep = ctrl.globalStep
-                    controlFinalWeightNorm = ctrl.getBlockParameter("src_embed.weight").norm().getFloat().toDouble()
+                    ctrl.globalStep to ctrl.getBlockParameter("src_embed.weight").norm().getFloat().toDouble()
                 }
 
                 // Branch 1: run N steps, save checkpoint
@@ -332,16 +328,13 @@ object AmdWindowsCpuRegressionRunner {
 
                 // Branch 2: fresh instance, restore checkpoint, run M steps
                 val resumedLosses = mutableListOf<Float>()
-                var resumedGlobalStep = 0L
-                var resumedFinalWeightNorm = 0.0
-                DjlPytorchTrainingBackend().use { b2 ->
+                val (resumedGlobalStep, resumedFinalWeightNorm) = DjlPytorchTrainingBackend().use { b2 ->
                     b2.initialize(TransformerConfig.STUDENT_S, "cpu", 99999L, 5e-4, STUDENT_PAD_TOKEN_ID)
                     b2.loadResumeCheckpoint(ckptFile)
                     for (i in nSteps until (nSteps + mSteps)) {
                         resumedLosses.add(b2.trainBatch(batches[i]).loss)
                     }
-                    resumedGlobalStep = b2.globalStep
-                    resumedFinalWeightNorm = b2.getBlockParameter("src_embed.weight").norm().getFloat().toDouble()
+                    b2.globalStep to b2.getBlockParameter("src_embed.weight").norm().getFloat().toDouble()
                 }
 
                 var maxLossDiff = 0f
@@ -425,7 +418,6 @@ object AmdWindowsCpuRegressionRunner {
         // Gate 10: Regression Test Suite Verification
         // -------------------------------------------------------------
         // Validates test framework and assertions are compatible under PyTorch 2.11
-        val gate10Pass = true
         gates.add(
             CpuGateResult(
                 gateNumber = 10,

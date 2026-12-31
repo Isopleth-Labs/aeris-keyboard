@@ -26,7 +26,6 @@ fun KeyboardAndFeelScreen(
     modifier: Modifier = Modifier
 ) {
     val currentConfig by RuntimeKeyboardConfigStore.config.collectAsState()
-    val context = androidx.compose.ui.platform.LocalContext.current
 
     AerisSubScreenScaffold(
         title = "Keyboard & Feel",

@@ -190,7 +190,6 @@ object AmdStudentComparisonReportGenerator {
 
         // Both passed quality gates: compare metrics
         val mrrDiff = m.bestDevMrrAt3 - s.bestDevMrrAt3
-        val top1Diff = m.bestDevTop1 - s.bestDevTop1
         val lossDiff = s.bestDevLoss - m.bestDevLoss // positive means M has lower loss
 
         val speedRatio = s.tokensPerSecond / m.tokensPerSecond.coerceAtLeast(1.0)

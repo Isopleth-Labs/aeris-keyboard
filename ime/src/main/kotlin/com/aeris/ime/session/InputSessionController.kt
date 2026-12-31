@@ -1,7 +1,6 @@
 package com.aeris.ime.session
 
 import android.content.Context
-import android.text.InputType
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
@@ -20,7 +19,6 @@ import com.aeris.core.model.render.KeyboardTheme
 import com.aeris.core.model.render.ThemeMode
 import com.aeris.core.model.session.EditorContext
 import com.aeris.core.model.session.EditorLayoutMode
-import com.aeris.core.model.session.ImeAction
 import com.aeris.core.model.session.InputClass
 import com.aeris.core.model.session.InputVariation
 import com.aeris.core.model.session.LayerType
@@ -2134,7 +2132,7 @@ class InputSessionController(
                             if (boundary.textToCommit.isNotEmpty()) {
                                 inputConnectionAdapter.setComposingText(boundary.textToCommit)
                                 inputConnectionAdapter.finishComposingText()
-                                val req = compositionSession.replaceActiveComposition(
+                                compositionSession.replaceActiveComposition(
                                     boundary.textToCommit, CompositionSource.ITRANS
                                 )
                                 val plan = compositionSession.onWordSeparator("")
@@ -2322,7 +2320,7 @@ class InputSessionController(
                     if (boundary.textToCommit.isNotEmpty()) {
                         inputConnectionAdapter.setComposingText(boundary.textToCommit)
                         inputConnectionAdapter.finishComposingText()
-                        val req = compositionSession.replaceActiveComposition(
+                        compositionSession.replaceActiveComposition(
                             boundary.textToCommit, CompositionSource.ITRANS
                         )
                         val plan = compositionSession.onWordSeparator(" ")
@@ -2434,7 +2432,7 @@ class InputSessionController(
                     if (boundary.textToCommit.isNotEmpty()) {
                         inputConnectionAdapter.setComposingText(boundary.textToCommit)
                         inputConnectionAdapter.finishComposingText()
-                        val req = compositionSession.replaceActiveComposition(
+                        compositionSession.replaceActiveComposition(
                             boundary.textToCommit, CompositionSource.ITRANS
                         )
                         val plan = compositionSession.onWordSeparator("\n")
@@ -2657,56 +2655,6 @@ class InputSessionController(
                 activeGestureVisualState = GestureVisualState.Idle
             )
         }
-    }
-
-    private fun parseEditorInfo(info: EditorInfo?): EditorContext {
-        if (info == null) return EditorContext()
-
-        val inputClass = when (info.inputType and InputType.TYPE_MASK_CLASS) {
-            InputType.TYPE_CLASS_NUMBER -> InputClass.NUMBER
-            InputType.TYPE_CLASS_PHONE -> InputClass.PHONE
-            InputType.TYPE_CLASS_DATETIME -> InputClass.DATETIME
-            InputType.TYPE_CLASS_TEXT -> InputClass.TEXT
-            else -> InputClass.OTHER
-        }
-
-        val variationInt = info.inputType and InputType.TYPE_MASK_VARIATION
-        val variation = when (variationInt) {
-            InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
-            InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS -> InputVariation.EMAIL
-            InputType.TYPE_TEXT_VARIATION_URI -> InputVariation.URI
-            InputType.TYPE_TEXT_VARIATION_PASSWORD,
-            InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD,
-            InputType.TYPE_NUMBER_VARIATION_PASSWORD -> InputVariation.PASSWORD
-            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD -> InputVariation.VISIBLE_PASSWORD
-            InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS -> InputVariation.POSTAL_ADDRESS
-            InputType.TYPE_TEXT_VARIATION_FILTER -> InputVariation.FILTER
-            else -> InputVariation.NORMAL
-        }
-
-        val actionInt = info.imeOptions and (EditorInfo.IME_MASK_ACTION or EditorInfo.IME_FLAG_NO_ENTER_ACTION)
-        val imeAction = when (actionInt) {
-            EditorInfo.IME_ACTION_GO -> ImeAction.GO
-            EditorInfo.IME_ACTION_SEARCH -> ImeAction.SEARCH
-            EditorInfo.IME_ACTION_SEND -> ImeAction.SEND
-            EditorInfo.IME_ACTION_NEXT -> ImeAction.NEXT
-            EditorInfo.IME_ACTION_DONE -> ImeAction.DONE
-            EditorInfo.IME_ACTION_PREVIOUS -> ImeAction.PREVIOUS
-            else -> ImeAction.NONE
-        }
-
-        val isSensitive = variation == InputVariation.PASSWORD ||
-                variation == InputVariation.VISIBLE_PASSWORD ||
-                (info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) != 0
-
-        return EditorContext(
-            inputClass = inputClass,
-            variation = variation,
-            imeAction = imeAction,
-            isMultiline = (info.inputType and InputType.TYPE_TEXT_FLAG_MULTI_LINE) != 0,
-            isSensitive = isSensitive,
-            packageName = info.packageName ?: ""
-        )
     }
 
     fun cycleNextLanguage() {

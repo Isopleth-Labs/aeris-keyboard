@@ -319,7 +319,6 @@ object AmdGovernedTrainingPilotRunner {
         val avgTokensPerSec = if (totalPilotTimeMs > 0) (totalTokensSeen.toDouble() / totalPilotTimeMs) * 1000.0 else 0.0
 
         // Snapshot primary run state before closing primary backend
-        val primaryStep105Loss = intervalReports.find { it.step == 150 } // or capture step 101..105 losses during run
         backend.close()
 
         // 7. Resume Verification on Step 100 Checkpoint (Tolerance-based FP32 authority)
@@ -479,7 +478,6 @@ object AmdGovernedTrainingPilotRunner {
 
         // Run 5 continuation steps (steps 101..105)
         var maxLossDiff = 0.0f
-        var maxParamDiff = 0.0f
         var pairIdsOk = true
 
         for (s in 101..105) {
