@@ -13,7 +13,7 @@ junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 
 arrow = "18.1.0"
-parquet = "1.14.4"
+parquet = "1.15.2"
 hadoop = "3.4.1"
 
 djl = "0.36.0"
@@ -22,6 +22,17 @@ pytorch-jni = "2.7.1-0.36.0"
 onnxruntime = "1.30.0"
 
 [libraries]
+aircompressorsecurity = { module = "io.airlift:aircompressor", version = "2.0.3" }
+jacksonsecurity = { module = "com.fasterxml.jackson:jackson-bom", version = "2.18.13" }
+snappysecurity = { module = "org.xerial.snappy:snappy-java", version = "1.1.10.13" }
+nettysecurity = { module = "io.netty:netty-bom", version = "4.1.142.Final" }
+beanutilssecurity = { module = "commons-beanutils:commons-beanutils", version = "1.11.0" }
+zookeepersecurity = { module = "org.apache.zookeeper:zookeeper", version = "3.8.6" }
+guavasecurity = { module = "com.google.guava:guava", version = "33.7.2-jre" }
+configurationsecurity = { module = "org.apache.commons:commons-configuration2", version = "2.15.0" }
+nimbussecurity = { module = "com.nimbusds:nimbus-jose-jwt", version = "9.37.4" }
+kerbysecurity = { module = "org.apache.kerby:kerby-bom", version = "2.1.2" }
+jettysecurity = { module = "org.eclipse.jetty:jetty-bom", version = "9.4.58.v20250814" }
 # DJL Core + PyTorch Engine
 djl-api = { group = "ai.djl", name = "api", version.ref = "djl" }
 djl-pytorch-engine = { group = "ai.djl.pytorch", name = "pytorch-engine", version.ref = "djl" }
