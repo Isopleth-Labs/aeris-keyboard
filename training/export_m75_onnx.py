@@ -32,9 +32,9 @@ def parse_djl_params(file_path):
         magic = f.read(4)
         assert magic == b'DJL@', f"Invalid magic header: {magic}"
         
-        model_version = struct.unpack('>i', f.read(4))[0]
-        model_name = read_utf(f)
-        data_type = read_utf(f)
+        struct.unpack('>i', f.read(4))  # Consume model version.
+        read_utf(f)  # Consume model name.
+        read_utf(f)  # Consume data type.
         
         input_data_size = struct.unpack('>i', f.read(4))[0]
         for _ in range(input_data_size):
@@ -49,7 +49,7 @@ def parse_djl_params(file_path):
             read_utf(f)
             read_utf(f)
             
-        block_version = struct.unpack('>b', f.read(1))[0]
+        struct.unpack('>b', f.read(1))  # Consume block version.
         in_shapes_count = struct.unpack('>i', f.read(4))[0]
         for _ in range(in_shapes_count):
             dims_count = struct.unpack('>i', f.read(4))[0]
@@ -68,10 +68,10 @@ def parse_djl_params(file_path):
             if p_magic != ord('P'):
                 break
                 
-            p_ver = struct.unpack('>b', f.read(1))[0]
+            struct.unpack('>b', f.read(1))  # Consume parameter version.
             p_name = read_utf(f)
             
-            ndar = read_utf(f)
+            read_utf(f)  # Consume NDArray header.
             arr_ver = struct.unpack('>i', f.read(4))[0]
             if arr_ver > 1:
                 flag = struct.unpack('>b', f.read(1))[0]
@@ -225,7 +225,6 @@ class AerisTransformer(nn.Module):
         self.fc_out = nn.Linear(d_model, tgt_vocab)
         
     def encode(self, src_tokens, src_pad_mask=None):
-        B = src_tokens.shape[0]
         src_len = src_tokens.shape[1]
         pos = torch.arange(src_len, device=src_tokens.device)
         x = self.src_embed(src_tokens) * self.scale + self.pos_encoder(pos)
@@ -235,7 +234,6 @@ class AerisTransformer(nn.Module):
         
     def forward(self, src_tokens, tgt_tokens, src_pad_mask, tgt_pad_mask):
         memory = self.encode(src_tokens, src_pad_mask)
-        B = tgt_tokens.shape[0]
         tgt_len = tgt_tokens.shape[1]
         pos = torch.arange(tgt_len, device=tgt_tokens.device)
         x = self.tgt_embed(tgt_tokens) * self.scale + self.pos_decoder(pos)

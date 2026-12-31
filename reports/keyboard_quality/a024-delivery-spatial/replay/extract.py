@@ -2,7 +2,7 @@ from pathlib import Path
 from perfetto.trace_processor import TraceProcessor
 import sys
 from collections import Counter,defaultdict
-import statistics,math,re,json
+import statistics, json
 lab=Path(__file__).parent
 tp=TraceProcessor(trace=str(lab/(sys.argv[1]+'.pftrace')))
 def q(x): return list(tp.query(x))

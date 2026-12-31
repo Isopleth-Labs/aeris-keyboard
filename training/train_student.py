@@ -8,8 +8,6 @@ Outputs reproducible TRAINING_RUN_MANIFEST.json.
 
 import os
 import sys
-import io
-import time
 import json
 import yaml
 import hashlib
@@ -24,7 +22,6 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 import torch
 import torch.nn as nn
-from torch.utils.data import Dataset, DataLoader
 
 # Model Definition
 class AerisTransliterationStudent(nn.Module):
@@ -90,7 +87,7 @@ def main():
     with open(args.config, "r", encoding="utf-8") as f:
         model_cfg = yaml.safe_load(f)
     with open(args.mixture, "r", encoding="utf-8") as f:
-        mixture_cfg = yaml.safe_load(f)
+        yaml.safe_load(f)  # Validate the mixture file before recording its hash.
 
     epochs = args.epochs or model_cfg.get("training", {}).get("max_epochs", 30)
     batch_size = args.batch_size or model_cfg.get("training", {}).get("batch_size", 256)

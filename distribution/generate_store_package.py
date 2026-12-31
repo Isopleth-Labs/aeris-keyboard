@@ -5,10 +5,8 @@ Prepares universal release assets for Play, GitHub, Amazon, Samsung, and other A
 """
 
 import os
-import sys
 import json
 import hashlib
-import shutil
 
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "output")
 

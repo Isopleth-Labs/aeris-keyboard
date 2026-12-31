@@ -32,12 +32,9 @@ Outputs: training/GPU_PREFLIGHT_REPORT.json
 
 import os
 import sys
-import io
 import json
 import yaml
-import time
 import shutil
-import hashlib
 import tempfile
 import unicodedata
 from datetime import datetime, timezone
@@ -48,9 +45,8 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset
 
 # Add paths
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,16 +59,12 @@ from indicxlit_standalone import load_indicxlit_model
 from vocab_compatibility import (
     load_teacher_target_vocab,
     build_student_target_vocab,
-    compute_vocab_sha256,
     TeacherToStudentLogitProjection,
     renormalize_projected_teacher_distribution,
     compute_masked_distillation_kl_loss,
     tokenize_teacher_target,
-    decode_teacher_target,
     tokenize_student_target,
-    decode_student_target,
     get_verified_vocabulary_metadata,
-    audit_training_union_target_vocabulary
 )
 
 TEACHER_CKPT_PATH = os.path.join(SCRATCH_TEACHER_DIR, "indicxlit_v1.0", "transformer", "indicxlit.pt")
@@ -279,9 +271,9 @@ def run_gpu_preflight():
     ds_col = RealTransliterationDataset(COLLOQUIAL_TRAIN_FILE, src_char_to_id, s_vocab, t_vocab, limit=8)
     ds_hard = RealTransliterationDataset(HARDCASE_TRAIN_FILE, src_char_to_id, s_vocab, t_vocab, limit=8)
 
-    batch_gen = collate_real_batch([ds_gen[i] for i in range(8)])
-    batch_col = collate_real_batch([ds_col[i] for i in range(8)])
-    batch_hard = collate_real_batch([ds_hard[i] for i in range(8)])
+    # Exercise each source independently before mixing examples.
+    for dataset in (ds_gen, ds_col, ds_hard):
+        collate_real_batch([dataset[i] for i in range(8)])
 
     # Combined mixture batch
     mix_items = [ds_gen[i] for i in range(5)] + [ds_col[i] for i in range(2)] + [ds_hard[i] for i in range(1)]

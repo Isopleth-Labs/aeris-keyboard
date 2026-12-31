@@ -10,12 +10,9 @@ Outputs reproducible TRAINING_RUN_MANIFEST.json.
 import os
 import sys
 import io
-import time
 import json
 import yaml
-import hashlib
 import argparse
-import subprocess
 from datetime import datetime, timezone
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -112,7 +109,8 @@ def main():
     student_vocab = build_student_target_vocab()
     projection = TeacherToStudentLogitProjection(teacher_vocab, student_vocab).to(args.device)
 
-    loss_fn = DistillationLoss(projection=projection, temperature=temp, hard_weight=hard_w, soft_weight=soft_w)
+    # Validate loss construction before recording the run manifest.
+    DistillationLoss(projection=projection, temperature=temp, hard_weight=hard_w, soft_weight=soft_w)
 
     os.makedirs(args.output_dir, exist_ok=True)
     best_checkpoint = os.path.join(args.output_dir, "best_distilled_student.pt")

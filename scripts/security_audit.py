@@ -2,7 +2,6 @@ import os
 import re
 import subprocess
 import json
-import sys
 
 PATTERNS = {
     "AWS_KEY": r"(?i)\b(AKIA[0-9A-Z]{16})\b",
@@ -21,52 +20,41 @@ PATTERNS = {
 
 COMPILED_PATTERNS = {name: re.compile(pat) for name, pat in PATTERNS.items()}
 
-# Whitelist safe patterns/test strings/doc references
-SAFE_ALLOWLIST = [
-    "example", "placeholder", "test", "dummy", "fake", "sample",
-    "REDACTED", "00000000", "xxx", "password-safe", "your_password",
-    "mypassword", "mock", "dummy_pass", "test_pass", "passwordtype",
-    "numeric password", "inputtype.type_text_variation_password"
-]
-
-def is_safe_false_positive(matched_val, line):
-    lower_line = line.lower()
-    for item in SAFE_ALLOWLIST:
-        if item in lower_line:
-            return True
-    return False
-
+# Report only location and category. Even partial snippets can expose a second
+# credential, and unrelated words elsewhere on the line must not hide a match.
 def scan_text(content, source_name):
-    findings = []
-    lines = content.splitlines()
-    for idx, line in enumerate(lines, 1):
-        for pat_name, pat in COMPILED_PATTERNS.items():
-            matches = pat.findall(line)
-            if matches:
-                for m in matches:
-                    matched_val = m if isinstance(m, str) else m[0]
-                    if is_safe_false_positive(matched_val, line):
-                        continue
-                    # mask actual value for security
-                    masked_val = matched_val[:4] + "[REDACTED]" if len(matched_val) > 4 else "[REDACTED]"
-                    findings.append({
-                        "source": source_name,
-                        "line": idx,
-                        "type": pat_name,
-                        "masked_snippet": line[:120].replace(matched_val, masked_val) if matched_val in line else "[REDACTED_LINE]"
-                    })
-    return findings
+    return [
+        {"source": source_name, "line": number, "type": name, "masked_snippet": "[REDACTED]"}
+        for number, line in enumerate(content.splitlines(), 1)
+        for name, pattern in COMPILED_PATTERNS.items()
+        for _ in pattern.finditer(line)
+    ]
+
 
 def main():
     print("=== STARTING FAST SECURITY AUDIT ===", flush=True)
     all_findings = []
+    scan_errors = 0
+
+    def count_walk_error(_error):
+        nonlocal scan_errors
+        scan_errors += 1
 
     # 1. Check Full Git Commit History
     print("[1/2] Scanning Git commit history...", flush=True)
-    log_res = subprocess.run(["git", "log", "-p", "--all"], capture_output=True, text=True, errors="ignore")
-    history_findings = scan_text(log_res.stdout, "GIT_HISTORY")
-    all_findings.extend(history_findings)
-    print(f"  -> History scan complete: {len(history_findings)} raw hits", flush=True)
+    try:
+        log_res = subprocess.run(
+            ["git", "log", "--no-ext-diff", "--no-textconv", "-p", "--all"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace"
+        )
+    except OSError:
+        scan_errors += 1
+    else:
+        if log_res.returncode:
+            scan_errors += 1
+        else:
+            all_findings.extend(scan_text(log_res.stdout, "GIT_HISTORY"))
+            print(f"  -> History scanned, {len(all_findings)} raw hits", flush=True)
 
     # 2. Check Working Directory Source Files
     print("[2/2] Scanning workspace files...", flush=True)
@@ -76,21 +64,21 @@ def main():
         "language-packs", "dist", ".agent", ".agents"
     }
     worktree_count = 0
-    for root, dirs, files in os.walk("."):
+    for root, dirs, files in os.walk(".", onerror=count_walk_error):
         dirs[:] = [d for d in dirs if d not in skip_dirs]
         for f in files:
             if any(f.endswith(ext) for ext in [".png", ".jpg", ".webp", ".onnx", ".jar", ".zip", ".tar", ".gz", ".apk", ".bin", ".bundle"]):
                 continue
             full_path = os.path.normpath(os.path.join(root, f))
             try:
-                if os.path.getsize(full_path) > 1024 * 1024:
+                if os.path.islink(full_path) or os.path.getsize(full_path) > 1024 * 1024:
                     continue
-                with open(full_path, "r", encoding="utf-8", errors="ignore") as fh:
+                with open(full_path, "r", encoding="utf-8", errors="replace") as fh:
                     content = fh.read()
                     worktree_count += 1
                     all_findings.extend(scan_text(content, f"FILE:{full_path}"))
-            except Exception:
-                pass
+            except OSError:
+                scan_errors += 1
 
     print(f"  -> Workspace scanned {worktree_count} files. Total raw hits: {len(all_findings)}", flush=True)
 
@@ -105,7 +93,7 @@ def main():
         print(f"  {t}: {c}", flush=True)
 
     with open("scripts/audit_results_summary.json", "w", encoding="utf-8") as out:
-        json.dump({"summary": summary, "sample_findings": all_findings[:50]}, out, indent=2)
+        json.dump({"scan_errors": scan_errors, "summary": summary, "sample_findings": all_findings[:50]}, out, indent=2)
 
     # Filter critical findings: AWS, Google API, GitHub, Slack, Private Keys, Service Accounts, Wi-Fi ADB
     critical_findings = [f for f in all_findings if f["type"] not in ["PERSONAL_PATH_WIN", "PERSONAL_PATH_UNIX"]]
@@ -113,7 +101,11 @@ def main():
     with open("scripts/critical_findings.json", "w", encoding="utf-8") as out:
         json.dump(critical_findings, out, indent=2)
 
+    if scan_errors:
+        print(f"Audit incomplete, {scan_errors} read errors", flush=True)
+        return 1
     print("=== AUDIT COMPLETE ===", flush=True)
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

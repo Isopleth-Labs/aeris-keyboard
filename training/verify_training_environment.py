@@ -17,17 +17,14 @@ CRITICAL: These smoke tests DO NOT represent model training or quality evidence.
 import os
 import sys
 import io
-import json
 import yaml
 import tempfile
-import unicodedata
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
 
 import torch
 import torch.nn as nn
-import numpy as np
 
 # ─── 1. PyTorch Transformer Model Definition (Matches Spec) ───
 class AerisTransliterationStudent(nn.Module):

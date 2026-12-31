@@ -5,7 +5,6 @@ Generates:
   - {lang}_decoder_step.onnx: Single-step decoder with past/present self-attention KV cache and precomputed cross-attention KV.
 """
 
-import json
 import math
 import os
 import sys
