@@ -90,3 +90,16 @@ keytool -genkeypair -v \
 - **NEVER** print keystore passwords, aliases, or base64 strings in logs or pull requests.
 - **NEVER** share the master app signing key with CI runners; CI only needs the upload key.
 - Verify that `.gitignore` contains explicit rules blocking all keystore extensions (`*.jks`, `*.keystore`).
+
+## GitHub APK release procedure
+
+A version tag triggers tests and stages an **unsigned** BaseApp release candidate for seven days. It does not publish an installable file. Keep the master key in the offline vault. Never add it to Actions. The Play upload key signs only Play bundles.
+
+1. Restrict version tags and workflow dispatch to trusted release maintainers. Confirm the reviewed tag commit and its version name. Obtain the SHA-256 certificate fingerprint of the app-signing identity from an independent trusted record. Configure the public fingerprint in the repository variable `AERIS_APP_SIGNING_CERT_SHA256` as 64 hexadecimal characters without colons. Do not use the Play upload certificate or a debug certificate.
+2. Review the exact candidate from that tag on the signing workstation before signing. Verify package, version, version code, permissions and build provenance. Sign the APK offline using the master key. Record the signed file SHA-256 **on that workstation** and verify the signing certificate. No private key or signing password is an input to the GitHub workflow.
+3. Upload only the signed APK to a separate, unpublished staging draft in this repository. Use a staging draft name distinct from the release tag. Record its numeric asset ID. Never publish the staging draft. Run GitHub Release manually, selecting the exact release tag under **Use workflow from** and entering the same tag, asset ID and offline digest. The publish job has no checkout and checks the file hash, certificate, package, version, debuggability and network permissions. It creates the release on an existing tag with the verified APK and SHA256SUMS.txt. No AAB is published to GitHub.
+4. Verify the public download and certificate independently. If the asset cannot be fetched or a check fails, investigate before retrying. Do not use a weaker signing path.
+
+### Existing installations
+
+On 27 December 2026 the repository API returned zero releases and zero runs of the prior GitHub release workflow. This cannot exclude private sideloads or deleted releases. Check the deployed signer and version code before distributing a new build. An installation with a different, incompatible certificate cannot take an in-place update. Preserve those installs and their data. Do not recommend uninstalling or clearing data as an update procedure. Keep such users on the original channel until an independently reviewed migration or opt-in backup and restore path exists. Never upload keyboard data to support migration.
