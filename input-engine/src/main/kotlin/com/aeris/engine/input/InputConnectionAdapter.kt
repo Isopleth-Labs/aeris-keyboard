@@ -51,10 +51,12 @@ class InputConnectionAdapter {
         }
     }
 
-    // A candidate callback can arrive after the editor has already removed
-    // its composing span. Reattach only the original, verified preview range.
-    fun reattachPreview(word: String, end: Int, sensitive: Boolean): Boolean {
-        val ic = inputConnection ?: return false
+    // Reattach only the original, verified preview range after the editor
+    // removes its composing span.
+    fun reattachPreview(word: String, end: Int, sensitive: Boolean): Boolean =
+        inputConnection?.let { reattachPreview(it, word, end, sensitive) } ?: false
+
+    private fun reattachPreview(ic: InputConnection, word: String, end: Int, sensitive: Boolean): Boolean {
         if (ic !== previewConnection || word.isEmpty() || end < word.length) return false
         return runCatching {
             cursorOffset(ic, sensitive) == end &&
@@ -109,7 +111,12 @@ class InputConnectionAdapter {
         return checked(snapshot.startOffset, snapshot.selectionStart, snapshot.selectionEnd, snapshot.text)
     }
 
-    fun finishHindiPreview(boundary: HindiBoundary, sensitive: Boolean): BoundaryResult {
+    fun finishHindiPreview(
+        boundary: HindiBoundary,
+        sensitive: Boolean,
+        finishedPreview: String? = null,
+        onPreviewReattached: () -> Unit = {}
+    ): BoundaryResult {
         val ic = inputConnection ?: return BoundaryResult.UNKNOWN
         if (boundary.connection != null && boundary.connection !== ic) return BoundaryResult.DETACHED
         boundary.connection = ic
@@ -175,6 +182,15 @@ class InputConnectionAdapter {
                     else -> return at
                 }
             }
+            // Enter can finish a verified word above without reattaching it.
+            // A replacement write needs the original span back first.
+            if (finishedPreview != null) {
+                if (!reattachPreview(ic, finishedPreview, boundary.start + finishedPreview.length, sensitive)) {
+                    return BoundaryResult.UNKNOWN
+                }
+                onPreviewReattached()
+            }
+
             // With no baseline or an identical suffix, only the new endpoint
             // distinguishes this write from a refused repeat of an older word.
             boundary.needsPosition = visible == null || matches

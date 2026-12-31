@@ -1357,13 +1357,94 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         ))
     }
 
+    private fun editorFinishesPreview() {
+        connection.finishComposingText()
+        val caret = committedBuffer.length
+        controller.onUpdateSelection(caret, caret, caret, caret, -1, -1)
+    }
+
+    @Test
+    fun spaceReplacesPreviouslyFinishedPreview() {
+        typeWord("ghar")
+        editorFinishesPreview()
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun spaceRetriesWhenTheEditorRejectsTheFirstCommitAfterReattaching() {
+        typeWord("ghar")
+        editorFinishesPreview()
+        rejectCommit = true
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर", composingText)
+        rejectCommit = false
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun letterReplacesPreviouslyFinishedPreview() {
+        typeWord("gha")
+        editorFinishesPreview()
+        typeWord("r")
+        assertTrue(committedBuffer.isEmpty())
+        assertEquals("घर", composingText)
+    }
+
+    @Test
+    fun backspaceShortensPreviouslyFinishedPreview() {
+        typeWord("gha")
+        val prefix = composingText
+        typeWord("r")
+        assertEquals("घर", composingText)
+        editorFinishesPreview()
+        controller.executeCanonicalBackspace()
+        assertTrue(committedBuffer.isEmpty())
+        assertEquals(prefix, composingText)
+        assertEquals("gha", controller.rawLatinInput)
+    }
+
+    @Test
+    fun spaceReattachesDisplayedPrefixWhenTheFinalPreviewWasRejected() {
+        typeWord("gha")
+        rejectPreview = true
+        typeWord("r")
+        assertFalse(composingText == "घर")
+        rejectPreview = false
+        editorFinishesPreview()
+        controller.handleKeyAction(spaceKey)
+        assertEquals("घर ", committedBuffer.toString())
+    }
+
+    @Test
+    fun spaceDoesNotRewriteFinishedPreviewWhenTextChanged() {
+        typeWord("ghar")
+        editorFinishesPreview()
+        committedBuffer.replace(0, committedBuffer.length, "ab")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("ab", committedBuffer.toString())
+        assertEquals(0, writes)
+    }
+
+    @Test
+    fun doneFinishesVerifiedPreviewWithoutRewritingIt() {
+        typeWord("ghar")
+        editorFinishesPreview()
+        controller.handleKeyAction(enterKey)
+        assertEquals("घर", committedBuffer.toString())
+        assertEquals(0, writes)
+        assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
     @Test
     fun romanChoiceReplacesPreviouslyFinishedPreviewOnly() {
         typeWord("ghar")
         controller.handleKeyAction(spaceKey)
         typeWord("ghar")
-        connection.finishComposingText()
-        controller.onUpdateSelection(5, 5, 5, 5, -1, -1)
+        editorFinishesPreview()
         selectRoman()
         assertEquals("घर ghar ", committedBuffer.toString())
     }
