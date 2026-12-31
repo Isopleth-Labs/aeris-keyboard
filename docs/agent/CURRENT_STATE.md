@@ -46,6 +46,10 @@ The scoped run passed 563 tests including 295 IME tests (all five editor precede
 
 No haptic, renderer, model, geometry or single-decode change is part of the fix. Hindi ranker parity and the separate runtime fixtures remain open. Natural thumb typing remains unapproved.
 
+## 2026-12-27 | Host security changes under review
+
+The security branch is based on main 0842810. PR #31 is independent. No Android runtime graph or frozen weight change. Across the selected modules 548 tests passed, including two new offline classpath checks. On A024 the debug APK passed three synthetic editor probes. The previous APK and configuration were restored. This does not approve real typing quality. The detailed alert inventory stays local.
+
 ## 2026-12-21 | PR 29 review and regression work
 
 The repository is public. GitHub ruleset 30127582 protects main. PR #29 includes main through 726c291. The [review evidence](PR29_REVIEW.md) records the settings, diagnostic receiver, release timing, tool sessions and geometry audit fixes. Local CI tasks passed 428 tests and BaseApp debug passed 15 additional app tests. Debug APK assembly passed. The follow-up review of c805faf reproduced five defects and identified an APK preservation gap in the instructions. Review summary regressions also cover selection changes during rollover, double-space after cursor movement and the layer used to interpret queued Hindi letters. The separate Hindi ranker parity gate remains open. Wider runtime fixture and ONNX checks also failed. The full device and model sweeps were interrupted by a Windows restart. The [asset audit](../security/PUBLICATION_REVIEW.md) is historical and redistribution questions remain open.

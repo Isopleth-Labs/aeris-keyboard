@@ -10,6 +10,8 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileInputStream
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.security.MessageDigest
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -573,23 +575,27 @@ object ProfileBPhysicalLinuxExecutor {
 
     fun extractWheelZeroPython(wheelFile: File, targetDir: File): List<String> {
         require(wheelFile.exists()) { "Wheel file does not exist: ${wheelFile.absolutePath}" }
-        targetDir.mkdirs()
-
+        val root = Files.createDirectories(targetDir.toPath()).toRealPath()
+        val lib = root.resolve("lib")
         val extractedFiles = mutableListOf<String>()
         ZipFile(wheelFile).use { zip ->
-            val entries = zip.entries()
-            while (entries.hasMoreElements()) {
-                val entry = entries.nextElement()
-                if (entry.name.startsWith("torch/lib/") && !entry.isDirectory) {
-                    val outFile = File(targetDir, entry.name.removePrefix("torch/"))
-                    outFile.parentFile?.mkdirs()
-                    zip.getInputStream(entry).use { input ->
-                        outFile.outputStream().use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    extractedFiles.add(outFile.name)
+            for (entry in zip.entries()) {
+                if (!entry.name.startsWith("torch/lib/") || entry.isDirectory) continue
+                val parts = entry.name.removePrefix("torch/lib/").split('/')
+                require(parts.all { it.isNotEmpty() && it != "." && it != ".." && '\\' !in it && ':' !in it }) {
+                    "Invalid library entry"
                 }
+                val output = lib.resolve(parts.joinToString("/")).normalize()
+                require(output.startsWith(lib)) { "Entry outside wheel library directory" }
+                // Reject existing directory links and never replace files or links.
+                var parent = root
+                for (part in root.relativize(output.parent)) {
+                    parent = parent.resolve(part)
+                    if (!Files.exists(parent, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(parent)
+                    require(Files.isDirectory(parent, LinkOption.NOFOLLOW_LINKS)) { "Invalid library directory" }
+                }
+                zip.getInputStream(entry).use { input -> Files.copy(input, output) }
+                extractedFiles.add(output.fileName.toString())
             }
         }
         return extractedFiles

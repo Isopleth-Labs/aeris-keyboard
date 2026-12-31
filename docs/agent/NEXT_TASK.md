@@ -2,7 +2,7 @@
 
 ## 2026-12-27 | PR 31 delayed acknowledgement verification
 
-Finish the protected security queue in order, #13, #34, #35 and #36. Recheck the dependency graph and live alerts after integration. Bring the resulting main into #31 while preserving both handoffs and DEC-030 through DEC-034. Re-run the 629 scoped cases and the A024 dispatch suite, including delayed acknowledgement of letters and Backspace and a retained AUTO span. Verify the recovery notice and no stale suggestion insertion. Require fresh review, CI, conversation resolution and independent approval before protected merge. Keep the issue backlog paused.
+Main through acd747f includes #13, #34 and #35. Check #36 before final verification. Recheck the dependency graph and live alerts after integration. If main advances, refresh #31 and retain both handoffs and DEC-030 through DEC-034. Re-run the 629 scoped cases and the A024 dispatch suite, including delayed acknowledgement of letters and Backspace and a retained AUTO span. Verify the recovery notice and no stale suggestion insertion. Require fresh review, CI, conversation resolution and independent approval before protected merge. Keep the issue backlog paused.
 
 The earlier queue below is historical.
 
@@ -25,3 +25,7 @@ adb devices -l
 Only after #31 is merged, process issues #3, #2, #4, #5, #6 and #7 one at a time. Require issue-specific acceptance evidence before closure. Preserve frozen weights, offline privacy and all existing work. New feature development remains paused.
 
 The [previous task log at the base revision](https://github.com/Isopleth-Labs/aeris-keyboard/blob/65b99a84a8c7a870fc78318ad93e75678fcb830d/docs/agent/NEXT_TASK.md) is retained as historical context.
+
+## 2026-12-27 | Complete protected security review
+
+Check required CI, all four CodeQL languages, CodeRabbit and independent approval for the host dependency branch, PR #34 and test JSON PR #13. Preserve PR #31. Refresh the resolved graphs and Dependabot after integration. Track the Kotlin compiler upgrade separately with D8, R8 and Compose compatibility. Do not deploy a release for this review.
