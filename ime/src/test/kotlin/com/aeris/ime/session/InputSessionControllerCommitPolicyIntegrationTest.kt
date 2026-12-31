@@ -62,6 +62,7 @@ class InputSessionControllerCommitPolicyIntegrationTest {
     private var positionsAvailable = true
     private var extractSuffix = false
     private var extractCalls = 0
+    private var detachPreviewOnPositionRead = false
     private var writes = 0
     private val committedBuffer = StringBuilder()
 
@@ -168,6 +169,19 @@ class InputSessionControllerCommitPolicyIntegrationTest {
                 "getExtractedText" -> {
                     extractCalls++
                     if (!positionsAvailable) return@newProxyInstance null
+                    if (detachPreviewOnPositionRead && composingText == "मेरा") {
+                        // The editor finishes the replayed preview and moves the
+                        // caret before the boundary's absolute position read.
+                        detachPreviewOnPositionRead = false
+                        committedBuffer.append(composingText)
+                        composingText = ""
+                        return@newProxyInstance android.view.inputmethod.ExtractedText().apply {
+                            startOffset = 0
+                            selectionStart = 0
+                            selectionEnd = 0
+                            partialStartOffset = -1
+                        }
+                    }
                     val total = committedBuffer.toString() + composingText
                     android.view.inputmethod.ExtractedText().apply {
                         val portion = total.takeLast(10)
@@ -1564,6 +1578,26 @@ class InputSessionControllerCommitPolicyIntegrationTest {
         controller.handleKeyAction(enterKey)
         assertEquals("घर", committedBuffer.toString())
         assertEquals(listOf(EditorInfo.IME_ACTION_DONE), actions)
+    }
+
+    @Test
+    fun detachmentDuringReplayDropsRemainingEditsAndBlocksDone() {
+        loseSpaceReadback()
+        blockReads = true
+        typeWord("mera.!")
+        assertEquals("घर ", committedBuffer.toString())
+        blockReads = false
+        detachPreviewOnPositionRead = true
+        controller.handleKeyAction(enterKey)
+        assertFalse("The replay must reach the moved-caret fixture", detachPreviewOnPositionRead)
+        assertEquals("घर मेरा", committedBuffer.toString())
+        assertTrue(actions.isEmpty())
+        assertTrue(controller.needsEditRecovery)
+        assertEquals(1, writes)
+        // The next explicit Done acknowledges recovery, not the lost edits.
+        controller.handleKeyAction(enterKey)
+        assertTrue(actions.isEmpty())
+        assertEquals("घर मेरा", committedBuffer.toString())
     }
 
     @Test

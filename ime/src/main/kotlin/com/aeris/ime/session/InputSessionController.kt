@@ -348,6 +348,8 @@ class InputSessionController(
     }
     private var pendingHindiBoundary: PendingHindi? = null
     private var detachedSuggestions = false
+    // A settled boundary and an abandoned boundary both clear pendingHindiBoundary.
+    private var detachedCaretRevision = 0L
     internal var needsEditRecovery = false
         private set
 
@@ -362,6 +364,7 @@ class InputSessionController(
     }
 
     private fun abandonAtDetachedCaret() {
+        detachedCaretRevision++
         if (pendingHindiBoundary?.edits?.isNotEmpty() == true) signalEditRecovery()
         abandonTransliteration()
         detachedSuggestions = true
@@ -425,10 +428,18 @@ class InputSessionController(
         if (!finalizeTransliterationAndReset()) return false
         // The original boundary has been recorded exactly once. Process blocked
         // edits in accepted order before the new action, without re-firing haptics.
+        val replayOwner = detachedCaretRevision
         while (pending.edits.isNotEmpty()) {
             when (val edit = pending.edits.removeFirst()) {
                 DeferredEdit.Backspace -> executeCanonicalBackspace()
                 is DeferredEdit.Tap -> handleKeyAction(edit.key, edit.layer)
+            }
+            // A replayed boundary can detach rather than create a new pending
+            // write. The remaining accepted edits still belong to the old caret.
+            if (detachedCaretRevision != replayOwner) {
+                pending.edits.clear()
+                signalEditRecovery()
+                return false
             }
             pendingHindiBoundary?.let {
                 it.edits.addAll(pending.edits)
