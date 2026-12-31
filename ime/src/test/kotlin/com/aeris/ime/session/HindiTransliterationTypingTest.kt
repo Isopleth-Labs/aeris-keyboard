@@ -17,6 +17,7 @@ import com.aeris.core.model.transliteration.TransliterationMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -162,6 +163,79 @@ class HindiTransliterationTypingTest {
         controllerScope.cancel()
         controller.finishSession()
         RuntimeKeyboardConfigStore.resetToDefaults()
+    }
+
+    @Test
+    fun choosingAfterAPreviousWordPreservesItsSeparatorAndIgnoresAStaleTap() = kotlinx.coroutines.runBlocking {
+        suspend fun preview(): PredictionCandidate {
+            val generation = controller.compositionSession.currentGeneration
+            val revision = controller.compositionSession.currentRevision
+            val rendered = kotlinx.coroutines.withTimeout(5000L) {
+                controller.renderState.first {
+                    it.suggestionState.sessionGeneration == generation &&
+                        it.suggestionState.compositionRevision == revision && it.suggestionState.isVisible
+                }
+            }
+            val choices = rendered.suggestionState.candidates
+            assertEquals(controller.rawLatinInput, choices[0].commitText)
+            assertEquals(composingText, choices[1].commitText)
+            return choices[1]
+        }
+        for (ch in "muje") typeKey(ch)
+        val firstWord = preview()
+        assertEquals("मुझे", firstWord.commitText)
+        controller.acceptVisibleSuggestion(firstWord)
+        assertEquals("मुझे ", committedBuffer.toString())
+        for (ch in "nhi") typeKey(ch)
+        val secondWord = preview()
+        controller.acceptVisibleSuggestion(firstWord)
+        assertEquals("मुझे नहीं", fullText)
+        controller.acceptVisibleSuggestion(secondWord)
+        assertEquals("मुझे नहीं ", committedBuffer.toString())
+        assertFalse(controller.isTransliterationComposing)
+    }
+
+    @Test
+    fun latinRailKeepsTypedWordsOnSpaceAndReplacesOnlyTheTappedToken() = kotlinx.coroutines.runBlocking {
+        controller.finishSession()
+        RuntimeKeyboardConfigStore.setCurrentLanguage("en-US")
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        assertEquals("en-US", controller.compositionSession.getCurrentPredictionRequest().policy.languageTag)
+        suspend fun visible(word: String): PredictionCandidate {
+            val current = controller.compositionSession
+            return kotlinx.coroutines.withTimeout(5000L) {
+                controller.renderState.first { frame ->
+                    val s = frame.suggestionState
+                    s.isVisible && s.sessionGeneration == current.currentGeneration &&
+                        s.compositionRevision == current.currentRevision && s.candidates.any { it.commitText == word }
+                }.suggestionState.candidates.first { it.commitText == word }
+            }
+        }
+        for (letter in "muje") typeKey(letter)
+        visible("mujhe")
+        controller.handleKeyAction(spaceKey)
+        assertEquals("muje ", fullText)
+        visible("lagta")
+        for (letter in "lagra") typeKey(letter)
+        val phrase = visible("lag raha")
+        assertEquals("muje lagra", fullText)
+        controller.acceptVisibleSuggestion(phrase)
+        assertEquals("muje lag raha ", fullText)
+        controller.acceptVisibleSuggestion(visible("hai"))
+        assertEquals("muje lag raha hai ", fullText)
+
+        // Run the same flow with no expansion tap. Keep the chat spelling.
+        controller.finishSession()
+        committedBuffer.clear()
+        composingText = ""
+        controller.startSession({ createTestInputConnection() }, createEditorInfo())
+        for (word in listOf("muje", "lagra")) {
+            for (letter in word) typeKey(letter)
+            controller.handleKeyAction(spaceKey)
+        }
+        assertEquals("muje lagra ", fullText)
+        controller.acceptVisibleSuggestion(visible("hai"))
+        assertEquals("muje lagra hai ", fullText)
     }
 
     @Test

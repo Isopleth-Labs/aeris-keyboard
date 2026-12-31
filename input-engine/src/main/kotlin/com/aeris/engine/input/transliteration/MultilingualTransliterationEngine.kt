@@ -177,6 +177,23 @@ class MultilingualTransliterationEngine(
         return boundary
     }
 
+    /**
+     * Called by the controller under its edit lock, after the synchronous
+     * request was accepted. Keep exactly the touch-aware ranking shown to the
+     * editor. The stateful/public onCharacterInput API still evaluates itself.
+     */
+    fun adoptCharacter(char: Char, result: TransliterationResult): Boolean {
+        val raw = result.rawLatinInput
+        if (!result.isComposing || result.targetLanguage != currentLanguage ||
+            raw.length != rawLatinBuffer.length + 1 || raw.last() != char ||
+            !raw.startsWith(rawLatinBuffer)) return false
+        rawLatinBuffer.append(char)
+        revision++
+        currentResolvedScriptText = result.resolvedScriptText
+        currentCandidateAlternatives = result.candidateAlternatives
+        return true
+    }
+
     fun onCharacterInput(char: Char): TransliterationOutput {
         rawLatinBuffer.append(char)
         revision++
@@ -245,12 +262,7 @@ class MultilingualTransliterationEngine(
         } else {
             model.transliterate(input, precedingCommittedWords)
         }
-        val prefixVisual = model.transliteratePrefix(input)
-        val topText = if (candidates.isNotEmpty()) {
-            candidates.first().commitText
-        } else {
-            prefixVisual
-        }
+        val topText = candidates.firstOrNull()?.commitText ?: model.transliteratePrefix(input)
 
         return TransliterationResult(
             sessionGeneration = request.sessionGeneration,
@@ -294,13 +306,8 @@ class MultilingualTransliterationEngine(
         }
 
         val candidates = model.transliterate(input, precedingCommittedWords)
-        val prefixVisual = model.transliteratePrefix(input)
 
-        val topText = if (candidates.isNotEmpty()) {
-            candidates.first().commitText
-        } else {
-            prefixVisual
-        }
+        val topText = candidates.firstOrNull()?.commitText ?: model.transliteratePrefix(input)
 
         currentResolvedScriptText = topText
         currentCandidateAlternatives = candidates

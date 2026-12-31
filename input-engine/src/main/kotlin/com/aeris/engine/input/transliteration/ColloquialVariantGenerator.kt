@@ -148,6 +148,10 @@ object ColloquialVariantGenerator {
         Pair("sh", "s")
     )
 
+    fun visitShortenings(input: String, emit: (String, Float) -> Unit) {
+        for (entry in SHORTENING_EXPANSIONS[input].orEmpty()) emit(entry.expanded, entry.cost)
+    }
+
     /**
      * Generate colloquial variant hypotheses from raw Roman input.
      */

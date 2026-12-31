@@ -63,6 +63,39 @@ class PredictionCoordinatorTest {
     }
 
     @Test
+    fun firstCharacterIsNotLostBeforeCollectionStarts() = runTest {
+        val scope = TestScope(StandardTestDispatcher(testScheduler))
+        val coordinator = PredictionCoordinator(DelayedTestEngine(), scope)
+        coordinator.submitRequest(PredictionRequest(1, 1, 1, "m"))
+        scope.advanceUntilIdle()
+        assertEquals("match_m", coordinator.suggestionState.value.candidates.single().commitText)
+        assertEquals("m", coordinator.suggestionState.value.composingPrefix)
+    }
+
+    @Test
+    fun suppressionClearsTheFirstQueuedRequestAndRejectsFutureSequences() = runTest {
+        val scope = TestScope(StandardTestDispatcher(testScheduler))
+        var calls = 0
+        val base = DelayedTestEngine()
+        val bad = object : PredictionEngine by base {
+            override suspend fun predict(request: PredictionRequest): PredictionResult {
+                calls++
+                return base.predict(request).copy(requestSequence = request.requestSequence + 1)
+            }
+        }
+        val coordinator = PredictionCoordinator(bad, scope)
+        val request = PredictionRequest(0, 0, 0, "a")
+        coordinator.submitRequest(request)
+        coordinator.submitRequest(request.copy(policy = PredictionPolicy.Suppressed))
+        scope.advanceUntilIdle()
+        assertEquals(0, calls)
+        coordinator.submitRequest(request)
+        scope.advanceUntilIdle()
+        assertEquals(1, calls)
+        assertFalse(coordinator.suggestionState.value.isVisible)
+    }
+
+    @Test
     fun testFreshnessDropsStaleResults() = runTest {
         val testDispatcher = StandardTestDispatcher(testScheduler)
         val testScope = TestScope(testDispatcher)

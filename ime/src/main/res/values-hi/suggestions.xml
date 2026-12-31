@@ -1,0 +1,7 @@
+<resources>
+    <string name="aeris_tools">कीबोर्ड के टूल</string>
+    <string name="aeris_voice">बोलकर लिखें</string>
+    <string name="aeris_keep_spelling">इसी तरह लिखें</string>
+    <string name="aeris_use_correction">सुधार चुनें</string>
+    <string name="aeris_insert_suggestion">सुझाव चुनें</string>
+</resources>

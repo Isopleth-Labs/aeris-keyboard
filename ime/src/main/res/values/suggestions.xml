@@ -1,0 +1,7 @@
+<resources>
+    <string name="aeris_tools">Keyboard tools</string>
+    <string name="aeris_voice">Voice input</string>
+    <string name="aeris_keep_spelling">Keep spelling</string>
+    <string name="aeris_use_correction">Use correction</string>
+    <string name="aeris_insert_suggestion">Insert suggestion</string>
+</resources>

@@ -27,10 +27,28 @@ fun EnglishSettingsScreen(
 
     AerisSubScreenScaffold(
         title = "English (US)",
-        subtitle = "Latin QWERTY and natural transliteration settings",
+        subtitle = "English, Hinglish and script conversion",
         onBackClick = onBackClick,
         modifier = modifier
     ) {
+        AerisSettingsSection(
+            title = "Suggestions",
+            description = if (config.transliterationEnabled) {
+                "Turn off Natural Transliteration to type Hindi in Roman letters."
+            } else {
+                "Write in English and Hindi on the same QWERTY layout."
+            }
+        ) {
+            AerisToggleRow(
+                title = "Hinglish suggestions",
+                supportingText = "Suggest Roman spellings and next words, like mujhe and lag raha",
+                checked = config.hinglishSuggestions,
+                onCheckedChange = RuntimeKeyboardConfigStore::setHinglishSuggestions
+            )
+        }
+
+        Spacer(modifier = Modifier.height(AerisTheme.spacing.xl))
+
         AerisSettingsSection(
             title = "Natural Transliteration",
             description = "Type in English letters and automatically convert to Indic script."

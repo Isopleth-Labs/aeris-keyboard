@@ -6,7 +6,6 @@ import com.aeris.core.model.prediction.SuggestionState
 import com.aeris.engine.prediction.PredictionEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,30 +24,17 @@ class PredictionCoordinator(
     private val _suggestionState = MutableStateFlow(SuggestionState.Idle)
     val suggestionState: StateFlow<SuggestionState> = _suggestionState.asStateFlow()
 
-    // Draining two thumb releases can enqueue two revisions in one turn.
-    // The newer request invalidates the older one even before collection.
-    private val requestFlow = MutableSharedFlow<PredictionRequest>(
-        extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
-    )
+    // Retain the newest request even before the collector starts. Identity
+    // distinguishes a reset followed by reuse of the same editor coordinates.
+    private class Pending(val request: PredictionRequest)
+    private val pending = MutableStateFlow<Pending?>(null)
     private val provisionalEvidenceMap = ConcurrentHashMap<Int, TouchEvidence>()
     private val provisionalEvidenceFlow = MutableSharedFlow<Pair<Int, TouchEvidence?>>(extraBufferCapacity = 16)
 
-    @Volatile
-    private var currentSessionGeneration: Long = 0L
-
-    @Volatile
-    private var currentCompositionRevision: Long = 0L
-
-    @Volatile
-    private var latestDispatchedSequence: Long = 0L
-
     init {
-        // Level 1 Stale Protection: coroutine cancellation / collectLatest
         coroutineScope.launch {
-            requestFlow.collectLatest { request ->
-                val result = predictionEngine.predict(request)
-                processPredictionResult(result)
+            pending.collectLatest { work ->
+                if (work != null) processPredictionResult(work, predictionEngine.predict(work.request))
             }
         }
         // Asynchronous consumption of provisional DOWN evidence without blocking ContactFeedbackEngine
@@ -90,47 +76,33 @@ class PredictionCoordinator(
         // Asynchronously process provisional spatial evidence without blocking tactile feedback
     }
 
-    fun submitRequest(request: PredictionRequest) {
-        synchronized(this) {
-            currentSessionGeneration = request.sessionGeneration
-            currentCompositionRevision = request.compositionRevision
-            latestDispatchedSequence = request.requestSequence
-        }
-
+    fun submitRequest(request: PredictionRequest) = synchronized(this) {
         if (!request.policy.predictionsAllowed) {
+            pending.value = null
             _suggestionState.value = SuggestionState.Idle
-            return
+        } else {
+            pending.value = Pending(request)
         }
-
-        requestFlow.tryEmit(request)
     }
 
-    fun reset() {
-        synchronized(this) {
-            currentSessionGeneration = 0L
-            currentCompositionRevision = 0L
-            latestDispatchedSequence = 0L
-        }
+    fun reset() = synchronized(this) {
+        pending.value = null
         provisionalEvidenceMap.clear()
         _suggestionState.value = SuggestionState.Idle
     }
 
-    private fun processPredictionResult(result: PredictionResult) {
-        // Level 2 Stale Protection: Exact generation, revision & sequence validation immediately before publishing
-        synchronized(this) {
-            if (result.sessionGeneration != currentSessionGeneration ||
-                result.compositionRevision != currentCompositionRevision ||
-                result.requestSequence < latestDispatchedSequence
-            ) {
-                return
-            }
-        }
+    private fun processPredictionResult(work: Pending, result: PredictionResult) = synchronized(this) {
+        val request = work.request
+        if (pending.value !== work || result.sessionGeneration != request.sessionGeneration ||
+            result.compositionRevision != request.compositionRevision ||
+            result.requestSequence != request.requestSequence
+        ) return@synchronized
 
-        val hasCandidates = result.candidates.isNotEmpty()
+        // Validation and publication share the reset lock.
         _suggestionState.value = SuggestionState(
             candidates = result.candidates,
-            composingPrefix = "",
-            isVisible = hasCandidates,
+            composingPrefix = request.composingPrefix,
+            isVisible = result.candidates.isNotEmpty(),
             sessionGeneration = result.sessionGeneration,
             compositionRevision = result.compositionRevision
         )

@@ -53,7 +53,7 @@ class PackedBinaryLexicon(
     )
 
     fun findTopCompletions(prefix: String, limit: Int = 3): List<WordEntry> {
-        if (prefix.isEmpty()) return emptyList()
+        if (prefix.isEmpty() || limit <= 0) return emptyList()
         val searchPrefix = if (languageTag.startsWith("hi")) prefix else prefix.lowercase()
 
         // 1. Traverse to the node matching the prefix
@@ -94,6 +94,79 @@ class PackedBinaryLexicon(
         return result
     }
 
+    /**
+     * Rail-only recovery when the English prefix has no completions. Follow the
+     * literal path once. At each depth try one insertion, deletion or adjacent
+     * swap, then require an exact terminal suffix. Substitutions need touch
+     * evidence and remain the spatial decoder's responsibility.
+     */
+    internal fun recoverSingleEdit(token: String): List<WordEntry> {
+        if (!languageTag.startsWith("en") || token.length !in 4..18 ||
+            (token.first() !in 'a'..'z' && token.first() !in 'A'..'Z') ||
+            token.drop(1).any { it !in 'a'..'z' }) return emptyList()
+
+        val input = token.lowercase()
+        val hits = mutableListOf<WordEntry>()
+        val path = StringBuilder(input.length + 1)
+
+        fun children(node: Int): Int {
+            if (node == 0) return 0
+            val flags = getNodeFlags(node)
+            if (flags and FLAG_HAS_CHILDREN == 0) return 0
+            return buffer.getInt(calculateChildPointerPos(node, flags))
+        }
+
+        fun finish(node: Int, from: Int) {
+            var end = node
+            for (j in from until input.length) {
+                val siblings = if (end == 0 && j == from) rootOffset else children(end)
+                end = findChildMatchingChar(siblings, input[j])
+                if (end == 0) return
+            }
+            if (end == 0 || getNodeFlags(end) and FLAG_IS_TERMINAL == 0) return
+            val word = path.toString() + input.substring(from)
+            if (hits.none { it.word == word }) {
+                hits.add(WordEntry(buffer.getInt(getWordIdPos(end)), word,
+                    buffer.get(getFrequencyPos(end)).toInt() and 0xff))
+            }
+        }
+
+        var previous = 0
+        var siblings = rootOffset
+        for (i in input.indices) {
+            // Extra typed letter. The last letter may follow a leaf node.
+            finish(previous, i + 1)
+            if (siblings == 0) break
+            if (i < input.lastIndex && input[i] != input[i + 1]) {
+                val next = findChildMatchingChar(siblings, input[i + 1])
+                val swapped = findChildMatchingChar(children(next), input[i])
+                if (swapped != 0) {
+                    path.append(input[i + 1]).append(input[i])
+                    finish(swapped, i + 2)
+                    path.setLength(i)
+                }
+            }
+            // Missing typed letter. Visit only actual children in the trie.
+            var node = siblings
+            while (node != 0) {
+                val letter = getNodeChar(node)
+                if (letter in 'a'..'z') {
+                    path.append(letter)
+                    finish(node, i)
+                    path.setLength(i)
+                }
+                val flags = getNodeFlags(node)
+                if (flags and FLAG_HAS_SIBLING == 0) break
+                node = buffer.getInt(calculateSiblingPointerPos(node, flags))
+            }
+            previous = findChildMatchingChar(siblings, input[i])
+            if (previous == 0) break
+            path.append(input[i])
+            siblings = children(previous)
+        }
+        return hits
+    }
+
     fun containsWord(word: String): Boolean {
         if (word.isEmpty()) return false
         val searchWord = if (languageTag.startsWith("hi")) word else word.lowercase()
@@ -118,9 +191,12 @@ class PackedBinaryLexicon(
         return false
     }
 
-    fun getWordFrequency(word: String): Int {
-        if (word.isEmpty()) return 0
-        val searchWord = if (languageTag.startsWith("hi")) word else word.lowercase()
+    fun getWordFrequency(word: String): Int =
+        exactFrequency(if (languageTag.startsWith("hi")) word else word.lowercase())
+
+    /** Reads a pre-normalized key synchronously. Does not retain the caller's buffer. */
+    fun exactFrequency(searchWord: CharSequence): Int {
+        if (searchWord.isEmpty()) return 0
         var currentOffset = rootOffset
 
         for (i in searchWord.indices) {
@@ -184,6 +260,28 @@ class PackedBinaryLexicon(
         return 0
     }
 
+    /** Worker-only traversal for building a secondary spelling index once. */
+    fun visitWords(emit: (String, Int) -> Unit) {
+        val path = StringBuilder()
+        fun walk(start: Int) {
+            var node = start
+            while (node != 0) {
+                path.append(getNodeChar(node))
+                val flags = getNodeFlags(node)
+                if ((flags and FLAG_IS_TERMINAL) != 0) {
+                    emit(path.toString(), buffer.get(getFrequencyPos(node)).toInt() and 0xff)
+                }
+                if ((flags and FLAG_HAS_CHILDREN) != 0) {
+                    walk(buffer.getInt(calculateChildPointerPos(node, flags)))
+                }
+                path.setLength(path.length - 1)
+                if ((flags and FLAG_HAS_SIBLING) == 0) break
+                node = buffer.getInt(calculateSiblingPointerPos(node, flags))
+            }
+        }
+        walk(rootOffset)
+    }
+
     private fun collectSubtree(
         nodeOffset: Int,
         currentWord: StringBuilder,
@@ -198,13 +296,11 @@ class PackedBinaryLexicon(
 
         if (isTerminal) {
             val freq = buffer.get(getFrequencyPos(nodeOffset)).toInt() and 0xFF
-            val wordId = buffer.getInt(getWordIdPos(nodeOffset))
-            val entry = WordEntry(wordId = wordId, word = currentWord.toString(), frequency = freq)
-            if (minHeap.size < limit) {
-                minHeap.offer(entry)
-            } else if (entry.frequency > minHeap.peek().frequency) {
-                minHeap.poll()
-                minHeap.offer(entry)
+            // Most terminals cannot enter the heap. Avoid materializing their word and entry.
+            if (minHeap.size < limit || freq > minHeap.peek().frequency) {
+                if (minHeap.size == limit) minHeap.poll()
+                val wordId = buffer.getInt(getWordIdPos(nodeOffset))
+                minHeap.offer(WordEntry(wordId, currentWord.toString(), freq))
             }
         }
 

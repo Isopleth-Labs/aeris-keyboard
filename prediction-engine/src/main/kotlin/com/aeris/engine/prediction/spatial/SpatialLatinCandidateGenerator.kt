@@ -85,7 +85,6 @@ class SpatialLatinCandidateGenerator(
             } && !lexicon.containsWord(rawLower)
         if (candidateAlts.isEmpty() && !checkRepeat) return emptyList()
 
-        val lastPrecedingWord = precedingWords.lastOrNull()?.trim()?.lowercase()
         val hypotheses = mutableMapOf<String, Float>() // word -> totalSpatialCost
 
         // 1. Single-substitution spatial hypotheses
@@ -134,6 +133,7 @@ class SpatialLatinCandidateGenerator(
         // 3. Evaluate hypotheses against the Packed Binary Lexicon
         val candidateMap = mutableMapOf<String, PredictionCandidate>()
 
+        val bigramHits = bigramModel?.continuations(precedingWords, limit = 5).orEmpty()
         for ((hypWord, spatialCost) in hypotheses) {
             val isExactWord = lexicon.containsWord(hypWord)
             val topCompletions = if (!isExactWord && hypWord.length >= 3) {
@@ -145,12 +145,7 @@ class SpatialLatinCandidateGenerator(
                 var score = (freq - (spatialCost * spatialCostMultiplier).toInt()).coerceAtLeast(1)
 
                 // Bigram context boost if this word follows the preceding word
-                if (!lastPrecedingWord.isNullOrBlank() && bigramModel != null) {
-                    val bigramHits = bigramModel.predictNextWords(lastPrecedingWord, limit = 5)
-                    if (bigramHits.any { it.commitText.equals(hypWord, ignoreCase = true) }) {
-                        score += 50
-                    }
-                }
+                if (bigramHits.any { it.commitText.equals(hypWord, ignoreCase = true) }) score += 50
 
                 // High priority typo recovery score offset (ensures spatial recovery surfaces in top-3)
                 val finalScore = (score + 180).coerceAtLeast(100)
@@ -168,12 +163,7 @@ class SpatialLatinCandidateGenerator(
                 for (entry in topCompletions) {
                     val freq = entry.frequency
                     var score = (freq - (spatialCost * spatialCostMultiplier).toInt()).coerceAtLeast(1)
-                    if (!lastPrecedingWord.isNullOrBlank() && bigramModel != null) {
-                        val bigramHits = bigramModel.predictNextWords(lastPrecedingWord, limit = 5)
-                        if (bigramHits.any { it.commitText.equals(entry.word, ignoreCase = true) }) {
-                            score += 40
-                        }
-                    }
+                    if (bigramHits.any { it.commitText.equals(entry.word, ignoreCase = true) }) score += 40
                     val finalScore = (score + 120).coerceAtLeast(50)
                     val formatted = formatCasing(entry.word, prefix)
                     if (!candidateMap.containsKey(entry.word.lowercase())) {

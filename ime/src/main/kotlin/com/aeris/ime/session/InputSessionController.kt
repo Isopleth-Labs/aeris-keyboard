@@ -178,8 +178,9 @@ class InputSessionController(
     private val krutiDevResolver = com.aeris.engine.input.indic.KrutiDevUnicodeResolver()
     private val remingtonResolver = com.aeris.engine.input.indic.RemingtonUnicodeResolver()
     internal val hindiItransResolver = HindiItransResolver()
+    private val hindiModel = HindiTransliterationModel(useCuratedFallback = true)
     internal val transliterationEngine = MultilingualTransliterationEngine(
-        initialModels = listOf(HindiTransliterationModel()),
+        initialModels = listOf(hindiModel),
         initialLanguage = TransliterationLanguage.HINDI,
         initialMode = TransliterationMode.LOCKED_LANGUAGE
     )
@@ -189,7 +190,11 @@ class InputSessionController(
 
     internal val compositionSession = CompositionSession()
     internal val predictionEngine = DefaultPredictionEngine()
-    internal val predictionCoordinator = PredictionCoordinator(predictionEngine, coroutineScope)
+    private val railEngine = HindiRailPredictionEngine(predictionEngine, hindiModel) {
+        val config = RuntimeKeyboardConfigStore.config.value
+        config.hinglishSuggestions && !config.transliterationEnabled
+    }
+    internal val predictionCoordinator = PredictionCoordinator(railEngine, coroutineScope)
 
     private var activePresetId = RuntimeKeyboardConfigStore.config.value.presetId
     private var activeLanguageTag: String = RuntimeKeyboardConfigStore.config.value.currentLanguageTag
@@ -480,7 +485,8 @@ class InputSessionController(
 
         if (result.isComposing) {
             inputConnectionAdapter.setComposingText(result.resolvedScriptText)
-            val candidates = result.candidateAlternatives.map { tc ->
+            val candidates = ArrayList<PredictionCandidate>(result.candidateAlternatives.size + 1)
+            result.candidateAlternatives.mapTo(candidates) { tc ->
                 PredictionCandidate(
                     displayText = tc.commitText,
                     commitText = tc.commitText,
@@ -490,6 +496,14 @@ class InputSessionController(
                     languageTag = result.targetLanguage.languageTag,
                     script = result.targetLanguage.scriptTag
                 )
+            }
+            // Preserve exact spelling and casing even without the optional neural model.
+            if (result.targetLanguage == TransliterationLanguage.HINDI &&
+                result.rawLatinInput.isNotBlank() && candidates.none { it.commitText == result.rawLatinInput }) {
+                candidates.add(PredictionCandidate(
+                    result.rawLatinInput, result.rawLatinInput,
+                    com.aeris.core.model.prediction.CandidateKind.COMPLETION, "RAW_LATIN", 100, "en", "Latn"
+                ))
             }
             val req = compositionSession.replaceActiveComposition(
                 result.resolvedScriptText, CompositionSource.TRANSLITERATION
@@ -536,6 +550,13 @@ class InputSessionController(
             inputConnectionAdapter.setComposingText(topCandidate.text)
             transliterationEngine.setComposingScriptText(topCandidate.text)
             val candidates = result.candidates.map { nc ->
+                if (result.targetLanguage == TransliterationLanguage.HINDI &&
+                    nc.text == result.rawLatinInput && topCandidate.text != nc.text) {
+                    return@map PredictionCandidate(
+                        nc.text, nc.text, com.aeris.core.model.prediction.CandidateKind.COMPLETION,
+                        "RAW_LATIN", 100, "en", "Latn"
+                    )
+                }
                 PredictionCandidate(
                     displayText = nc.text,
                     commitText = nc.text,
@@ -604,7 +625,13 @@ class InputSessionController(
         configJob = coroutineScope.launch(settingsContext) {
             RuntimeKeyboardConfigStore.config.collect { config ->
                 if (config == lastSeenConfig) return@collect
+                val romanChanged = lastSeenConfig.hinglishSuggestions != config.hinglishSuggestions
                 lastSeenConfig = config
+                if (romanChanged && !config.transliterationEnabled &&
+                    activeLanguageTag == "en-US" && !_renderState.value.editorContext.layoutMode.isKeypad) {
+                    predictionCoordinator.reset()
+                    predictionCoordinator.submitRequest(compositionSession.getCurrentPredictionRequest())
+                }
 
                 val currentOptions = _renderState.value.layoutOptions
                 val newOptions = resolveOptionsForContext(_renderState.value.editorContext)
@@ -673,7 +700,10 @@ class InputSessionController(
         // Forward candidate list and metrics changes to UI render state
         coroutineScope.launch {
             predictionCoordinator.suggestionState.collect { suggestions ->
-                _renderState.update { it.copy(suggestionState = suggestions) }
+                _renderState.update {
+                    if (suggestions === predictionCoordinator.suggestionState.value) it.copy(suggestionState = suggestions)
+                    else it
+                }
             }
         }
     }
@@ -747,6 +777,11 @@ class InputSessionController(
         if (benchmarkManager?.isBenchmarkActive?.value == true) stopHumanBenchmark()
         inputConnectionAdapter.setInputConnectionProvider(icProvider)
         manualShiftState = ManualShiftState.AUTO
+        // Settings can switch the language while the IME service stays alive.
+        // Bind the next editor's layout and prediction policy to the same snapshot.
+        val currentConfig = RuntimeKeyboardConfigStore.config.value
+        activeLanguageTag = currentConfig.currentLanguageTag
+        activePresetId = currentConfig.presetId
         val context = EditorContextParser.parse(editorInfo)
         AlphaObservationRecorder.onEditorSessionStarted(context)
         this.context?.let { ctx -> ContinuousTelemetryManager.onEditorSessionStarted(ctx, context) }
@@ -790,6 +825,9 @@ class InputSessionController(
 
         val policy = resolvePredictionPolicy(context)
         compositionSession.startNewSession(policy)
+        if (policy.predictionsAllowed && activeLanguageTag == "en-US") {
+            coroutineScope.launch(Dispatchers.Default) { railEngine.prepareRoman() }
+        }
         predictionCoordinator.reset()
         krutiDevResolver.reset()
         remingtonResolver.reset()
@@ -925,6 +963,7 @@ class InputSessionController(
         if (moved && !firstCursorSync) {
             lastSpaceTimestamp = 0L
             if (waitingTaps.isNotEmpty()) onTouchCancel()
+            predictionCoordinator.reset()
         }
 
         if (newSelStart != newSelEnd) {
@@ -1812,6 +1851,16 @@ class InputSessionController(
         }
     }
 
+    /** UI taps must still belong to the live composition when the finger lifts. */
+    internal fun acceptVisibleSuggestion(candidate: PredictionCandidate) = synchronized(editLock) {
+        val state = predictionCoordinator.suggestionState.value
+        if (!state.isVisible || state !== _renderState.value.suggestionState ||
+            state.sessionGeneration != compositionSession.currentGeneration ||
+            state.compositionRevision != compositionSession.currentRevision ||
+            candidate !in state.candidates) return@synchronized
+        onSuggestionCandidateClicked(candidate)
+    }
+
     fun onSuggestionCandidateClicked(candidate: PredictionCandidate) = runInternalEdit {
         val policy = resolvePredictionPolicy(_renderState.value.editorContext)
         if (!policy.predictionsAllowed) return@runInternalEdit
@@ -1827,9 +1876,11 @@ class InputSessionController(
         }
         inputConnectionAdapter.acceptComposingCandidate(
             text = plan.textToCommit,
-            fallbackReplacementLength = plan.charsToDeleteBeforeCursor
+            // Android excludes the composing span from deleteSurroundingText.
+            fallbackReplacementLength = if (transliterationEngine.isComposing) 0 else plan.charsToDeleteBeforeCursor
         )
-        if (policy.learningAllowed && candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
+        if (policy.learningAllowed && ' ' !in candidate.commitText &&
+            candidate.kind != com.aeris.core.model.prediction.CandidateKind.TRANSLITERATION) {
             predictionEngine.learnWord(candidate.commitText, policy)
         }
         if (activePresetId == LayoutPresetId.HINDI_PHONETIC_ITRANS ||
@@ -1838,6 +1889,9 @@ class InputSessionController(
         }
         val translitPolicy = resolveTransliterationPolicy()
         if (translitPolicy.enabled) {
+            activeNeuralInferenceJob?.cancel()
+            activeNeuralInferenceJob = null
+            currentTransliterationTouches.clear()
             transliterationEngine.recordCommittedToken(candidate.commitText)
             transliterationEngine.resetEmptyState()
             transliterationSessionGeneration++
@@ -2076,7 +2130,7 @@ class InputSessionController(
                     )
                     val result = transliterationEngine.evaluateRequest(request)
                     if (applyTransliterationResult(result)) {
-                        transliterationEngine.onCharacterInput(char)
+                        transliterationEngine.adoptCharacter(char, result)
                         if (expectedCursorPosition >= 0) {
                             expectedCursorPosition += (result.resolvedScriptText.length - previousLength)
                         }

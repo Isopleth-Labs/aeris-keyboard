@@ -47,7 +47,7 @@ class EnglishPredictionModel(
         limit: Int
     ): List<PredictionCandidate> {
         val candidateMap = mutableMapOf<String, PredictionCandidate>()
-        val lastPrecedingWord = precedingWords.lastOrNull()?.trim()?.lowercase()
+        if (!policy.predictionsAllowed || prefix.isBlank() || limit <= 0) return emptyList()
 
         // 1. High-confidence Autocorrect Candidate (if available and allowed)
         if (policy.correctionsAllowed) {
@@ -80,45 +80,43 @@ class EnglishPredictionModel(
             }
         }
 
-        // 3. Packed Binary Lexicon literal query
-        val lexiconEntries = lexicon.findTopCompletions(prefix, limit = limit)
-        for (entry in lexiconEntries) {
-            val formattedWord = formatCasing(entry.word, prefix)
-            val key = formattedWord.lowercase()
-            if (candidateMap.containsKey(key)) continue
-
-            // Compute deterministic blended score
-            var score = entry.frequency
-
-            // Exact match boost (e.g. typing "he" -> "he" is valid word)
-            if (entry.word.equals(prefix, ignoreCase = true)) {
-                score += 30
-            }
-
-            // Bigram context boost if this word frequently follows the preceding word
-            if (!lastPrecedingWord.isNullOrBlank()) {
-                val bigramCandidates = bigramModel.predictNextWords(lastPrecedingWord, limit = 5)
-                val bigramMatch = bigramCandidates.firstOrNull { it.commitText.equals(entry.word, ignoreCase = true) }
-                if (bigramMatch != null) {
-                    score += 40
-                }
-            }
-
+        // Retrieve contextual words independently. A six-word unigram shortlist
+        // can otherwise exclude "morning" before "good m" is even scored.
+        val context = bigramModel.continuations(precedingWords, prefix, limit)
+        val entries = lexicon.findTopCompletions(prefix, limit)
+        fun complete(word: String, frequency: Int, rank: Int) {
+            val key = word.lowercase()
+            if (key in candidateMap) return
+            val text = formatCasing(word, prefix)
+            val exact = word.equals(prefix, ignoreCase = true)
+            val lexical = frequency + if (exact) 30 else 0
+            // The contextual band beats generic completions, below known corrections.
+            val score = if (rank < 0) lexical else maxOf(lexical, 278 - rank.coerceAtMost(15))
             candidateMap[key] = PredictionCandidate(
-                displayText = formattedWord,
-                commitText = formattedWord,
-                kind = CandidateKind.COMPLETION,
-                source = "lexicon",
-                score = score,
-                languageTag = policy.languageTag
+                text, text, CandidateKind.COMPLETION,
+                if (rank < 0) "lexicon" else "context_prefix", score, policy.languageTag
             )
+        }
+        for ((rank, c) in context.withIndex()) {
+            complete(c.commitText, lexicon.getWordFrequency(c.commitText), rank)
+        }
+        for (entry in entries) complete(entry.word, entry.frequency, -1)
+
+        if (entries.isEmpty() && candidateMap.isEmpty() && policy.correctionsAllowed) {
+            for (match in lexicon.recoverSingleEdit(prefix)) {
+                val text = formatCasing(match.word, prefix)
+                candidateMap[match.word] = PredictionCandidate(
+                    text, text, CandidateKind.CORRECTION, "typing_edit",
+                    match.frequency.coerceAtLeast(1), policy.languageTag
+                )
+            }
         }
 
         // Sort by deterministic score descending, with deterministic alphabetic tie-break
         return candidateMap.values.sortedWith(
             compareByDescending<PredictionCandidate> { it.score }
                 .thenBy { it.displayText }
-        )
+        ).take(limit)
     }
 
     override fun predictNextWords(
@@ -127,8 +125,8 @@ class EnglishPredictionModel(
         limit: Int
     ): List<PredictionCandidate> {
         if (precedingWords.isEmpty()) return emptyList()
-        val lastWord = precedingWords.last().trim()
-        val candidates = bigramModel.predictNextWords(lastWord, limit = limit)
+        if (!policy.predictionsAllowed) return emptyList()
+        val candidates = bigramModel.continuations(precedingWords, limit = limit)
         return candidates.map { it.copy(languageTag = policy.languageTag) }
     }
 

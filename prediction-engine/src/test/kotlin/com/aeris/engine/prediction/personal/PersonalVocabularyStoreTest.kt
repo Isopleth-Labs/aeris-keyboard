@@ -20,6 +20,19 @@ class PersonalVocabularyStoreTest {
     }
 
     @Test
+    fun boundedLookupKeepsCountsCasingAndStableTies() {
+        val store = InMemoryPersonalVocabularyStore()
+        for (word in listOf("Note", "Notebook", "Notepad", "Nothing", "Notice", "Nothing", "Notice")) {
+            store.learnWord(word, PredictionPolicy.Default)
+        }
+        assertEquals(listOf("Nothing", "Notice", "Note"), store.findCandidates("no", 3).map { it.commitText })
+        assertEquals(listOf("Notebook", "Notepad"), store.findCandidates("NOTE", 2).map { it.commitText })
+        assertTrue(store.findCandidates("n", 0).isEmpty())
+        store.clear()
+        assertTrue(store.findCandidates("no").isEmpty())
+    }
+
+    @Test
     fun testSensitiveContextDoesNotLearn() {
         val store = InMemoryPersonalVocabularyStore()
         store.learnWord("SecretPassword123", PredictionPolicy.Suppressed)

@@ -23,6 +23,8 @@ import java.text.Normalizer
  */
 class CodeSwitchModel private constructor(
     private val commonEnglishWords: Set<String>,
+    /** Same loanword vocabulary, separated from English function words. */
+    val contentWords: Set<String>,
     private val ambiguousWords: Set<String>,
     private val englishPrecedingCollocations: Map<String, Set<String>>,
     private val englishFollowingCollocations: Map<String, Set<String>>,
@@ -233,7 +235,7 @@ class CodeSwitchModel private constructor(
             val englishWords = HashSet<String>(600)
 
             // Technology, office, daily life nouns & verbs
-            val vocabulary = listOf(
+            val content = linkedSetOf(
                 "meeting", "project", "report", "call", "office", "work", "client", "team", "manager",
                 "status", "update", "email", "send", "receive", "check", "verify", "code", "branch",
                 "commit", "merge", "review", "bug", "issue", "fix", "deploy", "server", "app", "mobile",
@@ -267,6 +269,9 @@ class CodeSwitchModel private constructor(
                 "commission", "failure", "station", "market", "presentation", "chill",
                 "river", "auto",
 
+            )
+            englishWords.addAll(content)
+            val vocabulary = listOf(
                 // Common English grammatical & function words
                 "the", "this", "that", "these", "those", "there", "here", "what", "which", "who",
                 "how", "when", "where", "why", "and", "but", "or", "because", "so", "if", "then",
@@ -374,6 +379,7 @@ class CodeSwitchModel private constructor(
 
             return CodeSwitchModel(
                 commonEnglishWords = englishWords,
+                contentWords = content,
                 ambiguousWords = ambiguous,
                 englishPrecedingCollocations = engPreceders,
                 englishFollowingCollocations = engFollowing,

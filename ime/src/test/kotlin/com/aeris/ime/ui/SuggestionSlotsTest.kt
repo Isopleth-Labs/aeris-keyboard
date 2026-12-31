@@ -11,13 +11,23 @@ class SuggestionSlotsTest {
     private val second = first.copy(displayText = "two", commitText = "two")
     private val third = first.copy(displayText = "three", commitText = "three")
 
-    @Test fun singletonIsCenteredAndFurtherResultsKeepRankOrder() {
+    @Test fun bestResultStaysCenteredWhenAlternativesArrive() {
         val single = SuggestionState(listOf(first))
         assertEquals(SuggestionSlots(null, first, null, true), single.visibleSlots())
-        assertEquals(SuggestionSlots(first, second, null, true), SuggestionState(listOf(first, second)).visibleSlots())
+        assertEquals(SuggestionSlots(second, first, null, true), SuggestionState(listOf(first, second)).visibleSlots())
         val three = SuggestionState(listOf(first, second, third))
-        assertEquals(SuggestionSlots(first, second, third, true), three.visibleSlots())
+        assertEquals(SuggestionSlots(second, first, third, true), three.visibleSlots())
         assertEquals(three.visibleSlots(), three.copy(candidates = three.candidates + first).visibleSlots())
+    }
+
+    @Test fun romanChoiceStaysLeftOfTheLiveHindiPreview() {
+        val roman = first.copy(source = "RAW_LATIN")
+        val preview = second.copy(kind = CandidateKind.TRANSLITERATION)
+        val slots = SuggestionState(listOf(roman, preview, third)).visibleSlots()
+        assertSame(roman, slots.left)
+        assertSame(preview, slots.center)
+        assertSame(third, slots.right)
+        assertSame(roman, SuggestionState(listOf(roman)).visibleSlots().center)
     }
 
     @Test fun ignoreRevisionOnlyChangesButPropagateCommitChanges() {

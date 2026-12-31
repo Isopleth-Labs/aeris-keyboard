@@ -66,6 +66,7 @@ data class RuntimeKeyboardConfig(
     val enabledLanguageTags: List<String> = LanguageDefinitions.DEFAULT_ENABLED_LANGUAGE_TAGS,
     val currentLanguageTag: String = LanguageDefinitions.DEFAULT_CURRENT_LANGUAGE_TAG,
     val transliterationEnabled: Boolean = false,
+    val hinglishSuggestions: Boolean = true,
     val transliterationTargetLanguage: TransliterationLanguage = TransliterationLanguage.HINDI,
     val transliterationMode: TransliterationMode = TransliterationMode.LOCKED_LANGUAGE,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
@@ -302,6 +303,10 @@ object RuntimeKeyboardConfigStore {
 
     fun setHapticTimingPoint(point: HapticTimingPoint) {
         update { it.copy(hapticTimingPoint = point) }
+    }
+
+    fun setHinglishSuggestions(enabled: Boolean) {
+        update { it.copy(hinglishSuggestions = enabled) }
     }
 
     fun setTransliterationEnabled(enabled: Boolean) {

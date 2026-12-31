@@ -34,53 +34,43 @@ class HindiPredictionModel(
         policy: PredictionPolicy,
         limit: Int
     ): List<PredictionCandidate> {
-        if (prefix.isBlank()) return emptyList()
+        if (!policy.predictionsAllowed || prefix.isBlank() || limit <= 0) return emptyList()
         val normalizedPrefix = IndicUnicodeNormalizer.normalizeForLookup(prefix)
         if (normalizedPrefix.isEmpty()) return emptyList()
 
         val candidateMap = mutableMapOf<String, PredictionCandidate>()
-        val lastPrecedingWord = precedingWords.lastOrNull()?.trim()?.let {
-            IndicUnicodeNormalizer.normalizeForLookup(it)
-        }
-
-        // 1. Query Packed Binary Lexicon
-        val lexiconEntries = lexicon.findTopCompletions(normalizedPrefix, limit = limit)
-        for (entry in lexiconEntries) {
-            val word = IndicUnicodeNormalizer.normalizeForCommit(entry.word).value
-            val key = entry.word
-            if (candidateMap.containsKey(key)) continue
-
-            var score = entry.frequency
-
-            // Exact match boost
-            if (entry.word == normalizedPrefix) {
-                score += 30
-            }
-
-            // Bigram context boost if this word frequently follows the preceding word
-            if (!lastPrecedingWord.isNullOrBlank()) {
-                val bigramCandidates = bigramModel.predictNextWords(lastPrecedingWord, limit = 5)
-                val bigramMatch = bigramCandidates.firstOrNull { it.commitText == entry.word }
-                if (bigramMatch != null) {
-                    score += 40
-                }
-            }
-
-            candidateMap[key] = PredictionCandidate(
-                displayText = word,
-                commitText = word,
-                kind = CandidateKind.COMPLETION,
-                source = "hindi_lexicon",
-                score = score,
-                languageTag = policy.languageTag
+        val context = bigramModel.continuations(precedingWords, normalizedPrefix, limit)
+        fun complete(raw: String, frequency: Int, rank: Int) {
+            val word = IndicUnicodeNormalizer.normalizeForCommit(raw).value
+            if (word in candidateMap) return
+            val lexical = frequency + if (word == normalizedPrefix) 30 else 0
+            val score = if (rank < 0) lexical else maxOf(lexical, 278 - rank.coerceAtMost(15))
+            candidateMap[word] = PredictionCandidate(
+                word, word, CandidateKind.COMPLETION,
+                if (rank < 0) "hindi_lexicon" else "context_prefix",
+                score, policy.languageTag, "Deva"
             )
+        }
+        // Most bootstrap transitions were observed only once. Do not let one
+        // observation eject a common completion after just one base letter.
+        // Keep the original frequency bonus inside that shortlist. A repeated
+        // link or a longer prefix can retrieve a word outside it.
+        for ((rank, c) in context.withIndex()) {
+            if (normalizedPrefix.length > 1 || c.score > 1) {
+                complete(c.commitText, lexicon.getWordFrequency(c.commitText), rank)
+            }
+        }
+        val useWeakBonus = normalizedPrefix.length == 1 && context.none { it.score > 1 }
+        for (entry in lexicon.findTopCompletions(normalizedPrefix, limit)) {
+            val bonus = if (useWeakBonus && context.any { it.commitText == entry.word }) 40 else 0
+            complete(entry.word, entry.frequency + bonus, -1)
         }
 
         // Sort descending by score, deterministic tie-break by Unicode display text
         return candidateMap.values.sortedWith(
             compareByDescending<PredictionCandidate> { it.score }
                 .thenBy { it.displayText }
-        )
+        ).take(limit)
     }
 
     override fun predictNextWords(
@@ -89,8 +79,8 @@ class HindiPredictionModel(
         limit: Int
     ): List<PredictionCandidate> {
         if (precedingWords.isEmpty()) return emptyList()
-        val lastWord = precedingWords.last().trim()
-        val bigramCandidates = bigramModel.predictNextWords(lastWord, limit = limit)
+        if (!policy.predictionsAllowed || limit <= 0) return emptyList()
+        val bigramCandidates = bigramModel.continuations(precedingWords, limit = limit)
 
         if (bigramCandidates.size >= limit) {
             return bigramCandidates.map { it.copy(languageTag = policy.languageTag) }

@@ -17,47 +17,62 @@ import java.io.InputStream
  * Ordered descending by bigram transition score, tie-break by Unicode code points.
  */
 class SparseBigramModel(
-    private val transitions: Map<String, List<Pair<String, Int>>>,
+    transitions: Map<String, List<Pair<String, Int>>>,
     val languageTag: String = "hi-IN"
 ) {
+    // Sort static transitions once. Never retain request strings or editor history.
+    private val transitions = transitions.mapValues { (_, row) ->
+        row.sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first })
+    }
+    private val hasPhrases = transitions.keys.any { ' ' in it }
+
+    private fun normalize(word: String): String =
+        if (languageTag.startsWith("hi")) IndicUnicodeNormalizer.normalizeForLookup(word)
+        else word.trim().lowercase()
 
     fun predictNextWords(
         previousWord: String,
         limit: Int = 3,
         allowBackoff: Boolean = false
     ): List<PredictionCandidate> {
-        if (previousWord.isBlank()) return emptyList()
-        val normalized = if (languageTag.startsWith("hi")) {
-            IndicUnicodeNormalizer.normalizeForLookup(previousWord)
-        } else {
-            previousWord.trim().lowercase()
-        }
+        if (previousWord.isBlank() || limit <= 0) return emptyList()
+        val row = transitions[normalize(previousWord)]
+        if (row != null) return candidates(row, limit, "sparse_bigram")
+        if (!allowBackoff || !languageTag.startsWith("en")) return emptyList()
+        return candidates(listOf("the" to 200, "to" to 190, "and" to 180), limit, "unigram_backoff")
+    }
 
-        val hasDirectMatch = transitions.containsKey(normalized)
-        val matches = transitions[normalized] ?: if (allowBackoff && languageTag.startsWith("en")) {
-            listOf("the" to 200, "to" to 190, "and" to 180)
-        } else {
-            return emptyList()
-        }
+    private fun candidates(
+        row: List<Pair<String, Int>>, limit: Int, source: String
+    ): List<PredictionCandidate> = row.take(limit).map { (word, score) ->
+        PredictionCandidate(word, word, CandidateKind.NEXT_WORD, source, score, languageTag)
+    }
 
-        val sourceTag = if (hasDirectMatch) "sparse_bigram" else "unigram_backoff"
-
-        return matches
-            .sortedWith(
-                compareByDescending<Pair<String, Int>> { it.second }
-                    .thenBy { it.first }
-            )
-            .take(limit)
-            .map { (word, freq) ->
-                PredictionCandidate(
-                    displayText = word,
-                    commitText = word,
-                    kind = CandidateKind.NEXT_WORD,
-                    source = sourceTag,
-                    score = freq,
-                    languageTag = languageTag
-                )
+    /** Match the prefix before clipping. A phrase match gets first refusal on each slot. */
+    fun continuations(
+        history: List<String>, prefix: String = "", limit: Int = 3
+    ): List<PredictionCandidate> {
+        if (history.isEmpty() || limit <= 0) return emptyList()
+        val last = normalize(history.last())
+        if (last.isEmpty()) return emptyList()
+        val pair = if (hasPhrases && history.size >= 2) {
+            transitions[normalize(history[history.lastIndex - 1]) + " " + last]
+        } else null
+        val single = transitions[last]
+        if (pair == null && single == null) return emptyList()
+        val start = normalize(prefix)
+        val matches = ArrayList<PredictionCandidate>(minOf(limit, 8))
+        fun append(row: List<Pair<String, Int>>?, source: String) {
+            for ((word, score) in row.orEmpty()) {
+                if (matches.size == limit) break
+                if (word.startsWith(start) && matches.none { it.commitText == word }) {
+                    matches.add(PredictionCandidate(word, word, CandidateKind.NEXT_WORD, source, score, languageTag))
+                }
             }
+        }
+        append(pair, "phrase")
+        append(single, "sparse_bigram")
+        return matches
     }
 
     val uniqueContextCount: Int get() = transitions.size
