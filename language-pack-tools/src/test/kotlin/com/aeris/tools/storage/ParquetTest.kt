@@ -17,6 +17,19 @@ import org.junit.Assert.assertTrue
 class ParquetTest {
 
     @Test
+    fun offlineStorageDoesNotLoadHadoopWebServices() {
+        val loader = javaClass.classLoader
+        listOf(
+            "org/eclipse/jetty/http/HttpParser.class",
+            "org/eclipse/jetty/server/Server.class",
+            "org/eclipse/jetty/security/SecurityHandler.class",
+            "org/eclipse/jetty/websocket/client/WebSocketClient.class"
+        ).forEach { path ->
+            org.junit.Assert.assertNull("Unexpected Hadoop HTTP dependency: $path", loader.getResource(path))
+        }
+    }
+
+    @Test
     fun testParquetReadWrite() {
         val schemaJson = """
             {

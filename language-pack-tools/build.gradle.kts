@@ -13,21 +13,38 @@ dependencies {
     implementation(project(":prediction-engine"))
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
+    implementation(platform(libs.nettysecurity))
+    implementation(platform(libs.jacksonsecurity))
+    implementation(platform(libs.kerbysecurity))
+    implementation(platform(libs.jettysecurity))
+    // Hadoop, Arrow and Parquet are host tools. Do not add their dependencies to Android.
+    constraints {
+        implementation(libs.snappysecurity)
+        implementation(libs.aircompressorsecurity)
+        implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+        implementation(libs.beanutilssecurity)
+        implementation(libs.zookeepersecurity)
+        implementation(libs.guavasecurity)
+        implementation(libs.configurationsecurity)
+        implementation(libs.nimbussecurity)
+    }
     implementation(libs.arrow.vector)
     implementation(libs.arrow.memory.netty)
     implementation(libs.parquet.avro) {
         exclude(group = "org.slf4j")
     }
-    implementation(libs.hadoop.common) {
+    // Local Parquet files need Hadoop's file APIs, never cluster web or YARN socket clients.
+    fun ExternalModuleDependency.localFilesOnly() {
         exclude(group = "org.slf4j")
         exclude(group = "log4j")
         exclude(group = "ch.qos.reload4j")
+        exclude(group = "org.eclipse.jetty", module = "jetty-server")
+        exclude(group = "org.eclipse.jetty", module = "jetty-servlet")
+        exclude(group = "org.eclipse.jetty", module = "jetty-webapp")
+        exclude(group = "org.eclipse.jetty.websocket", module = "websocket-client")
     }
-    implementation(libs.hadoop.mapreduce.client.core) {
-        exclude(group = "org.slf4j")
-        exclude(group = "log4j")
-        exclude(group = "ch.qos.reload4j")
-    }
+    implementation(libs.hadoop.common) { localFilesOnly() }
+    implementation(libs.hadoop.mapreduce.client.core) { localFilesOnly() }
     testImplementation(libs.junit)
 }
 
