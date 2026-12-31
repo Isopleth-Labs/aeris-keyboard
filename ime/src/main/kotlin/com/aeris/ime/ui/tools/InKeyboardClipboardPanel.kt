@@ -52,6 +52,13 @@ private fun <T> ClipboardManager.readTextItem(
     }
 }
 
+internal class ClipboardPreviewListener(
+    private val readPreview: () -> ClipboardPreview?,
+    private val update: (ClipboardPreview?) -> Unit
+) : ClipboardManager.OnPrimaryClipChangedListener {
+    override fun onPrimaryClipChanged() = update(readPreview())
+}
+
 @Composable
 fun InKeyboardClipboardPanel(
     colors: KeyboardColors,
@@ -63,9 +70,12 @@ fun InKeyboardClipboardPanel(
     val manager = remember(context) { context.getSystemService(ClipboardManager::class.java) }
     var preview by remember(manager) { mutableStateOf<ClipboardPreview?>(null) }
     DisposableEffect(manager) {
-        val listener = ClipboardManager.OnPrimaryClipChangedListener { preview = null }
+        val listener = ClipboardPreviewListener(
+            readPreview = { manager?.readTextItem(ClipboardPreview.Companion::create) },
+            update = { preview = it }
+        )
         manager?.addPrimaryClipChangedListener(listener)
-        preview = manager?.readTextItem(ClipboardPreview.Companion::create)
+        listener.onPrimaryClipChanged()
         onDispose { manager?.removePrimaryClipChangedListener(listener) }
     }
     val item = preview
@@ -167,8 +177,7 @@ fun InKeyboardClipboardPanel(
                     .background(Color(colors.keySurface), shape = RoundedCornerShape(10.dp))
                     .clickable {
                         val text = manager?.readTextItem(item::pasteIfCurrent)
-                        preview = null
-                        if (text != null) onPasteText(text)
+                        if (text != null) onPasteText(text) else preview = null
                     }
                     .padding(12.dp)
             ) {

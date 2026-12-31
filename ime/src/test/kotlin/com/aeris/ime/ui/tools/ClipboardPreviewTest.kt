@@ -5,6 +5,25 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ClipboardPreviewTest {
+    @Test fun openPanelRefreshesOnChangeWithoutRevealingSensitiveText() {
+        var current = ClipboardPreview.create(1, false, "first")
+        var shown: ClipboardPreview? = null
+        val listener = ClipboardPreviewListener({ current }, { shown = it })
+        listener.onPrimaryClipChanged()
+        val previous = requireNotNull(shown)
+        assertEquals("first", previous.label)
+        current = ClipboardPreview.create(2, false, "second")
+        listener.onPrimaryClipChanged()
+        assertEquals("second", shown?.label)
+        assertNull(previous.pasteIfCurrent(2, false, "second"))
+        current = ClipboardPreview.create(3, true, "synthetic")
+        listener.onPrimaryClipChanged()
+        assertEquals("Paste sensitive text", shown?.label)
+        current = null
+        listener.onPrimaryClipChanged()
+        assertNull(shown)
+    }
+
     @Test fun plainTextRequiresCurrentItem() {
         val preview = requireNotNull(ClipboardPreview.create(10L, false, "sample"))
         assertEquals("sample", preview.label)
