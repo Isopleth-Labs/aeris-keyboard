@@ -109,7 +109,14 @@ jobs:
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           cert=$("$signer" verify --print-certs candidate.apk)
           if grep -qi 'CN=Android Debug' <<< "$cert"; then exit 1; fi
-          actual=$(awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}' <<< "$cert")
+          # Build Tools 37 reports one line per signing scheme. Reject unknown
+          # digest formats and require one distinct signing certificate.
+          actual=$(awk '
+            /certificate SHA-256 digest:/ {
+              if ($0 !~ /^(Signer #[0-9]+|V[0-9]+([.][0-9]+)? Signer( #[0-9]+)?:) certificate SHA-256 digest: [[:xdigit:]]+$/ || length($NF) != 64) exit 1
+              print tolower($NF)
+            }
+          ' <<< "$cert" | sort -u)
           [[ "${actual,,}" == "${EXPECTED_CERT,,}" ]] || exit 1
           aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -1)
           manifest=$("$aapt2" dump badging candidate.apk)
