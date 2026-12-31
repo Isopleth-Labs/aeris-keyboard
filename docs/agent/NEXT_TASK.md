@@ -1,5 +1,9 @@
 # Aeris Project Continuity — Next Executable Task
 
+## 2026-12-27 | Complete protected security review
+
+Check required CI, all four CodeQL languages, CodeRabbit and independent approval for the host dependency branch, PR #34 and test JSON PR #13. Preserve PR #31. Refresh the resolved graphs and Dependabot after integration. Track the Kotlin compiler upgrade separately with D8, R8 and Compose compatibility. Do not deploy a release for this review.
+
 ## 2026-12-21 | PR 29 follow-up
 
 Check [PR 29](https://github.com/Isopleth-Labs/aeris-keyboard/pull/29) against its exact head. Keep main protected. Check new inline reviews, unresolved discussions, up-to-date branch, required approval and Build & Verify Core Engines. Keep this PR open until those gates and the requested review are complete. See [evidence](PR29_REVIEW.md). Preserve frozen Indic weights and the original Hindi parity test.
