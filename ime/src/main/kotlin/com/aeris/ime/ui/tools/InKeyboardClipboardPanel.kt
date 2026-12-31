@@ -1,27 +1,24 @@
 package com.aeris.ime.ui.tools
 
-import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +30,35 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aeris.core.model.render.KeyboardColors
 
+// Use the documented literal so Android 8–12 can also honor the sensitive flag.
+private const val SENSITIVE_CLIP = "android.content.extra.IS_SENSITIVE"
+
+private fun <T> ClipboardManager.readTextItem(
+    action: (Long, Boolean, CharSequence?) -> T?
+): T? {
+    return try {
+        val clip = primaryClip ?: return null
+        if (clip.itemCount == 0) return null
+        val description = clip.description
+        val extras = description.extras
+        val sensitive = extras != null && extras.containsKey(SENSITIVE_CLIP) &&
+            extras.getBoolean(SENSITIVE_CLIP, true)
+        // Never resolve a URI or serialize an Intent as a text preview.
+        action(description.timestamp, sensitive, clip.getItemAt(0).text)
+    } catch (_: SecurityException) {
+        null // Access may be revoked as focus changes.
+    } catch (_: android.os.BadParcelableException) {
+        null // Reject malformed clipboard metadata without logging it.
+    }
+}
+
+internal class ClipboardPreviewListener(
+    private val readPreview: () -> ClipboardPreview?,
+    private val update: (ClipboardPreview?) -> Unit
+) : ClipboardManager.OnPrimaryClipChangedListener {
+    override fun onPrimaryClipChanged() = update(readPreview())
+}
+
 @Composable
 fun InKeyboardClipboardPanel(
     colors: KeyboardColors,
@@ -41,22 +67,18 @@ fun InKeyboardClipboardPanel(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val clipItems = remember { mutableStateListOf<String>() }
-
-    LaunchedEffect(Unit) {
-        try {
-            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-            if (cm != null && cm.hasPrimaryClip()) {
-                val clip = cm.primaryClip
-                if (clip != null && clip.itemCount > 0) {
-                    val text = clip.getItemAt(0).coerceToText(context).toString()
-                    if (text.isNotBlank() && !clipItems.contains(text)) {
-                        clipItems.add(text)
-                    }
-                }
-            }
-        } catch (_: Exception) {}
+    val manager = remember(context) { context.getSystemService(ClipboardManager::class.java) }
+    var preview by remember(manager) { mutableStateOf<ClipboardPreview?>(null) }
+    DisposableEffect(manager) {
+        val listener = ClipboardPreviewListener(
+            readPreview = { manager?.readTextItem(ClipboardPreview.Companion::create) },
+            update = { preview = it }
+        )
+        manager?.addPrimaryClipChangedListener(listener)
+        listener.onPrimaryClipChanged()
+        onDispose { manager?.removePrimaryClipChangedListener(listener) }
     }
+    val item = preview
 
     Column(
         modifier = modifier
@@ -97,13 +119,13 @@ fun InKeyboardClipboardPanel(
             )
 
             // Clear button
-            if (clipItems.isNotEmpty()) {
+            if (item != null) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .height(32.dp)
                         .background(Color(colors.keySurface), shape = RoundedCornerShape(8.dp))
-                        .clickable { clipItems.clear() }
+                        .clickable { preview = null }
                         .padding(horizontal = 10.dp)
                 ) {
                     Text(
@@ -118,7 +140,7 @@ fun InKeyboardClipboardPanel(
         }
 
         // Content
-        if (clipItems.isEmpty()) {
+        if (item == null) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -148,32 +170,24 @@ fun InKeyboardClipboardPanel(
                 }
             }
         } else {
-            LazyColumn(
-                contentPadding = PaddingValues(vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+            Box(
                 modifier = Modifier
-                    .weight(1f)
                     .fillMaxWidth()
-            ) {
-                items(clipItems) { text ->
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(Color(colors.keySurface), shape = RoundedCornerShape(10.dp))
-                            .clickable {
-                                onPasteText(text)
-                            }
-                            .padding(12.dp)
-                    ) {
-                        Text(
-                            text = text,
-                            color = Color(colors.labelColor),
-                            fontSize = 14.sp,
-                            maxLines = 4,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                    .padding(vertical = 6.dp)
+                    .background(Color(colors.keySurface), shape = RoundedCornerShape(10.dp))
+                    .clickable {
+                        val text = manager?.readTextItem(item::pasteIfCurrent)
+                        if (text != null) onPasteText(text) else preview = null
                     }
-                }
+                    .padding(12.dp)
+            ) {
+                Text(
+                    text = item.label,
+                    color = Color(colors.labelColor),
+                    fontSize = 14.sp,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }

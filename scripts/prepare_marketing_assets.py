@@ -5,8 +5,7 @@ Creates truthful, high-resolution, stripped-metadata WebP assets for README and 
 """
 
 import os
-import sys
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image
 
 ASSETS_DIR = os.path.join("docs", "assets")
 os.makedirs(ASSETS_DIR, exist_ok=True)
@@ -37,7 +36,6 @@ def sanitize_hero_board():
     
     # Coordinates scale factor
     sf = target_w / w
-    draw = ImageDraw.Draw(im_scaled)
 
     # In Privacy & Security card:
     # Notice the last two items in 527641.jpg are at roughly:

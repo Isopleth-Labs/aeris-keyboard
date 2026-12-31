@@ -133,3 +133,6 @@ Thumbs.db
 ehthumbs.db
 desktop.ini
 
+# Local security scan reports
+/scripts/audit_results_summary.json
+/scripts/critical_findings.json

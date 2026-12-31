@@ -16,7 +16,6 @@ import unittest
 import os
 import sys
 import torch
-import torch.nn.functional as F
 import unicodedata
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
