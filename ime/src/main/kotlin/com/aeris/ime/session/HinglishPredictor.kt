@@ -77,12 +77,17 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         return state
     }
 
-    // A separate dative marker has the same agreement role as a joined form
-    // (आप को / आपको). Do not let a dative pronoun govern subject agreement.
+    // Case-marked pronouns do not govern subject agreement. A separated
+    // dative (आप को) has the same role as its joined spelling (आपको).
     private fun agreementSubject(state: Context): String? =
         state.native.indices.reversed().firstOrNull {
-            state.native[it] in subjects && state.native.getOrNull(it + 1) != "को"
+            state.native[it] in subjects && state.native.getOrNull(it + 1) !in caseMarkers
         }?.let { state.native[it] }
+
+    private fun endsInDative(words: List<String>, endExclusive: Int = words.size): Boolean =
+        words.getOrNull(endExclusive - 1) in dative ||
+            (words.getOrNull(endExclusive - 1) == "को" &&
+                words.getOrNull(endExclusive - 2) in subjects)
 
     // Morphosyntactic preferences. These are orderings, never corpus counts.
     // Resolve every output through an actual dictionary entry.
@@ -91,7 +96,8 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         return when {
             subject == "मैं" -> listOf("हूँ", "हूं", "था")
             subject == "तुम" -> listOf("हो", "थे", "हैं")
-            subject == "हम" || subject == "आप" || ending == "रहे" -> listOf("हैं", "थे", "हो")
+            subject == "हम" || subject == "आप" || ending == "रहे" || ending.endsWith("ते") ->
+                listOf("हैं", "थे", "हो")
             else -> listOf("है", "था", "हूँ")
         }
     }
@@ -114,7 +120,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             state.loan || recent?.category == "LOANWORD" -> prefer("है", "का", "में", "को", "कर")
             last.isEmpty() -> prefer("है", "का", "को")
             recent?.category == "ASPECT" -> copula(state, last).forEach(::offer)
-            last in dative -> prefer("लगता", "पता", "नहीं")
+            endsInDative(state.native) -> prefer("लगता", "पता", "नहीं")
             last == "कैसे" || last == "कहाँ" -> when {
                 "आप" in state.native -> prefer("हैं", "थे")
                 "तुम" in state.native -> prefer("हो", "थे")
@@ -125,7 +131,8 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
                 if (pluralAddress(state)) prefer("रहे", "रही", "रहा")
                 else prefer("रहा", "रही", "रहे")
             }
-            recent?.category == "NEGATION" && state.previous in dative -> prefer("लगता", "पता", "चाहिए")
+            recent?.category == "NEGATION" && endsInDative(state.native, state.native.size - 1) ->
+                prefer("लगता", "पता", "चाहिए")
             recent?.category == "NEGATION" -> prefer("है", "हो", "करना")
             last == "हो" -> prefer("गया", "गई", "रहा")
             last == "कर" -> prefer("दो", "रहा", "लो")
@@ -344,6 +351,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
             "review", "delete", "select", "click", "copy", "paste", "search", "type", "join", "test"
         )
         val highSignal = setOf<String?>("ASPECT", "AUXILIARY", "NEGATION", "PRONOUN", "QUESTION")
+        val caseMarkers = setOf("को", "से", "ने", "का", "की", "के", "में", "पर")
         val pluralSubjects = setOf("आप", "तुम", "हम")
         val subjects = setOf("मैं", "तुम", "आप", "हम", "वह", "यह")
         val dative = setOf("मुझे", "तुम्हें", "उसे", "हमें", "आपको", "मुझको")

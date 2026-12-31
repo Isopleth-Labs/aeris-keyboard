@@ -83,8 +83,24 @@ class HinglishPredictionTest {
     @Test fun separatedDativeDoesNotControlAgreement() = runBlocking {
         assertEquals("hai", words("", "aapko lagta").first())
         assertEquals("hai", words("", "aap ko lagta").first())
+        assertEquals("hai", words("", "aap se nahi hota").first())
+        assertEquals("hai", words("", "hum se nahi hota").first())
+        assertEquals("hai", words("", "aap se ho raha").first())
         assertTrue("hain" in words("", "aap kya kar rhe"))
         assertTrue("kar rahe" in words("kar", "aap kya"))
+    }
+
+    @Test fun joinedAndSeparatedDativesOfferMatchingContinuations() = runBlocking {
+        for (context in listOf("aapko", "aap ko")) {
+            assertTrue(context, "lagta" in words("", context))
+        }
+        for (context in listOf("aapko nahi", "aap ko nahi")) {
+            assertTrue(context, "lagta" in words("", context))
+        }
+    }
+
+    @Test fun pluralHabitualEndingOffersPluralCopula() = runBlocking {
+        assertTrue("hain" in words("", "sab karte"))
     }
 
     @Test fun learnedMatchKeepsASlotEvenWhenDelegateRanksItThird() = runBlocking {
