@@ -322,6 +322,22 @@ class TwoThumbRolloverSessionTest {
     }
 
     @Test
+    fun staleClipboardCallbackCannotPasteIntoPrivateEditorOrKeypad() {
+        val paste = controller::commitClipboardText
+        for (type in listOf(
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD,
+            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+            InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD,
+            InputType.TYPE_CLASS_PHONE,
+            InputType.TYPE_CLASS_NUMBER
+        )) {
+            controller.startSession({ createTestInputConnection() }, EditorInfo().apply { inputType = type })
+            paste("synthetic")
+            assertEquals("", output())
+        }
+    }
+
+    @Test
     fun sameModeNewEditorClosesTools() {
         controller.openToolPanel(com.aeris.core.model.render.ActiveToolPanel.MORE)
         controller.startSession({ createTestInputConnection() }, EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT })

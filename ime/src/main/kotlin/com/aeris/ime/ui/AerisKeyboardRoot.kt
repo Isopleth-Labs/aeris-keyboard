@@ -173,7 +173,9 @@ fun AerisKeyboardRoot(
                         onOpenFullSettings = onOpenSettingsLaunch,
                         onLanguageSwitch = { sessionController.cycleNextLanguage() },
                         onTextEditAction = { action -> sessionController.onTextToolAction(action) },
-                        onPasteText = { text -> sessionController.commitClipboardText(text) },
+                        onPasteText = if (toolsVisible && !renderState.editorContext.isSensitive) {
+                            { text -> sessionController.commitClipboardText(text) }
+                        } else null,
                         onInsertEmoji = sessionController::commitEmoji,
                         onBackspace = sessionController::executeCanonicalBackspace,
                         modifier = Modifier
