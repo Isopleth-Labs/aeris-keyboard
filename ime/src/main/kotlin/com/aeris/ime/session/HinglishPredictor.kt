@@ -77,10 +77,17 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
         return state
     }
 
+    // A separate dative marker has the same agreement role as a joined form
+    // (आप को / आपको). Do not let a dative pronoun govern subject agreement.
+    private fun agreementSubject(state: Context): String? =
+        state.native.indices.reversed().firstOrNull {
+            state.native[it] in subjects && state.native.getOrNull(it + 1) != "को"
+        }?.let { state.native[it] }
+
     // Morphosyntactic preferences. These are orderings, never corpus counts.
     // Resolve every output through an actual dictionary entry.
     private fun copula(state: Context, ending: String): List<String> {
-        val subject = state.native.lastOrNull { it in subjects }
+        val subject = agreementSubject(state)
         return when {
             subject == "मैं" -> listOf("हूँ", "हूं", "था")
             subject == "तुम" -> listOf("हो", "थे", "हैं")
@@ -90,7 +97,7 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
     }
 
     private fun pluralAddress(state: Context): Boolean =
-        state.native.lastOrNull { it in subjects }?.let { it in pluralSubjects } == true
+        agreementSubject(state) in pluralSubjects
 
     private fun next(state: Context): List<String> {
         if (!state.active && !state.loan) return emptyList()
@@ -296,11 +303,16 @@ internal class HinglishPredictor(private val hindi: HindiTransliterationModel) {
 
         // Retain clear English choices. In ambiguous two-letter starts, reserve
         // only one slot for Roman Hindi until the user provides more evidence.
+        val personal = original.firstOrNull { it.kind == CandidateKind.PERSONAL }
         val keepEnglish = strongEnglish || currentEnglish ||
-            (key.isNotEmpty() && original.firstOrNull()?.kind == CandidateKind.PERSONAL) ||
+            (key.isNotEmpty() && personal != null) ||
             (!state.active && original.any { it.kind == CandidateKind.COMPLETION }) ||
             (key.isEmpty() && original.isNotEmpty())
-        if (keepEnglish) original.firstOrNull()?.let(::place)
+        // Reserve one learned match even if the delegate ranked it second or
+        // third. It occupies the existing English slot, leaving space for an
+        // explicit expansion and the literal spelling when both are offered.
+        if (personal != null) place(personal)
+        else if (keepEnglish) original.firstOrNull()?.let(::place)
         if (!state.active && key.length == 2 && expansion == null && !contextualMatch) {
             original.getOrNull(1)?.let(::place)
         }

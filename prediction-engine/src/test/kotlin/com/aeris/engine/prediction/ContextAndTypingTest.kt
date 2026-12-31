@@ -40,6 +40,24 @@ class ContextAndTypingTest {
         assertEquals("कैसे", engine.predict(hindi).candidates.first().commitText)
     }
 
+    @Test fun personalCompletionSurvivesThreeContextualMatches() = runBlocking {
+        val engine = DefaultPredictionEngine()
+        repeat(55) { engine.learnWord("Waverly", PredictionPolicy.Default) }
+        val req = PredictionRequest(1, 1, 1, "w", listOf("i"))
+        val learned = engine.predict(req).candidates
+        assertEquals("Waverly", learned.first().commitText)
+        assertEquals(CandidateKind.PERSONAL, learned.first().kind)
+        assertTrue(learned.drop(1).any { it.source == "context_prefix" })
+        assertEquals(3, learned.size)
+
+        val noLearning = engine.predict(req.copy(policy = req.policy.copy(learningAllowed = false))).candidates
+        assertFalse(noLearning.any { it.kind == CandidateKind.PERSONAL })
+        assertEquals(listOf("will", "would", "want"), noLearning.map { it.commitText })
+        assertTrue(engine.predict(req.copy(policy = PredictionPolicy.Suppressed)).candidates.isEmpty())
+        engine.clearPersonalVocabulary()
+        assertEquals(noLearning, engine.predict(req).candidates)
+    }
+
     @Test fun editsRecoverDictionaryWordsWithoutChangingCommitPolicy() {
         val model = EnglishPredictionModel(
             EnglishLexiconPipeline.compileLexicon(listOf("planet" to 220, "paper" to 95))

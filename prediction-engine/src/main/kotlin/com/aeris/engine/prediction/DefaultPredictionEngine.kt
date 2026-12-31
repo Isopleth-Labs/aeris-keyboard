@@ -96,6 +96,11 @@ class DefaultPredictionEngine(
 
             blended.sortedWith(
                 compareByDescending<PredictionCandidate> { it.kind == CandidateKind.TRANSLITERATION }
+                    // Keep the existing high-confidence band above learned
+                    // completions. Context and lexical scores then compete
+                    // within the ordinary model tier, not with personal words.
+                    .thenByDescending { it.score >= 300 }
+                    .thenByDescending { it.kind == CandidateKind.PERSONAL }
                     .thenByDescending { it.score }
                     .thenBy { it.displayText }
             )

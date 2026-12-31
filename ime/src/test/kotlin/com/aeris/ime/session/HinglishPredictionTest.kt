@@ -9,6 +9,7 @@ import com.aeris.core.model.touch.TouchObservation
 import com.aeris.core.model.touch.KeySpatialLikelihood
 import com.aeris.core.model.touch.TouchEvidence
 import com.aeris.core.model.prediction.CandidateKind
+import com.aeris.core.model.prediction.PredictionCandidate
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
 import com.aeris.engine.input.CompositionSession
@@ -77,6 +78,41 @@ class HinglishPredictionTest {
         assertTrue("rahe" in words("", "aap kya kar"))
         assertTrue("hain" in words("", "aap kya kar rhe"))
         assertTrue("hun" in words("", "main kya kar rha"))
+    }
+
+    @Test fun separatedDativeDoesNotControlAgreement() = runBlocking {
+        assertEquals("hai", words("", "aapko lagta").first())
+        assertEquals("hai", words("", "aap ko lagta").first())
+        assertTrue("hain" in words("", "aap kya kar rhe"))
+        assertTrue("kar rahe" in words("kar", "aap kya"))
+    }
+
+    @Test fun learnedMatchKeepsASlotEvenWhenDelegateRanksItThird() = runBlocking {
+        val request = req("tha", "aap")
+        val personal = PredictionCandidate("Thayer", "Thayer", CandidateKind.PERSONAL,
+            "personal_vocab", 244, "en")
+        val base = english.predict(request).copy(candidates = listOf(
+            PredictionCandidate("that", "that", CandidateKind.COMPLETION, "lexicon", 250, "en"),
+            PredictionCandidate("thank", "thank", CandidateKind.COMPLETION, "lexicon", 245, "en"),
+            personal
+        ))
+        val visible = HinglishPredictor(hindi).blend(request, base).candidates
+        assertTrue(visible.any { it == personal })
+        assertTrue(visible.size <= 3)
+        assertEquals(visible.size, visible.distinctBy { it.commitText.lowercase() }.size)
+    }
+
+    @Test fun learnedMatchDoesNotEvictTheExpansionOrLiteralSpelling() = runBlocking {
+        val request = req("lagra", "muje")
+        val personal = PredictionCandidate("Lagraville", "Lagraville", CandidateKind.PERSONAL,
+            "personal_vocab", 244, "en")
+        val base = english.predict(request).copy(candidates = listOf(
+            PredictionCandidate("lagrange", "lagrange", CandidateKind.COMPLETION, "context_prefix", 278, "en"),
+            personal
+        ))
+        val visible = HinglishPredictor(hindi).blend(request, base).candidates
+        assertEquals(setOf("Lagraville", "lag raha", "lagra"), visible.map { it.commitText }.toSet())
+        assertEquals(3, visible.size)
     }
 
     @Test fun switchLanguagesAndRecoverOneEditWithoutAutocorrect() = runBlocking {
