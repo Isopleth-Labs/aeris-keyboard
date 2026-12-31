@@ -157,7 +157,8 @@ fun InKeyboardToolsPanel(
     modifier: Modifier = Modifier
 ) {
     val config by RuntimeKeyboardConfigStore.config.collectAsState()
-    var activeSubView by remember { mutableStateOf<String?>(null) }
+    // Drop a clipboard subview immediately, including during the outgoing animation.
+    var activeSubView by remember(onPasteText != null) { mutableStateOf<String?>(null) }
 
     androidx.compose.runtime.SideEffect {
         ToolsDormancyInstrumentation.toolsPanelRecompositionCount.incrementAndGet()
@@ -228,11 +229,11 @@ fun InKeyboardToolsPanel(
                 .weight(1f)
         ) {
             when (activeSubView) {
-                "clipboard" -> {
+                "clipboard" -> if (onPasteText != null) {
                     InKeyboardClipboardPanel(
                         colors = colors,
                         onPasteText = { text ->
-                            onPasteText?.invoke(text)
+                            onPasteText(text)
                             onClose()
                         },
                         onClose = { activeSubView = null },
@@ -266,7 +267,9 @@ fun InKeyboardToolsPanel(
                 }
                 else -> {
                     ProductionToolsGrid(
-                        tools = PRIMARY_SHIPPING_TOOLS,
+                        tools = if (onPasteText == null) {
+                            PRIMARY_SHIPPING_TOOLS.filterNot { it.id == ToolId.CLIPBOARD }
+                        } else PRIMARY_SHIPPING_TOOLS,
                         colors = colors,
                         currentHeightPreset = config.heightPreset,
                         onToolClick = { toolId ->

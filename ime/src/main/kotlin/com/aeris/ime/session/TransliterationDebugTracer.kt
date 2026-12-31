@@ -1,6 +1,6 @@
 package com.aeris.ime.session
 
-import java.util.concurrent.ConcurrentLinkedQueue
+import com.aeris.ime.BuildConfig
 
 /**
  * DEBUG / ANDROIDTEST-only live pipeline tracer for Aeris Hindi Transliteration.
@@ -12,7 +12,12 @@ import java.util.concurrent.ConcurrentLinkedQueue
  */
 object TransliterationDebugTracer {
 
+    @Volatile
     var isEnabled: Boolean = false
+        @Synchronized set(value) {
+            field = BuildConfig.DEBUG && value
+            if (!field) traceBuffer.clear()
+        }
 
     enum class BoundaryDecision {
         SPACE,
@@ -55,21 +60,22 @@ object TransliterationDebugTracer {
         val failureCategory: FailureCategory = FailureCategory.NONE
     )
 
-    private val traceBuffer = ConcurrentLinkedQueue<TokenTraceRecord>()
+    private val traceBuffer = ArrayDeque<TokenTraceRecord>()
     private const val MAX_TRACE_SIZE = 500
 
+    @Synchronized
     fun recordToken(record: TokenTraceRecord) {
         if (!isEnabled) return
-        traceBuffer.add(record)
-        while (traceBuffer.size > MAX_TRACE_SIZE) {
-            traceBuffer.poll()
-        }
+        if (traceBuffer.size == MAX_TRACE_SIZE) traceBuffer.removeFirst()
+        traceBuffer.addLast(record)
     }
 
+    @Synchronized
     fun getRecords(): List<TokenTraceRecord> {
         return traceBuffer.toList()
     }
 
+    @Synchronized
     fun clear() {
         traceBuffer.clear()
     }
