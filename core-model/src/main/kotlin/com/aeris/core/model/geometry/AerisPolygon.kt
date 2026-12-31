@@ -16,9 +16,15 @@ data class AerisPolygon(
         for (i in vertices.indices) {
             val vi = vertices[i]
             val vj = vertices[j]
-            if ((vi.y > point.y) != (vj.y > point.y)) {
-                val offsetX = ((vj.x - vi.x) * (point.y - vi.y)) / (vj.y - vi.y)
-                if (point.x < offsetX + vi.x) inside = !inside
+            val startAbove = vi.y > point.y
+            val endAbove = vj.y > point.y
+            if (startAbove != endAbove) {
+                val deltaX = vj.x - vi.x
+                val offsetY = point.y - vi.y
+                val height = vj.y - vi.y
+                val offsetX = (deltaX * offsetY) / height
+                val intersectionX = offsetX + vi.x
+                if (point.x < intersectionX) inside = !inside
             }
             j = i
         }
