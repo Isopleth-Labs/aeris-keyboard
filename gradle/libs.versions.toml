@@ -14,7 +14,7 @@ espressoCore = "3.6.1"
 
 arrow = "18.1.0"
 parquet = "1.14.4"
-hadoop = "3.4.1"
+hadoop = "3.5.0"
 
 djl = "0.36.0"
 pytorch-native = "2.7.1"
