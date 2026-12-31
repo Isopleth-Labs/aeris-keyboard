@@ -13,11 +13,10 @@ Ensures mathematical and semantic compatibility between Teacher and Student targ
 
 import os
 import sys
-import io
 import json
 import hashlib
 import unicodedata
-from typing import List, Dict, Tuple, Optional
+from typing import List, Dict
 
 import torch
 import torch.nn as nn
@@ -159,7 +158,6 @@ class TeacherToStudentLogitProjection(nn.Module):
         super().__init__()
         teacher_map = {tok: idx for idx, tok in enumerate(teacher_vocab)}
         indices = []
-        unmapped = 0
 
         # Map special tokens
         for s_id, s_tok in enumerate(student_vocab):

@@ -5,8 +5,6 @@ Creates standard labels, 3 milestones, and 6 high-value actionable issues.
 """
 
 import subprocess
-import json
-import sys
 
 REPO = "Isopleth-Labs/aeris-keyboard"
 

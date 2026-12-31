@@ -13,7 +13,6 @@ Outputs: training/DISTILLATION_ALIGNMENT_AUDIT.json
 
 import os
 import sys
-import io
 import json
 import torch
 import torch.nn.functional as F

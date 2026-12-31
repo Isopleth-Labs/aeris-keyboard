@@ -18,7 +18,6 @@ import os
 import sys
 import io
 import json
-import yaml
 import argparse
 import unicodedata
 

@@ -8,7 +8,6 @@ import os
 import sys
 import json
 import numpy as np
-import onnx
 import onnxruntime as ort
 from onnxruntime.quantization import quantize_dynamic, QuantType
 
@@ -78,7 +77,6 @@ def greedy_decode_onnx(session, raw_latin, virama_token=77, max_steps=16):
 def main():
     models_dir = "transliteration-runtime-android/src/main/assets/models/transliteration"
     languages = ["hi-IN", "mr-IN", "gu-IN", "pa-IN"]
-    virama_map = {"hi-IN": 77, "mr-IN": 77, "gu-IN": 72, "pa-IN": 59}
     
     print("=" * 80)
     print("PHASE 2B: ONNX RUNTIME INT8 DYNAMIC QUANTIZATION & DEV QUALITY GATE")

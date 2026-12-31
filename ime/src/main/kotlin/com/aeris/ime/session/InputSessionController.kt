@@ -409,7 +409,7 @@ class InputSessionController(
                         expectedCursorPosition += textToCommit.length + separator.length
                     }
 
-                    if (TransliterationDebugTracer.isEnabled) {
+                    if (TransliterationDebugTracer.isEnabled && !_renderState.value.editorContext.isSensitive) {
                         val boundaryType = if (separator == " ") TransliterationDebugTracer.BoundaryDecision.SPACE else TransliterationDebugTracer.BoundaryDecision.PUNCTUATION
                         TransliterationDebugTracer.recordToken(
                             TransliterationDebugTracer.TokenTraceRecord(
@@ -858,7 +858,13 @@ class InputSessionController(
 
     fun commitEmoji(emoji: String) = insertToolText(emoji)
 
-    fun commitClipboardText(text: String) = insertToolText(text)
+    // A stale tools callback must take the same no-op path as an empty paste.
+    fun commitClipboardText(text: String) = insertToolText(
+        text.takeUnless {
+            val editor = _renderState.value.editorContext
+            editor.isSensitive || editor.layoutMode.isKeypad
+        }.orEmpty()
+    )
 
     private fun insertToolText(text: String) = runInternalEdit {
         if (text.isEmpty()) return@runInternalEdit
