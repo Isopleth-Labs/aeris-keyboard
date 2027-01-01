@@ -15,7 +15,6 @@ import sys
 import io
 import json
 import yaml
-import hashlib
 import argparse
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
