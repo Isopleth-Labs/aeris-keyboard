@@ -35,7 +35,7 @@ class PredictionCoordinator(
     private val provisionalEvidenceFlow = MutableSharedFlow<Pair<Int, TouchEvidence?>>(extraBufferCapacity = 16)
 
     @Volatile
-    private var currentSessionGeneration: Long = 0L
+    private var currentSessionGeneration: Long? = null
 
     @Volatile
     private var currentCompositionRevision: Long = 0L
@@ -92,14 +92,14 @@ class PredictionCoordinator(
 
     fun submitRequest(request: PredictionRequest) {
         synchronized(this) {
+            if (!request.policy.predictionsAllowed) {
+                currentSessionGeneration = null
+                _suggestionState.value = SuggestionState.Idle
+                return
+            }
             currentSessionGeneration = request.sessionGeneration
             currentCompositionRevision = request.compositionRevision
             latestDispatchedSequence = request.requestSequence
-        }
-
-        if (!request.policy.predictionsAllowed) {
-            _suggestionState.value = SuggestionState.Idle
-            return
         }
 
         requestFlow.tryEmit(request)
@@ -107,12 +107,12 @@ class PredictionCoordinator(
 
     fun reset() {
         synchronized(this) {
-            currentSessionGeneration = 0L
+            currentSessionGeneration = null
             currentCompositionRevision = 0L
             latestDispatchedSequence = 0L
+            _suggestionState.value = SuggestionState.Idle
         }
         provisionalEvidenceMap.clear()
-        _suggestionState.value = SuggestionState.Idle
     }
 
     private fun processPredictionResult(result: PredictionResult) {
@@ -120,19 +120,20 @@ class PredictionCoordinator(
         synchronized(this) {
             if (result.sessionGeneration != currentSessionGeneration ||
                 result.compositionRevision != currentCompositionRevision ||
-                result.requestSequence < latestDispatchedSequence
+                result.requestSequence != latestDispatchedSequence
             ) {
                 return
             }
+            // Publish under the same lock as validation and reset. A reset
+            // between those operations must never resurrect stale candidates.
+            val hasCandidates = result.candidates.isNotEmpty()
+            _suggestionState.value = SuggestionState(
+                candidates = result.candidates,
+                composingPrefix = "",
+                isVisible = hasCandidates,
+                sessionGeneration = result.sessionGeneration,
+                compositionRevision = result.compositionRevision
+            )
         }
-
-        val hasCandidates = result.candidates.isNotEmpty()
-        _suggestionState.value = SuggestionState(
-            candidates = result.candidates,
-            composingPrefix = "",
-            isVisible = hasCandidates,
-            sessionGeneration = result.sessionGeneration,
-            compositionRevision = result.compositionRevision
-        )
     }
 }
