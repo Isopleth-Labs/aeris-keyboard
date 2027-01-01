@@ -151,12 +151,16 @@ fun InKeyboardToolsPanel(
     onOpenFullSettings: () -> Unit,
     onLanguageSwitch: (() -> Unit)? = null,
     onTextEditAction: ((TextEditAction) -> Unit)? = null,
-    onPasteText: ((String) -> Unit)? = null,
+    onPasteText: ((String) -> Boolean)? = null,
     onBackspace: () -> Unit,
-    onInsertEmoji: ((String) -> Unit)? = null,
+    onInsertEmoji: ((String) -> Boolean)? = null,
     modifier: Modifier = Modifier
 ) {
     val config by RuntimeKeyboardConfigStore.config.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    fun showRetry() {
+        android.widget.Toast.makeText(context, com.aeris.ime.R.string.tool_insert_retry, android.widget.Toast.LENGTH_SHORT).show()
+    }
     var activeSubView by remember { mutableStateOf<String?>(null) }
 
     androidx.compose.runtime.SideEffect {
@@ -232,8 +236,7 @@ fun InKeyboardToolsPanel(
                     InKeyboardClipboardPanel(
                         colors = colors,
                         onPasteText = { text ->
-                            onPasteText?.invoke(text)
-                            onClose()
+                            if (onPasteText?.invoke(text) == true) onClose() else showRetry()
                         },
                         onClose = { activeSubView = null },
                         modifier = Modifier.fillMaxSize()
@@ -258,7 +261,7 @@ fun InKeyboardToolsPanel(
                 "emoji" -> {
                     InKeyboardEmojiPanel(
                         colors = colors,
-                        onEmojiSelect = { emoji -> onInsertEmoji?.invoke(emoji) },
+                        onEmojiSelect = { emoji -> if (onInsertEmoji?.invoke(emoji) != true) showRetry() },
                         onBackspace = onBackspace,
                         onClose = { activeSubView = null },
                         modifier = Modifier.fillMaxSize()

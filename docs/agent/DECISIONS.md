@@ -706,3 +706,21 @@ A queued UP can dispatch much later than the physical release. Evaluate the doub
 ### 2026-12-27 | DEC-030 | Isolate local dataset processing from Android
 
 Apply security constraints to the Gradle host and offline modules only. Local Parquet readers do not use Hadoop web services. Removing the optional server and YARN WebSocket dependencies preserved real storage round trips and removed unneeded HTTP classes from both tool runtimes. Keep those classpath checks in CI and verify packaged permissions independently. [Verification report](OFFLINE_STORAGE_VERIFICATION.md).
+
+### 2026-12-22 | DEC-031 | Explicit Hindi composition
+
+In locked Hindi, finish the preview already shown in the editor. Retain bilingual abstention in automatic mode. Treat committed Hindi as the chosen word so Backspace removes the separator without invoking spelling undo. Validate asynchronous updates against the active token and session before editing. The previous speed and haptic experiments remain outside [PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31).
+
+### 2026-12-23 | DEC-032 | Reconcile the original Hindi boundary
+
+[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252) reproduced duplicate input when the next key differed from a Space with lost readback. Bind confirmation to the original edit and connection. Keep deferred edits within the composition and withhold Done until confirmation. Never replay across editors or retain surrounding text.
+
+### 2026-12-23 | DEC-033 | Require explicit selection evidence for ambiguous Hindi writes
+
+The [PR #31 review](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6483811143) exposed a stalled Done in a long document and an extra word after a capped read. Read length cannot establish an absolute cursor position. Use a collapsed selection and its document offset when confirmation depends on position. Do not request legacy extracted text in a sensitive field. A matching suffix after a move cannot release edits without evidence from before the move. A blocked clipboard or emoji insertion requires an explicit retry so the keyboard never retains the payload.
+
+### 2026-12-23 | DEC-034 | Respect editor span ownership and ambiguous caret changes
+
+The A024 dispatch replay showed that the engine can remain active after the editor finishes the span. Reattach a verified range on its original connection before replacing the preview. A matching endpoint after a missing read is insufficient when the separator already existed before dispatch. Resume deferred edits only on a restart with verified ownership and the same caret. A complete independent snapshot can confirm a capped suffix. [A024 dispatch results and regression evidence](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#issuecomment-8004119189).
+
+Android documents that [a restart can follow changes within the same editor](https://developer.android.com/reference/android/inputmethodservice/InputMethodService#onStartInput(android.view.inputmethod.EditorInfo,%20boolean)) and that [finishing composition preserves the current text and cursor](https://developer.android.com/reference/android/view/inputmethod/InputConnection#finishComposingText()). Therefore finish an owned AUTO preview without resending the token. The [caret review](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5054419939) and the delayed callback tests in InputSessionControllerCommitPolicyIntegrationTest cover abandonment and late confirmation separately.
