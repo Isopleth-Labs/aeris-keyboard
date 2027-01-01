@@ -49,7 +49,7 @@ jobs:
 
       - name: Verify offline storage, extraction and Android dependency isolation
         run: |
-          ./gradlew :language-pack-tools:test --tests '*storage*' \
+          ./gradlew verifyUtpHostDependencies :language-pack-tools:test --tests '*storage*' \
                     :training-tools:test --tests '*WheelExtractionTest' --tests '*AndroidDependencyFirewallTest' \
                     --max-workers=1 --console=plain --no-daemon
 
