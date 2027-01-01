@@ -258,4 +258,20 @@ class PredictionCoordinatorTest {
         assertEquals(3L, state.compositionRevision)
         assertEquals("match_भार", state.candidates[0].displayText)
     }
+
+    @Test
+    fun resetRejectsAnOutstandingPrediction() = runTest {
+        val scope = TestScope(StandardTestDispatcher(testScheduler))
+        val coordinator = PredictionCoordinator(DelayedTestEngine(), scope)
+        scope.advanceUntilIdle()
+        coordinator.submitRequest(PredictionRequest(
+            // Zero is a valid request identity and cannot also serve as a reset sentinel.
+            sessionGeneration = 0L, compositionRevision = 0L, requestSequence = 0L,
+            composingPrefix = "pending"
+        ))
+        testScheduler.runCurrent()
+        coordinator.reset()
+        scope.advanceUntilIdle()
+        org.junit.Assert.assertTrue(coordinator.suggestionState.value.candidates.isEmpty())
+    }
 }

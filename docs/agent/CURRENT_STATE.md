@@ -1,5 +1,51 @@
 # Aeris Project Continuity — Current State
 
+## 2026-12-27 | PR 31 delayed acknowledgement and suggestion invalidation
+
+Six new tests failed on 5b71174. An external cursor move or a detached write left predictions active, a delayed Space callback could discard queued letters or Backspace, and an AUTO restart could replace a retained token. An additional test caught a queued deletion waiting for another tap even when a complete snapshot had become available.
+
+Abandoning the caret now resets predictions and rejects stale clicks. An acknowledged dispatch with no initial position can release queued edits only with independent evidence at the correct endpoint and no pre-existing separator. An ambiguous write holds the queue and blocks submission. Unsafe detachment signals the need to check the edit without copying editor text. Same-field AUTO restarts finish the original preview on the owning connection only.
+
+The 616 previous scoped cases and 13 new cases passed, including all five editor precedence cases. BaseApp debug and the separate 31-case dispatch harness built. At 86a6c6e the physical A024 passed all 31 synthetic dispatch cases with a separate editor process, including the three new cases for deferred letters, deferred Backspace and an AUTO restart. A local rehearsal on the four security heads also passed the identical 629 scoped tests and 31 dispatch cases with Kotlin 2.4.21. These harness runs exercise controller and editor behavior. They do not measure physical typing comfort or display of the recovery notice. A second run extended both suites to 34/34, including stale candidate rejection, detached editor and ambiguous submission checks. On A024 both the security-only and combined APK passed three synthetic editor probes each. The original APK, settings digest and previous IME were restored. The [reviewer verified the stale prediction fix](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5067552808).
+
+[Java/Kotlin scan at cd8a171](https://github.com/Isopleth-Labs/aeris-keyboard/actions/runs/52144685177/job/161241426388) exhausted the Java heap during benchmark D8 and asset compression. Reuse the isolated Gradle memory and worker limits from 0fa9c22 without changing scan coverage. Independent approval and integration with the security-updated main remain pending.
+
+## 2026-12-24 | PR 31 editor span and late callback follow-up
+
+[Full review 6484691079](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6484691079) covered e6bd7ad. Six additional regressions failed there. A024 passed 23 of 27 dispatch cases. An additional test reproduced a delayed callback on the first iteration. The corrected fixture moves at rejection independently of any later position query.
+
+At 0f8f389 a Roman selection can reattach a verified preview after the editor ends its span, a complete snapshot can confirm a short direct read, and a verified same-caret restart can keep queued input. If a separator already existed and readback fails, avoid releasing pending edits on the strength of the same suffix. Ambiguous edits may need re-entry. The pre-write check can add one bounded editor read. No latency claim.
+
+616 scoped tests passed with zero skips including 80 commit-policy, 43 rollover and five editor-precedence cases. A024 passed 28/28 separate-process dispatch checks and all 24 synthetic foreground checks on BaseApp debug. Original APK, configuration digest and selected keyboard restored. No network permissions. Protected review still required. No work on issue #3.
+
+## 2026-12-23 | PR 31 cursor confirmation and restart
+
+[Full review 6483811143](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6483811143) covered 1e7ed33. Nine new cases failed on that implementation. The extended two-process A024 baseline passed 16/21. Failures involved a long field, a capped repeated word, a move onto a matching suffix, a retained span on restart and an editor with only snapshot readback.
+
+Use explicit selection offsets for ambiguous commits, including legacy extract snapshots in non-sensitive fields. Check position evidence from before a cursor move. Only finish a retained preview on restart of its own connection. Prompt for explicit retry of a blocked clipboard or emoji choice. Do not retain tool content. Done can remain blocked when neither text nor position can be verified.
+
+Local results through cd033b9 recorded 607 scoped passes, no failures or skips. Includes 71 commit-policy, 43 rollover and five editor-precedence cases. The rollover fixture now reports its buffer cursor independently. A024 (API 37) passed the 21 repeated dispatch checks plus two additional cases. Legacy fallback was exercised by withholding the modern API in the fixture, without running Android 26–30. The installed BaseApp debug build passed 24 foreground synthetic checks, including all eight words, Space, two Backspaces, refused writes, lost reads and editor actions. No network permissions. The original app, settings digest and selected IME were restored. See GitHub for CI and independent approval. Physical typing comfort remains unapproved.
+
+## 2026-12-23 | PR 31 lost Hindi boundary confirmation
+
+On 8729436, losing the read immediately after a successful Hindi Space and then pressing Done inserted the same word twice. Fourteen of the first sixteen new cases failed before the change. [Review and verification](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#discussion_r5024241252).
+
+Reconcile the original word and separator before the next edit. A delayed preview cannot replace them. If the editor already ended in the same word, check cursor progress before accepting another occurrence. A real selection move or a new editor cancels pending work. The A024 dispatch-only comparison passed 1/10 scenarios on 8729436 and 10/10 twice on b03f95b.
+
+[Follow-up review](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31#pullrequestreview-6482615215) reproduced seven additional cases. Use the start of the current composition to distinguish an equal-length replacement from an earlier identical word. Preserve blocked canonical Backspace and the triggering literal in edit order. Revisit blocked settings after confirmation. A predicted caret destination allows verification only. Local verification passed 593 scoped tests including 57 commit-policy and five editor-precedence tests. The follow-up APK passed seven lost-readback, four refusal and eight Hindi Space and Backspace scenarios through the A024 touchscreen injection harness. The separate Binder fixture passed 15/15. Restored the pre-test package, settings and selected IME. See the PR for the latest CI and human review status.
+
+## 2026-12-22 | PR 31 Hindi commit and deletion
+
+[PR #31](https://github.com/Isopleth-Labs/aeris-keyboard/pull/31) reconciles the dedicated Hindi preview with Backspace. The original head passed CI but failed six IME checks and one prediction check with the additional regression cases. The A024 external test editor accepted a prefix but declined the final preview. Android reported successful dispatch to the IME. Space kept the prefix and Done could submit it.
+
+At a locked Hindi boundary in an eligible text field, check the pending word against the editor and verify any replacement before advancing history or sending an action. Preserve a retry across a stationary selection callback. Clear the pending word on an external cursor move or editor change. If a readback was lost, recheck the same boundary before writing it again.
+
+The same failures reproduced on 8a2c2e5 when the editor set `TYPE_TEXT_FLAG_NO_SUGGESTIONS`. These fields still allow explicit Hindi. Verify the pending boundary there too and skip history, prediction and learning. Keep passwords and keypads excluded.
+
+The scoped run passed 563 tests including 295 IME tests (all five editor precedence checks), 96 selected input tests, 15 app tests and 157 core, gesture, layout, prediction and touch tests. On A024, the rejecting editor in both ordinary and no-suggestions modes recovered the complete word on Space and withheld Done until a successful retry. All eight ordinary Hindi words kept their preview through Space and the first Backspace, then edited in Hindi. The lost readback case was reproduced and verified in the JVM fixture. Check the PR for current CI and review evidence.
+
+No haptic, renderer, model, geometry or single-decode change is part of the fix. Hindi ranker parity and the separate runtime fixtures remain open. Natural thumb typing remains unapproved.
+
 ## 2026-12-27 | Host security changes under review
 
 The security branch is based on main 0842810. PR #31 is independent. No Android runtime graph or frozen weight change. Across the selected modules 548 tests passed, including two new offline classpath checks. On A024 the debug APK passed three synthetic editor probes. The previous APK and configuration were restored. This does not approve real typing quality. The detailed alert inventory stays local.

@@ -1,5 +1,6 @@
 package com.aeris.engine.prediction
 
+import com.aeris.core.model.prediction.PredictionCandidate
 import com.aeris.core.model.prediction.CandidateKind
 import com.aeris.core.model.prediction.PredictionPolicy
 import com.aeris.core.model.prediction.PredictionRequest
@@ -213,5 +214,20 @@ class DefaultPredictionEngineTest {
         assertTrue("p50 latency should be < 5ms", p50 < 5.0)
         assertTrue("p95 latency should be < 10ms", p95 < 10.0)
         assertTrue("p99 latency should be < 15ms", p99 < 15.0)
+    }
+
+    @Test
+    fun explicitRomanAndCurrentHindiPreviewRemainSelectable() = runBlocking {
+        val raw = PredictionCandidate(displayText = "ghar", commitText = "ghar", kind = CandidateKind.COMPLETION,
+            source = "RAW_LATIN", score = 100, languageTag = "en")
+        val native = listOf("घर", "घरों", "घरें").mapIndexed { i, text ->
+            raw.copy(displayText = text, commitText = text, kind = CandidateKind.TRANSLITERATION,
+                source = "NEURAL_HYBRID", score = 80 + i, languageTag = "hi-IN")
+        }
+        val req = PredictionRequest(sessionGeneration = 2L, compositionRevision = 3L, requestSequence = 4L,
+            composingPrefix = "घर", explicitCandidates = listOf(raw) + native)
+        val engine = DefaultPredictionEngine()
+        assertEquals(listOf(raw, native[0], native[2]), engine.predict(req).candidates)
+        assertEquals(native.reversed(), engine.predict(req.copy(explicitCandidates = native + raw)).candidates)
     }
 }
