@@ -465,7 +465,7 @@ object AmdTrainingThroughputProfiler {
                     val logits = output.head()
                     lossResult = DjlMaskedCrossEntropyLoss.compute(logits, targetLabels, PAD_TOKEN_ID)
                     // Baseline Sync #1: getFloat inside gc block
-                    val l1 = lossResult.loss.getFloat()
+                    lossResult.loss.getFloat()
                     fwdMs = (System.nanoTime() - tFwd0) / 1_000_000.0
 
                     val tBwd0 = System.nanoTime()

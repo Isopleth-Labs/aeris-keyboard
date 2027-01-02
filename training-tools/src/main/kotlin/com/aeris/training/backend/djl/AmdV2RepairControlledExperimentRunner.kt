@@ -439,7 +439,6 @@ object AmdV2RepairControlledExperimentRunner {
     }
 
     fun runExperiment(rootDir: File): ControlledExperimentReport {
-        val tStart = System.currentTimeMillis()
         AmdNativeRuntime.ensureLoaded()
 
         println("==========================================================================")

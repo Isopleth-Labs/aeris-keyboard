@@ -174,7 +174,6 @@ class DjlAerisTransformerBlock(
         val srcPadMask = inputs[2]   // [B, srcLen] boolean
         val tgtPadMask = inputs[3]   // [B, tgtLen] boolean
 
-        val srcLen = sourceIds.shape[1]
         val tgtLen = targetIds.shape[1]
         val scale = sqrt(config.dModel.toDouble()).toFloat()
 

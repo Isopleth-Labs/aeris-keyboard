@@ -214,7 +214,6 @@ class HumanTargetTapBenchmarkManager(
             prompt = Prompt(runNumber, currentIndex, KeyId(keyIdStr), _targetLabel.value)
             val pace = when (currentMode) {
                 BenchmarkMode.CENTER_CALIBRATION_240 -> {
-                    val keyIdx = currentIndex / 20
                     val tapInKey = (currentIndex % 20) + 1
                     "CALIBRATION [${_targetLabel.value}] — Tap $tapInKey/20"
                 }
@@ -318,16 +317,6 @@ class HumanTargetTapBenchmarkManager(
                     prodCol = cIdx
                     break
                 }
-            }
-        }
-
-        val pace = if (currentMode == BenchmarkMode.CENTER_CALIBRATION_240) {
-            "CALIBRATION"
-        } else {
-            when {
-                downPrompt.index < 100 -> "SLOW"
-                downPrompt.index < 200 -> "NORMAL"
-                else -> "FAST"
             }
         }
 

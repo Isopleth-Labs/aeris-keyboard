@@ -176,7 +176,6 @@ object AmdDevEvaluator {
         baseManager: NDManager
     ): List<String> {
         val srcEncoded = CanonicalStudentTokenizer.encodeSource(latinInput, maxLen = 64)
-        val srcLen = srcEncoded.length
         val srcIdsArr = srcEncoded.tokenIds.toIntArray()
         val srcMaskArr = srcEncoded.paddingMask.map { it.toInt() != 0 }.toBooleanArray()
 

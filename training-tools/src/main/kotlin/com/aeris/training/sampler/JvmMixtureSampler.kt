@@ -45,7 +45,7 @@ class JvmMixtureSampler(
 
     fun sampleNextDataset(): String {
         currentStep++
-        val (wGen, wCol, wHct) = currentEffectiveWeights()
+        val (wGen, wCol, _) = currentEffectiveWeights()
 
         val r = rng.nextDouble()
         return when {

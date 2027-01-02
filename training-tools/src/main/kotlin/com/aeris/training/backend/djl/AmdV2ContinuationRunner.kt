@@ -179,7 +179,7 @@ object AmdV2ContinuationRunner {
                 validTokens += t.length
             }
 
-            manager.newSubManager().use { subManager ->
+            val batchLoss = manager.newSubManager().use { subManager ->
                 val srcND = subManager.create(srcBuf, Shape(bSize.toLong(), maxSrc.toLong()))
                 val tgtInND = subManager.create(tgtInBuf, Shape(bSize.toLong(), maxTgt.toLong()))
                 val tgtLblND = subManager.create(tgtLabelBuf, Shape(bSize.toLong(), maxTgt.toLong()))
@@ -188,9 +188,10 @@ object AmdV2ContinuationRunner {
 
                 val out = backend.activeTrainer.evaluate(NDList(srcND, tgtInND, sMaskND, tMaskND))
                 val lossResult = AmdOptimizedExecutionPlumbing.computeLoss(out.head(), tgtLblND, validTokens, 0)
-                totalLoss += lossResult.loss.getFloat()
-                lossBatches++
+                lossResult.loss.getFloat()
             }
+            totalLoss += batchLoss
+            lossBatches++
         }
         val devLoss = if (lossBatches > 0) (totalLoss / lossBatches).toFloat() else 0.0f
 
@@ -353,12 +354,10 @@ object AmdV2ContinuationRunner {
         // Fast-forward updates 1..500 without evaluation to restore exact model & optimizer state
         println("\nFast-forwarding updates 1..500 on GPU to restore exact model and optimizer state...")
         val tFf0 = System.currentTimeMillis()
-        var lastFastForwardLoss = 0.0f
         for (u in 0 until 500) {
             val batch = AmdOptimizedExecutionPlumbing.formatBatchDirect(bIdx = u, resolvedRecords = recordsArray)
             val loss = AmdOptimizedExecutionPlumbing.trainPreparedBatch(backend, batch, syncLoss = (u % 100 == 0 || u == 499)) ?: 0.0f
             if (u % 100 == 0 || u == 499) {
-                lastFastForwardLoss = loss
                 println("  [Fast-forward Step ${u + 1} / 500] BatchLoss=${"%.4f".format(loss)}")
             }
         }

@@ -145,7 +145,6 @@ object ConcreteBackendCpuPreflight {
         var bwdPass = false
         var optPass = false
         var ckptPass = false
-        var breakdown = emptyMap<String, Long>()
 
         DjlPytorchTrainingBackend().use { backend ->
             // Initialize

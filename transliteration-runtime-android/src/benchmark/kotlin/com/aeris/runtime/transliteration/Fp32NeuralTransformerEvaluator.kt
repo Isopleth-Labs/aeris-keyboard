@@ -72,9 +72,9 @@ class Fp32NeuralTransformerEvaluator(
             dis.readFully(magic)
             require(String(magic, Charsets.US_ASCII) == "DJL@") { "Invalid DJL magic header" }
 
-            val modelVersion = dis.readInt()
-            val modelName = dis.readUTF()
-            val dataType = dis.readUTF()
+            dis.readInt() // Consume model version.
+            dis.readUTF() // Consume model name.
+            dis.readUTF() // Consume data type.
 
             val inputDataSize = dis.readInt()
             for (i in 0 until inputDataSize) {
@@ -91,7 +91,7 @@ class Fp32NeuralTransformerEvaluator(
                 dis.readUTF()
             }
 
-            val blockVersion = dis.readByte()
+            dis.readByte() // Consume block version.
             val inShapesCount = dis.readInt()
             for (i in 0 until inShapesCount) {
                 val dimsCount = dis.readInt()
@@ -106,10 +106,10 @@ class Fp32NeuralTransformerEvaluator(
                 if (pMagic == 'N') continue
                 if (pMagic != 'P') break
 
-                val pVer = dis.readByte()
+                dis.readByte() // Consume parameter version.
                 val pName = dis.readUTF()
 
-                val ndar = dis.readUTF()
+                dis.readUTF() // Consume NDArray header.
                 val arrVer = dis.readInt()
                 if (arrVer > 1) {
                     val flag = dis.readByte()
@@ -328,7 +328,6 @@ class Fp32NeuralTransformerEvaluator(
         tracker?.recordDecoderStep()
 
         val tLen = tgtTokens.size
-        val sLen = encOut.size
         val y = Array(tLen) { pos ->
             val tok = tgtTokens[pos].coerceIn(0, 127)
             val out = FloatArray(D_MODEL)

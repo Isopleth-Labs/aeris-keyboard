@@ -42,7 +42,7 @@ class HindiNgramModel private constructor(
         val normalized = normalizeForLookup(word)
         val freq = unigramFreqs[normalized] ?: return 0f
         // Log-frequency scoring: scale to 0..100
-        return (kotlin.math.ln(freq.toDouble() + 1) / kotlin.math.ln(totalUnigrams.toDouble() + 1) * 100).toFloat()
+        return ((kotlin.math.ln(freq.toDouble() + 1) / kotlin.math.ln(totalUnigrams.toDouble() + 1)) * 100).toFloat()
             .coerceIn(0f, 100f)
     }
 

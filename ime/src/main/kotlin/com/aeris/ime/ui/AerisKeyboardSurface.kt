@@ -512,7 +512,7 @@ fun AerisKeyboardSurface(
 
     Canvas(modifier = canvasModifier) {
         drawIntoCanvas { composeCanvas ->
-            val _trigger = drawInvalidationTrigger.intValue // Zero-recomposition Draw phase dependency
+            drawInvalidationTrigger.intValue // Zero-recomposition Draw phase dependency
             val canvas = composeCanvas.nativeCanvas
 
             // Tick bubble animations and request continued invalidation if needed (experimental only)
@@ -828,7 +828,6 @@ private fun drawSingleKey(
     val strokePaint = paintCache.strokePaint
     val iconStrokePaint = paintCache.iconStrokePaint
     val textPaint = paintCache.textPaint
-    val globeRect = paintCache.globeRect
 
     val strokeColor = colors.keyBorderColor.toInt()
     val cornerRadius = cornerRadiusDp * density * scaleFactor

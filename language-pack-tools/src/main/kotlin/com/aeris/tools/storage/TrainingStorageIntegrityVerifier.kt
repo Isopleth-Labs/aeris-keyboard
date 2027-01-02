@@ -98,7 +98,6 @@ object TrainingStorageIntegrityVerifier {
 
 
         // 2. Parquet verification
-        var parquetCount = 0L
         var pairIdContinuity = true
         var provenanceContinuity = true
         var nfcVerified = true
@@ -107,7 +106,8 @@ object TrainingStorageIntegrityVerifier {
         val parquetRecordsSample = mutableListOf<GenericRecord>()
         val maxSample = if (fullScan) Long.MAX_VALUE else sampleLimit
 
-        AvroParquetReader.builder<GenericRecord>(LocalInputFile(parquetFile.toPath())).build().use { reader ->
+        val parquetCount = AvroParquetReader.builder<GenericRecord>(LocalInputFile(parquetFile.toPath())).build().use { reader ->
+            var rowsRead = 0L
             var rec = reader.read()
             var prevPairIndex = 0L
             val prefix = when (datasetClass) {
@@ -118,7 +118,7 @@ object TrainingStorageIntegrityVerifier {
             }
 
             while (rec != null) {
-                parquetCount++
+                rowsRead++
                 val pairId = rec.get("pairId").toString()
                 val roman = rec.get("romanText").toString()
                 val native = rec.get("nativeText").toString()
@@ -130,7 +130,7 @@ object TrainingStorageIntegrityVerifier {
                     val idx = idxStr.toLongOrNull()
                     if (idx == null || idx != prevPairIndex + 1) {
                         pairIdContinuity = false
-                        if (errors.size < 10) errors.add("PairId continuity broken at row $parquetCount: $pairId")
+                        if (errors.size < 10) errors.add("PairId continuity broken at row $rowsRead: $pairId")
                     }
                     prevPairIndex = idx ?: prevPairIndex
                 }
@@ -138,27 +138,28 @@ object TrainingStorageIntegrityVerifier {
                 // Verify provenance continuity
                 if (prov.isEmpty()) {
                     provenanceContinuity = false
-                    if (errors.size < 10) errors.add("Empty provenance at row $parquetCount: $pairId")
+                    if (errors.size < 10) errors.add("Empty provenance at row $rowsRead: $pairId")
                 }
 
                 // Verify NFC normalization
                 if (!Normalizer.isNormalized(native, Normalizer.Form.NFC)) {
                     nfcVerified = false
-                    if (errors.size < 10) errors.add("Non-NFC native text at row $parquetCount: $native")
+                    if (errors.size < 10) errors.add("Non-NFC native text at row $rowsRead: $native")
                 }
 
                 // Verify Roman normalization
                 if (roman != roman.lowercase().trim()) {
                     romanVerified = false
-                    if (errors.size < 10) errors.add("Non-normalized roman text at row $parquetCount: $roman")
+                    if (errors.size < 10) errors.add("Non-normalized roman text at row $rowsRead: $roman")
                 }
 
-                if (parquetCount <= maxSample) {
+                if (rowsRead <= maxSample) {
                     parquetRecordsSample.add(rec)
                 }
 
                 rec = reader.read()
             }
+            rowsRead
         }
 
         if (parquetCount != canonicalCount) {
@@ -177,7 +178,6 @@ object TrainingStorageIntegrityVerifier {
         }
 
         val allocator = RootAllocator()
-        var sampleChecked = 0L
 
         // Check Arrow manifest if present
         val manifestFile = if (arrowDirOrFile.isDirectory) File(arrowDirOrFile, "ARROW_CACHE_MANIFEST.json") else File(arrowDirOrFile.parentFile, "ARROW_CACHE_MANIFEST.json")
@@ -191,13 +191,14 @@ object TrainingStorageIntegrityVerifier {
 
         for (arrowFile in arrowFiles) {
             if (!arrowFile.exists()) continue
-            FileInputStream(arrowFile).use { fis ->
+            val rowsInFile = FileInputStream(arrowFile).use { fis ->
                 ArrowFileReader(fis.channel, allocator).use { reader ->
+                    var rows = 0L
                     val root = reader.vectorSchemaRoot
                     val pairIdVec = root.getVector("pairId") as VarCharVector
                     val srcLenVec = root.getVector("sourceLength") as IntVector
                     val tgtLenVec = root.getVector("targetLength") as IntVector
-                    val tgtIdsVec = root.getVector("targetTokenIds") as ListVector
+                    require(root.getVector("targetTokenIds") is ListVector) { "Expected targetTokenIds list" }
 
                     while (reader.loadNextBatch()) {
                         val rowCount = root.rowCount
@@ -211,20 +212,22 @@ object TrainingStorageIntegrityVerifier {
                                 errors.add("Invalid length in Arrow: src=$srcLen, tgt=$tgtLen for $arrowPairId")
                             }
 
-                            if (arrowCount < parquetRecordsSample.size) {
-                                val expectedRec = parquetRecordsSample[arrowCount.toInt()]
+                            val rowIndex = arrowCount + rows
+                            if (rowIndex < parquetRecordsSample.size) {
+                                val expectedRec = parquetRecordsSample[rowIndex.toInt()]
                                 val expectedPairId = expectedRec.get("pairId").toString()
                                 if (arrowPairId != expectedPairId) {
                                     parquetArrowIdentity = false
-                                    if (errors.size < 10) errors.add("Arrow pairId mismatch at $arrowCount: expected $expectedPairId, found $arrowPairId")
+                                    if (errors.size < 10) errors.add("Arrow pairId mismatch at $rowIndex: expected $expectedPairId, found $arrowPairId")
                                 }
                             }
-                            arrowCount++
-                            sampleChecked++
+                            rows++
                         }
                     }
+                    rows
                 }
             }
+            arrowCount += rowsInFile
         }
         allocator.close()
 
@@ -232,7 +235,6 @@ object TrainingStorageIntegrityVerifier {
             errors.add("Arrow count ($arrowCount) does not match Parquet ($parquetCount)")
         }
 
-        val passed = errors.isEmpty()
         return DatasetIntegrityResult(
             datasetClass = datasetClass,
             canonicalRowCount = canonicalCount,
@@ -246,7 +248,7 @@ object TrainingStorageIntegrityVerifier {
             romanNormalizationVerified = romanVerified,
             tokenizerHashVerified = tokenizerHashVerified,
             fullScanCompleted = fullScan,
-            sampleVerifiedCount = sampleChecked,
+            sampleVerifiedCount = arrowCount,
             errors = errors
         )
     }

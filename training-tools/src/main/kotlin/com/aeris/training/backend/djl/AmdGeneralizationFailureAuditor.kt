@@ -391,7 +391,6 @@ object AmdGeneralizationFailureAuditor {
     // ─── Classify Error into Taxonomy ───
     private fun classifyError(latin: String, gold: String, top1: String, editDist: Int): String {
         val goldCP = getCodePoints(gold)
-        val top1CP = getCodePoints(top1)
 
         // 1. Output Truncation
         if (top1.length <= max(1, gold.length / 2) && gold.length > 2) {

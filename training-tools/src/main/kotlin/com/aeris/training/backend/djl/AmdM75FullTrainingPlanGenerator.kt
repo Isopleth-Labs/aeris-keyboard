@@ -335,10 +335,10 @@ object AmdM75FullTrainingPlanGenerator {
             writer.write("  \"continuationGeneralCount\": $CONTINUATION_GENERAL,\n")
             writer.write("  \"continuationColloquialCount\": $CONTINUATION_COLLOQUIAL,\n")
             writer.write("  \"samples\": [\n")
-            for (i in allSamples.indices) {
-                val s = allSamples[i]
+            for (i in fullPlan.samples.indices) {
+                val s = fullPlan.samples[i]
                 writer.write("    {\"pilotPosition\": ${s.pilotPosition}, \"batchIndex\": ${s.batchIndex}, \"positionWithinBatch\": ${s.positionWithinBatch}, \"pairId\": \"${s.pairId}\", \"provenanceId\": \"${s.provenanceId}\", \"pool\": \"${s.pool}\"}")
-                if (i < allSamples.size - 1) writer.write(",")
+                if (i < fullPlan.samples.size - 1) writer.write(",")
                 writer.write("\n")
             }
             writer.write("  ]\n}\n")

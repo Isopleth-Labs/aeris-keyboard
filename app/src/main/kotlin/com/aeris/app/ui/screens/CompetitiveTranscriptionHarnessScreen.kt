@@ -549,9 +549,9 @@ fun CompetitiveTranscriptionHarnessScreen(
     val tracker = remember { BenchmarkEditorTracker() }
     var editTextRef by remember { mutableStateOf<BenchmarkEditText?>(null) }
 
-    var uiUpdateTrigger by remember { mutableIntStateOf(0) }
+    val uiUpdateTrigger = remember { mutableIntStateOf(0) }
     tracker.onStateChanged = {
-        uiUpdateTrigger++
+        uiUpdateTrigger.intValue++
     }
 
     val colors = MaterialTheme.colorScheme
@@ -933,10 +933,9 @@ fun CompetitiveTranscriptionHarnessScreen(
                     }
 
                     // Live Metrics Display
-                    val _trigger = uiUpdateTrigger
+                    uiUpdateTrigger.intValue // Observe the tick before reading the non-state tracker.
                     val timerActive = tracker.isTimerRunning
                     val activeSec = tracker.activeTypingSeconds
-                    val elapsedSec = tracker.elapsedSeconds
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),

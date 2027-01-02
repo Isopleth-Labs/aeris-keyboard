@@ -281,7 +281,7 @@ object CudaTrainingGateHarness {
             val d = if (deviceStr == "gpu") Device.gpu(0) else Device.cpu()
             NDManager.newBaseManager(d).use { manager ->
                 // Check if dtype is supported by manager
-                val testTensor = try {
+                try {
                     manager.zeros(Shape(1, 1), dtype)
                 } catch (t: Throwable) {
                     return GpuMaskSafetyResult(dtype.name, false, false, false, false, false, "UNSUPPORTED")

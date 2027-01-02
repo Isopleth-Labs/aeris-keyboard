@@ -444,7 +444,7 @@ object AmdPostAnchorRefinementRunner {
         println("    META_SHA:     $metaSha")
 
         // Materialize plans and assert sample identity
-        val (samplePlan, corruptionPlan, accounting) = materializePlans(rootDir)
+        val (samplePlan, corruptionPlan, _) = materializePlans(rootDir)
         require(samplePlan.totalSamples == TOTAL_SAMPLES) { "Total samples assertion failed: ${samplePlan.totalSamples}" }
         require(corruptionPlan.corruptionDecisions.size == TOTAL_SAMPLES) { "Corruption decisions size mismatch" }
         println("  SAMPLE_IDENTITY_ASSERTION: CONTROL_SAMPLE_PLAN == INTERVENTION_SAMPLE_PLAN = PASS")

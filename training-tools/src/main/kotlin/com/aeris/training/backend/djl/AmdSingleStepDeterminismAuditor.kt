@@ -1485,7 +1485,6 @@ object AmdSingleStepDeterminismAuditor {
         val auditWorkDir = File(rootDir, "training/checkpoints/determinism_audit")
         auditWorkDir.mkdirs()
 
-        val workerIds = (1..8).map { it.toString() }
 
         // =========================================================================
         // PHASE B: FORWARD-ONLY AUDIT (8 WORKERS)
