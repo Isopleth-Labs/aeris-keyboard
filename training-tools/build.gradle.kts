@@ -12,6 +12,14 @@ kotlin {
 // Set via: -PtrainingRuntime=cuda
 val trainingRuntime: String = project.findProperty("trainingRuntime")?.toString()?.lowercase() ?: "cpu"
 
+// DJL falls back to a download if the bundled CPU/CUDA bridge has the wrong ABI.
+// Check the catalog during configuration so ordinary CI catches standalone JNI bumps.
+val expectedJni = "${libs.versions.pytorch.native.get()}-${libs.versions.djl.get()}"
+check(libs.versions.pytorch.jni.get() == expectedJni) {
+    "Offline PyTorch requires pytorch-jni $expectedJni, got ${libs.versions.pytorch.jni.get()}. " +
+        "Update PyTorch native, DJL and JNI together."
+}
+
 // Detect host platform classifier for native artifacts
 val osName = System.getProperty("os.name").lowercase()
 val osArch = System.getProperty("os.arch").lowercase()
